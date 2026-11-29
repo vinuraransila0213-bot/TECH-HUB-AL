@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ET Unit 5: චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති | TECH HUB AL</title>
+    <title>චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති | TECH HUB AL</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -96,7 +96,6 @@
         }
 
         /* Calculator */
-        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
         .calc-box { background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 25px; }
         .calc-box label { font-weight: 600; font-size: 0.9rem; display: block; margin-top: 10px; }
         .calc-box input, .calc-box select {
@@ -166,7 +165,7 @@
             transition: 0.2s;
             font-size: 0.95rem;
         }
-        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .opt-btn.hover:not(:disabled) { background: #e2e8f0; }
         .opt-btn.correct { background: #2ecc71 !important; color: white; border-color: #27ae60; }
         .opt-btn.wrong { background: #e74c3c !important; color: white; border-color: #c0392b; }
         .opt-btn:disabled { cursor: not-allowed; }
@@ -180,14 +179,14 @@
 <body>
 
     <header class="header">
-        <a href="index.html" class="back-btn"[cite: 40]>← TECH HUB AL</a>
+        <a href="index.html" class="back-btn">← TECH HUB AL</a>
         <h1>ET - 5 වන ඒකකය: චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති</h1>
         <p>Engineering Technology | සම්පූර්ණ සටහන්, සමීකරණ සහ MCQ 50 ප්‍රශ්නාවලිය</p>
     </header>
 
     <div class="tabs">
         <button class="tab-btn active" onclick="openTab('notes', this)">📖 කෙටි සටහන් (Notes)</button>
-        <button class="tab-btn" onclick="openTab('equations', this)">📐 සමීකරණ හා ගණනය</button>
+        <button class="tab-btn" onclick="openTab('equations', this)">📐 සමීකරණ හා ගණනය කිරීම්</button>
         <button class="tab-btn" onclick="openTab('quiz', this)">📝 MCQ ප්‍රශ්න (50)</button>
     </div>
 
@@ -197,57 +196,57 @@
         <div id="notes" class="tab-content active">
             <div class="card">
                 <h2>1. ජව සම්ප්‍රේෂණය (Power Transmission) යනු කුමක්ද?</h2>
-                <p>යන්ත්‍රයක් හෝ ඇටවුමක් මගින් උත්පාදනය කරනු ලබන ජවය (ශක්තිය) වෙනත් ස්ථානයකට ගෙනයාම හෙවත් සැපයීම <strong>ජව සම්ප්‍රේෂණය</strong> ලෙස හඳුන්වයි[cite: 5].</p>
+                <p>යන්ත්‍රයක් හෝ ඇටවුමක් මගින් උත්පාදනය කරනු ලබන ජවය (ශක්තිය) වෙනත් ස්ථානයකට ගෙනයාම හෙවත් සැපයීම <strong>ජව සම්ප්‍රේෂණය</strong> ලෙස හඳුන්වයි.</p>
                 <h3>ප්‍රධාන ජව සම්ප්‍රේෂණ ක්‍රම 8:</h3>
                 <ul>
-                    <li><strong>පටි එළවුම් ක්‍රමය (Belt Drive System)</strong>[cite: 6]</li>
-                    <li><strong>දම්වැල් හා දැතිරෝද එළවුම් ක්‍රමය (Chain and Sprocket Drive System)</strong>[cite: 6]</li>
-                    <li><strong>ගියර රෝද එළවුම් ක්‍රමය (Gear Wheel Drive System)</strong>[cite: 6]</li>
-                    <li><strong>ලීවර / රැහැන් මගින් ජව සම්ප්‍රේෂණය (Lever / Cable Drive System)</strong>[cite: 6]</li>
-                    <li><strong>දඬු මගින් ජව සම්ප්‍රේෂණය (Rod Drive System)</strong>[cite: 6]</li>
-                    <li><strong>ද්‍රව පීඩන ජව සම්ප්‍රේෂණය (Hydraulic Drive System)</strong>[cite: 6]</li>
-                    <li><strong>සම්පීඩිත වායු ජව සම්ප්‍රේෂණය (Pneumatic Drive System)</strong>[cite: 6]</li>
+                    <li><strong>පටි එළවුම් ක්‍රමය (Belt Drive System)</strong></li>
+                    <li><strong>දම්වැල් හා දැතිරෝද එළවුම් ක්‍රමය (Chain and Sprocket Drive System)</strong></li>
+                    <li><strong>ගියර රෝද එළවුම් ක්‍රමය (Gear Wheel Drive System)</strong></li>
+                    <li><strong>ලීවර / රැහැන් මගින් ජව සම්ප්‍රේෂණය (Lever / Cable Drive System)</strong></li>
+                    <li><strong>දඬු මගින් ජව සම්ප්‍රේෂණය (Rod Drive System)</strong></li>
+                    <li><strong>ද්‍රව පීඩන ජව සම්ප්‍රේෂණය (Hydraulic Drive System)</strong></li>
+                    <li><strong>සම්පීඩිත වායු ජව සම්ප්‍රේෂණය (Pneumatic Drive System)</strong></li>
                     <li><strong>රික්තය මගින් බල සම්ප්‍රේෂණය (Vacuum Drive System)</strong></li>
                 </ul>
             </div>
 
             <div class="card">
                 <h2>2. පටි එළවුම් ක්‍රමය (Belt Drive System)</h2>
-                <p>එළවන කප්පිය (Drive Pulley) සහ එළවෙන කප්පිය (Driven Pulley) අතර පටියක් ආධාරයෙන් භ්‍රමණ චලිතය සම්ප්‍රේෂණය කරයි[cite: 11].</p>
+                <p>එළවන කප්පිය (Drive Pulley) සහ එළවෙන කප්පිය (Driven Pulley) අතර පටියක් ආධාරයෙන් භ්‍රමණ චලිතය සම්ප්‍රේෂණය කරයි.</p>
                 <ul>
-                    <li><strong>"V" පටි එළවුම්:</strong> මෝටර් රථ එන්ජින් (Alternator, Fan), අත් ට්‍රැක්ටර් වල භාවිතා වේ[cite: 8].</li>
-                    <li><strong>පැතලි පටි එළවුම් (Flat Belt):</strong> වී මෝල්, මිරිස් මෝල්, කොහු කර්මාන්තශාලා වල භාවිතා වේ[cite: 9] (ලිස්සා යාම නිසා ජවය අපතේ යා හැක)[cite: 9].</li>
-                    <li><strong>දත් සහිත පටි (Toothed / Timing Belt):</strong> මෝටර් රථ එන්ජින්වල දඟර කඳේ සිට කැමි දණ්ඩට (Camshaft) නිවැරදි වේලාවට චලිතය දීමට යොදාගනී[cite: 9].</li>
-                    <li><strong>රවුම් පටි (Round Belt):</strong> රෙදි මහන යන්ත්‍ර වැනි අඩු ජවයක් අවශ්‍ය තැන්වල යොදාගනී[cite: 10]. (කතිර හැඩයට දැමීමෙන් භ්‍රමණ දිශාව ප්‍රතිවිරුද්ධ කළ හැක)[cite: 13].</li>
+                    <li><strong>"V" පටි එළවුම්:</strong> මෝටර් රථ එන්ජින් (Alternator, Fan), අත් ට්‍රැක්ටර් වල භාවිතා වේ.</li>
+                    <li><strong>පැතලි පටි එළවුම් (Flat Belt):</strong> වී මෝල්, මිරිස් මෝල්, කොහු කර්මාන්තශාලා වල භාවිතා වේ (ලිස්සා යාම නිසා ජවය අපතේ යා හැක)[cite: 9].</li>
+                    <li><strong>දත් සහිත පටි (Toothed / Timing Belt):</strong> මෝටර් රථ එන්ජින්වල දඟර කඳේ සිට කැමි දණ්ඩට (Camshaft) නිවැරදි වේලාවට චලිතය දීමට යොදාගනී.</li>
+                    <li><strong>රවුම් පටි (Round Belt):</strong> රෙදි මහන යන්ත්‍ර වැනි අඩු ජවයක් අවශ්‍ය තැන්වල යොදාගනී. (කතිර හැඩයට දැමීමෙන් භ්‍රමණ දිශාව ප්‍රතිවිරුද්ධ කළ හැක).</li>
                 </ul>
             </div>
 
             <div class="card">
                 <h2>3. දම්වැල් හා දැති රෝද එළවුම් (Chain & Sprocket)</h2>
-                <p>පාපැදි, යතුරුපැදි සහ සමහර එන්ජින් වල කැමි දණ්ඩ කරකැවීමට භාවිතා වේ[cite: 14, 15]. පටි එළවුම් මෙන් <strong>ලිස්සා යාමක් සිදු නොවන නිසා ජවය අපතේ නොයයි[cite: 16].</strong></p>
+                <p>පාපැදි, යතුරුපැදි සහ සමහර එන්ජින් වල කැමි දණ්ඩ කරකැවීමට භාවිතා වේ. පටි එළවුම් මෙන් <strong>ලිස්සා යාමක් සිදු නොවන නිසා ජවය අපතේ නොයයි[cite: 16].</strong></p>
             </div>
 
             <div class="card">
                 <h2>4. ගියර රෝද එළවුම් ක්‍රමය (Gear Wheel Drive)</h2>
-                <p>ගියර රෝද දෙකක් එකිනෙකට සෘජුවම සම්බන්ධ වූ විට <strong>ප්‍රතිවිරුද්ධ දිශාවට</strong> භ්‍රමණය වේ[cite: 16, 17]. එකම දිශාවට කරකැවීමට <strong>අකම් ගියරයක් (Idler Gear)</strong> අතරමැදට යොදයි[cite: 17].</p>
+                <p>ගියර රෝද දෙකක් එකිනෙකට සෘජුවම සම්බන්ධ වූ විට <strong>ප්‍රතිවිරුද්ධ දිශාවට</strong> භ්‍රමණය වේ. එකම දිශාවට කරකැවීමට <strong>අකම් ගියරයක් (Idler Gear)</strong> අතරමැදට යොදයි.</p>
                 <ul>
-                    <li><strong>කෙළින් දැති ගියර (Spur Gear):</strong> සරල යන්ත්‍ර, කොන්ක්‍රීට් මිශ්‍රණ යන්ත්‍ර (ශබ්දය වැඩිය)[cite: 18].</li>
-                    <li><strong>ඇල හැඩ දැති ගියර (Helical Gear):</strong> මෝටර් රථ ගියර පෙට්ටි (ශබ්දය අඩුය, වැඩි ජවයක් දරයි)[cite: 19].</li>
-                    <li><strong>ද්විත්ව හෙලික්සීය ගියර (Double Helical):</strong> නාවික යාත්‍රා, බර වාහන[cite: 20].</li>
-                    <li><strong>පට්ටම් ගියර (Bevel Gear):</strong> භ්‍රමණ අක්ෂය <strong>90° කින්</strong> වෙනස් කිරීමට[cite: 21] (අත් විදුම් යන්ත්‍ර, වාහන ආන්තර/Differential)[cite: 22, 23].</li>
-                    <li><strong>ගැඩවිලි දණ්ඩ හා රෝදය (Worm & Worm Wheel):</strong> ඉතා විශාල ගියර අනුපාතයක් ලබාගැනීමට[cite: 24] (දොඹකර, විදුලි පංකා)[cite: 25].</li>
-                    <li><strong>දැති තලව්ව හා දව රෝදය (Rack & Pinion):</strong> වෘත්තාකාර චලිතය රේඛීය චලිතය බවට පත් කිරීමට[cite: 26] (වාහන සුක්කානම, බංකු විදුම් යන්ත්‍ර)[cite: 26].</li>
+                    <li><strong>කෙළින් දැති ගියර (Spur Gear):</strong> සරල යන්ත්‍ර, කොන්ක්‍රීට් මිශ්‍රණ යන්ත්‍ර (ශබ්දය වැඩිය).</li>
+                    <li><strong>ඇල හැඩ දැති ගියර (Helical Gear):</strong> මෝටර් රථ ගියර පෙට්ටි (ශබ්දය අඩුය, වැඩි ජවයක් දරයි).</li>
+                    <li><strong>ද්විත්ව හෙලික්සීය ගියර (Double Helical):</strong> නාවික යාත්‍රා, බර වාහන.</li>
+                    <li><strong>පට්ටම් ගියර (Bevel Gear):</strong> භ්‍රමණ අක්ෂය <strong>90° කින්</strong> වෙනස් කිරීමට (අත් විදුම් යන්ත්‍ර, වාහන ආන්තර/Differential).</li>
+                    <li><strong>ගැඩවිලි දණ්ඩ හා රෝදය (Worm & Worm Wheel):</strong> ඉතා විශාල ගියර අනුපාතයක් ලබාගැනීමට (දොඹකර, විදුලි පංකා).</li>
+                    <li><strong>දැති තලව්ව හා දව රෝදය (Rack & Pinion):</strong> වෘත්තාකාර චලිතය රේඛීය චලිතය බවට පත් කිරීමට (වාහන සුක්කානම, බංකු විදුම් යන්ත්‍ර).</li>
                 </ul>
             </div>
 
             <div class="card">
                 <h2>5. ද්‍රව, වායු, ලීවර, දඬු සහ රික්ත පද්ධති</h2>
                 <ul>
-                    <li><strong>ලීවර හා රැහැන්:</strong> පාපැදි තිරිංග, ක්ලච් කේබල්[cite: 28, 29]. (ප්‍රවේග අනුපාතය = ආයාසය ගමන් කළ දුර / භාරය ගමන් කළ දුර)[cite: 29].</li>
-                    <li><strong>දඬු (Rods):</strong> වාහනවල අවරපෙති කඳ (Propeller shaft), යාන්ත්‍රික කියත්[cite: 31].</li>
-                    <li><strong>ද්‍රව පීඩන (Hydraulic):</strong> පැස්කල් මූලධර්මය ($P = F/A$)[cite: 34]. වාහන තිරිංග, හයිඩ්‍රොලික් ජැක් (අඩු ආයාසයකින් විශාල භාරයක් එසවිය හැක)[cite: 35].</li>
-                    <li><strong>සම්පීඩිත වායු (Pneumatic):</strong> බර වාහන තිරිංග (Air Brakes), බස් දොරවල්, පාරවල් කඩන විදුම් යන්ත්‍ර[cite: 38, 39, 40].</li>
-                    <li><strong>රික්ත (Vacuum):</strong> වැකුම් ක්ලීනර් (Vacuum Cleaner), වාහන වීදුරු (Windscreen) ඔසවන උපකරණ[cite: 42].</li>
+                    <li><strong>ලීවර හා රැහැන්:</strong> පාපැදි තිරිංග, ක්ලච් කේබල්. (ප්‍රවේග අනුපාතය = ආයාසය ගමන් කළ දුර / භාරය ගමන් කළ දුර).</li>
+                    <li><strong>දඬු (Rods):</strong> වාහනවල අවරපෙති කඳ (Propeller shaft), යාන්ත්‍රික කියත්.</li>
+                    <li><strong>ද්‍රව පීඩන (Hydraulic):</strong> පැස්කල් මූලධර්මය (P = F / A). වාහන තිරිංග, හයිඩ්‍රොලික් ජැක් (අඩු ආයාසයකින් විශාල භාරයක් එසවිය හැක).</li>
+                    <li><strong>සම්පීඩිත වායු (Pneumatic):</strong> බර වාහන තිරිංග (Air Brakes), බස් දොරවල්, පාරවල් කඩන විදුම් යන්ත්‍ර</li>
+                    <li><strong>රික්ත (Vacuum):</strong> වැකුම් ක්ලීනර් (Vacuum Cleaner), වාහන වීදුරු (Windscreen) ඔසවන උපකරණ.</li>
                 </ul>
             </div>
         </div>
@@ -256,23 +255,23 @@
         <div id="equations" class="tab-content">
             <div class="card">
                 <h2>1. පටි එළවුම් (Belt Drive) සමීකරණ</h2>
-                <p>පටි එළවුම් වලදී කප්පි වල විෂ්කම්භය (Diameter - $D$) අනුව ප්‍රවේග අනුපාතය තීරණය වේ[cite: 13].</p>
+                <p>පටි එළවුම් වලදී කප්පි වල විෂ්කම්භය (Diameter - D) අනුව ප්‍රවේග අනුපාතය තීරණය වේ.</p>
                 <div class="formula-box">
-                    ප්‍රවේග අනුපාතය (Velocity Ratio) = එළවෙන කප්පියේ විෂ්කම්භය ($D_2$) / එළවන කප්පියේ විෂ්කම්භය ($D_1$)[cite: 13]
+                    ප්‍රවේග අනුපාතය (Velocity Ratio) = එළවෙන කප්පියේ විෂ්කම්භය (D₂) / එළවන කප්පියේ විෂ්කම්භය (D₁)
                 </div>
                 <div class="formula-box">
-                    එළවෙන කප්පියේ වේගය ($N_2$) = එළවන කප්පියේ වේගය ($N_1$) ÷ ප්‍රවේග අනුපාතය[cite: 13]
+                    එළවෙන කප්පියේ වේගය (N₂) = එළවන කප්පියේ වේගය (N₁) ÷ ප්‍රවේග අනුපාතය
                 </div>
             </div>
 
             <div class="card">
                 <h2>2. දම්වැල් හා ගියර රෝද එළවුම් සමීකරණ</h2>
-                <p>දැති රෝද සහ ගියර වලදී ඒවායේ <strong>දැති සංඛ්‍යාව (Number of Teeth - $T$)</strong> භාවිතා කරයි.</p>
+                <p>දැති රෝද සහ ගියර වලදී ඒවායේ <strong>දැති සංඛ්‍යාව (Number of Teeth - T)</strong> භාවිතා කරයි.</p>
                 <div class="formula-box">
-                    ගියර අනුපාතය (Gear Ratio) = එළවෙන රෝදයේ දැති සංඛ්‍යාව ($T_2$) / එළවන රෝදයේ දැති සංඛ්‍යාව ($T_1$)
+                    ගියර අනුපාතය (Gear Ratio) = එළවෙන රෝදයේ දැති සංඛ්‍යාව (T₂) / එළවන රෝදයේ දැති සංඛ්‍යාව (T₁)
                 </div>
                 <div class="formula-box">
-                    එළවෙන රෝදයේ වේගය ($N_2$) = එළවන රෝදයේ වේගය ($N_1$) ÷ ගියර අනුපාතය
+                    එළවෙන රෝදයේ වේගය (N₂) = එළවන රෝදයේ වේගය (N₁) ÷ ගියර අනුපාතය
                 </div>
             </div>
 
@@ -282,13 +281,13 @@
                 
                 <label>ගණනය කළ යුත්තේ කුමක්ද?</label>
                 <select id="calc-mode-belt" onchange="toggleBeltMode()">
-                    <option value="find_n2">එළවෙන කප්පියේ වේගය ($N_2$) සෙවීම</option>
-                    <option value="find_n1">එළවන කප්පියේ වේගය ($N_1$) සෙවීම</option>
+                    <option value="find_n2">එළවෙන කප්පියේ වේගය (N₂) සෙවීම</option>
+                    <option value="find_n1">එළවන කප්පියේ වේගය (N₁) සෙවීම</option>
                 </select>
 
                 <div class="input-group">
                     <div style="flex:2;">
-                        <label>එළවන කප්පියේ විෂ්කම්භය ($D_1$):</label>
+                        <label>එළවන කප්පියේ විෂ්කම්භය (D₁):</label>
                         <input type="number" id="d1" placeholder="අගය ඇතුළත් කරන්න" step="any">
                     </div>
                     <div style="flex:1;">
@@ -303,7 +302,7 @@
 
                 <div class="input-group">
                     <div style="flex:2;">
-                        <label>එළවෙන කප්පියේ විෂ්කම්භය ($D_2$):</label>
+                        <label>එළවෙන කප්පියේ විෂ්කම්භය (D₂):</label>
                         <input type="number" id="d2" placeholder="අගය ඇතුළත් කරන්න" step="any">
                     </div>
                     <div style="flex:1;">
@@ -317,43 +316,43 @@
                 </div>
 
                 <div id="n1-container">
-                    <label>එළවන කප්පියේ වේගය ($N_1$ - R.P.M.):</label>
+                    <label>එළවන කප්පියේ වේගය (N₁ - R.P.M.):</label>
                     <input type="number" id="n1_belt" placeholder="උදා: 750" step="any">
                 </div>
 
                 <div id="n2-container" style="display:none;">
-                    <label>එළවෙන කප්පියේ වේගය ($N_2$ - R.P.M.):</label>
+                    <label>එළවෙන කප්පියේ වේගය (N₂ - R.P.M.):</label>
                     <input type="number" id="n2_belt" placeholder="උදා: 3000" step="any">
                 </div>
 
-                <button class="calc-btn" onclick="calcBeltAdvanced()">പටි එළවුම ගණනය කරන්න</button>
+                <button class="calc-btn" onclick="calcBeltAdvanced()">පටි එළවුම ගණනය කරන්න</button>
                 <div id="belt-res" class="calc-result"></div>
             </div>
 
 
             <!-- 2. GEAR / CHAIN DRIVE CALCULATOR -->
             <div class="calc-box">
-                <h3>⚙️ 2. ගියර හා දම්වැල් එළවුම් වේග ගණකය (Gears & Chains)[cite: 6, 14, 15]</h3>
+                <h3>⚙️ 2. ගියර හා දම්වැල් එළවුම් වේග ගණකය (Gears & Chains)</h3>
                 
                 <label>ගණනය කළ යුත්තේ කුමක්ද?</label>
                 <select id="calc-mode-gear" onchange="toggleGearMode()">
-                    <option value="find_n2_gear">එළවෙන රෝදයේ වේගය ($N_2$) සෙවීම</option>
-                    <option value="find_n1_gear">එළවන රෝදයේ වේගය ($N_1$) සෙවීම</option>
+                    <option value="find_n2_gear">එළවෙන රෝදයේ වේගය (N₂) සෙවීම</option>
+                    <option value="find_n1_gear">එළවන රෝදයේ වේගය (N₁) සෙවීම</option>
                 </select>
 
-                <label>එළවන රෝදයේ දැති සංඛ්‍යාව ($T_1$):[cite: 15]</label>
+                <label>එළවන රෝදයේ දැති සංඛ්‍යාව (T₁)</label>
                 <input type="number" id="t1" placeholder="උදා: 20" step="1">
 
-                <label>එළවෙන රෝදයේ දැති සංඛ්‍යාව ($T_2$):[cite: 15]</label>
+                <label>එළවෙන රෝදයේ දැති සංඛ්‍යාව (T₂)</label>
                 <input type="number" id="t2" placeholder="උදා: 60" step="1">
 
                 <div id="n1-gear-container">
-                    <label>එළවන රෝදයේ වේගය ($N_1$ - R.P.M.):</label>
+                    <label>එළවන රෝදයේ වේගය (N₁ - R.P.M.):</label>
                     <input type="number" id="n1_gear" placeholder="උදා: 1000" step="any">
                 </div>
 
                 <div id="n2-gear-container" style="display:none;">
-                    <label>එළවෙන රෝදයේ වේගය ($N_2$ - R.P.M.):</label>
+                    <label>එළවෙන රෝදයේ වේගය (N₂ - R.P.M.):</label>
                     <input type="number" id="n2_gear" placeholder="උදා: 333.33" step="any">
                 </div>
 
@@ -546,7 +545,7 @@
             { q: "33. ලීවරයක ප්‍රවේග අනුපාතය සෙවීමේ නිවැරදි සූත්‍රය කුමක්ද?", opts: ["භාර බාහුවේ දිග / ආයාස බාහුවේ දිග", "ආයාස බාහුවේ දිග / භාර බාහුවේ දිග", "ආයාසය × භාරය", "භාරය ගමන් කළ දුර / ආයාසය ගමන් කළ දුර"], ans: 1 },
             { q: "34. මෝටර් රථවල ගියර පෙට්ටියේ සිට පිටුපස ආන්තරයට (Differential) ජවය ගෙනයන දණ්ඩ හඳුන්වන්නේ කුමන නමකින්ද?", opts: ["කැමි දණ්ඩ", "අවරපෙති කඳ (Propeller Shaft)", "දඟර කඳ", "ගැඩවිලි දණ්ඩ"], ans: 1 },
             { q: "35. ද්‍රව පීඩනය (Hydraulic) මගින් ජවය සම්ප්‍රේෂණය කිරීමේදී පදනම් වන මූලධර්මය කුමක්ද?", opts: ["සංවෘත ද්‍රවයක් මත යොදන පීඩනය පීඩන හානියකින් තොරව සෑම දිශාවකටම සම්ප්‍රේෂණය වීම", "ද්‍රව සම්පීඩනය කළ හැකි වීම", "ද්‍රවවල ඝර්ෂණය වැඩි වීම", "වාතය මිශ්‍ර වීම"], ans: 0 },
-            { q: "36. පීඩනය ($P$), බලය ($F$) සහ ක්ෂේත්‍රඵලය ($A$) අතර නිවැරදි සම්බන්ධතාවය කුමක්ද?", opts: ["$P = F \\times A$", "$P = F / A$", "$F = P / A$", "$A = P \\times F$"], ans: 1 },
+            { q: "36. පීඩනය ($P$), බලය ($F$) සහ ක්ෂේත්‍රඵලය ($A$) අතර නිවැරදි සම්බන්ධතාවය කුමක්ද?", opts: ["P = F × A", "P = F / A", "F = P / A", "A = P × F"], ans: 1 },
             { q: "37. අසමාන හරස්කඩ ඇති U නළයක කුඩා පිස්ටනය මත අඩු ආයාසයක් යෙදූ විට විශාල පිස්ටනය මත ඇතිවන බලය කෙසේ වේද?", opts: ["අඩු වේ", "විශාල භාරයක් එසවිය හැකි පරිදි වැඩි වේ", "වෙනස් නොවේ", "ශුන්‍ය වේ"], ans: 1 },
             { q: "38. ද්‍රව පීඩන තිරිංග පද්ධතියක (Hydraulic Brake System) පීඩනය සපයන ප්‍රධාන උපාංගය කුමක්ද?", opts: ["වායු සම්පීඩකය", "ප්‍රධාන සිලින්ඩරය (Master Cylinder)", "චූෂක යන්ත්‍රය", "ගියර පෙට්ටිය"], ans: 1 },
             { q: "39. ද්‍රව පීඩන පද්ධතියක් හොඳින් ක්‍රියාත්මක වීමට නම් එම පද්ධතිය තුළින් සම්පූර්ණයෙන්ම ඉවත් කර තිබිය යුත්තේ කුමක්ද?", opts: ["තිරිංග තෙල්", "වාතය", "වොෂර්", "දුන්න"], ans: 1 },
