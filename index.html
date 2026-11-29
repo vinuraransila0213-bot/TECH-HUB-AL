@@ -1,59 +1,1603 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECH HUB AL - A/L Technology Stream</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for Modern Look -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SFT BIO MASTER | Study Notes, Comparative Tables & 140 MCQ Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0px); opacity: 0.8; }
+      100% { transform: translateY(-18px); opacity: 0; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .anim-pulse { animation: pulseGlow 2.8s ease-in-out infinite; transform-origin: center; }
+    .anim-flow { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+    .anim-bubble { animation: bubbleRise 2.4s ease-in infinite; }
+    .anim-spin { animation: spinSlow 14s linear infinite; transform-origin: center; }
+    
+    /* Custom scrollbar for horizontal tables and question palette */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
 
-    <header class="hero">
-        <h1>TECH HUB AL</h1>
-        <p>අපේ උසස් පෙළ තාක්ෂණවේද (Technology) සහ ICT සිසුන් වෙනුවෙන්ම වෙන් වූ අධ්‍යාපන මධ්‍යස්ථානය</p>
-    </header>
-
-    <main class="container">
-        <h2>ඔබගේ විෂය තෝරන්න</h2>
-        
-        <div class="card-grid">
-            <!-- SFT Card -->
-            <div class="card sft">
-                <div class="icon">🔬</div>
-                <h3>SFT</h3>
-                <p>Science for Technology</p>
-                <p class="desc">සටහන්, MCQ සිමියුලේටර් සහ පසුගිය ප්‍රශ්න පත්‍ර.</p>
-                <!-- ඔයා කලින් හදපු SFT link එක මෙතැනට දාන්න -->
-                <a href="https://vinuraransila0213-bot.github.io/SFT-AL/" class="btn">පිවිසෙන්න</a>
-            </div>
-
-            <!-- ET Card -->
-            <div class="card et">
-                <div class="icon">⚙️</div>
-                <h3>ET</h3>
-                <p>Engineering Technology</p>
-                <p class="desc">תיאوری (සිද්ධාන්ත), ගැටලු විසඳන ක්‍රම සහ අනුමාන.</p>
-                <!-- ET page එක හැදුවම ඒකේ link එක මෙතැනට දාන්න -->
-                <a href="#" class="btn">ළඟදී බලාපොරොත්තු වන්න</a>
-            </div>
-
-            <!-- ICT Card -->
-            <div class="card ict">
-                <div class="icon">💻</div>
-                <h3>ICT</h3>
-                <p>Information & Communication Tech</p>
-                <p class="desc">პროგრამირება (Programming) සහ ප්‍රශ්නාවලි.</p>
-                <!-- ICT page එක හැදුවම ඒකේ link එක මෙතැනට දාන්න -->
-                <a href="#" class="btn">ළඟදී බලාපොරොත්තු වන්න</a>
-            </div>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emerald-800 via-teal-800 to-indigo-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner">
+          <svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
         </div>
-    </main>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-emerald-200">
+              SFT BIO MASTER
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/30 border border-emerald-300/40 rounded-full text-emerald-100">
+              A/L SFT
+            </span>
+          </div>
+          <p class="text-xs text-teal-100/90">තාක්ෂණය සඳහා විද්‍යාව — කෙටි සටහන්, සංසන්දනාත්මක වගු සහ බහුවරණ 140</p>
+        </div>
+      </div>
 
-    <footer>
-        <p>&copy; 2026 TECH HUB AL. Powered by Vinura Ransila.</p>
-    </footer>
+      <!-- Main Mode Switcher -->
+      <nav class="flex bg-slate-900/40 p-1 rounded-2xl border border-white/15 w-full md:w-auto">
+        <button id="btnModeNotes" onclick="switchMainMode('notes')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-teal-900 shadow">
+          <span>📖 කෙටි සටහන් හා සංසන්දනාත්මක වගු</span>
+        </button>
+        <button id="btnModeExam" onclick="switchMainMode('exam')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white">
+          <span>📝 විභාග සිමියුලේටරය (140 MCQs)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== VIEW 1: STUDY NOTES & COMPARATIVE TABLES ==================== -->
+    <section id="notesView" class="space-y-6">
+      <!-- Unit Selector Pills -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider">ඒකක 07 තෝරන්න (Select Biology Unit)</h2>
+          <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">
+            සංසන්දනාත්මක වගු 19ක් ඇතුළත්ය
+          </span>
+        </div>
+        <div id="notesUnitTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Selected Unit Note Content -->
+      <div id="noteContentArea" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MCQ EXAM SIMULATOR ==================== -->
+    <section id="examView" class="hidden space-y-6">
+      
+      <!-- Exam Setup Dashboard -->
+      <div id="examSetupCard" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-200">
+            SFT Online Exam Simulator • පිළිතුරු 5 බැගින් (1 - 5)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ඔබේ විභාග පුහුණු මාදිලිය තෝරන්න</h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            සෑම ඒකකයකටම විභාග මට්ටමේ බහුවරණ ප්‍රශ්න 20 බැගින් මුළු ප්‍රශ්න 140ක් ඇතුළත්ය. ඒකකය බැගින් හෝ සම්පූර්ණ ප්‍රශ්න 140ම එකවර පුහුණු විය හැක.
+          </p>
+        </div>
+
+        <!-- Full Exam Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+          <div class="space-y-1 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+              <span class="px-2.5 py-0.5 bg-amber-400 text-slate-900 font-extrabold text-xs rounded-full">FULL MOCK EXAM</span>
+              <span class="text-xs text-indigo-100 font-medium">කාලය: විනාඩි 140</span>
+            </div>
+            <h3 class="text-xl font-extrabold">සම්පූර්ණ SFT ජීව විද්‍යා ආදර්ශ ප්‍රශ්න පත්‍රය (ප්‍රශ්න 140)</h3>
+            <p class="text-xs sm:text-sm text-indigo-100">ඒකක 7ම ආවරණය වන පරිදි සියලුම බහුවරණ ප්‍රශ්න 140 සඳහා පෙනී සිටින්න.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+            <button onclick="startExam('all', false)" class="px-5 py-3 bg-white text-indigo-900 hover:bg-indigo-50 font-bold rounded-xl text-sm shadow transition">
+              පිළිවෙළට අරඹන්න
+            </button>
+            <button onclick="startExam('all', true)" class="px-5 py-3 bg-indigo-900/50 hover:bg-indigo-900/70 border border-white/30 text-white font-bold rounded-xl text-sm transition">
+              🔀 මිශ්‍ර කර අරඹන්න
+            </button>
+          </div>
+        </div>
+
+        <!-- Unit-wise Exam Cards Grid -->
+        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">ඒකකය අනුව පුහුණු වන්න (එක් ඒකකයකට ප්‍රශ්න 20 බැගින්)</h3>
+        <div id="examUnitGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Active Exam Interface -->
+      <div id="activeExamArea" class="hidden space-y-5">
+        <!-- Exam Top Bar -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span id="examModeBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">ඒකකය 01</span>
+            <h3 id="examTitleText" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">ජීවී සෛල හා පටක</h3>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Instant Check Toggle -->
+            <label class="flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
+              <input type="checkbox" id="instantCheckToggle" class="rounded text-teal-600 focus:ring-teal-500" checked>
+              <span>ක්ෂණික පිළිතුරු පෙන්වන්න</span>
+            </label>
+
+            <!-- Timer Box -->
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2 rounded-xl font-mono font-bold text-sm">
+              <span>⏱️</span>
+              <span id="examTimerDisplay">20:00</span>
+            </div>
+
+            <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm transition">
+              විභාගය අවසන් කරන්න
+            </button>
+          </div>
+        </div>
+
+        <!-- Question + Palette Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Question Card (8 cols) -->
+          <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span id="qNumberBadge" class="px-3 py-1 bg-indigo-600 text-white font-extrabold text-sm rounded-xl">
+                    ප්‍රශ්නය 01 / 20
+                  </span>
+                  <span id="qUnitTag" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                    ඒකකය 1
+                  </span>
+                </div>
+                <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-200 text-slate-600 hover:bg-amber-50">
+                  <span>🚩</span>
+                  <span id="flagBtnText">පසුව බැලීමට</span>
+                </button>
+              </div>
+
+              <!-- Optional Question Diagram -->
+              <div id="qDiagramBox" class="hidden mb-5 p-4 bg-slate-50 rounded-2xl border border-slate-200 flex justify-center">
+              </div>
+
+              <!-- Question Stem -->
+              <p id="qStemText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+                ප්‍රශ්නය මෙහි දිස්වේ...
+              </p>
+
+              <!-- 5 Options Container -->
+              <div id="qOptionsList" class="space-y-3">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Instant Explanation Box -->
+              <div id="qExplanationBox" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm">
+                <div class="font-extrabold text-emerald-800 mb-1 flex items-center gap-1.5">
+                  <span>💡 පැහැදිලි කිරීම (Explanation):</span>
+                </div>
+                <p id="qExplanationText" class="leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Prev / Next Navigation -->
+            <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+              <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40">
+                ← පෙර ප්‍රශ්නය
+              </button>
+              <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition">
+                ඊළඟ ප්‍රශ්නය →
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Palette (4 cols) -->
+          <div class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between h-fit">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center justify-between">
+                <span>ප්‍රශ්න පුවරුව (Question Palette)</span>
+                <span id="answeredCountBadge" class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">0 / 20</span>
+              </h4>
+              <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> පිළිතුරු දුන්</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> සලකුණු කළ</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> ඉතිරි</span>
+              </div>
+              <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <button onclick="exitToSetup()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-xs transition">
+              ← ඒකක තේරීමේ මෙනුවට යන්න
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Results & Review Section -->
+      <div id="examResultsArea" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">
+            විභාග ප්‍රතිඵල වාර්තාව (Exam Report)
+          </span>
+          <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">විශිෂ්ටයි! ඔබේ ලකුණු මට්ටම</h2>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto my-6">
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <div class="text-xs font-bold text-indigo-600">ප්‍රතිශතය (Score %)</div>
+              <div id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+              <div class="text-xs font-bold text-emerald-600">නිවැරදි පිළිතුරු</div>
+              <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+              <div class="text-xs font-bold text-rose-600">වැරදි පිළිතුරු</div>
+              <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+              <div class="text-xs font-bold text-slate-600">පිළිතුරු නොදුන්</div>
+              <div id="resSkipped" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Unit-wise Breakdown -->
+          <div id="unitBreakdownBox" class="max-w-3xl mx-auto text-left mb-6">
+            <h4 class="text-sm font-extrabold text-slate-700 mb-3">ඒකක අනුව ලකුණු විශ්ලේෂණය:</h4>
+            <div id="unitBreakdownBars" class="space-y-2.5"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="exitToSetup()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+              වෙනත් ඒකකයක් තෝරන්න
+            </button>
+            <button onclick="retrySameExam()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition">
+              නැවත මෙම විභාගය කරන්න
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Answer Review List -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <h3 class="text-lg font-extrabold text-slate-900">සම්පූර්ණ පිළිතුරු විවරණය (Answer Review)</h3>
+            <div class="flex gap-2">
+              <button onclick="filterReview('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white">සියල්ල</button>
+              <button onclick="filterReview('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">වැරදි පමණක්</button>
+            </div>
+          </div>
+          <div id="reviewQuestionsContainer" class="space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Modal for Confirmations / Messages (Never uses alert/confirm) -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">විභාගය අවසන් කරන්නද?</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed">ඔබ තෝරාගත් පිළිතුරු සුරැකී අවසන් ප්‍රතිඵල වාර්තාව ලබා දෙනු ඇත.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">අවලංගු කරන්න</button>
+        <button id="modalConfirmBtn" onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">ඔව්, ප්‍රතිඵල බලන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <span class="font-extrabold text-white tracking-wide">SFT BIO MASTER</span>
+        <span class="text-xs text-slate-400 block sm:inline sm:ml-2">අ.පො.ස. (උසස් පෙළ) තාක්ෂණය සඳහා විද්‍යාව (SFT) — ජීව විද්‍යා අත්වැල</span>
+      </div>
+      <div class="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-emerald-300 tracking-wide">
+        Created By Vinura Ransila
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== ANIMATED SVG DIAGRAMS ====================
+    const SVG_DIAGRAMS = {
+      unit1: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-emerald-800 mb-2">සූ න්‍යෂ්ටික ශාක සෛලය (Eukaryotic Plant Cell)</span>
+            <svg class="w-full max-w-[260px] h-44" viewBox="0 0 260 180">
+              <rect x="20" y="15" width="220" height="150" rx="24" fill="#15803d" />
+              <rect x="28" y="23" width="204" height="134" rx="18" fill="#dcfce7" stroke="#eab308" stroke-width="3" />
+              <!-- Large Central Vacuole -->
+              <path d="M95 45 Q165 40 175 90 Q170 135 110 135 Q85 115 95 45 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2" class="anim-pulse" />
+              <text x="132" y="92" font-size="10" font-weight="bold" fill="#0369a1" text-anchor="middle">රික්තකය</text>
+              <!-- Nucleus -->
+              <circle cx="62" cy="70" r="22" fill="#f472b6" stroke="#be185d" stroke-width="2" class="anim-float" />
+              <circle cx="62" cy="70" r="8" fill="#831843" />
+              <text x="62" y="103" font-size="9" font-weight="bold" fill="#831843" text-anchor="middle">න්‍යෂ්ටිය</text>
+              <!-- Chloroplasts -->
+              <ellipse cx="198" cy="52" rx="16" ry="9" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="anim-float" />
+              <ellipse cx="198" cy="125" rx="16" ry="9" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="anim-float" />
+              <text x="195" y="72" font-size="8.5" font-weight="bold" fill="#14532d" text-anchor="middle">හරිතලව</text>
+              <!-- Mitochondria -->
+              <ellipse cx="64" cy="132" rx="17" ry="9" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" class="anim-pulse" />
+              <text x="64" y="150" font-size="8.5" font-weight="bold" fill="#9a3412" text-anchor="middle">මයිටොකොන්ඩ්‍රියම</text>
+            </svg>
+          </div>
+          <div class="bg-gradient-to-br from-indigo-50 to-sky-50 p-4 rounded-2xl border border-indigo-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-indigo-800 mb-2">සරල ස්ථීර ශාක පටක (Simple Permanent Tissues)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <!-- Parenchyma -->
+              <g transform="translate(15,25)">
+                <circle cx="25" cy="35" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
+                <circle cx="58" cy="35" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
+                <circle cx="42" cy="66" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
+                <text x="42" y="105" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">මෘදුස්ථර</text>
+                <text x="42" y="118" font-size="8" fill="#15803d" text-anchor="middle">(තුනී බිත්ති)</text>
+              </g>
+              <!-- Collenchyma -->
+              <g transform="translate(105,25)">
+                <rect x="12" y="18" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
+                <rect x="42" y="18" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
+                <rect x="27" y="48" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
+                <text x="40" y="105" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">ස්ථූලකෝණාස්ථර</text>
+                <text x="40" y="118" font-size="8" fill="#b45309" text-anchor="middle">(කොන් ඝන වී ඇත)</text>
+              </g>
+              <!-- Sclerenchyma -->
+              <g transform="translate(198,25)">
+                <polygon points="35,15 58,28 58,55 35,68 12,55 12,28" fill="#cbd5e1" stroke="#334155" stroke-width="5" />
+                <circle cx="35" cy="41" r="7" fill="#64748b" />
+                <text x="35" y="105" font-size="9.5" font-weight="bold" fill="#1e293b" text-anchor="middle">දෘඪස්ථර</text>
+                <text x="35" y="118" font-size="8" fill="#475569" text-anchor="middle">(ලිග්නීන් / අජීවී)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      `,
+      unit2: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 rounded-2xl border border-amber-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-amber-900 mb-2">බැක්ටීරියා සෛලය (Prokaryotic Bacterium)</span>
+            <svg class="w-full max-w-[270px] h-44" viewBox="0 0 270 180">
+              <!-- Flagellum -->
+              <path d="M55 90 Q30 65 15 90 T-10 90" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" class="anim-flow" />
+              <!-- Capsule & Cell Wall -->
+              <rect x="55" y="45" width="165" height="90" rx="45" fill="#fed7aa" stroke="#c2410c" stroke-width="4" />
+              <rect x="65" y="55" width="145" height="70" rx="35" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+              <!-- Nucleoid DNA -->
+              <path d="M105 85 C115 65, 135 105, 145 80 C155 65, 165 100, 175 85" fill="none" stroke="#2563eb" stroke-width="3" class="anim-pulse" />
+              <!-- Plasmid -->
+              <circle cx="185" cy="75" r="8" fill="none" stroke="#7c3aed" stroke-width="2.5" class="anim-spin" />
+              <text x="138" y="112" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ද්විපට DNA + ප්ලාස්මිඩ</text>
+              <text x="138" y="155" font-size="9.5" font-weight="bold" fill="#9a3412" text-anchor="middle">පෙප්ටිඩොග්ලයිකෑන් සෛල බිත්තිය</text>
+            </svg>
+          </div>
+          <div class="bg-gradient-to-br from-cyan-50 to-blue-50 p-4 rounded-2xl border border-cyan-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-cyan-900 mb-2">බැක්ටීරියා භක්ෂක වෛරසය (Bacteriophage)</span>
+            <svg class="w-full max-w-[260px] h-44" viewBox="0 0 260 180">
+              <!-- Capsid Head -->
+              <polygon points="130,15 162,33 162,67 130,85 98,67 98,33" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" class="anim-float" />
+              <path d="M122 40 L138 50 L122 60" fill="none" stroke="#1e3a8a" stroke-width="2.5" />
+              <!-- Tail Sheath -->
+              <rect x="122" y="85" width="16" height="42" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" />
+              <!-- Tail Fibers -->
+              <polyline points="122,127 95,142 82,165" fill="none" stroke="#0f172a" stroke-width="2.5" />
+              <polyline points="138,127 165,142 178,165" fill="none" stroke="#0f172a" stroke-width="2.5" />
+              <polyline points="125,127 108,148 100,168" fill="none" stroke="#0f172a" stroke-width="2" />
+              <polyline points="135,127 152,148 160,168" fill="none" stroke="#0f172a" stroke-width="2" />
+              <text x="198" y="45" font-size="9.5" font-weight="bold" fill="#0369a1">කැප්සිඩය</text>
+              <text x="198" y="62" font-size="9" font-weight="bold" fill="#1e3a8a">DNA හරය</text>
+              <text x="198" y="110" font-size="9.5" font-weight="bold" fill="#0369a1">වලිගය</text>
+            </svg>
+          </div>
+        </div>
+      `,
+      unit3: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-emerald-50 to-lime-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-emerald-900 mb-2">ජීව වායු ජීරකය (Biogas Digester - CH₄ + CO₂)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <!-- Inlet -->
+              <path d="M25 45 L65 45 L65 135 L215 135 L215 65 L255 65" fill="none" stroke="#475569" stroke-width="4" />
+              <!-- Slurry -->
+              <rect x="67" y="95" width="146" height="38" fill="#84cc16" opacity="0.55" />
+              <!-- Gas Dome -->
+              <path d="M75 95 A65 55 0 0 1 205 95 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" class="anim-pulse" />
+              <!-- Gas Outlet Pipe -->
+              <line x1="140" y1="40" x2="140" y2="15" stroke="#dc2626" stroke-width="4" />
+              <line x1="140" y1="15" x2="195" y2="15" stroke="#dc2626" stroke-width="4" class="anim-flow" />
+              <!-- Methane Bubbles -->
+              <circle cx="115" cy="115" r="4" fill="#ca8a04" class="anim-bubble" />
+              <circle cx="145" cy="120" r="5" fill="#ca8a04" class="anim-bubble" />
+              <circle cx="170" cy="112" r="3.5" fill="#ca8a04" class="anim-bubble" />
+              <text x="140" y="78" font-size="11" font-weight="bold" fill="#854d0e" text-anchor="middle">CH₄ + CO₂</text>
+              <text x="228" y="19" font-size="9.5" font-weight="bold" fill="#dc2626">ජීව වායුව</text>
+              <text x="140" y="155" font-size="9" font-weight="bold" fill="#3f6212" text-anchor="middle">නිර්වායු ජීරක කුටීරය (පියවර 4)</text>
+            </svg>
+          </div>
+          <div class="bg-gradient-to-br from-sky-50 to-indigo-50 p-4 rounded-2xl border border-sky-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-sky-900 mb-2">නයිට්‍රජන් චක්‍රය (Nitrogen Cycle)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <rect x="75" y="10" width="130" height="26" rx="8" fill="#0284c7" />
+              <text x="140" y="27" font-size="10" font-weight="bold" fill="white" text-anchor="middle">වායුගෝලීය N₂</text>
+              
+              <rect x="18" y="78" width="90" height="28" rx="8" fill="#16a34a" />
+              <text x="63" y="96" font-size="9.5" font-weight="bold" fill="white" text-anchor="middle">ඇමෝනියම් NH₄⁺</text>
+
+              <rect x="172" y="78" width="90" height="28" rx="8" fill="#d97706" />
+              <text x="217" y="96" font-size="9.5" font-weight="bold" fill="white" text-anchor="middle">නයිට්‍රේට් NO₃⁻</text>
+
+              <!-- Arrows -->
+              <path d="M95 36 L63 75" fill="none" stroke="#0284c7" stroke-width="2.5" class="anim-flow" />
+              <path d="M110 92 L170 92" fill="none" stroke="#16a34a" stroke-width="2.5" class="anim-flow" />
+              <path d="M217 75 L185 36" fill="none" stroke="#dc2626" stroke-width="2.5" class="anim-flow" />
+
+              <text x="48" y="55" font-size="8.5" font-weight="bold" fill="#0369a1">N₂ තිර කිරීම</text>
+              <text x="140" y="122" font-size="8.5" font-weight="bold" fill="#15803d" text-anchor="middle">නයිට්‍රීකරණය (ස්වායු)</text>
+              <text x="232" y="55" font-size="8.5" font-weight="bold" fill="#b91c1c">නයිට්‍රිහරණය</text>
+              <text x="140" y="160" font-size="9" font-weight="bold" fill="#334155" text-anchor="middle">රයිසෝබියම් / නයිට්‍රොසොමොනාස් / නයිට්‍රොබැක්ටර්</text>
+            </svg>
+          </div>
+        </div>
+      `,
+      unit4: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-2xl border border-green-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-green-900 mb-2">ප්‍රභාසංශ්ලේෂණ ක්‍රියාවලිය (Photosynthesis)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <!-- Sun -->
+              <circle cx="42" cy="36" r="18" fill="#facc15" class="anim-pulse" />
+              <line x1="65" y1="45" x2="105" y2="68" stroke="#eab308" stroke-width="3" class="anim-flow" />
+              <!-- Leaf -->
+              <path d="M100 85 Q145 35 205 85 Q145 135 100 85 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" class="anim-float" />
+              <line x1="100" y1="85" x2="195" y2="85" stroke="#14532d" stroke-width="2" />
+              <!-- Inputs & Outputs -->
+              <text x="48" y="95" font-size="10" font-weight="bold" fill="#dc2626">6CO₂ →</text>
+              <text x="48" y="118" font-size="10" font-weight="bold" fill="#0284c7">6H₂O →</text>
+              <text x="212" y="78" font-size="10" font-weight="bold" fill="#15803d">→ C₆H₁₂O₆</text>
+              <text x="212" y="102" font-size="10" font-weight="bold" fill="#0d9488">→ 6O₂ ↑</text>
+              <text x="140" y="160" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">හරිතලව තුළ ග්ලූකෝස් නිපදවීම</text>
+            </svg>
+          </div>
+          <div class="bg-gradient-to-br from-teal-50 to-cyan-50 p-4 rounded-2xl border border-teal-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-teal-900 mb-2">ද්වී බීජ පත්‍රී vs ඒක බීජ පත්‍රී කඳ හරස්කඩ</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <!-- Dicot Stem -->
+              <circle cx="75" cy="80" r="52" fill="#dcfce7" stroke="#15803d" stroke-width="3" />
+              <circle cx="75" cy="80" r="34" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3" class="anim-spin" />
+              <circle cx="75" cy="46" r="6" fill="#16a34a" />
+              <circle cx="109" cy="80" r="6" fill="#16a34a" />
+              <circle cx="75" cy="114" r="6" fill="#16a34a" />
+              <circle cx="41" cy="80" r="6" fill="#16a34a" />
+              <text x="75" y="152" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">ද්වී බීජ පත්‍රී (වළයාකාර)</text>
+
+              <!-- Monocot Stem -->
+              <circle cx="205" cy="80" r="52" fill="#fef9c3" stroke="#ca8a04" stroke-width="3" />
+              <circle cx="185" cy="62" r="5" fill="#15803d" />
+              <circle cx="218" cy="58" r="5" fill="#15803d" />
+              <circle cx="202" cy="82" r="5" fill="#15803d" />
+              <circle cx="182" cy="95" r="5" fill="#15803d" />
+              <circle cx="222" cy="98" r="5" fill="#15803d" />
+              <circle cx="205" cy="112" r="5" fill="#15803d" />
+              <text x="205" y="152" font-size="9.5" font-weight="bold" fill="#854d0e" text-anchor="middle">ඒක බීජ පත්‍රී (විසිරී ඇත)</text>
+            </svg>
+          </div>
+        </div>
+      `,
+      unit5: `
+        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
+          <span class="text-xs font-extrabold text-emerald-900 mb-2">නිවර්තන තෙත් සදාහරිත වනාන්තරයක ස්තරීභවනය (Forest Stratification)</span>
+          <svg class="w-full max-w-[460px] h-48" viewBox="0 0 460 190">
+            <!-- Ground -->
+            <rect x="20" y="160" width="300" height="14" rx="4" fill="#78350f" />
+            <!-- Emergent Layer -->
+            <rect x="75" y="45" width="8" height="115" fill="#713f12" />
+            <ellipse cx="79" cy="36" rx="34" ry="20" fill="#14532d" class="anim-float" />
+            <!-- Canopy Layer -->
+            <rect x="155" y="72" width="7" height="88" fill="#713f12" />
+            <ellipse cx="158" cy="66" rx="42" ry="18" fill="#15803d" />
+            <!-- Sub-canopy -->
+            <rect x="230" y="98" width="6" height="62" fill="#713f12" />
+            <ellipse cx="233" cy="95" rx="32" ry="15" fill="#22c55e" />
+            <!-- Shrub & Herb Layer -->
+            <ellipse cx="115" cy="135" rx="26" ry="12" fill="#4ade80" />
+            <ellipse cx="275" cy="148" rx="22" ry="9" fill="#86efac" />
+
+            <!-- Labels -->
+            <text x="335" y="38" font-size="10.5" font-weight="bold" fill="#14532d">1. නෙරු ස්තරය (40m+)</text>
+            <text x="335" y="68" font-size="10.5" font-weight="bold" fill="#15803d">2. වියන් ස්තරය</text>
+            <text x="335" y="98" font-size="10.5" font-weight="bold" fill="#16a34a">3. උප වියන් ස්තරය</text>
+            <text x="335" y="128" font-size="10.5" font-weight="bold" fill="#0d9488">4. පඳුරු ස්තරය</text>
+            <text x="335" y="156" font-size="10.5" font-weight="bold" fill="#0f766e">5. යටි වගා ස්තරය</text>
+          </svg>
+        </div>
+      `,
+      unit6: `
+        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-2xl border border-purple-200 flex flex-col items-center">
+          <span class="text-xs font-extrabold text-purple-900 mb-2">පටක රෝපණ ක්‍රියාවලිය (Plant Tissue Culture - Micropropagation)</span>
+          <svg class="w-full max-w-[460px] h-44" viewBox="0 0 460 180">
+            <!-- Step 1: Explant -->
+            <rect x="18" y="45" width="85" height="75" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+            <circle cx="60" cy="82" r="14" fill="#22c55e" class="anim-pulse" />
+            <text x="60" y="138" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">1. පූර්වජය (Explant)</text>
+            
+            <line x1="108" y1="82" x2="142" y2="82" stroke="#6366f1" stroke-width="3" class="anim-flow" />
+
+            <!-- Step 2: Callus -->
+            <rect x="148" y="45" width="90" height="75" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <circle cx="185" cy="80" r="12" fill="#f59e0b" class="anim-float" />
+            <circle cx="202" cy="84" r="11" fill="#fbbf24" class="anim-float" />
+            <text x="193" y="138" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">2. කැලස් (Callus)</text>
+
+            <line x1="243" y1="82" x2="277" y2="82" stroke="#6366f1" stroke-width="3" class="anim-flow" />
+
+            <!-- Step 3: Plantlet in Jar -->
+            <rect x="285" y="32" width="155" height="95" rx="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+            <rect x="300" y="102" width="125" height="18" rx="4" fill="#93c5fd" />
+            <path d="M362 102 L362 65 M362 78 L345 62 M362 74 L380 58" stroke="#15803d" stroke-width="3" stroke-linecap="round" class="anim-float" />
+            <text x="362" y="146" font-size="9.5" font-weight="bold" fill="#312e81" text-anchor="middle">3. අංකුර හා මුල් හටගැනීම</text>
+          </svg>
+        </div>
+      `,
+      unit7: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 p-4 rounded-2xl border border-amber-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-amber-900 mb-2">මී පැණි වල රසායනික සංයුතිය (Honey Composition)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <circle cx="85" cy="90" r="54" fill="#f59e0b" class="anim-pulse" />
+              <path d="M85 90 L85 36 A54 54 0 0 1 135 110 Z" fill="#2563eb" />
+              <path d="M85 90 L135 110 A54 54 0 0 1 42 122 Z" fill="#dc2626" />
+              <path d="M85 90 L42 122 A54 54 0 0 1 85 36 Z" fill="#16a34a" />
+              <circle cx="85" cy="90" r="20" fill="#fffbeb" />
+              
+              <text x="155" y="55" font-size="10" font-weight="bold" fill="#1d4ed8">■ ෆෘක්ටෝස් (38%)</text>
+              <text x="155" y="78" font-size="10" font-weight="bold" fill="#b91c1c">■ ග්ලූකෝස් (31%)</text>
+              <text x="155" y="101" font-size="10" font-weight="bold" fill="#15803d">■ ඩෙක්ස්ට්‍රින් (5%)</text>
+              <text x="155" y="124" font-size="9.5" font-weight="bold" fill="#92400e">■ සුක්‍රෝස් (1.5-3%)</text>
+            </svg>
+          </div>
+          <div class="bg-gradient-to-br from-sky-50 to-teal-50 p-4 rounded-2xl border border-sky-200 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-sky-900 mb-2">ආර්ථික වැදගත් සත්ත්ව කාණ්ඩ (Vertebrates & Invertebrates)</span>
+            <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
+              <rect x="20" y="25" width="110" height="55" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" class="anim-float" />
+              <text x="75" y="48" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">අපෘෂ්ඨවංශීන්</text>
+              <text x="75" y="65" font-size="9" fill="#1d4ed8" text-anchor="middle">මී මැස්සා, ඉස්සා</text>
+
+              <rect x="150" y="25" width="110" height="55" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" class="anim-float" />
+              <text x="205" y="48" font-size="10" font-weight="bold" fill="#14532d" text-anchor="middle">පෘෂ්ඨවංශීන්</text>
+              <text x="205" y="65" font-size="9" fill="#15803d" text-anchor="middle">මසුන්, පක්ෂීන්, ගවයා</text>
+
+              <rect x="45" y="105" width="190" height="48" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <text x="140" y="126" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">ප්‍රධාන නිෂ්පාදන:</text>
+              <text x="140" y="142" font-size="9" fill="#78350f" text-anchor="middle">මී පැණි, කයිටොසාන්, මෝර තෙල්, කිරි, සම්</text>
+            </svg>
+          </div>
+        </div>
+      `
+    };
+
+    // ==================== UNITS DATA (NOTES + COMPARATIVE TABLES) ====================
+    const UNITS_DATA = [
+      {
+        id: 1,
+        code: "ඒකකය 01",
+        title: "ජීවී සෛල හා පටක",
+        subtitle: "ප්‍රාග් න්‍යෂ්ටික හා සූ න්‍යෂ්ටික සෛල, ඉන්ද්‍රිකා සහ ශාක පටක වර්ගීකරණය",
+        diagram: SVG_DIAGRAMS.unit1,
+        keyPoints: [
+          "සෛලීය සංවිධානය අනුව ජීවී සෛල ප්‍රාග් න්‍යෂ්ටික (Prokaryotic) සහ සූ න්‍යෂ්ටික (Eukaryotic) ලෙස ප්‍රධාන කොටස් 2කි.",
+          "රයිබොසෝම පටල නොදරන ඉන්ද්‍රිකාවක් වන අතර ප්‍රෝටීන සංස්ලේෂණය සිදු කරයි. සිනිඳු අන්තඃප්ලාස්මීය ජාලිකා ලිපිඩ/ස්ටෙරොයිඩ් පරිවහනය කරයි.",
+          "මයිටොකොන්ඩ්‍රියම ස්වායු සෛලීය ශ්වසනය මඟින් ATP ශක්තිය නිපදවයි. ලයිසොසෝම ජල විච්ඡේදක එන්සයිම මඟින් ජීරණ කෘත්‍ය ඉටු කරයි.",
+          "ශාක පටක ප්‍රධාන වශයෙන් විභාජක පටක සහ ස්ථීර පටක (සරල ස්ථීර හා සංකීර්ණ ස්ථීර) ලෙස බෙදේ."
+        ],
+        tables: [
+          {
+            title: "වගුව 1.1: ප්‍රාග් න්‍යෂ්ටික සෛල හා සූ න්‍යෂ්ටික සෛල අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ප්‍රාග් න්‍යෂ්ටික සෛල (Prokaryotic)", "සූ න්‍යෂ්ටික සෛල (Eukaryotic)"],
+            rows: [
+              ["සෛල ප්‍රමාණය", "ප්‍රමාණයෙන් කුඩාය (0.5 – 5 μm)", "ප්‍රමාණයෙන් විශාලය (10 – 100 μm)"],
+              ["න්‍යෂ්ටිය", "සංවිධානය වූ න්‍යෂ්ටියක් නොමැත (න්‍යෂ්ටි පටලයක් නැත)", "පටල දෙකකින් වට වූ සංවිධානය වූ න්‍යෂ්ටියක් ඇත"],
+              ["පටලමය ඉන්ද්‍රිකා", "පටලමය ඉන්ද්‍රිකා නොමැත", "මයිටොකොන්ඩ්‍රියම, හරිතලව, ගොල්ගි දේහ වැනි පටලමය ඉන්ද්‍රිකා ඇත"],
+              ["රයිබොසෝම", "කුඩා රයිබොසෝම (70S) පවතී", "විශාල රයිබොසෝම (80S) පවතී"],
+              ["උදාහරණ", "බැක්ටීරියා, සයනොබැක්ටීරියා", "දිලීර, ප්‍රොටොසෝවා, ඇල්ගී, ශාක, සතුන්"]
+            ]
+          },
+          {
+            title: "වගුව 1.2: ශාක සෛල හා සත්ත්ව සෛල අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ශාක සෛලය (Plant Cell)", "සත්ත්ව සෛලය (Animal Cell)"],
+            rows: [
+              ["සෛල බිත්තිය", "සෙලියුලෝස් වලින් සෑදුණු සෛල බිත්තියක් ඇත", "සෛල බිත්තියක් නොමැත"],
+              ["හරිතලව (Chloroplasts)", "ප්‍රභාසංශ්ලේෂණය සඳහා හරිතලව පවතී", "හරිතලව නොමැත"],
+              ["රික්තකය (Vacuole)", "විශාල මධ්‍ය රික්තකයක් පවතී", "කුඩා තාවකාලික රික්තක පැවතිය හැක"],
+              ["ප්ලාස්ම බන්ධ", "සෛල අතර ප්ලාස්ම බන්ධ (Plasmodesmata) පවතී", "ප්ලාස්ම බන්ධ නොමැත"],
+              ["ප්‍රධාන සංචිත ආහාරය", "පිෂ්ඨය (Starch)", "ග්ලයිකොජන් (Glycogen)"]
+            ]
+          },
+          {
+            title: "වගුව 1.3: සරල ස්ථීර ශාක පටක සංසන්දනය",
+            headers: ["ලක්ෂණය", "මෘදුස්ථර පටකය (Parenchyma)", "ස්ථූලකෝණාස්ථර පටකය (Collenchyma)", "දෘඪස්ථර පටකය (Sclerenchyma)"],
+            rows: [
+              ["සෛල ස්වභාවය", "සජීවී සෛල වේ (ගෝලාකාර)", "සජීවී සෛල වේ (සෘජුකෝණාස්‍රාකාර)", "අජීවී සෛල වේ (තන්තු හා උපල සෛල)"],
+              ["සෛල බිත්ති සංයුතිය", "තුනී ප්‍රාථමික බිත්තිය (සෙලියුලෝස්)", "කොන්වල ඝන වීම් ඇත (සෙලියුලෝස් + පෙක්ටීන්)", "ඝන ද්විතීයික බිත්තිය (ලිග්නීන් තැන්පත් වී ඇත)"],
+              ["අන්තර් සෛලීය අවකාශ", "ලිහිල්ව ඇසිරී ඇති නිසා අවකාශ ඇත", "බොහෝ විට අවකාශ නොමැත", "අවකාශ නොමැත"],
+              ["ප්‍රධාන කෘත්‍යයන්", "ආහාර/ජලය/වායු සංචිතය, ප්‍රභාසංශ්ලේෂණය", "ළපටි ද්වී බීජ පත්‍රී කඳන් හා පත්‍රවලට සන්ධාරණය", "ශාකයට දැඩි යාන්ත්‍රික ශක්තිය හා සන්ධාරණය"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "ඒකකය 02",
+        title: "ක්ෂුද්‍ර ජීවීන්",
+        subtitle: "බැක්ටීරියා, දිලීර, වෛරස, පෝෂණ විවිධත්වය සහ ශ්වසන විවිධත්වය",
+        diagram: SVG_DIAGRAMS.unit2,
+        keyPoints: [
+          "පියවි ඇසට නොපෙනෙන 0.1 mm ට වඩා කුඩා අන්වීක්ෂීය ජීවීන් ක්ෂුද්‍ර ජීවීන් ලෙස හැඳින්වේ.",
+          "බැක්ටීරියා සෛල බිත්තියේ පෙප්ටිඩොග්ලයිකෑන් ද, දිලීර සෛල බිත්තියේ කයිටීන් ද බහුලව අඩංගු වේ.",
+          "බැක්ටීරියා රූපීය ආකාර 3කි: ගෝලාකාර (Coccus), දණ්ඩාකාර (Bacillus) සහ සර්පිලාකාර (Spirillum).",
+          "වෛරස (20–300 nm) සෛලීය සංවිධානයක් නොදරන අනිවාර්ය අන්තඃසෛලීය පරපෝෂීන් වන අතර ඉලෙක්ට්‍රෝන අන්වීක්ෂයෙන් පමණක් නිරීක්ෂණය කළ හැක."
+        ],
+        tables: [
+          {
+            title: "වගුව 2.1: ක්ෂුද්‍ර ජීවීන්ගේ පෝෂණ විවිධත්වය",
+            headers: ["පෝෂණ ක්‍රමය", "කාබන් ප්‍රභවය", "ශක්ති ප්‍රභවය", "උදාහරණ"],
+            rows: [
+              ["ප්‍රභා ස්වයංපෝෂී (Photoautotrophs)", "කාබන්ඩයොක්සයිඩ් (CO₂)", "සූර්ය ශක්තිය", "හරිත සල්ෆර් බැක්ටීරියා, සයනොබැක්ටීරියා"],
+              ["රසායනික ස්වයංපෝෂී (Chemoautotrophs)", "කාබන්ඩයොක්සයිඩ් (CO₂)", "අකාබනික සංයෝග ඔක්සිකරණය", "Nitrosomonas, Nitrobacter"],
+              ["ප්‍රභා විෂමපෝෂී (Photoheterotrophs)", "කාබනික සංයෝග", "සූර්ය ශක්තිය", "හරිත සල්ෆර් නොවන බැක්ටීරියා"],
+              ["රසායනික විෂමපෝෂී (Chemoheterotrophs)", "කාබනික සංයෝග", "කාබනික සංයෝග", "දිලීර, ප්‍රොටොසෝවා, බොහෝ බැක්ටීරියා"]
+            ]
+          },
+          {
+            title: "වගුව 2.2: ක්ෂුද්‍ර ජීවීන්ගේ ශ්වසන විවිධත්වය (ඔක්සිජන් කෙරෙහි දක්වන බන්ධුතාව)",
+            headers: ["ශ්වසන කාණ්ඩය", "ඔක්සිජන් අවශ්‍යතාව", "උදාහරණ"],
+            rows: [
+              ["ස්වායු ක්ෂුද්‍ර ජීවීන් (Obligate Aerobes)", "ශ්වසනය සඳහා ඔක්සිජන් (O₂) අත්‍යවශ්‍ය වේ", "Acetobacter"],
+              ["වෛකල්පිත නිර්වායු (Facultative Anaerobes)", "O₂ ඇති විට ස්වායු ශ්වසනය ද, නැති විට නිර්වායු ශ්වසනය ද සිදු කරයි", "Saccharomyces cerevisiae (යීස්ට්)"],
+              ["අනිවාර්ය නිර්වායු (Obligate Anaerobes)", "ඔක්සිජන් රහිත පරිසරවල පමණක් ජීවත් වේ (O₂ විෂ සහිතය)", "Clostridium"],
+              ["ක්ෂුද්‍ර වාතකාමී (Microaerophiles)", "ඔක්සිජන් ඉතා සුළු සාන්ද්‍රණයක් (1% – 10%) ඇති පරිසරවල ජීවත් වේ", "Lactobacillus"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "ඒකකය 03",
+        title: "ක්ෂුද්‍ර ජීවීන් ආශ්‍රිත තාක්ෂණික නිෂ්පාදන",
+        subtitle: "නයිට්‍රජන්/කාබන් චක්‍ර, ජීව වායුව, ජෛව ප්‍රතිකර්මණය සහ කාර්මික නිෂ්පාදන",
+        diagram: SVG_DIAGRAMS.unit3,
+        keyPoints: [
+          "ඛනිජ භවනය යනු සංකීර්ණ කාබනික ද්‍රව්‍ය සරල කාබනික ද්‍රව්‍ය, ජලය හා CO₂ බවට බිඳ හෙළීමයි.",
+          "ජීව වායු නිෂ්පාදනයේ පියවර 4කි: (1) ජල විච්ඡේදනය (2) පැසීම (3) ඇසිටික් අම්ල ජනනය (4) මීතේන් (CH₄) නිපදවීම.",
+          "යෝගට් නිෂ්පාදනයේදී 40°C උෂ්ණත්වයේදී Lactobacillus bulgaricus සහ Streptococcus thermophilus මුහුම් ලෙස එක් කෙරේ.",
+          "විනාකිරි නිෂ්පාදනය පියවර 2කි: යීස්ට් මඟින් එතනෝල් සෑදීම සහ Acetobacter / Gluconobacter මඟින් ඇසිටික් අම්ලය බවට ඔක්සිකරණය කිරීම."
+        ],
+        tables: [
+          {
+            title: "වගුව 3.1: කාර්මික එන්සයිම හා නිපදවන ක්ෂුද්‍ර ජීවීන්",
+            headers: ["එන්සයිමය / නිෂ්පාදනය", "නිපදවන ක්ෂුද්‍ර ජීවියා", "ප්‍රධාන කාර්මික යෙදවුම"],
+            rows: [
+              ["ඇමයිලේස් (Amylase)", "Aspergillus niger, Bacillus subtilis", "පිෂ්ඨය ජල විච්ඡේදනය (රෙදිපිළි හා ආහාර කර්මාන්තය)"],
+              ["සෙලියුලේස් (Cellulase)", "Aspergillus niger", "සෙලියුලෝස් බිඳ හෙළීම, පලතුරු යුෂ පැහැදිලි කිරීම"],
+              ["ඉන්වටේස් (Invertase)", "Saccharomyces cerevisiae", "සුක්‍රෝස්, ග්ලූකෝස් හා ෆෘක්ටෝස් බවට පත් කිරීම (රසකැවිලි)"],
+              ["ලයිපේස් (Lipase)", "Rhizopus spp", "ලිපිඩ/තෙල් ජීරණය, ඩිටර්ජන්ට් නිෂ්පාදනය"],
+              ["ප්‍රෝටියේස් (Protease)", "Aspergillus oryzae", "ප්‍රෝටීන ජීරණය, සම් පදම් කිරීම හා සේදුම් කුඩු"],
+              ["ඉන්සියුලින් (Insulin)", "Escherichia coli (ජාන විකරණය කළ)", "දියවැඩියා රෝගීන් සඳහා ඖෂධ නිෂ්පාදනය"]
+            ]
+          },
+          {
+            title: "වගුව 3.2: ප්‍රතිජීවක නිෂ්පාදනය (Antibiotics)",
+            headers: ["ක්ෂුද්‍ර ජීවී කාණ්ඩය", "නිපදවන ප්‍රතිජීවකය", "මැඩපවත්වන ආසාදන / රෝග"],
+            rows: [
+              ["Penicillium chrysogenum (දිලීරයකි)", "පෙනිසිලින් (Penicillin)", "ග්‍රෑම් ධන බැක්ටීරියා ආසාදන (නියුමෝනියාව, උගුරේ ආසාදන)"],
+              ["Streptomyces griseus (බැක්ටීරියාවකි)", "ස්ට්‍රෙප්ටොමයිසීන් (Streptomycin)", "ක්ෂය රෝගය (Tuberculosis)"],
+              ["Streptomyces aureofaciens (බැක්ටීරියාවකි)", "ටෙට්‍රාසයික්ලීන් (Tetracycline)", "කොළරාව, පිටගැස්ම"]
+            ]
+          },
+          {
+            title: "වගුව 3.3: පැසීම මත පදනම් වූ මද්‍යසාර නිෂ්පාදන",
+            headers: ["නිෂ්පාදනය", "යොදාගන්නා කාබෝහයිඩ්‍රේටමය උපස්ථරය", "පැසීම සිදු කරන ක්ෂුද්‍ර ජීවියා"],
+            rows: [
+              ["රා (Toddy)", "තාල වර්ගයේ ශාකවල පුෂ්ප මංජරියෙන් වෑස්සෙන ෆ්ලෝයම යුෂ (තෙලිදිය)", "Saccharomyces cerevisiae (යීස්ට්)"],
+              ["වයින් (Wine)", "මිදි වැනි පලතුරු යුෂ", "Saccharomyces cerevisiae (යීස්ට්)"],
+              ["බියර් (Beer)", "බාර්ලි වැනි ප්‍රරෝහණය වූ ධාන්‍ය වර්ග", "Saccharomyces cerevisiae (යීස්ට්)"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "ඒකකය 04",
+        title: "ශාක",
+        subtitle: "ඒක බීජ පත්‍රී හා ද්වී බීජ පත්‍රී ශාක පත්‍ර, කඳ, මුල් ව්‍යුහය, ප්‍රභාසංශ්ලේෂණය හා ද්විතීයික වර්ධනය",
+        diagram: SVG_DIAGRAMS.unit4,
+        keyPoints: [
+          "ප්‍රභාසංශ්ලේෂණයේදී නිපදවන ග්ලූකෝස් තාවකාලිකව පත්‍ර තුළ පිෂ්ඨය ලෙස තැන්පත් වී පසුව ෆ්ලෝයම මඟින් සුක්‍රෝස් ලෙස පරිවහනය වේ.",
+          "ද්වී බීජ පත්‍රී ශාක කඳන්වල ද්විතීයික වර්ධනය සඳහා සනාල කැම්බියම (පිටතට ද්විතීයික ෆ්ලෝයම, ඇතුළතට ද්විතීයික ශෛලම) සහ වල්ක කැම්බියම දායක වේ.",
+          "ටයිලෝස (Tyloses) සෑදීම නිසා ජල ගමනාගමනය අවහිර වී, ටැනීන් හා රෙසීන් තැන්පත් වීමෙන් කඳ මැද තද පැහැති අරටුව (Heartwood) නිර්මාණය වේ.",
+          "ඒක බීජ පත්‍රී ශාකවල කැම්බියම් නොමැති වුවද පොල්, තල් (කඳන්) සහ වැටකෙයියා (මුල්) වල අසාමාන්‍ය වර්ධනයක් දැකිය හැක."
+        ],
+        tables: [
+          {
+            title: "වගුව 4.1: ඒක බීජ පත්‍රී ශාක හා ද්වී බීජ පත්‍රී ශාක අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ඒක බීජ පත්‍රී ශාක (Monocots)", "ද්වී බීජ පත්‍රී ශාක (Dicots)"],
+            rows: [
+              ["මුල් පද්ධතිය", "තන්තු මුල් පද්ධතියක් පවතී", "මුදුන් මුල් පද්ධතියක් පවතී"],
+              ["කඳ අතු බෙදීම", "කඳ අතු නොබෙදේ (සම විෂ්කම්භික වේ)", "කඳ අතු බෙදේ (පාදයේ සිට අගට සිහින් වේ)"],
+              ["පත්‍ර නාරටි වින්‍යාසය", "සමාන්තර නාරටි වින්‍යාසයක් ඇත", "ජාලාභ නාරටි වින්‍යාසයක් ඇත"],
+              ["පුෂ්පයේ අංග", "ත්‍රි අංගික (3 හෝ 3 ගුණාකාර) වේ", "චතුර් අංගික හෝ පංචාංගික (4 හෝ 5 ගුණාකාර) වේ"],
+              ["බීජ පත්‍ර සංඛ්‍යාව", "බීජ පත්‍ර එකකි (1)", "බීජ පත්‍ර දෙකකි (2)"]
+            ]
+          },
+          {
+            title: "වගුව 4.2: ඒක බීජ පත්‍රී හා ද්වී බීජ පත්‍රී ශාක පත්‍රවල වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ඒක බීජ පත්‍රී පත්‍රය", "ද්වී බීජ පත්‍රී පත්‍රය"],
+            rows: [
+              ["ව්‍යුහාත්මක ස්වභාවය", "සමස්පාර්ශ්වික (Isobilateral) වේ", "පෘෂ්ඨාධරීය (Dorsiventral) වේ"],
+              ["පාලක සෛල හැඩය", "ඩම්බෙල් (Dumbbell) හැඩති පාලක සෛල පවතී", "බෝංචි බීජ (Kidney) හැඩති පාලක සෛල පවතී"],
+              ["පත්‍ර මධ්‍යය විභේදනය", "ඉනි මෘදුස්ථර හා සවිවර මෘදුස්ථර ලෙස විභේදනය වී නොමැත", "ඉනි මෘදුස්ථර හා සවිවර මෘදුස්ථර සෛල ලෙස විභේදනය වී ඇත"]
+            ]
+          },
+          {
+            title: "වගුව 4.3: ඉනි මෘදුස්ථර සෛල හා සවිවර මෘදුස්ථර සෛල අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ඉනි මෘදුස්ථර සෛල (Palisade Mesophyll)", "සවිවර මෘදුස්ථර සෛල (Spongy Mesophyll)"],
+            rows: [
+              ["සෛල හැඩය", "දික් වූ ටැඹ හැඩති සෛලවලින් සමන්විතය", "ගෝලාකාර හෝ සමවිෂ්කම්භික සෛලවලින් සමන්විතය"],
+              ["හරිතලව පිහිටීම", "සෛල ප්ලාස්ම පටලයට සමාන්තරව බහුලව පිහිටයි", "සෛලය තුළ විසිරී පිහිටයි"],
+              ["අන්තර් සෛලීය අවකාශ", "ඉතා අඩුය (තදින් ඇසිරී ඇත)", "අන්තර් සෛලීය අවකාශ බහුලය (වායු සංසරණයට)"],
+              ["ප්‍රධාන කෘත්‍යය", "ප්‍රධාන ප්‍රභාසංශ්ලේෂණ පටකය ලෙස ක්‍රියා කරයි", "ප්‍රභාසංශ්ලේෂණය හා ආහාර සංචය කිරීම"]
+            ]
+          },
+          {
+            title: "වගුව 4.4: ඒක බීජ පත්‍රී හා ද්වී බීජ පත්‍රී ශාක කඳන්වල වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ඒක බීජ පත්‍රී ශාක කඳ", "ද්වී බීජ පත්‍රී ශාක කඳ"],
+            rows: [
+              ["පූරක පටකය විභේදනය", "බාහිකය හා මජ්ජාව ලෙස විභේදනය වී නොමැත", "බාහිකය හා මජ්ජාව ලෙස පැහැදිලිව විභේදනය වී ඇත"],
+              ["කැම්බියම", "සනාල කලාපවල කැම්බියම නැත (ද්විතීයික වර්ධනය නැත)", "සනාල කලාපවල කැම්බියම ඇත (ද්විතීයික වර්ධනය ඇත)"],
+              ["සනාල කලාප පිහිටීම", "පූරක පටකය පුරා විසිරී ඇත (ප්‍රමාණයෙන් වෙනස්ය)", "වළයාකාරව පිහිටා ඇත (ප්‍රමාණයෙන් සමානය)"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "ඒකකය 05",
+        title: "වනාන්තර",
+        subtitle: "ප්‍රාථමික හා ද්විතීයික වනාන්තර, ශ්‍රී ලංකාවේ වනාන්තර වර්ග සහ වන වගා",
+        diagram: SVG_DIAGRAMS.unit5,
+        keyPoints: [
+          "වනාන්තර සම්භවය අනුව ප්‍රාථමික වනාන්තර (මිනිස් බලපෑමට ලක් නොවූ) සහ ද්විතීයික වනාන්තර (එළිවීමකට ලක්ව නැවත වැඩුණු) ලෙස බෙදේ.",
+          "ශ්‍රී ලංකාවේ වන වගාවල තේක්ක, මහෝගනී, ඉයුකැලිප්ටස් සහ ෆයිනස් වගා කෙරේ. තේක්ක වර්ධන වේගයෙන් වැඩිය.",
+          "ෆයිනස් වගාව නිසා කඩදාසි පල්ප, දැව හා රෙසීන් ලැබුණද භූගත ජලය අධිකව අවශෝෂණය වීම හා පත්‍ර දිරාපත් වීමට කල් ගතවීම නිසා පස නිසරු වේ."
+        ],
+        tables: [
+          {
+            title: "වගුව 5.1: ප්‍රාථමික වනාන්තර හා ද්විතීයික වනාන්තර අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "ප්‍රාථමික වනාන්තර (Primary Forests)", "ද්විතීයික වනාන්තර (Secondary Forests)"],
+            rows: [
+              ["මිනිස් බලපෑම", "මිනිසාගේ බලපෑමට හෝ එළිවීමකට ලක් වී නැත", "මිනිසාගේ බලපෑමට හෝ ලැව්ගිනි/හේන් ගොවිතැනට ලක් වී ඇත"],
+              ["ජෛව විවිධත්වය", "ජෛව විවිධත්වය ඉතා වැඩිය", "ජෛව විවිධත්වය සාපේක්ෂව අඩුය"],
+              ["ශාක වයස් හා ස්තර", "විවිධ වයස්වල ශාක සහ පැහැදිලි ස්තරීභවනයක් ඇත", "බොහෝ දුරට සම වයස්වල ශාක හා පඳුරු (කැකිල්ල, බෝවිටියා) බහුලය"],
+              ["ඒක දේශීය ශාක", "ඒක දේශීය (Endemic) ශාක බහුලව දැකිය හැක", "ඒක දේශීය ශාක ඉතා දුලබය"]
+            ]
+          },
+          {
+            title: "වගුව 5.2: ශ්‍රී ලංකාවේ ප්‍රධාන ස්වාභාවික වනාන්තර වර්ග සංසන්දනය",
+            headers: ["වනාන්තර වර්ගය", "ප්‍රධාන ලක්ෂණ", "උදාහරණ ප්‍රදේශ"],
+            rows: [
+              ["නිවර්තන තෙත් සදාහරිත වනාන්තර", "වසර පුරා වර්ෂාව, පැහැදිලි ස්තර 5ක්, ස්කන්ධ පුෂ්පීයභාවය, තියුණු අග්‍ර සහිත පත්‍ර, ආරෝහක හා අපිශාක බහුලය", "සිංහරාජ, කන්නෙළිය, නාච්චිමලේ"],
+              ["නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තර", "වාර්ෂික වර්ෂාපතනය 1250–2000mm, ස්තරීභවනය අපැහැදිලිය, පතනශීලී ශාක හා කටු පඳුරු ඇත, ඝන උච්චර්ම පත්‍ර (බුරුත, පලු, නැදුන්)", "රිටිගල, පිදුරංගල, සීගිරිය"],
+              ["නිවර්තන කඳුකර වනාන්තර", "ඇඹරී ගිය කුරු ශාක, අඛණ්ඩ පැතලි වියනක්, කුඩා පත්‍ර තල, කඳන් මත ඝනව වැඩුණු පාසි හා මීවන යටි වියන", "පිදුරුතලාගල, හග්ගල, බෝපත්තලාව"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: "ඒකකය 06",
+        title: "පටක රෝපණය",
+        subtitle: "පූර්ණ විභවතාව (Totipotency), රෝපණ මාධ්‍යය, ශාක හෝර්මෝන සහ ක්ෂුද්‍ර ප්‍රචාරණය",
+        diagram: SVG_DIAGRAMS.unit6,
+        keyPoints: [
+          "පටක රෝපණය පදනම් වන්නේ ශාක සෛල සතු පූර්ණ විභවතාව (Totipotency - තනි සෛලයකින් සම්පූර්ණ ශාකයක් බිහි කිරීමේ හැකියාව) මතයි.",
+          "රෝපණ මාධ්‍යයේ කාබන් ප්‍රභවය ලෙස සුක්‍රෝස් ද, ඝනකාරකය ලෙස ඒගාර් (Agar) ද, pH අගය 5.6 – 5.8 අතර ද පවත්වා ගනී.",
+          "ජීවාණුහරණය සඳහා ඔටෝක්ලේව් (Autoclave) උපකරණය 121°C උෂ්ණත්වයේ සහ 15 psi පීඩනයේ විනාඩි 15–20ක් භාවිත කෙරේ."
+        ],
+        tables: [
+          {
+            title: "වගුව 6.1: පටක රෝපණය හා සාම්ප්‍රදායික වර්ධක ප්‍රචාරණය සංසන්දනය",
+            headers: ["සංසන්දනාත්මක සාධකය", "පටක රෝපණය (Tissue Culture)", "සාම්ප්‍රදායික වර්ධක ප්‍රචාරණය"],
+            rows: [
+              ["රෝපණ ද්‍රව්‍ය ප්‍රමාණය", "ඉතා කුඩා පටක කොටසකින් (Explant) පැළ දහස් ගණනක් නිපදවිය හැක", "විශාල අතු කැබලි, බල්බ හෝ මොරෙයියන් අවශ්‍ය වේ"],
+              ["ප්‍රචාරණ වේගය", "ඉතා කෙටි කලකින් විශාල පැළ සංඛ්‍යාවක් ලබාගත හැක", "පැළ ලබා ගැනීමේ වේගය සාපේක්ෂව සෙමින් සිදුවේ"],
+              ["රෝග තත්ත්වය", "වෛරස් හා වෙනත් රෝගවලින් තොර නිරෝගී පැළ නිපදවිය හැක", "මව් ශාකයේ ඇති වෛරස්/දිලීර රෝග පැළවලට සම්ප්‍රේෂණය විය හැක"],
+              ["පාරිසරික පාලනය", "විද්‍යාගාර තුළ පාලිත උෂ්ණත්ව, ආලෝක හා ජීවාණුහරිත තත්ත්ව යටතේ සිදුවේ", "බාහිර පරිසරයේ ස්වාභාවික දේශගුණික තත්ත්ව මත රඳා පවතී"]
+            ]
+          },
+          {
+            title: "වගුව 6.2: පටක රෝපණයේ ප්‍රධාන පියවර හා ශාක හෝර්මෝන ක්‍රියාකාරීත්වය",
+            headers: ["හෝර්මෝන / පියවර", "සාන්ද්‍රණ අනුපාතය / ක්‍රමය", "ප්‍රධාන ප්‍රතිඵලය"],
+            rows: [
+              ["සයිටොකයිනින් (Cytokinin) වැඩි වීම", "සයිටොකයිනින් > ඔක්සින්", "අංකුර හටගැනීම (Shoot Initiation) උත්තේජනය වේ"],
+              ["ඔක්සින් (Auxin) වැඩි වීම", "ඔක්සින් > සයිටොකයිනින්", "මුල් හටගැනීම (Root Initiation) උත්තේජනය වේ"],
+              ["සමතුලිත සාන්ද්‍රණය", "ඔක්සින් ≈ සයිටොකයිනින්", "අවිභේදිත සෛල සමූහයක් වන කැලස් (Callus) වර්ධනය වේ"],
+              ["දැඩි කිරීම (Hardening)", "පොලිතීන් ආවරණ / හරිතාගාර තුළ ක්‍රමයෙන් හුරු කිරීම", "විද්‍යාගාර පැළ බාහිර පරිසරයට අනුවර්තනය කර ගැනීම"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        code: "ඒකකය 07",
+        title: "ආර්ථික වැදගත් වන පෘෂ්ඨවංශීන් හා අපෘෂ්ඨ වංශීන්",
+        subtitle: "මී මැස්සා, ඉස්සා, කාටිලේජ හා අස්ථික මසුන්, පක්ෂීන් සහ ක්ෂීරපායීන්ගේ ආර්ථික වටිනාකම",
+        diagram: SVG_DIAGRAMS.unit7,
+        keyPoints: [
+          "මී පැණිවල ප්‍රධාන වශයෙන් ෆෘක්ටෝස් (38%) සහ ග්ලූකෝස් (31%) අඩංගු වේ. මී ඉටි බතික් කර්මාන්තය, ඉටිපන්දම් හා උණ්ඩ කල් තබා ගැනීමට යොදා ගනී.",
+          "ඉස්සාගේ පිටසැකිල්ලෙන් ලබාගන්නා කයිටීන් වලින් පසු අස්වනු තාක්ෂණයේදී භාවිත වන කයිටොසාන් (Chitosan) නිපදවයි.",
+          "ක්ෂීරපායීන් අතරින් අශ්වයා ප්‍රතිදේහ (Antibodies) ලබා ගැනීමට ද, ගවයා කිරි, සම් භාණ්ඩ හා කෘෂිකාර්මික කටයුතුවලට ද වැදගත් වේ."
+        ],
+        tables: [
+          {
+            title: "වගුව 7.1: පෘෂ්ඨවංශීන් හා අපෘෂ්ඨවංශීන් අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "පෘෂ්ඨවංශීන් (Vertebrates)", "අපෘෂ්ඨවංශීන් (Invertebrates)"],
+            rows: [
+              ["කශේරුකාව / පෘෂ්ඨරජ්ජුව", "අස්ථිමය හෝ කාටිලේජමය කශේරුකාවක් (කොඳු ඇට පෙළ) ඇත", "කශේරුකාවක් හෝ පෘෂ්ඨරජ්ජුවක් නොමැත"],
+              ["ස්නායු රජ්ජුව", "පෘෂ්ඨීයව පිහිටි කුහරමය නාළාකාර ස්නායු රජ්ජුවක් ඇත", "උදරීයව පිහිටි ඝන ස්නායු රජ්ජුවක් පවතී"],
+              ["හෘදයේ පිහිටීම", "උදරීය පේශීමය හෘදයක් ඇත", "පෘෂ්ඨීය හෘදයක් ඇත (ඇත්නම්)"],
+              ["උදාහරණ", "මත්ස්‍යයින්, උභයජීවීන්, උරගයින්, පක්ෂීන්, ක්ෂීරපායීන්", "මී මැස්සා, ඉස්සා, ගැඩවිලා, ගොළුබෙල්ලා"]
+            ]
+          },
+          {
+            title: "වගුව 7.2: කාටිලේජ මසුන් හා අස්ථික මසුන් අතර වෙනස්කම්",
+            headers: ["ලක්ෂණය", "කාටිලේජ මසුන් (Cartilaginous Fish)", "අස්ථික මසුන් (Bony Fish)"],
+            rows: [
+              ["අභ්‍යන්තර දේහ සැකිල්ල", "කාටිලේජවලින් සමන්විත වේ", "අස්ථිවලින් සමන්විත වේ"],
+              ["මුඛය පිහිටීම", "උදරීයව මුඛය පිහිටයි", "පූර්වයේ (අග්‍රස්ථව) මුඛය පිහිටයි"],
+              ["වලිග වරළ", "විසමාංශ පුච්ඡ වලිග වරළකි", "සමාංශ පුච්ඡ වලිග වරළකි"],
+              ["පිධාන (Operculum)", "පිධාන නොමැත (ජලක්ලෝම පැළුම් පිටතට පෙනේ)", "පිධාන ඇත (ජලක්ලෝම පැළුම් පිටතට නොපෙනේ)"],
+              ["කොරළ හා වරළ් නාරටි", "ගිලුණු කොරළ ඇත; වරළ් නාරටි නොමැත", "පිටතට පෙනෙන කොරළ හා වරළ් නාරටි ඇත"],
+              ["උදාහරණ", "මෝරා, මඩුවා", "හාල්මැස්සා, සාලයා, පරවා, තෝරා"]
+            ]
+          },
+          {
+            title: "වගුව 7.3: ආර්ථික වැදගත් අපෘෂ්ඨවංශීන් සංසන්දනය (Arthropoda වංශය)",
+            headers: ["ලක්ෂණය", "මී මැස්සා (Honey Bee)", "ඉස්සා (Prawn)"],
+            rows: [
+              ["දේහ කොටස්", "හිස, උරස හා උදරය ලෙස කොටස් 3කි", "ශීර්ෂෝරසය හා උදරය ලෙස කොටස් 2කි"],
+              ["පාද සංඛ්‍යාව", "උරසට සම්බන්ධ පාද යුගල් 3කි (පරාග මණ්ඩිය ඇත)", "චරපාද හා ප්ලවපාද ලෙස පාද යුගල් 10කි"],
+              ["විශේෂ උපාංග", "මල් පැණි උරාබීමට ශුන්ඩාවක් හා පියාපත් යුගල් 2ක් ඇත", "දිගු ස්පර්ශක යුගල් 2ක් හා පෞච්ඡ අන්ත්‍යය ඇත"],
+              ["ආර්ථික නිෂ්පාදන", "මී පැණි, මී ඉටි, පරාගණය මඟින් බෝග අස්වැන්න වැඩි කිරීම", "ප්‍රෝටීන ආහාර, විද්‍යාගාර කයිටීන්, පසු අස්වනු කයිටොසාන්"]
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== 140 MCQs DATABASE (20 PER UNIT, 5 OPTIONS EACH) ====================
+    // ans: 0-based index (0 = option 1, 4 = option 5)
+    const QUESTIONS_DB = [
+      // -------------------- UNIT 1: ජීවී සෛල හා පටක (20 Questions) --------------------
+      { id: 1, unit: 1, q: "ප්‍රාග් න්‍යෂ්ටික සෛල (Prokaryotic cells) සම්බන්ධයෙන් පහත සඳහන් කුමන ප්‍රකාශය සත්‍ය වේද?", opts: ["පටල දෙකකින් වට වූ සංවිධානය වූ න්‍යෂ්ටියක් ඇත.", "මයිටොකොන්ඩ්‍රියම හා ගොල්ගි දේහ වැනි පටලමය ඉන්ද්‍රිකා පවතී.", "සංවිධානය වූ න්‍යෂ්ටියක් හෝ පටලමය ඉන්ද්‍රිකා නොමැත.", "සෛල විශාලත්වය සාමාන්‍යයෙන් 50–100 μm අතර වේ.", "සියලුම දිලීර හා ප්‍රොටොසෝවාවන් මීට අයත් වේ."], ans: 2, exp: "ප්‍රාග් න්‍යෂ්ටික සෛලවල සංවිධානය වූ න්‍යෂ්ටියක් හෝ පටලමය ඉන්ද්‍රිකා නොමැත. උදා: බැක්ටීරියා." },
+      { id: 2, unit: 1, q: "ප්‍රාග් න්‍යෂ්ටික සෛල සහ සූ න්‍යෂ්ටික සෛල යන දෙවර්ගයේම පොදුවේ දැකිය හැකි ව්‍යුහ සමූහය කුමක්ද?", opts: ["න්‍යෂ්ටිය, රයිබොසෝම, හරිතලව", "සෛල ප්ලාස්මය, ප්ලාස්ම පටලය, රයිබොසෝම", "මයිටොකොන්ඩ්‍රියම, ප්ලාස්ම පටලය, ගොල්ගි දේහ", "සෙලියුලෝස් සෛල බිත්තිය, න්‍යෂ්ටිකාව, රික්තකය", "අන්තඃප්ලාස්මීය ජාලිකා, රයිබොසෝම, ලයිසොසෝම"], ans: 1, exp: "සෛල ප්ලාස්මය, ප්ලාස්ම පටලය සහ රයිබොසෝම ප්‍රාග් න්‍යෂ්ටික හා සූ න්‍යෂ්ටික සෛල දෙවර්ගයේම පවතී." },
+      { id: 3, unit: 1, q: "ශාක සෛලයක සහ සත්ත්ව සෛලයක ප්‍රධාන සංචිත ආහාර පිළිවෙළින් කවරේද?", opts: ["ග්ලයිකොජන් සහ පිෂ්ඨය", "සුක්‍රෝස් සහ ග්ලූකෝස්", "පිෂ්ඨය සහ ග්ලයිකොජන්", "සෙලියුලෝස් සහ කයිටීන්", "ෆෘක්ටෝස් සහ ලැක්ටෝස්"], ans: 2, exp: "ශාක සෛලවල ප්‍රධාන සංචිත ආහාරය පිෂ්ඨය වන අතර සත්ත්ව සෛලවල ග්ලයිකොජන් වේ." },
+      { id: 4, unit: 1, q: "සෛලය තුළ ප්‍රෝටීන සංස්ලේෂණය සඳහා ස්ථාන සපයන, පටල නොදරන ඉන්ද්‍රිකාව කුමක්ද?", opts: ["ගොල්ගි දේහ", "ලයිසොසෝම", "රයිබොසෝම", "පෙරොක්සිසෝම", "මයිටොකොන්ඩ්‍රියම"], ans: 2, exp: "රයිබොසෝම පටල නොදරන අතර ප්‍රෝටීන සංස්ලේෂණය සඳහා ස්ථාන සපයයි." },
+      { id: 5, unit: 1, q: "සිනිඳු අන්තඃප්ලාස්මීය ජාලිකාවල (Smooth ER) ප්‍රධාන කාර්යය කුමක්ද?", opts: ["ප්‍රෝටීන සංස්ලේෂණය හා පරිවහනය", "කාබෝහයිඩ්‍රේට්, ලිපිඩ හා ස්ටෙරොයිඩ් පරිවහනය", "ස්වායු සෛලීය ශ්වසනය මඟින් ATP නිපදවීම", "ජල විච්ඡේදක එන්සයිම මඟින් සෛලීය ජීරණය", "ප්‍රවේණික තොරතුරු ගබඩා කර තබා ගැනීම"], ans: 1, exp: "රයිබොසෝම රහිත සිනිඳු අන්තඃප්ලාස්මීය ජාලිකා ලිපිඩ, ස්ටෙරොයිඩ් හා කාබෝහයිඩ්‍රේට් පරිවහනය කරයි." },
+      { id: 6, unit: 1, q: "සෛල ප්ලාස්ම පටලය සෑදී ඇති ප්‍රධාන රසායනික සංඝටක මොනවාද?", opts: ["සෙලියුලෝස්, පෙක්ටීන්, ලිග්නීන්", "කාබෝහයිඩ්‍රේට්, ප්‍රෝටීන, ලිපිඩ", "පෙප්ටිඩොග්ලයිකෑන්, කයිටීන්, ප්‍රෝටීන", "න්‍යෂ්ටික අම්ල, ලිපිඩ, ඛනිජ ලවණ", "පිෂ්ඨය, ග්ලයිකොජන්, සුක්‍රෝස්"], ans: 1, exp: "සෛල ප්ලාස්ම පටලය ප්‍රධාන වශයෙන් පොස්පොලිපිඩ, ප්‍රෝටීන සහ කාබෝහයිඩ්‍රේට් වලින් සෑදී ඇත." },
+      { id: 7, unit: 1, q: "සෛලය තුළ ජල විච්ඡේදක එන්සයිම නිපදවමින් ජීරණ කෘත්‍ය ඉටු කරන ඉන්ද්‍රිකාව කුමක්ද?", opts: ["රික්තකය", "ලයිසොසෝම", "හරිතලව", "න්‍යෂ්ටිකාව", "සිනිඳු අන්තඃප්ලාස්මීය ජාලිකා"], ans: 1, exp: "ලයිසොසෝම ජල විච්ඡේදක එන්සයිම අඩංගු කර ගනිමින් අන්තඃසෛලීය ජීරණ කෘත්‍ය ඉටු කරයි." },
+      { id: 8, unit: 1, q: "ස්‍රාවීය ද්‍රව්‍ය ඇසුරුම් කිරීම, ගබඩා කිරීම හා ස්‍රාවීය කෘත්‍යයන් ඉටු කරන ඉන්ද්‍රිකාව කවරේද?", opts: ["ගොල්ගි දේහ", "මයිටොකොන්ඩ්‍රියම", "රයිබොසෝම", "ප්ලාස්ම බන්ධ", "න්‍යෂ්ටිය"], ans: 0, exp: "ගොල්ගි දේහ (Golgi apparatus) ස්‍රාවීය ද්‍රව්‍ය සැකසීම, ගබඩා කිරීම සහ ස්‍රාවය කිරීම සිදු කරයි." },
+      { id: 9, unit: 1, q: "ශාක පටක ප්‍රධාන කොටස් දෙකකට වර්ග කෙරේ. එම කොටස් දෙක කුමක්ද?", opts: ["මෘදුස්ථර සහ දෘඪස්ථර පටක", "ශෛලම සහ ෆ්ලෝයම පටක", "විභාජක පටක සහ ස්ථීර පටක", "සරල පටක සහ සනාල පටක", "අපිචර්මය සහ බාහික පටක"], ans: 2, exp: "ශාක පටක විභාජක පටක (Meristematic) සහ ස්ථීර පටක (Permanent) ලෙස ප්‍රධාන කොටස් 2කට බෙදේ." },
+      { id: 10, unit: 1, q: "මෘදුස්ථර පටකය (Parenchyma) පිළිබඳ අසත්‍ය ප්‍රකාශය තෝරන්න.", opts: ["සජීවී, ගෝලාකාර සෛල වලින් සමන්විත වේ.", "සෛල බිත්තිය තුනී වන අතර සෙලියුලෝස් වලින් සෑදී ඇත.", "සෛල අතර අන්තර් සෛලීය අවකාශ පවතී.", "සෛල බිත්ති මත ලිග්නීන් තැන්පත් වී ඇති අජීවී සෛල වේ.", "අර්තාපල් වල ආහාර සංචිත කිරීමට දායක වේ."], ans: 3, exp: "ලිග්නීන් තැන්පත් වූ අජීවී සෛල ඇත්තේ දෘඪස්ථර පටකයේ මිස මෘදුස්ථර පටකයේ නොවේ." },
+      { id: 11, unit: 1, q: "නෙළුම් වැනි ජලජ ශාකවල වායු සංචය කරමින් ඉපිලීමට උපකාරී වන පටකය කුමක්ද?", opts: ["දෘඪස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "මෘදුස්ථර පටකය (වායුධර)", "ශෛලම පටකය", "වල්ක කැම්බියම"], ans: 2, exp: "නෙළුම් ශාකවල විශාල අන්තර් සෛලීය අවකාශ සහිත මෘදුස්ථර පටකය වායු සංචය කරයි." },
+      { id: 12, unit: 1, q: "සෛල බිත්තිවල කොන්වල සෙලියුලෝස් හා පෙක්ටීන් තැන්පත් වී ඝන වී ඇති සජීවී සරල ස්ථීර පටකය කුමක්ද?", opts: ["මෘදුස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "දෘඪස්ථර පටකය", "ශෛලම පටකය", "ෆ්ලෝයම පටකය"], ans: 1, exp: "ස්ථූලකෝණාස්ථර පටකයේ (Collenchyma) සෛල කොන්වල සෙලියුලෝස් හා පෙක්ටීන් තැන්පත් වී ඝන වී ඇත." },
+      { id: 13, unit: 1, q: "දෘඪස්ථර පටකය (Sclerenchyma) සම්බන්ධයෙන් නිවැරදි වන්නේ කුමක්ද?", opts: ["සජීවී සෛල වලින් සමන්විතය.", "ප්‍රාථමික සෛල බිත්තිය පමණක් පවතී.", "ද්විතීයික සෛල බිත්තිය මත ලිග්නීන් තැන්පත් වූ අජීවී සෛල වේ.", "ප්‍රධාන කාර්යය ආහාර සංචිත කිරීමයි.", "අන්තර් සෛලීය අවකාශ බහුලව පවතී."], ans: 2, exp: "දෘඪස්ථර පටකය ලිග්නීන් තැන්පත් වූ අජීවී සෛල (තන්තු හා උපල සෛල) වලින් සමන්විත වේ." },
+      { id: 14, unit: 1, q: "පහත සඳහන් පටක අතරින් සංකීර්ණ ස්ථීර පටක (Complex permanent tissues) යුගලය කුමක්ද?", opts: ["මෘදුස්ථර හා ස්ථූලකෝණාස්ථර", "ස්ථූලකෝණාස්ථර හා දෘඪස්ථර", "ශෛලම හා ෆ්ලෝයම", "අග්‍රස්ථ විභාජක හා පාර්ශ්වික විභාජක", "මෘදුස්ථර හා දෘඪස්ථර"], ans: 2, exp: "විවිධ සෛල වර්ග කිහිපයකින් සැදි ශෛලම සහ ෆ්ලෝයම සංකීර්ණ ස්ථීර පටක වේ." },
+      { id: 15, unit: 1, q: "යාබද ශාක සෛල දෙකක සෛල ප්ලාස්ම එකිනෙක සම්බන්ධ කරන සියුම් ප්ලාස්මීය සේතු කවර නමින් හැඳින්වේද?", opts: ["වා සිදුරු", "ප්ලාස්ම බන්ධ (Plasmodesmata)", "පූටිකා", "ටයිලෝස", "මධ්‍ය සූස්ථරය"], ans: 1, exp: "ශාක සෛල බිත්ති හරහා සෛල ප්ලාස්ම සම්බන්ධ කරන ව්‍යුහ ප්ලාස්ම බන්ධ ලෙස හැඳින්වේ." },
+      { id: 16, unit: 1, q: "කෝමාරිකා ශාක පත්‍ර තුළ ජලය සංචිත කර තබා ගැනීමට දායක වන පටකය කුමක්ද?", opts: ["දෘඪස්ථර පටකය", "මෘදුස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "ශෛලම පටකය", "වල්ක පටකය"], ans: 1, exp: "කෝමාරිකා පත්‍රවල මාංසල කොටසේ ජලය සංචිත කරන්නේ මෘදුස්ථර පටකයයි." },
+      { id: 17, unit: 1, q: "සෛලයේ පාලන මධ්‍යස්ථානය ලෙස ක්‍රියා කරමින් ප්‍රවේණික තොරතුරු ගබඩා කරන ඉන්ද්‍රිකාව කුමක්ද?", opts: ["මයිටොකොන්ඩ්‍රියම", "ගොල්ගි දේහ", "න්‍යෂ්ටිය", "රික්තකය", "ලයිසොසෝම"], ans: 2, exp: "න්‍යෂ්ටිය තුළ වර්ණදේහ (ක්‍රොමැටින්) අඩංගු වන අතර සෛලයේ සියලු ක්‍රියා පාලනය කරයි." },
+      { id: 18, unit: 1, q: "ද්වී බීජ පත්‍රී ශාකවල ළපටි කඳන්වලට නම්‍යශීලී සන්ධාරණයක් ලබා දෙන පටකය කුමක්ද?", opts: ["දෘඪස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "ශෛලම පටකය", "අපිචර්මය", "ෆ්ලෝයම පටකය"], ans: 1, exp: "ස්ථූලකෝණාස්ථර පටකය ළපටි ද්වී බීජ පත්‍රී කඳන් හා පත්‍ර වෘන්තවලට නම්‍යශීලී සන්ධාරණය සපයයි." },
+      { id: 19, unit: 1, q: "සෛලීය ශ්වසනය සිදු කරමින් 'සෛලයේ ජව මධ්‍යස්ථානය' ලෙස හැඳින්වෙන ඉන්ද්‍රිකාව කුමක්ද?", opts: ["හරිතලව", "රයිබොසෝම", "මයිටොකොන්ඩ්‍රියම", "පෙරොක්සිසෝම", "ගොල්ගි දේහ"], ans: 2, exp: "මයිටොකොන්ඩ්‍රියම ස්වායු ශ්වසනය මඟින් ශක්තිය (ATP) නිපදවයි." },
+      { id: 20, unit: 1, q: "රළු අන්තඃප්ලාස්මීය ජාලිකාවල (Rough ER) පෘෂ්ඨය මත ඇලී පවතින ව්‍යුහ මොනවාද?", opts: ["ලයිසොසෝම", "රයිබොසෝම", "ප්ලාස්මිඩ", "හරිතලව", "ගොල්ගි තැටි"], ans: 1, exp: "රළු අන්තඃප්ලාස්මීය ජාලිකා මත රයිබොසෝම පිහිටන අතර ඒවා ප්‍රෝටීන සංස්ලේෂණය හා පරිවහනයට දායක වේ." },
+
+      // -------------------- UNIT 2: ක්ෂුද්‍ර ජීවීන් (20 Questions) --------------------
+      { id: 21, unit: 2, q: "ක්ෂුද්‍ර ජීවීන් (Microorganisms) යනු පියවි ඇසට නොපෙනෙන කුමන ප්‍රමාණයට වඩා කුඩා අන්වීක්ෂීය ජීවීන්ද?", opts: ["1.0 mm ට වඩා කුඩා", "0.5 mm ට වඩා කුඩා", "0.1 mm ට වඩා කුඩා", "10 mm ට වඩා කුඩා", "5.0 mm ට වඩා කුඩා"], ans: 2, exp: "0.1 mm ට වඩා කුඩා පියවි ඇසට නොපෙනෙන අන්වීක්ෂීය ජීවීන් ක්ෂුද්‍ර ජීවීන් ලෙස හැඳින්වේ." },
+      { id: 22, unit: 2, q: "බැක්ටීරියා සෛල බිත්තියෙහි සහ දිලීර සෛල බිත්තියෙහි බහුලව අඩංගු රසායනික සංයෝග පිළිවෙළින් කවරේද?", opts: ["සෙලියුලෝස් සහ පෙක්ටීන්", "පෙප්ටිඩොග්ලයිකෑන් සහ කයිටීන්", "කයිටීන් සහ පෙප්ටිඩොග්ලයිකෑන්", "ලිග්නීන් සහ සුබෙරීන්", "ග්ලයිකොජන් සහ පිෂ්ඨය"], ans: 1, exp: "බැක්ටීරියා සෛල බිත්තියේ පෙප්ටිඩොග්ලයිකෑන් ද, දිලීර සෛල බිත්තියේ කයිටීන් ද අඩංගු වේ." },
+      { id: 23, unit: 2, q: "බැක්ටීරියා සෛලවල ප්‍රධාන රූපීය ආකාර (Morphological forms) 3 නිවැරදිව දැක්වෙන පිළිතුර කුමක්ද?", opts: ["Coccus, Bacillus, Spirillum", "Hypha, Mycelium, Spore", "Capsid, Tail, Core", "Ascomycota, Zygomycota, Basidiomycota", "Aerobe, Anaerobe, Microaerophile"], ans: 0, exp: "බැක්ටීරියා ගෝලාකාර (Coccus), දණ්ඩාකාර (Bacillus) සහ සර්පිලාකාර (Spirillum) ලෙස රූපීය ආකාර 3කි." },
+      { id: 24, unit: 2, q: "රසායනික ස්වයංපෝෂී (Chemoautotrophic) ක්ෂුද්‍ර ජීවීන්ගේ කාබන් ප්‍රභවය සහ ශක්ති ප්‍රභවය පිළිවෙළින් කවරේද?", opts: ["කාබනික සංයෝග සහ සූර්ය ශක්තිය", "CO₂ සහ සූර්ය ශක්තිය", "CO₂ සහ අකාබනික සංයෝග ඔක්සිකරණයෙන් ලැබෙන ශක්තිය", "කාබනික සංයෝග සහ අකාබනික සංයෝග", "ග්ලූකෝස් සහ සූර්ය ශක්තිය"], ans: 2, exp: "Nitrosomonas වැනි රසායනික ස්වයංපෝෂීන් කාබන් ප්‍රභවය ලෙස CO₂ ද, ශක්ති ප්‍රභවය ලෙස අකාබනික සංයෝග ද යොදා ගනී." },
+      { id: 25, unit: 2, q: "ඔක්සිජන් ඉතා සුළු සාන්ද්‍රණයක් (1% – 10%) ඇති පරිසරවල ජීවත් වන ක්ෂුද්‍ර වාතකාමී (Microaerophilic) ක්ෂුද්‍ර ජීවියෙකුට උදාහරණයක් වන්නේ කවුද?", opts: ["Acetobacter", "Clostridium", "Lactobacillus", "Saccharomyces", "Nitrobacter"], ans: 2, exp: "Lactobacillus 1% - 10% වැනි සුළු ඔක්සිජන් සාන්ද්‍රණයක ජීවත් වන ක්ෂුද්‍ර වාතකාමී බැක්ටීරියාවකි." },
+      { id: 26, unit: 2, q: "ඔක්සිජන් ඇති විට ස්වායු ශ්වසනය ද, ඔක්සිජන් නැති විට නිර්වායු ශ්වසනය ද සිදු කළ හැකි වෛකල්පිත නිර්වායු ක්ෂුද්‍ර ජීවියා කවුද?", opts: ["Clostridium", "Acetobacter", "Saccharomyces cerevisiae", "Lactobacillus", "Nitrosomonas"], ans: 2, exp: "යීස්ට් (Saccharomyces cerevisiae) වෛකල්පිත නිර්වායු ක්ෂුද්‍ර ජීවියෙකි." },
+      { id: 27, unit: 2, q: "වෛරස (Viruses) පිළිබඳව අසත්‍ය ප්‍රකාශය තෝරන්න.", opts: ["සෛලීය සංවිධානයක් නොදරයි.", "ඉලෙක්ට්‍රෝන අන්වීක්ෂයෙන් පමණක් නිරීක්ෂණය කළ හැක.", "කෘත්‍රිම පෝෂක ඒගාර් මාධ්‍ය මත පහසුවෙන් වගා කළ හැක.", "සජීවී ධාරක සෛල තුළ පමණක් ගුණනය වේ.", "ප්‍රෝටීන කැප්සිඩයක් හා න්‍යෂ්ටික අම්ල හරයක් (DNA හෝ RNA) ඇත."], ans: 2, exp: "වෛරස අනිවාර්ය පරපෝෂීන් වන බැවින් අජීවී ඒගාර් මාධ්‍ය මත වගා කළ නොහැක; සජීවී පටක අත්‍යවශ්‍ය වේ." },
+      { id: 28, unit: 2, q: "බහුසෛලික දිලීරවල සූත්‍රිකාවක් සහ එම සූත්‍රිකා ජාලය පිළිවෙළින් කුමන නම්වලින් හැඳින්වේද?", opts: ["මයිසීලියම සහ හයිපාව", "හයිපාව (Hypha) සහ මයිසීලියම (Mycelium)", "කැප්සිඩය සහ කැලස්", "ප්ලාස්මිඩ සහ කෂිකා", "පශ්ම සහ සූත්‍රිකා"], ans: 1, exp: "තනි දිලීර සූත්‍රිකාවක් හයිපාවක් (Hypha) ලෙසද, සූත්‍රිකා ජාලය මයිසීලියම (Mycelium) ලෙසද හැඳින්වේ." },
+      { id: 29, unit: 2, q: "පහත සඳහන් රෝග අතරින් වෛරස මඟින් ඇති කරන රෝග සමූහය කුමක්ද?", opts: ["ක්ෂය රෝගය, කොළරාව, පිටගැස්ම", "පෝලියෝ, ඒඩ්ස්, වසූරිය, ඉන්ෆ්ලුවෙන්සා", "අළුහම්, දද, ක්ෂය රෝගය", "කොළරාව, පෝලියෝ, මැලේරියාව", "පිටගැස්ම, ඒඩ්ස්, ක්ෂය රෝගය"], ans: 1, exp: "පෝලියෝ, ඒඩ්ස් (AIDS), වසූරිය සහ ඉන්ෆ්ලුවෙන්සා උණ වෛරස මඟින් ඇතිවන රෝග වේ." },
+      { id: 30, unit: 2, q: "බැක්ටීරියා සෛලවල ප්‍රධාන වශයෙන් සිදුවන අලිංගික ප්‍රජනන ක්‍රමය කුමක්ද?", opts: ["අංකුරණය", "ද්විඛණ්ඩනය (Binary fission)", "බීජාණු සෑදීම", "කැබලි වීම", "සංයුග්මනය"], ans: 1, exp: "බැක්ටීරියා ද්විඛණ්ඩනය මඟින් ඉතා වේගයෙන් ප්‍රජනනය සිදු කරයි." },
+      { id: 31, unit: 2, q: "දිලීරවල ප්‍රධාන පෝෂණ ක්‍රම 3 කවරේද?", opts: ["ප්‍රභා ස්වයංපෝෂී, රසායනික ස්වයංපෝෂී, පරපෝෂී", "පරපෝෂී, මෘතෝපජීවී, අන්‍යෝන්‍යාධාර", "ස්වායු, නිර්වායු, වෛකල්පිත නිර්වායු", "ශාකභක්ෂක, මාංශභක්ෂක, සර්වභක්ෂක", "සහජීවී, ප්‍රභාසංශ්ලේෂී, පරපෝෂී"], ans: 1, exp: "දිලීර විෂමපෝෂීන් වන අතර පරපෝෂී, මෘතෝපජීවී සහ අන්‍යෝන්‍යාධාර ලෙස පෝෂණය වේ." },
+      { id: 32, unit: 2, q: "හරිත සල්ෆර් නොවන බැක්ටීරියා (Purple/Green non-sulfur bacteria) අයත් වන පෝෂණ කාණ්ඩය කුමක්ද?", opts: ["ප්‍රභා ස්වයංපෝෂී", "රසායනික ස්වයංපෝෂී", "ප්‍රභා විෂමපෝෂී (Photoheterotrophs)", "රසායනික විෂමපෝෂී", "මෘතෝපජීවී"], ans: 2, exp: "හරිත සල්ෆර් නොවන බැක්ටීරියා ශක්තිය සූර්යාලෝකයෙන් ද, කාබන් කාබනික සංයෝගවලින් ද ලබා ගන්නා ප්‍රභා විෂමපෝෂීන් වේ." },
+      { id: 33, unit: 2, q: "බැක්ටීරියා සෛලයක වර්ණදේහ DNA වලට අමතරව ඇති කුඩා වෘත්තාකාර DNA අණු කවර නමින් හැඳින්වේද?", opts: ["රයිබොසෝම", "ප්ලාස්මිඩ (Plasmids)", "කැප්සිඩ", "පශ්ම", "කෂිකා"], ans: 1, exp: "ප්ලාස්මිඩ යනු බැක්ටීරියා තුළ ඇති කුඩා වෘත්තාකාර අතිරේක DNA ව්‍යුහ වේ." },
+      { id: 34, unit: 2, q: "අනිවාර්ය නිර්වායු (Obligate anaerobe) බැක්ටීරියාවකට උදාහරණයක් වන්නේ කුමක්ද?", opts: ["Acetobacter", "Clostridium", "Nitrosomonas", "Azotobacter", "Bacillus subtilis"], ans: 1, exp: "Clostridium යනු ඔක්සිජන් රහිත පරිසරවල පමණක් ජීවත් වන අනිවාර්ය නිර්වායු බැක්ටීරියාවකි." },
+      { id: 35, unit: 2, q: "හරස් බිත්ති (ආවාර) නොමැති බහු න්‍යෂ්ටික දිලීර සූත්‍රිකා කෙසේ හඳුන්වනු ලැබේද?", opts: ["සාවර බහුසෛලික සූත්‍රිකා", "නිරාවර සංසෛලික සූත්‍රිකා (Coenocytic hyphae)", "ප්‍රාග් න්‍යෂ්ටික සූත්‍රිකා", "ද්විඛණ්ඩ සූත්‍රිකා", "ප්ලාස්ම බන්ධ"], ans: 1, exp: "හරස් බිත්ති නොමැති දිලීර සූත්‍රිකා නිරාවර සංසෛලික සූත්‍රිකා ලෙස හැඳින්වේ." },
+      { id: 36, unit: 2, q: "බැක්ටීරියා සෛලවල ප්‍රධාන සංචිත ආහාරය කුමක්ද?", opts: ["පිෂ්ඨය", "ග්ලයිකොජන්", "සුක්‍රෝස්", "සෙලියුලෝස්", "කයිටීන්"], ans: 1, exp: "බැක්ටීරියා සහ දිලීර සෛලවල ප්‍රධාන සංචිත ආහාරය ග්ලයිකොජන් වේ." },
+      { id: 37, unit: 2, q: "වෛරසයක් ධාරක සෛලයකට ආසාදනය වීමේදී ධාරක සෛලය තුළට ඇතුළු කරන්නේ කුමක්ද?", opts: ["ප්‍රෝටීන කැප්සිඩය පමණි", "වලිග තන්තු පමණි", "වෛරසයේ ප්‍රවේණික ද්‍රව්‍ය (DNA හෝ RNA)", "සෛල බිත්තිය", "රයිබොසෝම"], ans: 2, exp: "වෛරසය ප්‍රෝටීන කොපුව පිටත තබා සිය ප්‍රවේණික ද්‍රව්‍ය පමණක් ධාරක සෛලය තුළට ඇතුළු කරයි." },
+      { id: 38, unit: 2, q: "ක්ෂුද්‍ර ජීවීන්ගේ සාර්ව ව්‍යාප්තියට (පුළුල් පැතිරීමට) හේතු නොවන්නේ කුමක්ද?", opts: ["ප්‍රමාණයෙන් ඉතා කුඩා වීම", "අධික ප්‍රජනන වේගය", "පෝෂණ විවිධත්වය", "මහා ජීවීන් සමඟ අන්තර්ක්‍රියා කිරීමේ හැකියාව", "සංකීර්ණ බහුසෛලික අවයව පද්ධති පැවතීම"], ans: 4, exp: "ක්ෂුද්‍ර ජීවීන්ට සංකීර්ණ අවයව පද්ධති නොමැති අතර ඔවුන්ගේ කුඩා බව හා පෝෂණ විවිධත්වය පුළුල් ව්‍යාප්තියට හේතු වේ." },
+      { id: 39, unit: 2, q: "පහත සඳහන් දිලීර වංශ (Phyla) අතරට අයත් නොවන්නේ කුමක්ද?", opts: ["Chytridiomycota", "Zygomycota", "Ascomycota", "Basidiomycota", "Arthropoda"], ans: 4, exp: "Arthropoda යනු සත්ත්ව රාජධානියේ වංශයක් මිස දිලීර වංශයක් නොවේ." },
+      { id: 40, unit: 2, q: "වෛරසවල රූපීය ආකාර 3 කවරේද?", opts: ["සංකීර්ණ, ගෝලාකාර, දණ්ඩාකාර", "ඝනාකාර, පිරමීඩාකාර, තාරකාකාර", "සර්පිලාකාර, ඩම්බෙල්, පැතලි", "බහුඅස්‍රාකාර, තන්තුමය, අක්‍රමවත්", "ගෝලාකාර, චතුරස්‍රාකාර, වෘත්තාකාර"], ans: 0, exp: "වෛරස සංකීර්ණ, ගෝලාකාර සහ දණ්ඩාකාර ලෙස රූපීය ආකාර 3කි (පටලමය ආවරණ සහිත හෝ රහිත)." },
+
+      // -------------------- UNIT 3: ක්ෂුද්‍ර ජීවීන් ආශ්‍රිත තාක්ෂණික නිෂ්පාදන (20 Questions) --------------------
+      { id: 41, unit: 3, q: "ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වය මඟින් සංකීර්ණ කාබනික ද්‍රව්‍ය සරල කාබනික ද්‍රව්‍ය, ජලය හා CO₂ බවට බිඳ හෙළීමේ ක්‍රියාවලිය කුමක්ද?", opts: ["නයිට්‍රිහරණය", "ඛනිජ භවනය (Mineralization)", "ප්‍රෝටියෝලයිසිස්", "පැස්ටරීකරණය", "ජෛව සමුච්චනය"], ans: 1, exp: "සංකීර්ණ කාබනික ද්‍රව්‍ය සරල අකාබනික/කාබනික ද්‍රව්‍ය, ජලය හා CO₂ බවට පත් කිරීම ඛනිජ භවනයයි." },
+      { id: 42, unit: 3, q: "නයිට්‍රජන් චක්‍රයේදී 'නයිට්‍රීකරණය' (Nitrification) යනු කුමක්ද?", opts: ["වායුගෝලීය N₂ ඇමෝනියා බවට පත් කිරීම", "නයිට්‍රේට නිර්වායු තත්ත්ව යටතේ N₂ බවට පත් කිරීම", "ස්වායු තත්ත්ව යටතේ ඇමෝනියා නයිට්‍රයිට් හා නයිට්‍රේට් බවට පත් කිරීම", "ප්‍රෝටීන ඇමයිනෝ අම්ල බවට බිඳ හෙළීම", "ඇමයිනෝ අම්ල ඇමෝනියා බවට පත් කිරීම"], ans: 2, exp: "ස්වායු තත්ත්ව යටතේ Nitrosomonas හා Nitrobacter මඟින් ඇමෝනියා නයිට්‍රේට බවට පත් කිරීම නයිට්‍රීකරණයයි." },
+      { id: 43, unit: 3, q: "නිර්වායු තත්ත්ව යටතේ පසෙහි ඇති නයිට්‍රේට (NO₃⁻) වායුගෝලීය නයිට්‍රජන් (N₂) බවට පත් කිරීමේ ක්‍රියාවලිය කුමක්ද?", opts: ["නයිට්‍රජන් තිර කිරීම", "ඇමෝනිකරණය", "නයිට්‍රීකරණය", "නයිට්‍රිහරණය (Denitrification)", "ප්‍රෝටියෝලයිසිස්"], ans: 3, exp: "නිර්වායු තත්ත්ව යටතේ නයිට්‍රේට නැවත වායුගෝලීය N₂ බවට පත් කිරීම නයිට්‍රිහරණයයි." },
+      { id: 44, unit: 3, q: "ජීව වායු (Biogas) නිෂ්පාදන ක්‍රියාවලියේ නිවැරදි පියවර අනුපිළිවෙළ කුමක්ද?", opts: ["පැසීම → ජල විච්ඡේදනය → මීතේන් නිපදවීම → ඇසිටික් අම්ල ජනනය", "ජල විච්ඡේදනය → පැසීම → ඇසිටික් අම්ල ජනනය → මීතේන් නිපදවීම", "මීතේන් නිපදවීම → පැසීම → ජල විච්ඡේදනය → ඇසිටික් අම්ල ජනනය", "ඇසිටික් අම්ල ජනනය → ජල විච්ඡේදනය → පැසීම → මීතේන් නිපදවීම", "ජල විච්ඡේදනය → ඇසිටික් අම්ල ජනනය → පැසීම → මීතේන් නිපදවීම"], ans: 1, exp: "ජීව වායු නිපදවීමේ පියවර 4: (1) ජල විච්ඡේදනය (2) පැසීම (3) ඇසිටික් අම්ල ජනනය (4) මීතේන් නිපදවීම." },
+      { id: 45, unit: 3, q: "මුහුදු ජලයට ඛනිජ තෙල් ඉහිරුණු විට ක්ෂුද්‍ර ජීවීන් යොදාගෙන එම දූෂක ඉවත් කිරීමේ තාක්ෂණය කුමක්ද?", opts: ["පැස්ටරීකරණය", "ජෛව ප්‍රතිකර්මණය (Bioremediation)", "පටක රෝපණය", "කොම්පෝස්ට්කරණය", "වන්ධ්‍යකරණය"], ans: 1, exp: "ක්ෂුද්‍ර ජීවීන් භාවිතා කර පරිසරයේ දූෂක ද්‍රව්‍ය ජෛව හායනය මඟින් ඉවත් කිරීම ජෛව ප්‍රතිකර්මණයයි." },
+      { id: 46, unit: 3, q: "යෝගට් නිෂ්පාදනයේදී පැස්ටරීකරණය කර 40°C ට සිසිල් කළ කිරිවලට මුහුම් ලෙස එක් කරන බැක්ටීරියා යුගලය කුමක්ද?", opts: ["Acetobacter සහ Gluconobacter", "Lactobacillus bulgaricus සහ Streptococcus thermophilus", "Aspergillus niger සහ Bacillus subtilis", "Escherichia coli සහ Clostridium", "Penicillium සහ Streptomyces"], ans: 1, exp: "යෝගට් මුහුම් ලෙස Lactobacillus bulgaricus සහ Streptococcus thermophilus යොදා ගැනේ." },
+      { id: 47, unit: 3, q: "විනාකිරි නිෂ්පාදනයේ දෙවන පියවර වන එතනෝල්, ඇසිටික් අම්ලය බවට ඔක්සිකරණය කිරීමට යොදා ගන්නා බැක්ටීරියාව කවුද?", opts: ["Saccharomyces cerevisiae", "Acetobacter / Gluconobacter", "Corynebacterium glutamicum", "Lactobacillus bulgaricus", "Rhizopus spp"], ans: 1, exp: "එතනෝල් ඔක්සිකරණය කර ඇසිටික් අම්ලය (විනාකිරි) නිපදවීමට Acetobacter සහ Gluconobacter යොදා ගනී." },
+      { id: 48, unit: 3, q: "මොනොසෝඩියම් ග්ලූටමේට් (MSG / අජිනමොටෝ) නිපදවීමට අවශ්‍ය ග්ලූටමික් අම්ලය නිෂ්පාදනය කරන බැක්ටීරියාව කුමක්ද?", opts: ["Corynebacterium glutamicum", "Aspergillus oryzae", "Streptomyces griseus", "Bacillus subtilis", "Penicillium chrysogenum"], ans: 0, exp: "Corynebacterium glutamicum බැක්ටීරියාව පැසීම මඟින් ග්ලූටමික් අම්ලය නිපදවයි." },
+      { id: 49, unit: 3, q: "ජාන විකරණය කරන ලද Escherichia coli බැක්ටීරියාව යොදාගෙන වාණිජව නිපදවන ඖෂධීය හෝර්මෝනය කුමක්ද?", opts: ["පෙනිසිලින්", "ඉන්සියුලින් (Insulin)", "ස්ට්‍රෙප්ටොමයිසීන්", "ටෙට්‍රාසයික්ලීන්", "ඔක්සින්"], ans: 1, exp: "ජාන විකරණය කළ E. coli මඟින් මානව ඉන්සියුලින් නිපදවනු ලැබේ." },
+      { id: 50, unit: 3, q: "ක්ෂය රෝගය (Tuberculosis) මැඩපැවැත්වීමට භාවිත කරන ස්ට්‍රෙප්ටොමයිසීන් ප්‍රතිජීවකය නිපදවන ක්ෂුද්‍ර ජීවියා කවුද?", opts: ["Penicillium chrysogenum", "Streptomyces griseus", "Streptomyces aureofaciens", "Aspergillus niger", "Saccharomyces cerevisiae"], ans: 1, exp: "Streptomyces griseus මඟින් ක්ෂය රෝගයට එරෙහි ස්ට්‍රෙප්ටොමයිසීන් ප්‍රතිජීවකය නිපදවයි." },
+      { id: 51, unit: 3, q: "බේකරි කර්මාන්තයේදී පාන් පිටි මෝලිය පිපීමට සැලැස්වීම සඳහා යොදා ගන්නා යීස්ට් විශේෂය කුමක්ද?", opts: ["Aspergillus niger", "Saccharomyces cerevisiae", "Acetobacter aceti", "Lactobacillus", "Rhizopus"], ans: 1, exp: "Saccharomyces cerevisiae සීනි පැසීමට ලක් කර පිට කරන CO₂ වායුව නිසා පාන් පිටි මෝලිය පිපීම සිදුවේ." },
+      { id: 52, unit: 3, q: "ඉන්වටේස් (Invertase) එන්සයිමය නිපදවීම සඳහා යොදා ගන්නා ක්ෂුද්‍ර ජීවියා කවුද?", opts: ["Aspergillus oryzae", "Saccharomyces cerevisiae", "Rhizopus spp", "Bacillus subtilis", "E. coli"], ans: 1, exp: "Saccharomyces cerevisiae යීස්ට් මඟින් ඉන්වටේස් එන්සයිමය නිපදවනු ලැබේ." },
+      { id: 53, unit: 3, q: "ප්‍රෝටියෝලයිසිස් (Proteolysis) යනු නයිට්‍රජන් චක්‍රයේ කුමන පියවරද?", opts: ["ඇමයිනෝ අම්ල ඇමෝනියා බවට පත් කිරීම", "ප්‍රෝටීන් ඇමයිනෝ අම්ල බවට බිඳ හෙළීම", "ඇමෝනියා නයිට්‍රේට බවට පත් කිරීම", "නයිට්‍රේට N₂ බවට පත් කිරීම", "වායුගෝලීය N₂ තිර කිරීම"], ans: 1, exp: "කාබනික නයිට්‍රජන් හෙවත් ප්‍රෝටීන, ඇමයිනෝ අම්ල බවට බිඳ හෙළීම ප්‍රෝටියෝලයිසිස් ලෙස හැඳින්වේ." },
+      { id: 54, unit: 3, q: "කාබන් චක්‍රයේදී මියගිය ශාක හා සත්ත්ව කොටස්වල ඇති කාබන් නැවත CO₂ ලෙස වායුගෝලයට එක් කිරීමට ප්‍රධාන වශයෙන් දායක වන්නේ කවුද?", opts: ["නයිට්‍රිහරණ බැක්ටීරියා", "වියෝජකයින් (Decomposers)", "රනිල ශාක", "ප්‍රභා ස්වයංපෝෂීන්", "වෛරස"], ans: 1, exp: "දිලීර හා බැක්ටීරියා වැනි වියෝජකයින් මියගිය කාබනික ද්‍රව්‍ය වියෝජනය කර CO₂ වායුගෝලයට මුදා හරී." },
+      { id: 55, unit: 3, q: "කොළරාව සහ පිටගැස්ම වැනි රෝග මැඩපැවැත්වීමට යොදාගන්නා ටෙට්‍රාසයික්ලීන් (Tetracycline) නිපදවන්නේ කුමන ක්ෂුද්‍ර ජීවියාද?", opts: ["Penicillium chrysogenum", "Streptomyces aureofaciens", "Streptomyces griseus", "Bacillus subtilis", "Aspergillus oryzae"], ans: 1, exp: "Streptomyces aureofaciens බැක්ටීරියාව මඟින් ටෙට්‍රාසයික්ලීන් ප්‍රතිජීවකය නිපදවයි." },
+      { id: 56, unit: 3, q: "ලයිපේස් (Lipase) සහ ප්‍රෝටියේස් (Protease) එන්සයිම නිපදවන ක්ෂුද්‍ර ජීවීන් පිළිවෙළින් කවරේද?", opts: ["Rhizopus spp සහ Aspergillus oryzae", "Aspergillus niger සහ E. coli", "Saccharomyces සහ Lactobacillus", "Acetobacter සහ Clostridium", "Penicillium සහ Streptomyces"], ans: 0, exp: "ලයිපේස් නිපදවීමට Rhizopus spp ද, ප්‍රෝටියේස් නිපදවීමට Aspergillus oryzae ද යොදා ගනී." },
+      { id: 57, unit: 3, q: "පාංශු සමාහාර (Soil aggregates) සෑදීමේදී පස් අංශු එකිනෙක බැඳ තබා ගැනීමට දිලීර නිපදවන රසායනික ද්‍රව්‍යය කුමක්ද?", opts: ["ඇසිටික් අම්ලය", "පොලිසැකරයිඩ", "පෙනිසිලින්", "මීතේන්", "ටැනීන්"], ans: 1, exp: "දිලීර හා ඇක්ටිනොමයිසීටාවන් නිපදවන පොලිසැකරයිඩ සහ බැක්ටීරියා සෙවල පස් අංශු බැඳ තබා පාංශු සමාහාර සාදයි." },
+      { id: 58, unit: 3, q: "ආහාර පරිපූරක (Single Cell Protein) නිෂ්පාදනය සඳහා ක්ෂුද්‍ර ජීවීන් යොදා ගැනීමේ වාසියක් නොවන්නේ කුමක්ද?", opts: ["අධික වර්ධන වේගයක් තිබීම", "සෛලවල ප්‍රෝටීන ප්‍රතිශතය ඉතා ඉහළ වීම", "ලාභදායී කාබනික අපද්‍රව්‍ය උපස්ථර ලෙස භාවිත කළ හැකි වීම", "වසර ගණනාවක් තිස්සේ වගා බිම් අවශ්‍ය වීම", "කෙටි කලකින් උපරිම ප්‍රෝටීන ප්‍රමාණයක් ලබා දීම"], ans: 3, exp: "ක්ෂුද්‍ර ජීවීන්ට විශාල වගා බිම් හෝ වසර ගණනාවක් අවශ්‍ය නොවේ; කෙටි කලකින් අධික අස්වැන්නක් දේ." },
+      { id: 59, unit: 3, q: "යෝගට් නිෂ්පාදනයේදී මුහුම් එක් කිරීමෙන් පසු කිරිවල ප්‍රෝටීන කැටි ගැසීමට (Curdling) හේතුව කුමක්ද?", opts: ["ඇල්කොහොල් නිපදවීම", "ලැක්ටික් අම්ලය නිපදවීම නිසා pH අගය අඩුවීම", "ඔක්සිජන් ප්‍රමාණය වැඩිවීම", "මීතේන් වායුව නිපදවීම", "උෂ්ණත්වය 100°C දක්වා ඉහළ යාම"], ans: 1, exp: "මුහුම් බැක්ටීරියා ලැක්ටෝස් පැසීමට ලක් කර ලැක්ටික් අම්ලය සෑදීම නිසා කිරි ප්‍රෝටීන කැටි ගැසේ." },
+      { id: 60, unit: 3, q: "විෂ රසායන වියෝජනය කිරීමට හැකි ජාන ලබාගෙන වේගයෙන් වර්ධනය වන ක්ෂුද්‍ර ජීවීන්ට ඇතුළු කර පරිසර දූෂක ඉවත් කිරීම කෙසේ හැඳින්වේද?", opts: ["ස්වාභාවික ජෛව ප්‍රතිකර්මණය", "කෘත්‍රිම ජෛව ප්‍රතිකර්මණය (Artificial Bioremediation)", "ඛනිජ භවනය", "පැස්ටරීකරණය", "නයිට්‍රීකරණය"], ans: 1, exp: "ජාන ඉංජිනේරු තාක්ෂණය යොදාගෙන වැඩිදියුණු කළ ක්ෂුද්‍ර ජීවීන් මඟින් දූෂක ඉවත් කිරීම කෘත්‍රිම ජෛව ප්‍රතිකර්මණයයි." },
+
+      // -------------------- UNIT 4: ශාක (20 Questions) --------------------
+      { id: 61, unit: 4, q: "ඒක බීජ පත්‍රී ශාක පත්‍රයක සහ ද්වී බීජ පත්‍රී ශාක පත්‍රයක පූටිකා පාලක සෛලවල හැඩය පිළිවෙළින් කවරේද?", opts: ["බෝංචි බීජ හැඩය සහ ඩම්බෙල් හැඩය", "ඩම්බෙල් හැඩය සහ බෝංචි බීජ හැඩය", "ගෝලාකාර සහ සෘජුකෝණාස්‍රාකාර", "තාරකාකාර සහ ඩම්බෙල් හැඩය", "ඩම්බෙල් හැඩය සහ ත්‍රිකෝණාකාර"], ans: 1, exp: "ඒක බීජ පත්‍රී පත්‍රවල ඩම්බෙල් (Dumbbell) හැඩති පාලක සෛල ද, ද්වී බීජ පත්‍රී පත්‍රවල බෝංචි බීජ (Kidney) හැඩති පාලක සෛල ද ඇත." },
+      { id: 62, unit: 4, q: "ද්වී බීජ පත්‍රී ශාක පත්‍රයක ප්‍රධාන ප්‍රභාසංශ්ලේෂණ පටකය ලෙස ක්‍රියා කරන දික් වූ ටැඹ හැඩති සෛල ස්ථරය කුමක්ද?", opts: ["සවිවර මෘදුස්ථර සෛල", "ඉනි මෘදුස්ථර සෛල (Palisade mesophyll)", "උච්චර්මය", "අපිචර්මය", "සනාල කොපු සෛල"], ans: 1, exp: "ඉනි මෘදුස්ථර සෛල ටැඹ හැඩති වන අතර හරිතලව බහුලව අඩංගු ප්‍රධාන ප්‍රභාසංශ්ලේෂණ පටකයයි." },
+      { id: 63, unit: 4, q: "ප්‍රභාසංශ්ලේෂණයේදී නිපදවන ග්ලූකෝස් ෆ්ලෝයම පටකය ඔස්සේ ශාකයේ සංචිත ස්ථාන කරා පරිවහනය කරනු ලබන්නේ කුමන සීනි ආකාරයෙන්ද?", opts: ["ග්ලූකෝස් ලෙස", "ෆෘක්ටෝස් ලෙස", "සුක්‍රෝස් (Sucrose) ලෙස", "පිෂ්ඨය ලෙස", "මෝල්ටෝස් ලෙස"], ans: 2, exp: "පත්‍ර තුළ තාවකාලිකව පිෂ්ඨය ලෙස තැන්පත් වන ආහාර ෆ්ලෝයම ඔස්සේ සුක්‍රෝස් ලෙස පරිවහනය කෙරේ." },
+      { id: 64, unit: 4, q: "ශාක පත්‍රයේ උච්චර්මය (Cuticle) මත තැන්පත් වී ඇති උත්ස්වේදනය අවම කරන රසායනික ද්‍රව්‍යය කුමක්ද?", opts: ["ලිග්නීන්", "කියුටීන් (Cutin)", "පෙක්ටීන්", "කයිටීන්", "ටැනීන්"], ans: 1, exp: "උච්චර්මයේ කියුටීන් අඩංගු වන අතර එමඟින් ජල හානිය (උත්ස්වේදනය) අවම කර ආරක්ෂාව සලසයි." },
+      { id: 65, unit: 4, q: "ද්වී බීජ පත්‍රී ශාක කඳක සනාල කැම්බියම (Vascular cambium) ක්‍රියාත්මක වීමෙන් පිටතට සහ ඇතුළතට ඇති කරන පටක පිළිවෙළින් මොනවාද?", opts: ["ද්විතීයික ශෛලම සහ ද්විතීයික ෆ්ලෝයම", "ද්විතීයික ෆ්ලෝයම සහ ද්විතීයික ශෛලම", "වල්කය සහ ද්විතීයික බාහිකය", "අපිචර්මය සහ මජ්ජාව", "ප්‍රාථමික ශෛලම සහ ප්‍රාථමික ෆ්ලෝයම"], ans: 1, exp: "සනාල කැම්බියම පිටතට ද්විතීයික ෆ්ලෝයමත්, ඇතුළතට ද්විතීයික ශෛලමත් නිපදවයි." },
+      { id: 66, unit: 4, q: "දැව කඳක මැද පිහිටි තද පැහැති ශක්තිමත් කොටස වන 'අරටුව' (Heartwood) නිර්මාණය වීමට හේතු වන ව්‍යුහ මොනවාද?", opts: ["පූටිකා", "ටයිලෝස (Tyloses), ටැනීන් හා රෙසීන් තැන්පත් වීම", "මූල කේෂ", "සනාල කොපු", "කැම්බියම් වළලු"], ans: 1, exp: "ශෛලම මෘදුස්ථර සෛල වාහිනී තුළට නෙරා ඒමෙන් ටයිලෝස සෑදී ජල ගමනාගමනය නතර වී, ටැනීන් හා රෙසීන් තැන්පත් වීමෙන් අරටුව සෑදේ." },
+      { id: 67, unit: 4, q: "වල්ක කැම්බියම (Cork cambium) ක්‍රියාකාරීත්වය නිසා ශාක කඳක පිටතට සහ ඇතුළතට ඇති වන්නේ මොනවාද?", opts: ["වල්කය (Cork) සහ ද්විතීයික බාහිකය", "ද්විතීයික ශෛලම සහ මජ්ජාව", "අපිචර්මය සහ උච්චර්මය", "ප්‍රාථමික ෆ්ලෝයම සහ පරිචක්‍රය", "ටයිලෝස සහ අරටුව"], ans: 0, exp: "වල්ක කැම්බියම පිටතට වල්කයත්, ඇතුළතට ද්විතීයික බාහිකයත් ඇති කරයි." },
+      { id: 68, unit: 4, q: "ඒක බීජ පත්‍රී ශාකවල ද්විතීයික වර්ධනයක් නොමැති වුවද අසාමාන්‍ය වර්ධනයක් (Anomalous growth) පෙන්වන ශාක කඳන් හා මුල් සඳහා නිවැරදි උදාහරණ මොනවාද?", opts: ["කඳන් - අඹ, කොස් / මුල් - බතල", "කඳන් - පොල්, තල් / මුල් - වැටකෙයියා", "කඳන් - තේක්ක, මහෝගනී / මුල් - මඤ්ඤොක්කා", "කඳන් - උක්, අර්තාපල් / මුල් - සැවැන්දරා", "කඳන් - රබර්, පලු / මුල් - කිරළ"], ans: 1, exp: "පොල්, තල් කඳන්වල සහ වැටකෙයියා මුල්වල අසාමාන්‍ය වර්ධනය දැකිය හැක." },
+      { id: 69, unit: 4, q: "ශාක මුලක පාර්ශ්වික මුල් හටගැනීමට සහ වර්ධක කැම්බියම තැනීමට දායක වන ස්ථරය කුමක්ද?", opts: ["අපිචර්මය", "අන්තඃචර්මය", "පරිචක්‍රය (Pericycle)", "බාහිකය", "උච්චර්මය"], ans: 2, exp: "මුලෙහි අන්තඃචර්මයට ඇතුළතින් ඇති පරිචක්‍රය මඟින් පාර්ශ්වික මුල් හටගැනීම සිදු කෙරේ." },
+      { id: 70, unit: 4, q: "ඒක බීජ පත්‍රී ශාක මුලක් ද්වී බීජ පත්‍රී ශාක මුලකින් වෙන් කර හඳුනා ගත හැකි ප්‍රධාන ලක්ෂණය කුමක්ද?", opts: ["අපිචර්මයේ උච්චර්මයක් පැවතීම", "පරිණත මුල මධ්‍යයේ පැහැදිලි මජ්ජාවක් පැවතීම හා බහුකොන් සනාල කලාප", "මූල කේෂ නොමැති වීම", "කැම්බියම් පටකය පැවතීම", "මුදුන් මුලක් වීම"], ans: 1, exp: "ඒක බීජ පත්‍රී මුලෙහි මධ්‍යයේ මජ්ජාවක් ඇති අතර බහුකොන් අරීය සනාල කලාප පවතී (ද්වී බීජ පත්‍රී මුලේ මජ්ජාවක් නැත)." },
+      { id: 71, unit: 4, q: "ඒක බීජ පත්‍රී ශාක කඳක සනාල කලාප (Vascular bundles) සම්බන්ධයෙන් නිවැරදි වන්නේ කුමක්ද?", opts: ["වළයාකාරව පිහිටා ඇත.", "කැම්බියම් පටකයක් අඩංගු වේ.", "පූරක පටකය පුරා විසිරී ඇති අතර කැම්බියම නැත.", "සියලුම සනාල කලාප ප්‍රමාණයෙන් සමානය.", "බාහිකය හා මජ්ජාව අතර පිහිටයි."], ans: 2, exp: "ඒක බීජ පත්‍රී කඳේ පූරක පටකය විභේදනය වී නොමැති අතර සනාල කලාප විසිරී පවතී; කැම්බියම නැත." },
+      { id: 72, unit: 4, q: "පාංශු සංරක්ෂණය සඳහා බහුලව වගා කරන මූල පද්ධතියක් සහිත ශාක යුගලය කුමක්ද?", opts: ["බතල සහ මඤ්ඤොක්කා", "සැවැන්දරා සහ ගෝතමාලා", "පාවට්ටා සහ බැවිල", "කිරළ සහ රුක් අත්තන", "පොල් සහ තල්"], ans: 1, exp: "සැවැන්දරා සහ ගෝතමාලා තෘණ වර්ගවල ඝන තන්තු මූල පද්ධතිය පාංශු ඛාදනය වළක්වයි." },
+      { id: 73, unit: 4, q: "ප්‍රභාසංශ්ලේෂණයේ සමතුලිත රසායනික සමීකරණය කුමක්ද?", opts: ["6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O", "6CO₂ + 12O₂ → C₆H₁₂O₆ + 6H₂O", "CO₂ + H₂O → CH₄ + O₂", "6CO + 6H₂O → C₆H₁₂O₆ + 3O₂"], ans: 0, exp: "සූර්ය ශක්තිය හා හරිතප්‍රද හමුවේ 6CO₂ + 6H₂O මඟින් ග්ලූකෝස් (C₆H₁₂O₆) සහ 6O₂ නිපදවේ." },
+      { id: 74, unit: 4, q: "ද්විතීයික වර්ධනයට ලක් වූ වෘක්ෂලතා කඳක වායු හුවමාරුව සඳහා පොත්ත මත ඇති වන විවර මොනවාද?", opts: ["පූටිකා (Stomata)", "වා සිදුරු (Lenticels)", "ටයිලෝස (Tyloses)", "ප්ලාස්ම බන්ධ", "ජලක්ලෝම"], ans: 1, exp: "වල්ක කැම්බියමේ ක්‍රියාකාරීත්වයත් සමඟ පොත්ත මත වායු හුවමාරුව සඳහා වා සිදුරු (Lenticels) ඇති වේ." },
+      { id: 75, unit: 4, q: "පේෂ කර්මාන්තය හා සම් පදම් කිරීම සඳහා ශාක කඳන්වලින් ලබා ගන්නා වැදගත් රසායනික ද්‍රව්‍යය කුමක්ද?", opts: ["කියුටීන්", "ටැනීන් (Tannin)", "සෙලියුලෝස්", "කයිටොසාන්", "ග්ලයිකොජන්"], ans: 1, exp: "ශාක කඳන් හා පොතුවල අඩංගු ටැනීන් පේෂ කර්මාන්තයට හා සම් පදම් කිරීමට යොදා ගනී." },
+      { id: 76, unit: 4, q: "පහත ලක්ෂණ අතරින් ද්වී බීජ පත්‍රී ශාකයකට අයත් නොවන ලක්ෂණය කුමක්ද?", opts: ["මුදුන් මුල් පද්ධතියක් පැවතීම", "පත්‍ර ජාලාභ නාරටි වින්‍යාසයක් සහිත වීම", "පුෂ්පය ත්‍රි අංගික (Trimerous) වීම", "බීජ පත්‍ර දෙකක් පැවතීම", "කඳ අතු බෙදීම"], ans: 2, exp: "ත්‍රි අංගික පුෂ්ප ඇත්තේ ඒක බීජ පත්‍රී ශාකවලය; ද්වී බීජ පත්‍රී පුෂ්ප චතුර් අංගික හෝ පංචාංගික වේ." },
+      { id: 77, unit: 4, q: "භූගත කඳන් (Underground stems) මඟින් ආහාර සංචිත කරන ශාක යුගලය කුමක්ද?", opts: ["බතල සහ මඤ්ඤොක්කා", "අර්තාපල් සහ ඉඟුරු", "කැරට් සහ බීට්", "සැවැන්දරා සහ පාවට්ටා", "කෝමාරිකා සහ නෙළුම්"], ans: 1, exp: "අර්තාපල් යනු භූගත කඳකි (බතල සහ මඤ්ඤොක්කා ආකන්ද මුල් වේ)." },
+      { id: 78, unit: 4, q: "ශාක පත්‍රයක සවිවර මෘදුස්ථර සෛල අතර බහුලව අන්තර් සෛලීය අවකාශ පැවතීමේ ප්‍රධාන වාසිය කුමක්ද?", opts: ["පත්‍රයට දැඩි යාන්ත්‍රික ශක්තිය ලබා දීම", "ප්‍රභාසංශ්ලේෂණය හා ශ්වසනය සඳහා වායු සංසරණයට ඉඩ සැලසීම", "උත්ස්වේදනය සම්පූර්ණයෙන් නතර කිරීම", "ඛනිජ ලවණ පරිවහනය කිරීම", "ටයිලෝස නිපදවීම"], ans: 1, exp: "සවිවර මෘදුස්ථරයේ අන්තර් සෛලීය අවකාශ මඟින් CO₂ සහ O₂ වායු සංසරණය පහසු කරයි." },
+      { id: 79, unit: 4, q: "රබර් ශාක කඳෙන් ලබාගන්නා ආර්ථික වටිනාකමින් යුත් නිෂ්පාදනය කුමක්ද?", opts: ["ටැනීන්", "ක්ෂීරය (Latex)", "කිරළ", "දුම්මල", "පෙක්ටීන්"], ans: 1, exp: "රබර් ශාක කඳෙහි පොත්තෙන් ක්ෂීරය (Latex) ලබා ගනී." },
+      { id: 80, unit: 4, q: "ඍතු වෙනස් වන සෞම්‍ය කලාපීය රටවල ද්වී බීජ පත්‍රී ශාක කඳන්වල ද්විතීයික වර්ධනය නිසා ඇති වන විශේෂ ලක්ෂණය කුමක්ද?", opts: ["මූල කේෂ ඇති වීම", "වාර්ෂික වළලු (Annual rings) ඇති වීම", "උච්චර්මය ඝන වීම", "තන්තු මුල් ඇති වීම", "පත්‍ර පතනය නතර වීම"], ans: 1, exp: "ඍතු අනුව සනාල කැම්බියමේ ක්‍රියාකාරීත්ව වේගය වෙනස් වීම නිසා වාර්ෂික වළලු ඇති වේ." },
+
+      // -------------------- UNIT 5: වනාන්තර (20 Questions) --------------------
+      { id: 81, unit: 5, q: "ශ්‍රී ලංකාවේ නිවර්තන තෙත් සදාහරිත වනාන්තරවල (Tropical wet evergreen forests) දැකිය හැකි සුවිශේෂී ලක්ෂණයක් වන්නේ කුමක්ද?", opts: ["වාර්ෂික වර්ෂාපතනය 1250 mm ට අඩු වීම", "කඳ පුපුරා මල් හටගන්නා ස්කන්ධ පුෂ්පීයභාවය (Cauliflory)", "ඇඹරී ගිය කුරු ශාක පැවතීම", "ස්තරීභවනය සම්පූර්ණයෙන් නොමැති වීම", "පතනශීලී කටු පඳුරු බහුල වීම"], ans: 1, exp: "සිංහරාජ වැනි තෙත් සදාහරිත වනාන්තරවල ශාක කඳේ මල් හටගැනීම (ස්කන්ධ පුෂ්පීයභාවය) හා පැහැදිලි ස්තර 5ක් දැකිය හැක." },
+      { id: 82, unit: 5, q: "නිවර්තන තෙත් සදාහරිත වනාන්තරයක ස්තරීභවනය (Stratification) ඉහළ සිට පහළට නිවැරදි අනුපිළිවෙළ කුමක්ද?", opts: ["වියන → නෙරු → උප වියන → පඳුරු → යටි වගාව", "නෙරු → වියන → උප වියන → පඳුරු → යටි වගාව", "නෙරු → උප වියන → වියන → යටි වගාව → පඳුරු", "යටි වගාව → පඳුරු → උප වියන → වියන → නෙරු", "වියන → උප වියන → නෙරු → පඳුරු → යටි වගාව"], ans: 1, exp: "ඉහළ සිට පහළට: නෙරු (Emergent), වියන (Canopy), උප වියන (Sub-canopy), පඳුරු (Shrub), යටි වගාව (Herb/Forest floor)." },
+      { id: 83, unit: 5, q: "රිටිගල, පිදුරංගල සහ සීගිරිය ආශ්‍රිත වනාන්තර අයත් වන්නේ කුමන වනාන්තර වර්ගයටද?", opts: ["නිවර්තන තෙත් සදාහරිත වනාන්තර", "නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තර", "නිවර්තන කඳුකර වනාන්තර", "කේතුධර වනාන්තර", "කඩොලාන වනාන්තර"], ans: 1, exp: "රිටිගල, පිදුරංගල, සීගිරිය වැනි වනාන්තර නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තර වේ." },
+      { id: 84, unit: 5, q: "නිවර්තන කඳුකර වනාන්තරවල (Montane forests - උදා: හග්ගල, පිදුරුතලාගල) ශාකවල දැකිය හැකි අනුවර්තනයක් වන්නේ කුමක්ද?", opts: ["ඉතා උස් වූ සම විෂ්කම්භික කඳන්", "ඇඹරී ගිය කුරු ශාක, කුඩා පත්‍ර තල සහ කඳන් මත ඝනව වැඩුණු පාසි", "ස්කන්ධ පුෂ්පීයභාවය", "පතනශීලී පත්‍ර", "විශාල පත්‍ර තල"], ans: 1, exp: "අධික සුළඟ හා සීතලට ඔරොත්තු දීමට කඳුකර වනාන්තරවල ශාක කුරු, ඇඹරී ගිය කඳන් හා කුඩා පත්‍ර දරයි." },
+      { id: 85, unit: 5, q: "ප්‍රාථමික වනාන්තර (Primary forests) සහ ද්විතීයික වනාන්තර (Secondary forests) සංසන්දනය කිරීමේදී නිවැරදි ප්‍රකාශය කුමක්ද?", opts: ["ද්විතීයික වනාන්තරවල ඒක දේශීය ශාක බහුලය.", "ප්‍රාථමික වනාන්තරවල ජෛව විවිධත්වය ඉතා ඉහළ වන අතර විවිධ වයස්වල ශාක ඇත.", "ප්‍රාථමික වනාන්තර මිනිසා විසින් වගා කරන ලද ඒවා වේ.", "ද්විතීයික වනාන්තර කිසිදා එළිවීමකට ලක් වී නැත.", "ප්‍රාථමික වනාන්තරවල කැකිල්ල හා බෝවිටියා පමණක් ඇත."], ans: 1, exp: "ප්‍රාථමික වනාන්තර මිනිස් බලපෑමට ලක් නොවූ, ඉහළ ජෛව විවිධත්වයක් හා ඒක දේශීය ශාක බහුල වනාන්තර වේ." },
+      { id: 86, unit: 5, q: "ශ්‍රී ලංකාවේ වන වගා (Forest plantations) සඳහා යොදා ගන්නා ශාක අතරින් වර්ධන වේගය වැඩිම ශාකය කුමක්ද?", opts: ["ෆයිනස් (Pinus)", "තේක්ක (Tectona grandis)", "මහෝගනී", "ඉයුකැලිප්ටස්", "බුරුත"], ans: 1, exp: "ශ්‍රී ලංකාවේ වන වගාවල වගා කරන ශාක අතරින් තේක්කවල වර්ධන වේගය අනෙක් ශාකවලට වඩා වැඩිය." },
+      { id: 87, unit: 5, q: "ශ්‍රී ලංකාවේ නිසරු කඳුකර බිම්වල බහුලව ෆයිනස් (Pinus) වගා කිරීමට හේතුවක් නොවන්නේ කුමක්ද?", opts: ["නිසරු බිමක වුවද පහසුවෙන් වගා කළ හැකි වීම", "අධික වර්ධන වේගයක් තිබීම", "පළිබෝධ හා පරපෝෂී හානි අඩු වීම", "භූගත ජල මට්ටම ඉතා ඉහළ නැංවීම", "කඩදාසි කර්මාන්තයට දිග කෙඳි පල්ප ලබා ගත හැකි වීම"], ans: 3, exp: "ෆයිනස් වගාව නිසා භූගත ජලය අධික ලෙස අවශෝෂණය වී ජල උල්පත් සිඳී යාම සිදුවේ (එය අවාසියකි)." },
+      { id: 88, unit: 5, q: "ෆයිනස් (Pinus) වගාව නිසා පරිසරයට සිදුවන ප්‍රධාන හානි දෙක කුමක්ද?", opts: ["වායුගෝලීය O₂ අඩු වීම සහ පළිබෝධ වැඩි වීම", "භූගත ජලය අධික ලෙස අවශෝෂණය වීම සහ පත්‍ර වියෝජනයට කල් ගතවීම නිසා යටි වගාව විනාශ වී පස නිසරු වීම", "ස්කන්ධ පුෂ්පීයභාවය ඇති වීම සහ ලැව්ගිනි අඩු වීම", "කාබන් තිර වීම වැඩි වීම සහ ජෛව විවිධත්වය ඉහළ යාම", "රෙසීන නිපදවීම සහ දැව ලැබීම"], ans: 1, exp: "ෆයිනස් භූගත ජලය අධිකව උරා ගන්නා අතර ෆයිනස් පත්‍ර (කටු) දිරාපත් වීමට දිගු කලක් ගතවන නිසා යටි වගාව විනාශ වේ." },
+      { id: 89, unit: 5, q: "ස්වාභාවික වනාන්තරවලින් වරින් වර දැව ඉවත් කිරීමට වඩා කෘත්‍රිම වන වගා මඟින් දැව ලබා ගැනීම යෝග්‍ය වීමට හේතුව කුමක්ද?", opts: ["ස්වාභාවික වනාන්තරවල දැව ශක්තිමත් නොවීම", "ස්වාභාවික වනාන්තරවල ගස් කැපීමේදී අවට ශාකවලට හානි වීම හා මව් ශාක අහිමි වීම", "කෘත්‍රිම වන වගාවල ජෛව විවිධත්වය වැඩි වීම", "ස්වාභාවික වනාන්තරවල වර්ෂාපතනය අඩු වීම", "කෘත්‍රිම වන වගාවලට ජලය අවශ්‍ය නොවීම"], ans: 1, exp: "ස්වාභාවික වනාන්තරයක පරිණත ශාක කැපීමේදී අනෙක් ශාකවලට හානි සිදුවන අතර නව පැළ සඳහා බීජ නිපදවන මව් ශාක අහිමි වේ." },
+      { id: 90, unit: 5, q: "සෞම්‍ය කලාපීය කේතුධර වනාන්තරවල ශාකවල පත්‍ර සිහින් කටු වැනි හැඩයක් ගැනීමේ ප්‍රධාන වාසිය කුමක්ද?", opts: ["ප්‍රභාසංශ්ලේෂණය නතර කිරීම", "පත්‍ර මත හිම රැඳීම වළක්වා අතු බිඳී යාම අවම කිරීම", "සතුන්ට ආහාර සැපයීම", "ස්කන්ධ පුෂ්පීයභාවය ඇති කිරීම", "මූල කේෂ වර්ධනය කිරීම"], ans: 1, exp: "සිහින් කටු වැනි පත්‍ර මත හිම නොරැඳෙන බැවින් අතු කඩා වැටීම වැළකේ." },
+      { id: 91, unit: 5, q: "නිවර්තන තෙත් සදාහරිත වනාන්තරවල යටි වගාව නිසරු වී තිබීමට ප්‍රධාන හේතුව කුමක්ද?", opts: ["පසෙහි ජලය නොමැති වීම", "ඉහළ වියන් ස්තර මඟින් සූර්යාලෝකය පොළොවට වැටීම අවහිර කිරීම", "අධික සුළං ප්‍රවාහ", "පාංශු ඛාදනය", "ලැව්ගිනි ඇති වීම"], ans: 1, exp: "ඝන වියන් ස්තර නිසා හිරු එළිය වනාන්තර පතුලට නොවැටීම හේතුවෙන් යටි වගාව නිසරු වේ." },
+      { id: 92, unit: 5, q: "වනාන්තර ආරක්ෂා කිරීම සඳහා ගත හැකි තිරසර භාවිත ක්‍රමෝපායක් නොවන්නේ කුමක්ද?", opts: ["රබර් වැනි දැව රසායනිකව පදම් කර භාවිතයට ගැනීම", "කාර්යක්ෂම දර ලිප් හා විකල්ප ඉන්ධන හඳුන්වා දීම", "දැව වෙනුවට යකඩ, කොන්ක්‍රීට්, ඇලුමිනියම් වැනි ආදේශක යොදා ගැනීම", "ප්‍රාථමික වනාන්තර සම්පූර්ණයෙන් එළි කර වන වගා ඇති කිරීම", "පිටරටින් දැව ආනයනය කිරීම"], ans: 3, exp: "ප්‍රාථමික වනාන්තර එළි කිරීම වන සංරක්ෂණයට පටහැනි විනාශකාරී ක්‍රියාවකි." },
+      { id: 93, unit: 5, q: "නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තරවල ශාක පත්‍රවල ඝන උච්චර්මයක් (Thick cuticle) පැවතීමට හේතුව කුමක්ද?", opts: ["අධික වර්ෂාවට ඔරොත්තු දීම", "වියළි කාලයේදී උත්ස්වේදනය මඟින් සිදුවන ජල හානිය අවම කර ගැනීම", "හිම රැඳීම වැළැක්වීම", "පරාගණය පහසු කිරීම", "ආලෝකය අවශෝෂණය අඩු කිරීම"], ans: 1, exp: "වියළි කලාපයේ පවතින අධික උෂ්ණත්වය හමුවේ ජල හානිය අවම කර ගැනීමට ඝන උච්චර්මයක් ඇත." },
+      { id: 94, unit: 5, q: "බුරුත, පලු, නැදුන්, කෝන් වැනි දැවමය වටිනාකමින් යුත් ශාක බහුලව දැකිය හැක්කේ කුමන වනාන්තරවලද?", opts: ["නිවර්තන කඳුකර වනාන්තර", "නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තර", "කේතුධර වනාන්තර", "කඩොලාන වනාන්තර", "තෘණ භූමි"], ans: 1, exp: "බුරුත, පලු, නැදුන්, කෝන් යනු නිවර්තන වියළි මිශ්‍ර සදාහරිත වනාන්තරවල ප්‍රධාන ශාක වේ." },
+      { id: 95, unit: 5, q: "කැකිල්ල, එරමිණිය, බෝවිටියා වැනි පඳුරු ශාක බහුලව දැකිය හැක්කේ කුමන වනාන්තරවලද?", opts: ["ප්‍රාථමික වනාන්තර", "ද්විතීයික වනාන්තර (Secondary forests)", "නිවර්තන කඳුකර වනාන්තර", "කේතුධර වනාන්තර", "තෙත් සදාහරිත ප්‍රාථමික වනාන්තර"], ans: 1, exp: "එළිවීමකට ලක් වූ ද්විතීයික වනාන්තරවල කැකිල්ල, එරමිණිය, බෝවිටියා වැනි පඳුරු බහුලය." },
+      { id: 96, unit: 5, q: "නිවර්තන තෙත් සදාහරිත වනාන්තරවල පත්‍රවල අග්‍රය තියුණු ලෙස සැකසී තිබීමේ (Drip tips) කාර්යය කුමක්ද?", opts: ["සතුන්ගෙන් ආරක්ෂා වීම", "වර්ෂා ජලය පත්‍ර මත නොරැඳී ඉක්මනින් බේරී යාමට සැලැස්වීම", "වායු හුවමාරුව වැඩි කිරීම", "පරාග කාරකයින් ආකර්ෂණය කිරීම", "ජලය සංචිත කිරීම"], ans: 1, exp: "දිය බේරීම සඳහා වූ තියුණු අග්‍ර මඟින් පත්‍ර මත ජලය රැඳී දිලීර/පාසි වැඩීම වළක්වයි." },
+      { id: 97, unit: 5, q: "පහත සඳහන් ඒවායින් වනාන්තරවල පාරිසරික වැදගත්කමක් වන්නේ කුමක්ද?", opts: ["වායුගෝලීය O₂ සහ CO₂ තුලනය කිරීම හා ජල උල්පත් ආරක්ෂා කිරීම", "පාංශු ඛාදනය වැඩි කිරීම", "ඒකදේශීය ශාක විනාශ කිරීම", "භූගත ජල මට්ටම පහත හෙළීම", "හරිතාගාර වායු ඉහළ නැංවීම"], ans: 0, exp: "වනාන්තර මඟින් O₂ / CO₂ තුලනය, ජල උල්පත් රැකගැනීම, පාංශු සංරක්ෂණය හා ජාන සංචිත ආරක්ෂා වේ." },
+      { id: 98, unit: 5, q: "කඩදාසි කර්මාන්තයට අවශ්‍ය දිග කෙඳි සහිත පල්ප (Long-fiber pulp) ලබා ගැනීමට බහුලව භාවිත කරන වන වගා ශාකය කුමක්ද?", opts: ["තේක්ක", "ෆයිනස් (Pinus)", "පලු", "බුරුත", "කොස්"], ans: 1, exp: "ෆයිනස් ශාකයෙන් කඩදාසි කර්මාන්තයට අවශ්‍ය දිග කෙඳි සහිත පල්ප සහ රෙසීන ලබා ගනී." },
+      { id: 99, unit: 5, q: "පහත ඒවායින් නිවර්තන තෙත් සදාහරිත වනාන්තරයකට උදාහරණයක් වන්නේ කුමක්ද?", opts: ["රිටිගල", "කන්නෙළිය", "හග්ගල", "පිදුරංගල", "බෝපත්තලාව"], ans: 1, exp: "සිංහරාජ, කන්නෙළිය සහ නාච්චිමලේ නිවර්තන තෙත් සදාහරිත වනාන්තර වේ." },
+      { id: 100, unit: 5, q: "මහෝගනී ශාකය වන වගාවක් ලෙස වගා කිරීමට වඩාත් සුදුසු දේශගුණික කලාපය කුමක්ද?", opts: ["ශුෂ්ක කලාපය", "පහතරට තෙත් කලාපය හා අන්තර් කලාපීය ප්‍රදේශ", "අධික ශීත කඳුකර මුදුන්", "කරදිය වගුරු බිම්", "වියළි කටු පඳුරු ප්‍රදේශ"], ans: 1, exp: "මහෝගනී පහතරට තෙත් කලාපය හා අන්තර් කලාපීය ප්‍රදේශවල සාර්ථකව වගා කෙරේ." },
+
+      // -------------------- UNIT 6: පටක රෝපණය (20 Questions) --------------------
+      { id: 101, unit: 6, q: "ශාක පටක රෝපණය (Plant Tissue Culture) පදනම් වී ඇති ශාක සෛල සතු මූලික ජීව විද්‍යාත්මක හැකියාව කුමක්ද?", opts: ["ප්‍රභාසංශ්ලේෂණය", "පූර්ණ විභවතාව (Totipotency)", "ස්කන්ධ පුෂ්පීයභාවය", "උත්ස්වේදනය", "ද්විතීයික වර්ධනය"], ans: 1, exp: "පූර්ණ විභවතාව (Totipotency) යනු තනි සජීවී ශාක සෛලයකට සම්පූර්ණ ශාකයක් බවට විභේදනය වීමට ඇති හැකියාවයි." },
+      { id: 102, unit: 6, q: "පටක රෝපණයේදී මව් ශාකයෙන් වෙන් කර ගන්නා කුඩා සජීවී පටක කොටස කවර නමින් හැඳින්වේද?", opts: ["කැලස් (Callus)", "පූර්වජය (Explant)", "හයිපාව", "ටයිලෝසය", "ප්ලාස්මිඩය"], ans: 1, exp: "රෝපණය සඳහා මව් ශාකයෙන් ලබාගන්නා පටක කොටස පූර්වජය (Explant) ලෙස හැඳින්වේ." },
+      { id: 103, unit: 6, q: "පටක රෝපණ මාධ්‍යයක කාබන් හා ශක්ති ප්‍රභවය ලෙස බහුලව යොදා ගන්නා සංයෝගය කුමක්ද?", opts: ["පිෂ්ඨය", "සුක්‍රෝස් (Sucrose)", "සෙලියුලෝස්", "ලැක්ටෝස්", "ග්ලයිකොජන්"], ans: 1, exp: "පටක රෝපණ මාධ්‍යයේ ප්‍රධාන කාබන් හා ශක්ති ප්‍රභවය ලෙස සුක්‍රෝස් භාවිත කෙරේ." },
+      { id: 104, unit: 6, q: "පටක රෝපණ මාධ්‍යය ඝන බවට පත් කිරීම සඳහා යොදා ගන්නා ඝනකාරක ද්‍රව්‍යය (Solidifying agent) කුමක්ද?", opts: ["ජෙලටින්", "ඒගාර් (Agar)", "කයිටීන්", "පෙක්ටීන්", "මී ඉටි"], ans: 1, exp: "මුහුදු ඇල්ගී වලින් ලබාගන්නා ඒගාර් (Agar) රෝපණ මාධ්‍යය ඝන කිරීමට යොදා ගනී." },
+      { id: 105, unit: 6, q: "රෝපණ මාධ්‍යයේ ඔක්සින් (Auxin) සාන්ද්‍රණයට වඩා සයිටොකයිනින් (Cytokinin) සාන්ද්‍රණය වැඩි කළ විට උත්තේජනය වන්නේ කුමක්ද?", opts: ["මුල් හටගැනීම", "අංකුර හටගැනීම (Shoot formation)", "කැලස් සෑදීම පමණක්", "පත්‍ර හැලී යාම", "සෛල මිය යාම"], ans: 1, exp: "සයිටොකයිනින් : ඔක්සින් අනුපාතය ඉහළ විට අංකුර හටගැනීම ද, ඔක්සින් වැඩි විට මුල් හටගැනීම ද උත්තේජනය වේ." },
+      { id: 106, unit: 6, q: "රෝපණ මාධ්‍යයේ ඔක්සින් (Auxin) සාන්ද්‍රණය සයිටොකයිනින් වලට වඩා වැඩි කළ විට සිදුවන්නේ කුමක්ද?", opts: ["මුල් හටගැනීම (Root initiation)", "අංකුර හටගැනීම", "පුෂ්ප හටගැනීම", "බීජ සෑදීම", "පත්‍ර කහ වීම"], ans: 0, exp: "ඔක්සින් සාන්ද්‍රණය සාපේක්ෂව වැඩි වූ විට කුඩා අංකුරවල මුල් හටගැනීම සිදුවේ." },
+      { id: 107, unit: 6, q: "රෝපණ මාධ්‍යය සහ වීදුරු උපකරණ ජීවාණුහරණය කිරීමට ඔටෝක්ලේව් (Autoclave) උපකරණය ක්‍රියාත්මක කරන සම්මත උෂ්ණත්වය හා පීඩනය කුමක්ද?", opts: ["100°C සහ 10 psi", "121°C සහ 15 psi (විනාඩි 15–20)", "60°C සහ 5 psi", "180°C සහ 30 psi", "40°C සහ 15 psi"], ans: 1, exp: "ඔටෝක්ලේව් යන්ත්‍රය 121°C උෂ්ණත්වයේ සහ 15 psi පීඩනයේ විනාඩි 15–20ක් තැබීමෙන් ජීවාණුහරණය සිදු කෙරේ." },
+      { id: 108, unit: 6, q: "පටක රෝපණයේදී රෝපණ මාධ්‍යයේ pH අගය පවත්වා ගත යුතු ප්‍රශස්ත පරාසය කුමක්ද?", opts: ["2.0 – 3.0", "5.6 – 5.8", "7.5 – 8.5", "9.0 – 10.0", "4.0 – 4.2"], ans: 1, exp: "පටක රෝපණ මාධ්‍යයේ ප්‍රශස්ත pH අගය 5.6 – 5.8 අතර පවත්වා ගනී." },
+      { id: 109, unit: 6, q: "පටක රෝපණයේදී ඇති වන අවිභේදිත, අක්‍රමවත් පරිනත නොවූ සෛල සමූහය කවර නමින් හැඳින්වේද?", opts: ["පූර්වජය", "කැලස් (Callus)", "මයිසීලියම", "වල්කය", "සනාල කලාපය"], ans: 1, exp: "අවිභේදිත සෛල සමූහය කැලස් (Callus) ලෙස හැඳින්වේ." },
+      { id: 110, unit: 6, q: "පූර්වජය (Explant) මතුපිට ජීවාණුහරණය (Surface sterilization) කිරීම සඳහා බහුලව භාවිත කරන රසායනික ද්‍රව්‍යයක් වන්නේ කුමක්ද?", opts: ["සල්ෆියුරික් අම්ලය", "සෝඩියම් හයිපොක්ලෝරයිට් (Clorox) හෝ 70% එතනෝල්", "ග්ලූකෝස් ද්‍රාවණය", "ඒගාර් ද්‍රාවණය", "කොපර් සල්ෆේට්"], ans: 1, exp: "පූර්වජයේ මතුපිට ඇති ක්ෂුද්‍ර ජීවීන් ඉවත් කිරීමට 70% එතනෝල් සහ සෝඩියම් හයිපොක්ලෝරයිට් (Clorox) යොදා ගනී." },
+      { id: 111, unit: 6, q: "පටක රෝපණ කටයුතු ජීවාණුහරිත වායු ධාරාවක් තුළ සිදු කිරීම සඳහා භාවිත කරන විශේෂ කුටීරය කුමක්ද?", opts: ["ඔටෝක්ලේව් යන්ත්‍රය", "ආලෝක පෙට්ටිය", "ස්තරීය වායු ප්‍රවාහ කුටීරය (Laminar Air Flow Cabinet)", "නිර්වායු ජීරකය", "හරිතාගාරය"], ans: 2, exp: "HEPA පෙරහන් හරහා ජීවාණුහරිත වාතය ගලා යන Laminar Air Flow කුටීරය තුළ රෝපණ කටයුතු සිදු කෙරේ." },
+      { id: 112, unit: 6, q: "විද්‍යාගාර බෝතල් තුළ හැදුණු පැළ බාහිර ස්වාභාවික පරිසරයට ක්‍රමයෙන් හුරු කිරීමේ පියවර කෙසේ හැඳින්වේද?", opts: ["පැස්ටරීකරණය", "දැඩි කිරීම (Hardening / Acclimatization)", "ඛනිජ භවනය", "ජීවාණුහරණය", "ප්‍රෝටියෝලයිසිස්"], ans: 1, exp: "අධික ආර්ද්‍රතාවයට හුරු වූ පැළ ක්‍රමයෙන් බාහිර පරිසරයට අනුවර්තනය කිරීම දැඩි කිරීම (Hardening) ලෙස හැඳින්වේ." },
+      { id: 113, unit: 6, q: "වෛරස් රෝගවලින් තොර (Virus-free) පැළ නිපදවීම සඳහා මව් ශාකයෙන් පූර්වජය ලෙස ලබා ගැනීමට වඩාත් සුදුසු කොටස කුමක්ද?", opts: ["පරිනත පත්‍ර", "අග්‍රස්ථ විභාජකය (Apical meristem)", "කඳේ පොත්ත", "මුදුන් මුල", "පුෂ්ප දළ"], ans: 1, exp: "අග්‍රස්ථ විභාජකයේ සෛල ඉතා වේගයෙන් බෙදෙන බැවින් එහි වෛරස් අඩංගු නොවේ." },
+      { id: 114, unit: 6, q: "පටක රෝපණයේ ප්‍රධාන වාසියක් නොවන්නේ කුමක්ද?", opts: ["මව් ශාකයට සර්වසම (Clones) පැළ ලබා ගත හැකි වීම", "කෙටි කලකින් පැළ දහස් ගණනක් නිපදවිය හැකි වීම", "වසර පුරා ඕනෑම ඍතුවක පැළ නිපදවිය හැකි වීම", "ප්‍රවේණික විවිධත්වය අධික නව ප්‍රභේද පමණක් බිහි වීම", "වඳ වී යන ශාක සංරක්ෂණය කළ හැකි වීම"], ans: 3, exp: "පටක රෝපණයෙන් මව් ශාකයට සර්වසම පැළ ලැබේ; ප්‍රවේණික විවිධත්වය ඇති වන්නේ ලිංගික ප්‍රජනනයෙනි." },
+      { id: 115, unit: 6, q: "පටක රෝපණයේදී බහුලව භාවිත වන සම්මත පෝෂක මාධ්‍යය කවර නමින් හැඳින්වේද?", opts: ["MS මාධ්‍යය (Murashige and Skoog medium)", "MacConkey මාධ්‍යය", "Blood Agar මාධ්‍යය", "Nutrient Broth", "Sabouraud මාධ්‍යය"], ans: 0, exp: "Murashige and Skoog (MS) මාධ්‍යය ශාක පටක රෝපණයේ බහුලවම භාවිත වන පෝෂක මාධ්‍යයයි." },
+      { id: 116, unit: 6, q: "ශ්‍රී ලංකාවේ පටක රෝපණ තාක්ෂණය වාණිජව බහුලව යොදා ගන්නා බෝග කාණ්ඩය කුමක්ද?", opts: ["කෙසෙල්, ඕකිඩ්, ඇන්තූරියම්, අන්නාසි, අර්තාපල්", "පොල්, තල්, බුරුත, පලු", "මෝරා, මඩුවා, ඉස්සා", "තේක්ක, මහෝගනී, ෆයිනස්", "වී, කුරක්කන්, බඩඉරිඟු"], ans: 0, exp: "කෙසෙල්, ඕකිඩ්, ඇන්තූරියම්, අන්නාසි සහ අර්තාපල් පටක රෝපණයෙන් බහුලව බෝ කෙරේ." },
+      { id: 117, unit: 6, q: "පටක රෝපණ කුටීරය තුළ දිලීර හා බැක්ටීරියා ආසාදන ඇති වීම වැළැක්වීම අත්‍යවශ්‍ය වන්නේ ඇයි?", opts: ["රෝපණ මාධ්‍යයේ ඇති සුක්‍රෝස් මත ක්ෂුද්‍ර ජීවීන් වේගයෙන් වැඩී ශාක පටක විනාශ කරන බැවිනි.", "ක්ෂුද්‍ර ජීවීන් පැළවල ප්‍රභාසංශ්ලේෂණය වැඩි කරන බැවිනි.", "ඒගාර් දිය වී යන බැවිනි.", "ඔක්සින් සාන්ද්‍රණය වැඩි වන බැවිනි.", "වීදුරු බෝතල් පුපුරා යන බැවිනි."], ans: 0, exp: "පෝෂක මාධ්‍යයේ ඇති සීනි හා ඛනිජ මත දිලීර හා බැක්ටීරියා වේගයෙන් වර්ධනය වී පූර්වජය විනාශ කරයි." },
+      { id: 118, unit: 6, q: "පටක රෝපණ මාධ්‍යයක අඩංගු විය යුතු අත්‍යවශ්‍ය සංඝටක සමූහය කුමක්ද?", opts: ["මහා මූලද්‍රව්‍ය, ක්ෂුද්‍ර මූලද්‍රව්‍ය, සුක්‍රෝස්, විටමින්, ශාක හෝර්මෝන, ඒගාර්", "ප්‍රෝටීන, ලිපිඩ, පෙප්ටිඩොග්ලයිකෑන්, කයිටීන්", "මෝර තෙල්, මී ඉටි, කයිටොසාන්", "ටැනීන්, රෙසීන්, ලිග්නීන්", "ඇසිටික් අම්ලය, මීතේන්, එතනෝල්"], ans: 0, exp: "MS මාධ්‍යයක අකාබනික ලවණ (මහා/ක්ෂුද්‍ර), සුක්‍රෝස්, විටමින්, හෝර්මෝන (ඔක්සින්/සයිටොකයිනින්) සහ ඒගාර් අඩංගු වේ." },
+      { id: 119, unit: 6, q: "පටක රෝපණ බෝතල් තබන වර්ධක කුටීරයේ (Growth room) පවත්වා ගන්නා සාමාන්‍ය උෂ්ණත්වය කොපමණද?", opts: ["4°C – 10°C", "22°C – 26°C", "45°C – 50°C", "80°C – 90°C", "121°C"], ans: 1, exp: "වර්ධක කුටීරය තුළ 22°C – 26°C පමණ උෂ්ණත්වයක් සහ කෘත්‍රිම ආලෝකය පවත්වා ගනී." },
+      { id: 120, unit: 6, q: "සාම්ප්‍රදායික වර්ධක ප්‍රචාරණයට සාපේක්ෂව පටක රෝපණයේ ඇති ප්‍රධාන සීමාවක් (අවාසියක්) වන්නේ කුමක්ද?", opts: ["නිරෝගී පැළ ලබා ගත නොහැකි වීම", "විශේෂිත විද්‍යාගාර පහසුකම්, උපකරණ හා පුහුණු ශ්‍රමය අවශ්‍ය වීම (මූලික පිරිවැය ඉහළ වීම)", "පැළ ලැබීමට වසර ගණනාවක් ගත වීම", "වසරේ එක් කාලයක පමණක් සිදු කළ හැකි වීම", "වෛරස් රෝග පැතිරීම"], ans: 1, exp: "පටක රෝපණය සඳහා ජීවාණුහරිත විද්‍යාගාර පහසුකම් හා තාක්ෂණික දැනුම අවශ්‍ය වීම මූලික පිරිවැය ඉහළ යාමට හේතු වේ." },
+
+      // -------------------- UNIT 7: ආර්ථික වැදගත් වන පෘෂ්ඨවංශීන් හා අපෘෂ්ඨ වංශීන් (20 Questions) --------------------
+      { id: 121, unit: 7, q: "පෘෂ්ඨවංශීන් (Vertebrates) සතු ප්‍රධාන ලක්ෂණයක් වන්නේ කුමක්ද?", opts: ["කශේරුකාවක් නොමැති වීම", "පෘෂ්ඨීය හෘදයක් පැවතීම", "අස්ථිමය හෝ කාටිලේජමය කශේරුකාවක් සහ උදරීය පේශීමය හෘදයක් පැවතීම", "කයිටීනමය පිටසැකිල්ලක් පැවතීම", "දේහය හිස, උරස, උදරය ලෙස බෙදී තිබීම"], ans: 2, exp: "පෘෂ්ඨවංශීන්ට කශේරුකාවක්, පෘෂ්ඨීය කුහරමය ස්නායු රජ්ජුවක් සහ උදරීය පේශීමය හෘදයක් ඇත." },
+      { id: 122, unit: 7, q: "මී මැස්සා (Honey bee) අයත් වන සත්ත්ව වංශය (Phylum) කුමක්ද?", opts: ["Mollusca", "Annelida", "Arthropoda", "Chordata", "Cnidaria"], ans: 2, exp: "මී මැස්සා සහ ඉස්සා සන්ධිපාදිකයන් හෙවත් Arthropoda වංශයට අයත් අපෘෂ්ඨවංශීන් වේ." },
+      { id: 123, unit: 7, q: "මී පැණිවල (Honey) වැඩිම ප්‍රතිශතයකින් අඩංගු වන සීනි වර්ගය කුමක්ද?", opts: ["ග්ලූකෝස් (31%)", "ෆෘක්ටෝස් (38%)", "සුක්‍රෝස් (1.5-3%)", "ඩෙක්ස්ට්‍රින් (5%)", "ලැක්ටෝස් (10%)"], ans: 1, exp: "මී පැණිවල වැඩිම ප්‍රතිශතය ෆෘක්ටෝස් (38%) වන අතර දෙවනුව ග්ලූකෝස් (31%) අඩංගු වේ." },
+      { id: 124, unit: 7, q: "මී මැස්සාගේ ශරීර ලක්ෂණ සම්බන්ධයෙන් නිවැරදි ප්‍රකාශය කුමක්ද?", opts: ["ශරීරය ශීර්ෂෝරසය හා උදරය ලෙස කොටස් 2කි.", "උරසට සම්බන්ධ පාද යුගල් 3ක් සහ පියාපත් යුගල් 2ක් පවතී.", "පාද යුගල් 10ක් පවතී.", "කැල්සියම් කාබනේට් සැකිල්ලක් ඇත.", "මල් පැණි උරාබීමට ශුන්ඩාවක් නොමැත."], ans: 1, exp: "මී මැස්සාගේ ශරීරය හිස, උරස, උදරය ලෙස කොටස් 3ක් වන අතර පාද යුගල් 3ක්, පියාපත් යුගල් 2ක් සහ ශුන්ඩාවක් ඇත." },
+      { id: 125, unit: 7, q: "පහත ඒවායින් මී ඉටිවල (Beeswax) ආර්ථික භාවිතයක් නොවන්නේ කුමක්ද?", opts: ["බතික් කර්මාන්තය සඳහා", "පොලිෂ් වර්ග හා ඉටිපන්දම් නිෂ්පාදනය", "යුද්ධෝපකරණ (උණ්ඩ) සහ සූක්ෂම උපකරණ කල් තබා ගැනීම", "පාන් පිටි මෝලිය පිපීමට සැලැස්වීම", "ඖෂධීය ආලේපන හා අච්චු නිපදවීම"], ans: 3, exp: "පාන් පිටි පිපීමට සලස්වන්නේ යීස්ට් මිස මී ඉටි නොවේ." },
+      { id: 126, unit: 7, q: "ඉස්සාගේ (Prawn) දේහ ව්‍යුහය සම්බන්ධයෙන් නිවැරදි වන්නේ කුමක්ද?", opts: ["ශීර්ෂෝරසය හා උදරය ලෙස කොටස් 2ක් සහ පාද යුගල් 10ක් ඇත.", "හිස, උරස, උදරය ලෙස කොටස් 3ක් ඇත.", "පියාපත් යුගල් 2ක් ඇත.", "කශේරුකාවක් පවතී.", "පරාග මණ්ඩියක් පවතී."], ans: 0, exp: "ඉස්සාගේ ශරීරය ශීර්ෂෝරසය (Cephalothorax) හා උදරය ලෙස කොටස් 2ක් වන අතර චරපාද හා ප්ලවපාද ලෙස පාද යුගල් 10කි." },
+      { id: 127, unit: 7, q: "පසු අස්වනු තාක්ෂණයේදී (Post-harvest technology) භාවිත වන කයිටොසාන් (Chitosan) නිපදවීමට අමුද්‍රව්‍ය ලබා ගන්නේ කුමකින්ද?", opts: ["මී ඉටි වලින්", "ඉස්සාගේ පිටසැකිල්ලේ ඇති කයිටීන් වලින්", "මෝර තෙල් වලින්", "කුකුළු පිහාටු වලින්", "ගව සම් වලින්"], ans: 1, exp: "ඉස්සන් සැකසීමේදී ඉවතලන පිටසැකිලිවලින් පිරිසිදු කයිටීන් හා කයිටොසාන් නිපදවයි." },
+      { id: 128, unit: 7, q: "කාටිලේජ මසුන් (Cartilaginous fish) අස්ථික මසුන්ගෙන් (Bony fish) වෙන් කර හඳුනා ගත හැකි ලක්ෂණ සමූහය කුමක්ද?", opts: ["පූර්වයේ මුඛය, පිධාන පැවතීම, සමාංශ පුච්ඡ වලිග වරළ", "උදරීයව මුඛය, පිධාන නොමැති වීම, විසමාංශ පුච්ඡ වලිග වරළ", "පිටතට පෙනෙන කොරළ සහ වරළ් නාරටි පැවතීම", "ජලක්ලෝම පැළුම් පිටතට නොපෙනීම", "අස්ථිමය අභ්‍යන්තර සැකිල්ලක් පැවතීම"], ans: 1, exp: "මෝරා, මඩුවා වැනි කාටිලේජ මසුන්ගේ මුඛය උදරීයව පිහිටන අතර පිධාන නොමැත; වලිග වරළ විසමාංශ පුච්ඡ වේ." },
+      { id: 129, unit: 7, q: "පහත මත්ස්‍යයින් අතරින් කාටිලේජ මසුන්ට (Cartilaginous fish) උදාහරණ යුගලය කුමක්ද?", opts: ["හාල්මැස්සා සහ සාලයා", "මෝරා සහ මඩුවා", "පරවා සහ තෝරා", "කෙළවල්ලා සහ බලයා", "තිලාපියා සහ කාප්"], ans: 1, exp: "මෝරා සහ මඩුවා කාටිලේජ මසුන් වන අතර හාල්මැස්සා, සාලයා, පරවා, තෝරා අස්ථික මසුන් වේ." },
+      { id: 130, unit: 7, q: "ඖෂධීය වටිනාකමක් ඇති විටමින් A සහ D බහුල මෝර තෙල් (Shark liver oil) ලබා ගන්නේ කුමන සත්ත්ව කාණ්ඩයෙන්ද?", opts: ["අස්ථික මසුන්", "කාටිලේජ මසුන්", "උභයජීවීන්", "උරගයින්", "අපෘෂ්ඨවංශීන්"], ans: 1, exp: "කාටිලේජ මත්ස්‍යයෙකු වන මෝරාගෙන් ඖෂධීය මෝර තෙල් ලබා ගනී." },
+      { id: 131, unit: 7, q: "පක්ෂීන් (Aves) සතු ආවේණික ලක්ෂණයක් වන්නේ කුමක්ද?", opts: ["ස්ථන ග්‍රන්ථි පැවතීම", "පිහාටු (Feathers) පැවතීම, පියාපත් හා කොරළ සහිත පාද පැවතීම", "ජලක්ලෝම පැළුම් පිටතට පෙනීම", "කයිටීනමය පිටසැකිල්ලක් පැවතීම", "බාහිර කන් පෙති පැවතීම"], ans: 1, exp: "පිහාටු තිබීම පක්ෂීන්ට පමණක් ආවේණික ලක්ෂණයකි." },
+      { id: 132, unit: 7, q: "ක්ෂීරපායීන් (Mammals) හඳුනා ගැනීමේ ප්‍රධාන ලක්ෂණ මොනවාද?", opts: ["පිහාටු හා හොටක් පැවතීම", "ස්ථන ග්‍රන්ථි (Mammary glands), බාහිර කන් පෙති හා රෝම සහිත සමක් පැවතීම", "විසමාංශ පුච්ඡ වලිග වරළ", "ශුන්ඩාවක් හා පරාග මණ්ඩියක් පැවතීම", "කශේරුකාවක් නොමැති වීම"], ans: 1, exp: "ස්ථන ග්‍රන්ථි, බාහිර කන් පෙති සහ රෝම සහිත සම ක්ෂීරපායීන්ගේ ප්‍රධාන ලක්ෂණ වේ." },
+      { id: 133, unit: 7, q: "වෛද්‍ය ක්ෂේත්‍රයේදී ප්‍රතිදේහ (Antibodies / Antivenom) නිපදවා ලබා ගැනීම සඳහා බහුලව යොදා ගන්නා ක්ෂීරපායී සත්ත්වයා කවුද?", opts: ["කුකුළා", "අශ්වයා (Horse)", "මෝරා", "ඉස්සා", "මී මැස්සා"], ans: 1, exp: "අශ්වයාගේ රුධිර සෙරුමයෙන් ප්‍රතිදේහ (උදා: සර්ප විෂ ප්‍රතිවිෂ) නිපදවා ලබා ගනී." },
+      { id: 134, unit: 7, q: "මී මැස්සාගේ පරාග රැස් කිරීම සඳහා විකරණය වී ඇති ව්‍යුහය පිහිටන්නේ කොහේද?", opts: ["හිසෙහි", "අපර පාදවල (පරාග මණ්ඩිය / Pollen basket)", "පෙර පියාපත්වල", "ස්පර්ශකවල", "ශ්වාසරන්ධ්‍රවල"], ans: 1, exp: "මී මැස්සාගේ අපර පාදවල පරාග රැස් කිරීම සඳහා පරාග මණ්ඩිය පිහිටා ඇත." },
+      { id: 135, unit: 7, q: "ශ්‍රී ලංකාවේ දැකිය හැකි මී මැසි වර්ග 4 නිවැරදිව දැක්වෙන පිළිතුර කුමක්ද?", opts: ["මී මැස්සා, දඬුවැල් මැස්සා, බඹරා, කණෙයියා", "මී මැස්සා, දෙබරා, කූඹියා, සමනලයා", "බඹරා, ඉස්සා, කකුළුවා, මකුළුවා", "මී මැස්සා, කණෙයියා, මදුරුවා, මැස්සා", "දඬුවැල් මැස්සා, පළඟැටියා, බඹරා, ගෝනුස්සා"], ans: 0, exp: "මී මැස්සා, දඬුවැල් මැස්සා, බඹරා සහ කණෙයියා (Stingless bee) මී මැසි වර්ග වේ." },
+      { id: 136, unit: 7, q: "අස්ථික මසුන්ගේ (Bony fish) ජලක්ලෝම ආවරණය කරමින් පවතින ව්‍යුහය කවර නමින් හැඳින්වේද?", opts: ["පිධාන (Operculum)", "පෞච්ඡ අන්ත්‍යය", "පරාග මණ්ඩිය", "උච්චර්මය", "පරිචක්‍රය"], ans: 0, exp: "අස්ථික මසුන්ගේ ජලක්ලෝම පැළුම් පිධානයකින් (Operculum) ආවරණය වී ඇත." },
+      { id: 137, unit: 7, q: "පහත ඒවායින් ගවයාගෙන් (Cattle) ලැබෙන ආර්ථික ප්‍රයෝජනයක් නොවන්නේ කුමක්ද?", opts: ["කිරි හා මස් ආහාර ලෙස ලබා ගැනීම", "සම් භාණ්ඩ නිෂ්පාදනය", "කෘෂිකාර්මික කටයුතු හා ගොම පොහොර / ජීව වායු නිෂ්පාදනය", "කයිටොසාන් නිෂ්පාදනය", "ස්වයං රැකියා අවස්ථා බිහි වීම"], ans: 3, exp: "කයිටොසාන් නිපදවන්නේ ඉස්සා, කකුළුවා වැනි ආත්‍රෝපෝඩාවන්ගේ කයිටීන් වලින් මිස ගවයාගෙන් නොවේ." },
+      { id: 138, unit: 7, q: "මී මැස්සා මල් පැණි උරා බීම සඳහා විකරණය වී ඇති මෞඛ උපාංගය කුමක්ද?", opts: ["හනුපාදය", "ශුන්ඩාව (Proboscis)", "ස්පර්ශකය", "පෞච්ඡ අන්ත්‍යය", "හොට"], ans: 1, exp: "මී මැස්සාගේ මල් පැණි උරාබීමට සැකසුණු විශේෂ මෞඛ උපාංගය ශුන්ඩාවයි." },
+      { id: 139, unit: 7, q: "අපෘෂ්ඨවංශීන් සම්බන්ධයෙන් පහත කුමන ප්‍රකාශය නිවැරදි වේද?", opts: ["කොඳු ඇට පෙළක් (කශේරුකාවක්) නොමැත.", "සියලුම අපෘෂ්ඨවංශීන්ට පියාපත් ඇත.", "උදරීය හෘදයක් ඇත.", "සියලුම අපෘෂ්ඨවංශීන් ජලජ වේ.", "අස්ථිමය අභ්‍යන්තර සැකිල්ලක් ඇත."], ans: 0, exp: "පෘෂ්ඨරජ්ජුවක් හෝ කශේරුකාවක් නොමැති සතුන් අපෘෂ්ඨවංශීන් ලෙස හැඳින්වේ." },
+      { id: 140, unit: 7, q: "මී පැණි ආයුර්වේද ඖෂධයක් හා ශක්තිජනක ආහාරයක් ලෙස වැදගත් වීමට ප්‍රධාන හේතුව කුමක්ද?", opts: ["මේදය අධික ලෙස අඩංගු වීම", "ශරීරයට ඉතා ඉක්මනින් උරා ගත හැකි සරල සීනි (ෆෘක්ටෝස්, ග්ලූකෝස්), විටමින් හා එන්සයිම අඩංගු වීම", "සෙලියුලෝස් බහුල වීම", "පිෂ්ඨය 90%ක් අඩංගු වීම", "ලිග්නීන් අඩංගු වීම"], ans: 1, exp: "මී පැණිවල ෆෘක්ටෝස් (38%) හා ග්ලූකෝස් (31%) වැනි සරල මොනොසැකරයිඩ සීනි, විටමින් හා එන්සයිම අඩංගු නිසා ශරීරයට ඉක්මනින් අවශෝෂණය වේ." }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let activeNoteUnitId = 1;
+    let currentExamQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let flaggedQuestions = new Set();
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let lastExamConfig = { unitFilter: 'all', shuffle: false };
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function() {
+      renderNotesUnitTabs();
+      renderNoteUnit(1);
+      renderExamSetupGrid();
+    };
+
+    // ==================== MODE SWITCHING ====================
+    function switchMainMode(mode) {
+      const notesView = document.getElementById('notesView');
+      const examView = document.getElementById('examView');
+      const btnNotes = document.getElementById('btnModeNotes');
+      const btnExam = document.getElementById('btnModeExam');
+
+      if (mode === 'notes') {
+        notesView.classList.remove('hidden');
+        examView.classList.add('hidden');
+        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-teal-900 shadow";
+        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white";
+      } else {
+        notesView.classList.add('hidden');
+        examView.classList.remove('hidden');
+        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-900 shadow";
+        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white";
+      }
+    }
+
+    // ==================== STUDY NOTES & COMPARATIVE TABLES RENDERING ====================
+    function renderNotesUnitTabs() {
+      const container = document.getElementById('notesUnitTabs');
+      container.innerHTML = UNITS_DATA.map(u => {
+        const isActive = u.id === activeNoteUnitId;
+        return `
+          <button onclick="renderNoteUnit(${u.id})"
+            class="text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 ${
+              isActive
+                ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-teal-600 shadow-md'
+                : 'bg-slate-50 hover:bg-teal-50/60 text-slate-800 border-slate-200'
+            }">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold shrink-0 ${
+              isActive ? 'bg-white/20 text-white' : 'bg-teal-100 text-teal-800'
+            }">0${u.id}</span>
+            <span class="text-xs sm:text-sm font-bold leading-snug line-clamp-2">${u.title}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderNoteUnit(unitId) {
+      activeNoteUnitId = unitId;
+      renderNotesUnitTabs();
+
+      const unit = UNITS_DATA.find(u => u.id === unitId);
+      const area = document.getElementById('noteContentArea');
+
+      const keyPointsHtml = unit.keyPoints.map(pt => `
+        <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">✓</span>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      const tablesHtml = unit.tables.map(tbl => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-800 to-indigo-900 px-4 py-3 flex items-center justify-between">
+            <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span>📊</span>
+              <span>${tbl.title}</span>
+            </h4>
+            <span class="text-[11px] font-semibold text-indigo-200 hidden sm:inline">සංසන්දනාත්මක වගුව</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-indigo-50/90 border-b border-indigo-100 text-indigo-950 text-xs sm:text-sm font-extrabold">
+                  ${tbl.headers.map(h => `<th class="py-3 px-4 border-r border-indigo-100 last:border-r-0">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                ${tbl.rows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} hover:bg-teal-50/50 transition-colors">
+                    ${row.map((cell, cIdx) => `
+                      <td class="py-3 px-4 border-r border-slate-100 last:border-r-0 leading-relaxed ${
+                        cIdx === 0 ? 'font-bold text-slate-900 bg-slate-50/60 w-1/4' : 'text-slate-700'
+                      }">${cell}</td>
+                    `).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join('');
+
+      area.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+          <!-- Unit Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-extrabold text-xs mb-1.5">
+                ${unit.code} • කෙටි සටහන් හා සංසන්දනාත්මක වගු
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${unit.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">${unit.subtitle}</p>
+            </div>
+            <button onclick="jumpToUnitExam(${unit.id})" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 shrink-0 transition">
+              <span>📝 මෙම ඒකකයේ ප්‍රශ්න 20 කරන්න</span>
+            </button>
+          </div>
+
+          <!-- Animated Diagram -->
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">සජීවීකරණ රූප සටහන (Animated Diagram)</h4>
+            ${unit.diagram}
+          </div>
+
+          <!-- Key Summary Points -->
+          <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100">
+            <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 mb-3 flex items-center gap-2">
+              <span>📌</span>
+              <span>විභාග ඉලක්කගත ප්‍රධාන කරුණු (Key Summary Points)</span>
+            </h4>
+            <ul class="space-y-2.5">
+              ${keyPointsHtml}
+            </ul>
+          </div>
+
+          <!-- Comparative Tables -->
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">සංසන්දනාත්මක වගු (Comparative Tables)</h4>
+              <span class="text-xs text-slate-500 sm:hidden">← වගුව දෙපසට අදින්න →</span>
+            </div>
+            ${tablesHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToUnitExam(unitId) {
+      switchMainMode('exam');
+      startExam(unitId, false);
+    }
+
+    // ==================== EXAM SIMULATOR LOGIC ====================
+    function renderExamSetupGrid() {
+      const grid = document.getElementById('examUnitGrid');
+      grid.innerHTML = UNITS_DATA.map(u => {
+        const count = QUESTIONS_DB.filter(q => q.unit === u.id).length;
+        return `
+          <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 transition-all shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-teal-100 text-teal-800 font-extrabold text-xs">${u.code}</span>
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100">ප්‍රශ්න ${count}</span>
+              </div>
+              <h4 class="text-base font-extrabold text-slate-900">${u.title}</h4>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${u.subtitle}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="startExam(${u.id}, false)" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition shadow-sm">
+                ප්‍රශ්න 20 අරඹන්න
+              </button>
+              <button onclick="startExam(${u.id}, true)" title="ප්‍රශ්න මිශ්‍ර කරන්න" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition">
+                🔀
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startExam(unitFilter, shuffle) {
+      lastExamConfig = { unitFilter, shuffle };
+      let pool = unitFilter === 'all'
+        ? [...QUESTIONS_DB]
+        : QUESTIONS_DB.filter(q => q.unit === unitFilter);
+
+      if (shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      currentExamQuestions = pool;
+      currentQuestionIndex = 0;
+      userAnswers = {};
+      flaggedQuestions = new Set();
+
+      // Update Header Info
+      if (unitFilter === 'all') {
+        document.getElementById('examModeBadge').textContent = "FULL EXAM • ඒකක 07";
+        document.getElementById('examTitleText').textContent = "සම්පූර්ණ SFT ජීව විද්‍යා ප්‍රශ්න පත්‍රය (ප්‍රශ්න 140)";
+      } else {
+        const u = UNITS_DATA.find(item => item.id === unitFilter);
+        document.getElementById('examModeBadge').textContent = u.code;
+        document.getElementById('examTitleText').textContent = u.title;
+      }
+
+      // Switch panels
+      document.getElementById('examSetupCard').classList.add('hidden');
+      document.getElementById('examResultsArea').classList.add('hidden');
+      document.getElementById('activeExamArea').classList.remove('hidden');
+
+      // Start Timer (1 minute per question)
+      startTimer(pool.length * 60);
+      renderCurrentQuestion();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer(totalSeconds) {
+      clearInterval(timerInterval);
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finalizeExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById('examTimerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderCurrentQuestion() {
+      const qObj = currentExamQuestions[currentQuestionIndex];
+      const total = currentExamQuestions.length;
+      const selected = userAnswers[qObj.id];
+      const instantCheck = document.getElementById('instantCheckToggle').checked;
+
+      document.getElementById('qNumberBadge').textContent = `ප්‍රශ්නය ${String(currentQuestionIndex + 1).padStart(2, '0')} / ${total}`;
+      document.getElementById('qUnitTag').textContent = `ඒකකය 0${qObj.unit}`;
+      document.getElementById('qStemText').textContent = qObj.q;
+
+      // Flag button state
+      const isFlagged = flaggedQuestions.has(qObj.id);
+      const flagBtn = document.getElementById('btnFlagQuestion');
+      if (isFlagged) {
+        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-amber-400 bg-amber-100 text-amber-900";
+        document.getElementById('flagBtnText').textContent = "සලකුණු කර ඇත";
+      } else {
+        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-200 text-slate-600 hover:bg-amber-50";
+        document.getElementById('flagBtnText').textContent = "පසුව බැලීමට";
+      }
+
+      // Render 5 options (1 to 5)
+      const optionsContainer = document.getElementById('qOptionsList');
+      optionsContainer.innerHTML = qObj.opts.map((optText, idx) => {
+        let btnStyle = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+        let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+
+        if (selected !== undefined) {
+          if (instantCheck) {
+            if (idx === qObj.ans) {
+              btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20";
+              badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+            } else if (idx === selected && selected !== qObj.ans) {
+              btnStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-500/20";
+              badgeStyle = "bg-rose-600 text-white border-rose-600";
+            } else {
+              btnStyle = "border-slate-200 bg-slate-50/60 text-slate-500";
+            }
+          } else if (idx === selected) {
+            btnStyle = "border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500/20";
+            badgeStyle = "bg-indigo-600 text-white border-indigo-600";
+          }
+        }
+
+        return `
+          <button onclick="selectOption(${idx})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${btnStyle}">
+            <span class="w-8 h-8 rounded-xl border font-extrabold text-sm flex items-center justify-center shrink-0 ${badgeStyle}">
+              ${idx + 1}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Show explanation if instantCheck is ON and user selected an option
+      const expBox = document.getElementById('qExplanationBox');
+      if (selected !== undefined && instantCheck) {
+        expBox.classList.remove('hidden');
+        document.getElementById('qExplanationText').textContent = qObj.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev/Next buttons
+      document.getElementById('btnPrevQ').disabled = currentQuestionIndex === 0;
+      document.getElementById('btnNextQ').textContent =
+        currentQuestionIndex === total - 1 ? "ප්‍රතිඵල බලන්න ✓" : "ඊළඟ ප්‍රශ්නය →";
+    }
+
+    function selectOption(optIdx) {
+      const qObj = currentExamQuestions[currentQuestionIndex];
+      userAnswers[qObj.id] = optIdx;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentQuestionIndex + step;
+      if (nextIdx >= 0 && nextIdx < currentExamQuestions.length) {
+        currentQuestionIndex = nextIdx;
+        renderCurrentQuestion();
+        renderPalette();
+      } else if (nextIdx >= currentExamQuestions.length) {
+        confirmSubmitExam();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      currentQuestionIndex = index;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function toggleFlagCurrent() {
+      const qId = currentExamQuestions[currentQuestionIndex].id;
+      if (flaggedQuestions.has(qId)) {
+        flaggedQuestions.delete(qId);
+      } else {
+        flaggedQuestions.add(qId);
+      }
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('questionPaletteGrid');
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('answeredCountBadge').textContent = `${answeredCount} / ${currentExamQuestions.length}`;
+
+      grid.innerHTML = currentExamQuestions.map((q, idx) => {
+        const isCurrent = idx === currentQuestionIndex;
+        const isAnswered = userAnswers[q.id] !== undefined;
+        const isFlagged = flaggedQuestions.has(q.id);
+
+        let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        if (isFlagged) {
+          cls = "bg-amber-400 text-slate-900 border-amber-500 font-extrabold";
+        } else if (isAnswered) {
+          cls = "bg-teal-600 text-white border-teal-600 font-bold";
+        }
+        if (isCurrent) {
+          cls += " ring-2 ring-indigo-600 ring-offset-1";
+        }
+
+        return `
+          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs transition ${cls}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== MODAL & SUBMISSION ====================
+    function confirmSubmitExam() {
+      const answered = Object.keys(userAnswers).length;
+      const total = currentExamQuestions.length;
+      document.getElementById('modalTitle').textContent = "විභාගය අවසන් කරන්නද?";
+      document.getElementById('modalMessage').textContent =
+        `ඔබ මුළු ප්‍රශ්න ${total} න් ප්‍රශ්න ${answered} කට පිළිතුරු සපයා ඇත. අවසන් ලකුණු වාර්තාව ලබා ගැනීමට තහවුරු කරන්න.`;
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    function finalizeExam() {
+      closeModal();
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const unitStats = {};
+      UNITS_DATA.forEach(u => {
+        unitStats[u.id] = { title: u.title, total: 0, correct: 0 };
+      });
+
+      currentExamQuestions.forEach(q => {
+        unitStats[q.unit].total++;
+        const ans = userAnswers[q.id];
+        if (ans === undefined) {
+          skipped++;
+        } else if (ans === q.ans) {
+          correct++;
+          unitStats[q.unit].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = currentExamQuestions.length;
+      const percent = Math.round((correct / total) * 100);
+
+      document.getElementById('resPercent').textContent = `${percent}%`;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkipped').textContent = skipped;
+
+      if (percent >= 75) {
+        document.getElementById('resultHeadline').textContent = "🏆 විශිෂ්ටයි! (A සාමාර්ථ මට්ටම)";
+      } else if (percent >= 65) {
+        document.getElementById('resultHeadline').textContent = "🌟 ඉතා හොඳයි! (B සාමාර්ථ මට්ටම)";
+      } else if (percent >= 50) {
+        document.getElementById('resultHeadline').textContent = "👍 සාර්ථකයි! (C සාමාර්ථ මට්ටම)";
+      } else {
+        document.getElementById('resultHeadline').textContent = "📖 කෙටි සටහන් හා වගු නැවත අධ්‍යයනය කර උත්සාහ කරන්න!";
+      }
+
+      // Render unit breakdown bars
+      const barsContainer = document.getElementById('unitBreakdownBars');
+      barsContainer.innerHTML = Object.entries(unitStats)
+        .filter(([_, st]) => st.total > 0)
+        .map(([uId, st]) => {
+          const uPct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-800">ඒකකය 0${uId}: ${st.title}</span>
+                <span class="text-indigo-700">${st.correct} / ${st.total} (${uPct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-teal-500 to-indigo-600 rounded-full" style="width: ${uPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      document.getElementById('activeExamArea').classList.add('hidden');
+      document.getElementById('examResultsArea').classList.remove('hidden');
+      renderReviewList('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReviewList(filterMode) {
+      const container = document.getElementById('reviewQuestionsContainer');
+      const items = currentExamQuestions.filter(q => {
+        if (filterMode === 'wrong') {
+          return userAnswers[q.id] !== q.ans;
+        }
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm font-bold text-emerald-700 py-6">වැරදි පිළිතුරු කිසිවක් නොමැත! සියල්ල නිවැරදියි 🎉</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map((q, idx) => {
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.ans;
+        const statusBadge = userAns === undefined
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">පිළිතුරු දී නැත</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ නිවැරදියි</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">✕ වැරදියි</span>`;
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-indigo-700">ප්‍රශ්නය #${q.id} • ඒකකය 0${q.unit}</span>
+              ${statusBadge}
+            </div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <div class="grid grid-cols-1 gap-1.5 text-xs sm:text-sm">
+              ${q.opts.map((opt, oIdx) => {
+                let rowCls = "px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700";
+                if (oIdx === q.ans) {
+                  rowCls = "px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                } else if (oIdx === userAns && userAns !== q.ans) {
+                  rowCls = "px-3 py-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold";
+                }
+                return `<div class="${rowCls}">(${oIdx + 1}) ${opt}</div>`;
+              }).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+              <strong>💡 විවරණය:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterReview(mode) {
+      renderReviewList(mode);
+    }
+
+    function exitToSetup() {
+      clearInterval(timerInterval);
+      document.getElementById('activeExamArea').classList.add('hidden');
+      document.getElementById('examResultsArea').classList.add('hidden');
+      document.getElementById('examSetupCard').classList.remove('hidden');
+    }
+
+    function retrySameExam() {
+      startExam(lastExamConfig.unitFilter, lastExamConfig.shuffle);
+    }
+  </script>
 </body>
 </html>
