@@ -12,14 +12,33 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Create Cordova Wrapper APK
+      - name: Build APK with Cordova
         run: |
           npm install -g cordova
-          cordova create TechHubApp com.vinura.techhub "TECH HUB AL"
+          cordova create TechHubApp com.vinura.techhub "TechHubAL"
           cd TechHubApp
-          rm -rf www/*
-          cp -r ../*.html ../*.css ../*.js ../assets ../images www/ 2>/dev/null || cp -r ../* www/ 2>/dev/null || true
+          cat << 'EOF' > www/index.html
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>TECH HUB AL</title>
+            <style>
+              html, body, iframe {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+              }
+            </style>
+          </head>
+          <body>
+            <iframe src="https://vinuraransila0213-bot.github.io/TECH-HUB-AL/" allow="fullscreen"></iframe>
+          </body>
+          </html>
+          EOF
           cordova platform add android
           cordova build android
       - uses: actions/upload-artifact@v4
