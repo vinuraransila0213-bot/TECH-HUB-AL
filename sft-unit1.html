@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFT Unit 1: මූලික ගණිතය, වර්ගඵලය හා පරිමාව | TECH HUB AL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f4f8; color: #2c3e50; line-height: 1.7; }
+        
+        .header {
+            background: linear-gradient(135deg, #1b4f72, #2874a6, #3498db);
+            color: white; padding: 35px 20px; text-align: center; position: relative;
+        }
+        .back-btn {
+            position: absolute; left: 20px; top: 20px;
+            background: rgba(255,255,255,0.2); color: white;
+            padding: 8px 16px; border-radius: 20px; text-decoration: none;
+            font-size: 0.9rem; font-weight: 600; transition: 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.4); }
+        .header h1 { font-size: 1.8rem; margin-top: 10px; }
+        .header p { opacity: 0.95; font-size: 0.95rem; margin-top: 5px; }
+
+        .tabs {
+            display: flex; justify-content: center; background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 14px 16px; border: none; background: none; font-size: 0.88rem;
+            font-weight: 600; color: #555; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s;
+        }
+        .tab-btn.active { color: #1b4f72; border-bottom: 3px solid #1b4f72; background: #f4f9fd; }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card {
+            background: white; padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; border-left: 5px solid #2874a6;
+        }
+        .card h2 { color: #1b4f72; margin-bottom: 15px; font-size: 1.35rem; }
+        .card h3 { color: #2980b9; margin: 12px 0 8px 0; font-size: 1.15rem; }
+        ul { margin-left: 20px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+
+        .shape-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px;
+        }
+        .shape-card {
+            background: #ffffff; border: 1px solid #e1e8ed; border-radius: 12px;
+            padding: 20px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+        .shape-card h3 { color: #1b4f72; margin-bottom: 10px; font-size: 1.15rem; }
+        .shape-svg { width: 140px; height: 110px; margin: 10px auto; display: block; }
+        
+        .formula-box {
+            background: #eef7fa; border: 1px dashed #2980b9; padding: 12px;
+            border-radius: 8px; margin: 10px 0; font-weight: 600; color: #1a5276; font-size: 0.95rem; text-align: left;
+        }
+
+        .example-box {
+            background: #fffdf5; border-left: 4px solid #f39c12; padding: 18px; border-radius: 8px; margin-bottom: 18px;
+        }
+        .example-q { font-weight: 600; color: #b9770e; margin-bottom: 8px; }
+        .step { margin-left: 15px; color: #2c3e50; font-size: 0.95rem; }
+
+        .calc-box { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .calc-box label { font-weight: 600; font-size: 0.95rem; display: block; margin-top: 12px; }
+        .calc-box input, .calc-box select {
+            width: 100%; padding: 10px; margin: 5px 0 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem;
+        }
+        .calc-btn {
+            background: #2874a6; color: white; border: none; padding: 12px 20px;
+            border-radius: 6px; cursor: pointer; width: 100%; font-weight: 600; margin-top: 12px; font-size: 1rem;
+        }
+        .calc-btn:hover { background: #1b4f72; }
+        .calc-result {
+            margin-top: 15px; padding: 15px; background: #d4edda; color: #155724; border-radius: 6px; font-weight: 600; display: none;
+        }
+
+        .quiz-header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #1b4f72; color: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+        }
+        .question-card {
+            background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .q-text { font-weight: 600; margin-bottom: 12px; font-size: 1rem; }
+        .options { display: grid; gap: 8px; }
+        .opt-btn {
+            text-align: left; padding: 10px 15px; border: 1px solid #dce1e5;
+            background: #f8fafc; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 0.95rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .opt-btn.correct { background: #2ecc71 !important; color: white; border-color: #27ae60; }
+        .opt-btn.wrong { background: #e74c3c !important; color: white; border-color: #c0392b; }
+        .opt-btn:disabled { cursor: not-allowed; }
+        .explanation {
+            margin-top: 10px; padding: 10px; background: #eef7fa; border-radius: 6px; font-size: 0.9rem; color: #1b4f72; display: none;
+        }
+
+        @media (max-width: 600px) {
+            .back-btn { position: static; display: inline-block; margin-bottom: 10px; }
+            .header h1 { font-size: 1.4rem; }
+            .tab-btn { padding: 8px 10px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="back-btn">← TECH HUB AL</a>
+        <h1>SFT - 01: මූලික ගණිතය, වර්ගඵලය හා පරිමාව</h1>
+        <p>Science for Technology | SFT </p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('basic', this)">1. මූලික ගණිතය </button>
+        <button class="tab-btn" onclick="openTab('shapes2d', this)">2. තල රූප </button>
+        <button class="tab-btn" onclick="openTab('solids3d', this)">3. ඝන වස්තු </button>
+        <button class="tab-btn" onclick="openTab('examples', this)">✏️ සුළු කිරීම්</button>
+        <button class="tab-btn" onclick="openTab('quiz', this)">📝  MCQ (50)</button>
+    </div>
+
+    <div class="container">
+
+        <!-- TAB 1: BASIC MATH & 30 QUESTIONS -->
+        <div id="basic" class="tab-content active">
+            <div class="card">
+                <h2>1.1 මූලික ගණිත සංකල්ප සහ වීජීය ප්‍රකාශන සුළු කිරීම</h2>
+                <p>SFT ගැටළු විසඳීමේදී දර්ශක නීති, වර්ගමූල (Surds), වරහන් ඉවත් කිරීම සහ සජාතීය පද එකතු කිරීම ඉතා වැදගත් වේ.</p>
+                <ul>
+                    <li><strong>දර්ශක නීති (Indices):</strong> $x^a \times x^b = x^{a+b}$ සහ $(x^a)^b = x^{ab}$</li>
+                    <li><strong>වර්ගමූල ගුණ කිරීම:</strong> $\sqrt{a} \times \sqrt{a} = a$ සහ $a\sqrt{b} \times c\sqrt{d} = ac\sqrt{bd}$</li>
+                    <li><strong>වරහන් ඉවත් කිරීම:</strong> $a(x + y) = ax + ay$ සහ $(ax + b)(cx + d)$ මඟින් පද පිළිවෙළින් ගුණ කළ යුතුය.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>1.2 මූලික ගණිත ගැටළු සහ විසඳුම් </h2>
+
+                <div class="example-box"><div class="example-q">(1) $a \times a^2$</div><div class="step">විසඳුම: $a^1 \times a^2 = a^{1+2} = \mathbf{a^3}$</div></div>
+                <div class="example-box"><div class="example-q">(2) $x^2 \times x^5$</div><div class="step">විසඳුම: $x^{2+5} = \mathbf{x^7}$</div></div>
+                <div class="example-box"><div class="example-q">(3) $x \times 3x$</div><div class="step">විසඳුම: $3 \times x^{1+1} = \mathbf{3x^2}$</div></div>
+                <div class="example-box"><div class="example-q">(4) $a^2 \times 8a^2$</div><div class="step">විසඳුම: $8 \times a^{2+2} = \mathbf{8a^4}$</div></div>
+                <div class="example-box"><div class="example-q">(5) $12y^2 \times 4y^3 \times y^3$</div><div class="step">විසඳුම: $12 \times 4 = 48$, දර්ශක එකතුව $2+3+3=8 \implies \mathbf{48y^8}$</div></div>
+                <div class="example-box"><div class="example-q">(6) $x + 2x$</div><div class="step">විසඳුම: සජාතීය පද එකතුව $\implies \mathbf{3x}$</div></div>
+                <div class="example-box"><div class="example-q">(7) $15a + 2a^2$</div><div class="step">විසඳුම: අසජාතීය බැවින් $\implies \mathbf{15a + 2a^2}$</div></div>
+                <div class="example-box"><div class="example-q">(8) $25x + 4y^2$</div><div class="step">විසඳුම: අසජාතීය බැවින් $\implies \mathbf{25x + 4y^2}$</div></div>
+                <div class="example-box"><div class="example-q">(9) $2\sqrt{3} \times 2$</div><div class="step">විසඳුම: $2 \times 2 \times \sqrt{3} = \mathbf{4\sqrt{3}}$</div></div>
+                <div class="example-box"><div class="example-q">(10) $4x \times \sqrt{2}$</div><div class="step">විසඳුම: $\implies \mathbf{4x\sqrt{2}}$</div></div>
+                <div class="example-box"><div class="example-q">(11) $12\sqrt{10} \times 15\sqrt{10}$</div><div class="step">විසඳුම: $(12 \times 15) \times (\sqrt{10} \times \sqrt{10}) = 180 \times 10 = \mathbf{1800}$</div></div>
+                <div class="example-box"><div class="example-q">(12) $9\sqrt{12} \times 2\sqrt{3}$</div><div class="step">විසඳුම: $18 \times \sqrt{36} = 18 \times 6 = \mathbf{108}$</div></div>
+                <div class="example-box"><div class="example-q">(13) $3\sqrt{5} + 2$</div><div class="step">විසඳුම: $\implies \mathbf{3\sqrt{5} + 2}$</div></div>
+                <div class="example-box"><div class="example-q">(14) $2\sqrt{3} + 4\sqrt{10}$</div><div class="step">විසඳුම: $\implies \mathbf{2\sqrt{3} + 4\sqrt{10}}$</div></div>
+                <div class="example-box"><div class="example-q">(15) $16\sqrt{6} + 4\sqrt{6}$</div><div class="step">විසඳුම: $(16+4)\sqrt{6} = \mathbf{20\sqrt{6}}$</div></div>
+                <div class="example-box"><div class="example-q">(16) $14\sqrt{5} + 15\sqrt{5} + 2\sqrt{3}$</div><div class="step">විසඳුම: $\implies \mathbf{29\sqrt{5} + 2\sqrt{3}}$</div></div>
+                <div class="example-box"><div class="example-q">(17) $\sqrt{7} \times \sqrt{7}$</div><div class="step">විසඳුම: $\implies \mathbf{7}$</div></div>
+                <div class="example-box"><div class="example-q">(18) $\sqrt{12} \times \sqrt{12}$</div><div class="step">විසඳුම: $\implies \mathbf{12}$</div></div>
+                <div class="example-box"><div class="example-q">(19) $\sqrt{17} \times \sqrt{17} \times \sqrt{17}$</div><div class="step">විසඳුම: $\mathbf{17\sqrt{17}}$</div></div>
+                <div class="example-box"><div class="example-q">(20) $(3x + 2)15$</div><div class="step">විසඳුම: $\mathbf{45x + 30}$</div></div>
+                <div class="example-box"><div class="example-q">(21) $(18x^2 + 5x)10$</div><div class="step">විසඳුම: $\mathbf{180x^2 + 50x}$</div></div>
+                <div class="example-box"><div class="example-q">(22) $(7x + 6y^2)16$</div><div class="step">විසඳුම: $\mathbf{112x + 96y^2}$</div></div>
+                <div class="example-box"><div class="example-q">(23) $(11x^2 + y) + 5$</div><div class="step">විසඳුම: $\mathbf{11x^2 + y + 5}$</div></div>
+                <div class="example-box"><div class="example-q">(24) $(14x + 17x^2) + 15x^2$</div><div class="step">විසඳුම: $\mathbf{14x + 32x^2}$</div></div>
+                <div class="example-box"><div class="example-q">(25) $(3x^2 + 2y) + (7x^2 + 18x)$</div><div class="step">විසඳුම: $\mathbf{10x^2 + 18x + 2y}$</div></div>
+                <div class="example-box"><div class="example-q">(26) $(x + 2y) + (3x - 5)$</div><div class="step">විසඳුම: $\mathbf{4x + 2y - 5}$</div></div>
+                <div class="example-box"><div class="example-q">(27) $(2x^2 + 3x)(21x^2 + 12x)$</div><div class="step">විසඳුම: $\mathbf{42x^4 + 87x^3 + 36x^2}$</div></div>
+                <div class="example-box"><div class="example-q">(28) $(18x^2 + 5y)(7x + 15y)$</div><div class="step">විසඳුම: $\mathbf{126x^3 + 270x^2y + 35xy + 75y^2}$</div></div>
+                <div class="example-box"><div class="example-q">(29) $(3x - 10)^2$</div><div class="step">විසඳුම: $(3x)^2 - 2(3x)(10) + 10^2 = \mathbf{9x^2 - 60x + 100}$</div></div>
+                <div class="example-box"><div class="example-q">(30) $(16x^2 + 19y)^2$</div><div class="step">විසඳුම: $\mathbf{256x^4 + 608x^2y + 361y^2}$</div></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: 2D SHAPES -->
+        <div id="shapes2d" class="tab-content">
+            <div class="card">
+                <h2>2. තල රූප වල වර්ගඵලය හා පරිමිතිය (2D Shapes)</h2>
+                <div class="shape-grid">
+                    <div class="shape-card">
+                        <h3>1. සමචතුරස්‍රය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><rect x="35" y="15" width="70" height="70" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><text x="65" y="102" font-size="13" fill="#1b4f72" font-weight="bold">a</text></svg>
+                        <div class="formula-box">පරිමිතිය ($P$) = $4a$<br>වර්ගඵලය ($A$) = $a^2$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>2. සෘජුකෝණාස්‍රය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><rect x="20" y="25" width="100" height="55" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><text x="65" y="96" font-size="13" fill="#1b4f72" font-weight="bold">a</text><text x="125" y="56" font-size="13" fill="#1b4f72" font-weight="bold">b</text></svg>
+                        <div class="formula-box">පරිමිතිය ($P$) = $2(a+b)$<br>වර්ගඵලය ($A$) = $ab$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>3. ත්‍රිකෝණය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="70,15 20,85 120,85" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><line x1="70" y1="15" x2="70" y2="85" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/><text x="74" y="55" font-size="13" fill="#e74c3c" font-weight="bold">h</text><text x="65" y="102" font-size="13" fill="#1b4f72" font-weight="bold">a</text></svg>
+                        <div class="formula-box">පරිමිතිය = පාද 3 එකතුව<br>වර්ගඵලය ($A$) = $\frac{1}{2}ah$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>4. වෘත්තය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><circle cx="70" cy="55" r="40" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><line x1="70" y1="55" x2="110" y2="55" stroke="#e74c3c" stroke-width="2.5"/><text x="85" y="50" font-size="13" fill="#e74c3c" font-weight="bold">r</text></svg>
+                        <div class="formula-box">පරිධිය ($C$) = $2\pi r$<br>වර්ගඵලය ($A$) = $\pi r^2$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>5. කේන්ද්‍රික ඛණ්ඩය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><path d="M 40,85 L 40,20 A 65,65 0 0,1 100,60 Z" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><text x="48" y="65" font-size="12" fill="#e74c3c" font-weight="bold">θ</text></svg>
+                        <div class="formula-box">චාප දිග = $\frac{\theta}{360^\circ}2\pi r$<br>වර්ගඵලය = $\frac{\theta}{360^\circ}\pi r^2$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>6. සමාන්තරාස්‍රය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="40,25 125,25 100,85 15,85" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><line x1="40" y1="25" x2="40" y2="85" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/><text x="44" y="58" font-size="13" fill="#e74c3c" font-weight="bold">h</text></svg>
+                        <div class="formula-box">පරිමිතිය = $2(a+b)$<br>වර්ගඵලය ($A$) = $ah$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>7. රොම්බසය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="70,12 115,55 70,98 25,55" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><line x1="70" y1="12" x2="70" y2="98" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3"/><line x1="25" y1="55" x2="115" y2="55" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3"/></svg>
+                        <div class="formula-box">පරිමිතිය = $4a$<br>වර්ගඵලය ($A$) = $\frac{1}{2}d_1d_2$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>8. ත්‍රිපීසියම</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="45,25 95,25 120,85 20,85" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><line x1="45" y1="25" x2="45" y2="85" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/><text x="50" y="60" font-size="12" fill="#e74c3c" font-weight="bold">h</text></svg>
+                        <div class="formula-box">පරිමිතිය = පාද 4 එකතුව<br>වර්ගඵලය ($A$) = $\frac{1}{2}(a+b)h$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: 3D SOLIDS -->
+        <div id="solids3d" class="tab-content">
+            <div class="card">
+                <h2>3. ඝන වස්තු වල පෘෂ්ඨ වර්ගඵලය හා පරිමාව (3D Solids)</h2>
+                <div class="shape-grid">
+                    <div class="shape-card">
+                        <h3>1. ඝනකය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><rect x="35" y="35" width="50" height="50" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/><polygon points="35,35 55,15 105,15 85,35" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/><polygon points="85,35 105,15 105,65 85,85" fill="#85c1e9" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය  = $6a^2$<br>පරිමාව ($V$) = $a^3$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>2. ඝනකාභය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><rect x="20" y="40" width="75" height="45" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/><polygon points="20,40 40,20 115,20 95,40" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/><polygon points="95,40 115,20 115,65 95,85" fill="#85c1e9" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය = $2(ab+bc+ac)$<br>පරිමාව ($V$) = $abc$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>3. සිලින්ඩරය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><ellipse cx="70" cy="25" rx="35" ry="10" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/><path d="M 35,25 L 35,85 A 35,10 0 0,0 105,85 L 105,25" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය = $2\pi r^2 + 2\pi rh$<br>පරිමාව ($V$) = $\pi r^2h$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>4. කේතුව</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="70,15 30,85 110,85" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/><ellipse cx="70" cy="85" rx="40" ry="10" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය  = $\pi r^2 + \pi rl$<br>පරිමාව ($V$) = $\frac{1}{3}\pi r^2h$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>5. ප්‍රිස්මය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="25,85 50,40 75,85" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/><polygon points="50,40 105,25 130,70 75,85" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය  = $2(\text{ $\frac{1}{2}ah$}) + \text{(al+bl+cl)} $<br>පරිමාව ($V$) = $\text{ $\frac{1}{2}ah$} \times l$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>6. පිරමීඩය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><polygon points="70,12 25,80 85,95 115,72" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/><line x1="70" y1="12" x2="85" y2="95" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය  = $\text{$a^2$} + \text{($\frac{1}{2}ah$ x 4)}$<br>පරිමාව ($V$) = $\frac{1}{3} \times \text{$a^2$} \times h$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>7. ගෝලය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><circle cx="70" cy="55" r="40" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><ellipse cx="70" cy="55" rx="40" ry="12" fill="none" stroke="#1b4f72" stroke-width="1.5" stroke-dasharray="4"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය= $4\pi r^2$<br>පරිමාව ($V$) = $\frac{4}{3}\pi r^3$</div>
+                    </div>
+                    <div class="shape-card">
+                        <h3>8. අර්ධ ගෝලය</h3>
+                        <svg class="shape-svg" viewBox="0 0 140 110"><path d="M 30,50 A 40,40 0 0,0 110,50 Z" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2.5"/><ellipse cx="70" cy="50" rx="40" ry="12" fill="#aed6f1" stroke="#1b4f72" stroke-width="2"/></svg>
+                        <div class="formula-box">මුළු පෘෂ්ඨ වර්ගඵලය = $3\pi r^2$<br>පරිමාව ($V$) = $\frac{2}{3}\pi r^3$</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: WORKED EXAMPLES FOR ALL 16 SHAPES -->
+        <div id="examples" class="tab-content">
+            <div class="card">
+                <h2>✏️ සියලුම තල රූප සහ ඝන වස්තු සඳහා ගණන් සුළු කරන ආකාර</h2>
+
+                <h3 style="color: #1b4f72; margin-top: 15px; border-bottom: 2px solid #2874a6; padding-bottom: 5px;">අ) තල රූප (2D Shapes) සඳහා උදාහරණ</h3>
+
+                <div class="example-box">
+                    <div class="example-q">1. සමචතුරස්‍රය: පැත්තක දිග 6 cm වූ සමචතුරස්‍රයක පරිමිතිය හා වර්ගඵලය සොයන්න.</div>
+                    <div class="step">පරිමිතිය = $4 \times 6 = \mathbf{24\text{ cm}}$<br>වර්ගඵලය = $6^2 = \mathbf{36\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">2. සෘජුකෝණාස්‍රය: දිග 12 cm හා පළල 5 cm වූ සෘජුකෝණාස්‍රයක පරිමිතිය හා වර්ගඵලය සොයන්න.</div>
+                    <div class="step">පරිමිතිය = $2(12 + 5) = 2 \times 17 = \mathbf{34\text{ cm}}$<br>වර්ගඵලය = $12 \times 5 = \mathbf{60\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">3. ත්‍රිකෝණය: ආධාරකය 10 cm හා ලම්භ උස 8 cm වූ ත්‍රිකෝණයක වර්ගඵලය සොයන්න.</div>
+                    <div class="step">වර්ගඵලය = $\frac{1}{2}bh = \frac{1}{2} \times 10 \times 8 = \mathbf{40\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">4. වෘත්තය: අරය 7 cm වූ වෘත්තයක පරිධිය හා වර්ගඵලය සොයන්න. ($\pi = \frac{22}{7}$)</div>
+                    <div class="step">පරිධිය = $2\pi r = 2 \times \frac{22}{7} \times 7 = \mathbf{44\text{ cm}}$<br>වර්ගඵලය = $\pi r^2 = \frac{22}{7} \times 7^2 = \mathbf{154\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">5. කේන්ද්‍රික ඛණ්ඩය: අරය 14 cm හා කේන්ද්‍රීය කෝණය $90^\circ$ වූ කේන්ද්‍රික ඛණ්ඩයක වර්ගඵලය සොයන්න.</div>
+                    <div class="step">වර්ගඵලය = $\frac{\theta}{360^\circ}\pi r^2 = \frac{90}{360} \times \frac{22}{7} \times 14^2 = \frac{1}{4} \times 616 = \mathbf{154\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">6. සමාන්තරාස්‍රය: ආධාරකය 15 cm හා ලම්භ උස 6 cm වූ සමාන්තරාස්‍රයක වර්ගඵලය සොයන්න.</div>
+                    <div class="step">වර්ගඵලය = $ah = 15 \times 6 = \mathbf{90\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">7. රොම්බසය: විකර්ණ දෙකේ දිග පිළිවෙළින් 10 cm හා 8 cm වූ රොම්බසයක වර්ගඵලය සොයන්න.</div>
+                    <div class="step">වර්ගඵලය = $\frac{1}{2}d_1d_2 = \frac{1}{2} \times 10 \times 8 = \mathbf{40\text{ cm}^2}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">8. ත්‍රිපීසියම: සමාන්තර පාද 8 cm සහ 12 cm වන, ලම්භ උස 5 cm වූ ත්‍රිපීසියමක වර්ගඵලය සොයන්න.</div>
+                    <div class="step">වර්ගඵලය = $\frac{1}{2}(a+b)h = \frac{1}{2}(8+12) \times 5 = \frac{1}{2} \times 20 \times 5 = \mathbf{50\text{ cm}^2}$</div>
+                </div>
+
+                <h3 style="color: #1b4f72; margin-top: 25px; border-bottom: 2px solid #2874a6; padding-bottom: 5px;">ආ) ඝන වස්තු (3D Solids) සඳහා උදාහරණ</h3>
+
+                <div class="example-box">
+                    <div class="example-q">9. ඝනකය: පැත්තක දිග 4 cm වූ ඝනකයක පෘෂ්ඨ වර්ගඵලය හා පරිමාව සොයන්න.</div>
+                    <div class="step">පෘෂ්ඨය = $6a^2 = 6 \times 4^2 = 96\text{ cm}^2$<br>පරිමාව = $a^3 = 4^3 = \mathbf{64\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">10. ඝනකාභය: දිග 5 cm, පළල 4 cm, උස 3 cm වූ ඝනකාභයක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $abc = 5 \times 4 \times 3 = \mathbf{60\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">11. සිලින්ඩරය: අරය 7 cm හා උස 10 cm වූ සිලින්ඩරයක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $\pi r^2h = \frac{22}{7} \times 7^2 \times 10 = \mathbf{1540\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">12. කේතුව: අරය 7 cm හා උස 12 cm වූ කේතුවක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $\frac{1}{3}\pi r^2h = \frac{1}{3} \times \frac{22}{7} \times 7^2 \times 12 = \mathbf{616\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">13. ප්‍රිස්මය: හරස්කඩ වර්ගඵලය 20 cm² හා දිග 15 cm වූ ප්‍රිස්මයක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $\text{හරස්කඩ} \times l = 20 \times 15 = \mathbf{300\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">14. පිරමීඩය: පතුලේ වර්ගඵලය 30 cm² හා සිරස් උස 9 cm වූ පිරමීඩයක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $\frac{1}{3} \times \text{පතුල} \times h = \frac{1}{3} \times 30 \times 9 = \mathbf{90\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">15. ගෝලය: අරය 7 cm වූ ගෝලයක පරිමාව සොයන්න.</div>
+                    <div class="step">පරිමාව = $\frac{4}{3}\pi r^3 = \frac{4}{3} \times \frac{22}{7} \times 7^3 = \frac{4312}{3} = \mathbf{1437.33\text{ cm}^3}$</div>
+                </div>
+                <div class="example-box">
+                    <div class="example-q">16. අර්ධ ගෝලය: අරය 7 cm වූ ඝන අර්ධ ගෝලයක මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.</div>
+                    <div class="step">මුළු පෘෂ්ඨය = $3\pi r^2 = 3 \times \frac{22}{7} \times 7^2 = 3 \times 154 = \mathbf{462\text{ cm}^2}$</div>
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <h3>🧮 ඉක්මන් පරිමා සහ පෘෂ්ඨ වර්ගඵල ගණකය</h3>
+                <label>ඝන වස්තුව තෝරන්න:</label>
+                <select id="calc-shape" onchange="updateCalcInputs()">
+                    <option value="cylinder">සිලින්ඩරය (Cylinder)</option>
+                    <option value="cone">කේතුව (Cone)</option>
+                    <option value="sphere">ගෝලය (Sphere)</option>
+                </select>
+                <label>අරය ($r$ - cm):</label>
+                <input type="number" id="r-val" placeholder="උදා: 7" step="any">
+                <div id="h-group">
+                    <label>ලම්භ උස ($h$ - cm):</label>
+                    <input type="number" id="h-val" placeholder="උදා: 10" step="any">
+                </div>
+                <button class="calc-btn" onclick="runCalculator()">ගණනය කරන්න</button>
+                <div id="calc-output" class="calc-result"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: 50 REAL EXAM MCQS -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-header">
+                <div><strong>SFT 1 වන ඒකකය -MCQ ප්‍රශ්නාවලිය </strong></div>
+                <div>ලකුණු: <span id="score">0</span> / 50</div>
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            btn.classList.add('active');
+            if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        function updateCalcInputs() {
+            const shape = document.getElementById('calc-shape').value;
+            document.getElementById('h-group').style.display = (shape === 'sphere') ? 'none' : 'block';
+        }
+
+        function runCalculator() {
+            const shape = document.getElementById('calc-shape').value;
+            const r = parseFloat(document.getElementById('r-val').value);
+            const h = parseFloat(document.getElementById('h-val').value);
+            const out = document.getElementById('calc-output');
+
+            if (isNaN(r) || r <= 0 || (shape !== 'sphere' && (isNaN(h) || h <= 0))) {
+                alert("කරුණාකර නිවැරදි ධන අගයන් ඇතුළත් කරන්න!");
+                return;
+            }
+
+            const pi = 22 / 7;
+            let area = 0, vol = 0;
+
+            if (shape === 'cylinder') {
+                area = (2 * pi * r * r) + (2 * pi * r * h);
+                vol = pi * r * r * h;
+            } else if (shape === 'cone') {
+                const l = Math.sqrt(r * r + h * h);
+                area = (pi * r * r) + (pi * r * l);
+                vol = (1 / 3) * pi * r * r * h;
+            } else if (shape === 'sphere') {
+                area = 4 * pi * r * r;
+                vol = (4 / 3) * pi * r * r * r;
+            }
+
+            out.style.display = 'block';
+            out.innerHTML = `මුළු පෘෂ්ඨ වර්ගඵලය: <strong>${area.toFixed(2)} cm²</strong><br>පරිමාව: <strong>${vol.toFixed(2)} cm³</strong>`;
+        }
+
+        const mcqs = [
+            { q: "1. සෘජුකෝණී ත්‍රිකෝණයක කර්ණය 13 cm හා එක් පාදයක් 12 cm වේ නම් අනෙක් පාදය කීයද?", opts: ["5 cm", "7 cm", "10 cm", "25 cm"], ans: 0, exp: "13² - 12² = 169 - 144 = 25 ⇒ √25 = 5 cm." },
+            { q: "2. සෘජුකෝණී ත්‍රිකෝණයක පාද දෙකක් 9 cm හා 12 cm වේ. එහි කර්ණයේ දිග සොයන්න.", opts: ["15 cm", "18 cm", "21 cm", "25 cm"], ans: 0, exp: "√(9² + 12²) = √(81 + 144) = √225 = 15 cm." },
+            { q: "3. කර්ණය 10 cm වූ සෘජුකෝණී ත්‍රිකෝණයක එක් පාදයක් 6 cm වේ. අනෙක් පාදය කීයද?", opts: ["4 cm", "6 cm", "8 cm", "12 cm"], ans: 2, exp: "√(10² - 6²) = √(100 - 36) = √64 = 8 cm." },
+            { q: "4. දිග, පළල, උස පිළිවෙලින් 12 cm, 3 cm, 4 cm වන ඝනකාභයක විකර්ණයේ දිග වනුයේ?", opts: ["13 cm", "15 cm", "19 cm", "25 cm"], ans: 0, exp: "විකර්ණය = √(12² + 3² + 4²) = √(144 + 9 + 16) = √169 = 13 cm." },
+            { q: "5. සෘජුකෝණී ත්‍රිකෝණයක පාද දෙකක් 3x හා 4x වේ නම් කර්ණය x ඇසුරෙන් කුමක්ද?", opts: ["5x", "7x", "12x", "25x"], ans: 0, exp: "√((3x)² + (4x)²) = √(25x²) = 5x." },
+            { q: "6. අර්ධ ගෝලයක අරය දෙගුණයක් කළ විට එහි පෘෂ්ඨ වර්ගඵලය වැඩි වන සාධකය වනුයේ?", opts: ["2", "4", "6", "8"], ans: 1, exp: "වර්ගඵලය ∝ r². එබැවින් අරය 2 ගුණ වූ විට 2² = 4 ගුණයකින් වැඩි වේ." },
+            { q: "7. අරය 10 cm වන ඝන කේතුවක මුළු පෘෂ්ඨ වර්ගඵලය 300π cm² වේ. එහි ඇල උස (l) වනුයේ?", opts: ["10 cm", "15 cm", "20 cm", "30 cm"], ans: 2, exp: "πr² + πrl = 300π ⇒ 100π + 10πl = 300π ⇒ l = 20 cm." },
+            { q: "8. අරය r හා උස 3r වන ඝන සිලින්ඩරයක් සිරස් අක්ෂය ඔස්සේ දෙකට පලා වෙන් කළ විට වර්ගඵලය වැඩි වීම කොපමණද?", opts: ["6r²", "12r²", "4πr²", "8πr²"], ans: 1, exp: "අලුතින් සෘජුකෝණාස්‍ර මුහුණත් 2ක් එකතු වේ: 2 × (2r × 3r) = 12r²." },
+            { q: "9. අරය r වන ඝන ගෝලයක් සිරස් අක්ෂය ඔස්සේ සමාන කැබලි 4ක් ලැබෙන පරිදි වෙන් කළ විට එම කැබලි 4හි මුළු වර්ගඵල එකතුව වනුයේ?", opts: ["4πr²", "6πr²", "8πr²", "12πr²"], ans: 2, exp: "මුල් පෘෂ්ඨය 4πr² + අලුතින් ඇතිවන අර්ධ වෘත්ත 8ක වර්ගඵලය (8 × ½πr² = 4πr²) = 8πr²." },
+            { q: "10. අරය r වන කේතුවක ඇල උස 2r වේ. එහි මුළු පෘෂ්ඨ වර්ගඵලය වනුයේ?", opts: ["πr²", "2πr²", "3πr²", "4πr²"], ans: 2, exp: "A = πr² + πr(2r) = 3πr²." },
+            { q: "11. පැත්තක දිග 10 cm වන සමචතුරස්‍රාකාර පතුලක් සහිත ඝන පිරමීඩයක සිරස් උස 12 cm වේ. මුළු පෘෂ්ඨ වර්ගඵලය වනුයේ?", opts: ["340 cm²", "360 cm²", "420 cm²", "512 cm²"], ans: 1, exp: "ඇල උස l = √(12² + 5²) = 13 cm. මුළු පෘෂ්ඨය = 100 + 4(½ × 10 × 13) = 360 cm²." },
+            { q: "12. අරය 7 cm වන ඝන අර්ධ ගෝලයක මුළු පෘෂ්ඨ වර්ගඵලය ගණනය කරන්න. (π = 22/7)", opts: ["154 cm²", "308 cm²", "462 cm²", "616 cm²"], ans: 2, exp: "A = 3πr² = 3 × (22/7) × 7 × 7 = 462 cm²." },
+            { q: "13. අරය r වන ගෝලයක අරය 2r දක්වා වැඩි කළ විට එහි පෘෂ්ඨ වර්ගඵලය වැඩි වීමේ ප්‍රතිශතය කීයද?", opts: ["100%", "200%", "300%", "400%"], ans: 2, exp: "නව වර්ගඵලය 4 ගුණ වේ (400%). එබැවින් වැඩිවීම = 400% - 100% = 300%." },
+            { q: "14. පැත්තක දිග 2 cm වන ඝනකයක් සමාන කුඩා ඝනක 8ක් ලැබෙන පරිදි වෙන් කළ විට සියලු කුඩා ඝනකවල මුළු පෘෂ්ඨ වර්ගඵල එකතුව කීයද?", opts: ["24 cm²", "48 cm²", "64 cm²", "96 cm²"], ans: 1, exp: "කුඩා ඝනකයක පැත්ත 1 cm වේ. එකක වර්ගඵලය 6(1²) = 6 cm². 8ක එකතුව = 8 × 6 = 48 cm²." },
+            { q: "15. අරය R හා උස h වූ සිලින්ඩරයක පරිමාව, අරය R වූ ගෝලයක පරිමාවට සමාන නම් h හි අගය වනුයේ?", opts: ["R", "2R", "4R/3", "3R/4"], ans: 2, exp: "πR²h = (4/3)πR³ ⇒ h = 4R/3." },
+            { q: "16. ගෝලයක අරය දෙගුණ කළ විට එහි පරිමාව වැඩි වන සාධකය වනුයේ?", opts: ["2", "4", "6", "8"], ans: 3, exp: "පරිමාව ∝ r³ බැවින් 2³ = 8 ගුණයකින් වැඩි වේ." },
+            { q: "17. පැත්තක දිග x වන ඝනකයක් උණු කර අංශු අපතේ නොයන පරිදි ගෝලයක් සෑදුවේ නම් එම ගෝලයේ අරය වනුයේ?", opts: ["x(3/4π)^(1/3)", "3x/4π", "x(4π/3)^(1/3)", "x"], ans: 0, exp: "(4/3)πr³ = x³ ⇒ r³ = 3x³ / 4π ⇒ r = x(3/4π)^(1/3)." },
+            { q: "18. අරය 10 cm හා උස 30 cm වන සිලින්ඩරයක අරය පමණක් 11 cm දක්වා වැඩි කළ විට පරිමා වැඩිවීමේ ප්‍රතිශතය කීයද?", opts: ["10%", "20%", "21%", "30%"], ans: 2, exp: "11² / 10² = 121 / 100 ⇒ 21% කින් වැඩි වේ." },
+            { q: "19. කේතුවක අරය 5 cm හා පරිමාව 100π cm³ වේ. මෙම කේතුවේ ඇල උස වනුයේ?", opts: ["8 cm", "12 cm", "13 cm", "15 cm"], ans: 2, exp: "(1/3)π(25)h = 100π ⇒ h = 12 cm. l = √(5² + 12²) = 13 cm." },
+            { q: "20. අරය 4 cm හා උස 12 cm වන ඝන සිලින්ඩරයක් උණු කර අරය 6 cm වන ඝන කේතුවක් සෑදුවේ නම් එහි උස කීයද?", opts: ["12 cm", "16 cm", "18 cm", "24 cm"], ans: 1, exp: "(1/3)π(6²)h = π(4²)(12) ⇒ 12h = 192 ⇒ h = 16 cm." },
+            { q: "21. අරය 21 cm වන ඝන ගෝලයක් උණු කර අරය 3.5 cm වන කුඩා ගෝල කීයක් සෑදිය හැකිද?", opts: ["36", "72", "108", "216"], ans: 3, exp: "සංඛ්‍යාව = (21 / 3.5)³ = 6³ = 216." },
+            { q: "22. හරස්කඩ වර්ගඵලය 10 cm² හා දිග 80 cm වන ඒකාකාරී හරස්කඩක් පවතින ප්‍රිස්මයක පරිමාව වනුයේ?", opts: ["80 cm³", "400 cm³", "800 cm³", "1600 cm³"], ans: 2, exp: "V = A × h = 10 × 80 = 800 cm³." },
+            { q: "23. 1 m³ ක ධාරිතාව ලීටර් වලින් කොපමණ වේද?", opts: ["10 l", "100 l", "1000 l", "10,000 l"], ans: 2, exp: "1 m³ = 1000 ලීටර් වේ." },
+            { q: "24. 12√10 × 15√10 සුළු කළ විට ලැබෙන පිළිතුර කුමක්ද?", opts: ["180", "180√10", "1800", "270"], ans: 2, exp: "12 × 15 × 10 = 1800." },
+            { q: "25. 9√12 × 2√3 සුළු කළ විට ලැබෙන අගය කීයද?", opts: ["36", "54", "72", "108"], ans: 3, exp: "18 × √36 = 18 × 6 = 108." },
+            { q: "26. (3x - 10)² ප්‍රසාරණය කළ විට ලැබෙන වීජීය ප්‍රකාශනය කුමක්ද?", opts: ["9x² - 100", "9x² - 30x + 100", "9x² - 60x + 100", "9x² + 60x + 100"], ans: 2, exp: "(3x)² - 2(3x)(10) + 10² = 9x² - 60x + 100." },
+            { q: "27. 12y² × 4y³ × y³ සුළු කළ විට ලැබෙන පිළිතුර වනුයේ?", opts: ["16y⁸", "48y⁸", "48y¹⁸", "16y¹⁸"], ans: 1, exp: "48 × y^(2+3+3) = 48y⁸." },
+            { q: "28. √17 × √17 × √17 හි අගය කුමක්ද?", opts: ["17", "17√17", "51", "√51"], ans: 1, exp: "(√17 × √17) × √17 = 17√17." },
+            { q: "29. 14√5 + 15√5 + 2√3 සුළු කළ විට ලැබෙන්නේ?", opts: ["31√13", "29√5 + 2√3", "31√5", "29√10 + 2√3"], ans: 1, exp: "සජාතීය පද පමණක් එකතු වේ: 29√5 + 2√3." },
+            { q: "30. 1 m² යනු වර්ග සෙන්ටිමීටර (cm²) කීයද?", opts: ["100 cm²", "1000 cm²", "10,000 cm²", "1,000,000 cm²"], ans: 2, exp: "100 cm × 100 cm = 10,000 cm²." },
+            { q: "31. සමාන්තර පාද 10 cm සහ 14 cm වන, ලම්භ උස 6 cm වූ ත්‍රිපීසියමක වර්ගඵලය කීයද?", opts: ["48 cm²", "60 cm²", "72 cm²", "84 cm²"], ans: 2, exp: "½ × (10 + 14) × 6 = 12 × 6 = 72 cm²." },
+            { q: "32. විකර්ණ 12 cm සහ 16 cm වූ රොම්බසයක වර්ගඵලය කොපමණද?", opts: ["96 cm²", "192 cm²", "48 cm²", "64 cm²"], ans: 0, exp: "½ × 12 × 16 = 96 cm²." },
+            { q: "33. අරය 14 cm වූ වෘත්තයක කේන්ද්‍රීය කෝණය 45° වූ කේන්ද්‍රික ඛණ්ඩයක වර්ගඵලය කීයද?", opts: ["38.5 cm²", "77 cm²", "154 cm²", "308 cm²"], ans: 1, exp: "(45/360) × (22/7) × 14 × 14 = (1/8) × 616 = 77 cm²." },
+            { q: "34. පැත්තක දිග 5 cm වූ ඝනකයක මුළු පෘෂ්ඨ වර්ගඵලය කොපමණද?", opts: ["25 cm²", "100 cm²", "125 cm²", "150 cm²"], ans: 3, exp: "6a² = 6 × 25 = 150 cm²." },
+            { q: "35. අරය 7 cm හා උස 20 cm වූ විවෘත (පියන රහිත) සිලින්ඩරාකාර ටැංකියක ඇතුළත පෘෂ්ඨ වර්ගඵලය කීයද?", opts: ["880 cm²", "1034 cm²", "1188 cm²", "3080 cm²"], ans: 1, exp: "පතුල + වක්‍ර පෘෂ්ඨය = πr² + 2πrh = 154 + 880 = 1034 cm²." },
+            { q: "36. අරය 7 cm හා ඇල උස 10 cm වූ කුහර කේතුවක (පතුල රහිත) වක්‍ර පෘෂ්ඨ වර්ගඵලය කීයද?", opts: ["154 cm²", "220 cm²", "374 cm²", "440 cm²"], ans: 1, exp: "πrl = (22/7) × 7 × 10 = 220 cm²." },
+            { q: "37. අරය 3 cm වූ ලෝහ ගෝලයක පරිමාව කුමක්ද? (π ඇසුරෙන්)", opts: ["12π cm³", "27π cm³", "36π cm³", "108π cm³"], ans: 2, exp: "(4/3)π(3³) = (4/3)π(27) = 36π cm³." },
+            { q: "38. ගෝලයක අරය සෑම මිනිත්තුවකදීම දෙගුණ වේ. ආරම්භක පරිමාව 36π නම් මිනිත්තු 2කට පසු පරිමාව කීයද?", opts: ["144π", "288π", "1152π", "2304π"], ans: 3, exp: "මිනිත්තු 2කදී අරය 4 ගුණ වේ. පරිමාව 4³ = 64 ගුණ වේ: 36π × 64 = 2304π." },
+            { q: "39. විශාල ලෝහ ගෝලයක් උණු කර ඊට සමාන කුඩා ගෝල 125 ක් සෑදුවේ නම්, කුඩා ගෝලයක අරය විශාල ගෝලයේ අරය මෙන් කී පංගුවක්ද?", opts: ["1/5", "1/15", "1/25", "1/125"], ans: 0, exp: "R³ / r³ = 125 ⇒ R/r = 5 ⇒ r = R/5." },
+            { q: "40. 10 m ක් උස පහන් කණුවක මුදුනේ සිට පාමුල සිට 5 m දුරින් පොළොවට ඇද ඇති කේබලයක දිග කීයද?", opts: ["√75 m", "√125 m", "15 m", "50 m"], ans: 1, exp: "√(10² + 5²) = √125 m." },
+            { q: "41. සමපාද ත්‍රිකෝණයක පැත්තක දිග a නම් එහි වර්ගඵලය සඳහා සූත්‍රය කුමක්ද?", opts: ["(√3/2)a²", "(√3/4)a²", "(1/2)a²", "√3a²"], ans: 1, exp: "උස h = (√3/2)a බැවින් වර්ගඵලය = ½ × a × (√3/2)a = (√3/4)a²." },
+            { q: "42. පැත්තක දිග 4 cm වූ සවිධ ෂඩාස්‍රයක වර්ගඵලය කීයද? (√3 = 1.73)", opts: ["24 cm²", "41.52 cm²", "48 cm²", "64 cm²"], ans: 1, exp: "සමපාද ත්‍රිකෝණ 6කි: 6 × (√3/4) × 4² = 24√3 = 41.52 cm²." },
+            { q: "43. අරය 3.5 cm හා උස 12 cm වූ සිලින්ඩරයකින් 3/4 ක් ජලයේ ගිලී ඇත්නම් නොගිලුණු කොටසේ පරිමාව කීයද?", opts: ["115.5 cm³", "346.5 cm³", "462 cm³", "154 cm³"], ans: 0, exp: "මුළු පරිමාව = (22/7) × 3.5² × 12 = 462 cm³. නොගිලුණු 1/4 කොටස = 462 / 4 = 115.5 cm³." },
+            { q: "44. ඇල උස 13 cm හා අරය 5 cm වන ඝන කේතුවක පරිමාව කොපමණද? (π ඇසුරෙන්)", opts: ["65π cm³", "100π cm³", "125π cm³", "300π cm³"], ans: 1, exp: "උස h = √(13² - 5²) = 12 cm. V = (1/3)π(25)(12) = 100π cm³." },
+            { q: "45. හරස්කඩ වර්ගඵලය 80 cm² වූ ඝනකාභාකාර අයිස් කුට්ටියක් තුළ 100 cm³ වායු බුබුලක් ඇත. අයිස් පරිමාව 1100 cm³ නම් කුට්ටියේ උස කීයද?", opts: ["12.5 cm", "13.75 cm", "15 cm", "20 cm"], ans: 2, exp: "මුළු පරිමාව = 1100 + 100 = 1200 cm³. උස = 1200 / 80 = 15 cm." },
+            { q: "46. (2x² + 3x)(21x² + 12x) ප්‍රසාරණය කළ විට x³ හි සංගුණකය කීයද?", opts: ["24", "63", "87", "99"], ans: 2, exp: "24x³ + 63x³ = 87x³. සංගුණකය 87 වේ." },
+            { q: "47. (18x² + 5y)(7x + 15y) ප්‍රසාරණය කළ විට xy පදයේ සංගුණකය කීයද?", opts: ["35", "75", "126", "270"], ans: 0, exp: "5y × 7x = 35xy. සංගුණකය 35 වේ." },
+            { q: "48. ඝන වස්තුවක පරිමාව මැනීමේ SI ඒකකය කුමක්ද?", opts: ["cm³", "ml", "l", "m³"], ans: 3, exp: "පරිමාව මැනීමේ අන්තර්ජාතික සම්මත ඒකකය ඝන මීටර (m³) වේ." },
+            { q: "49. සංයුක්ත ඝන වස්තුවක මුළු පෘෂ්ඨ වර්ගඵලය සෙවීමේදී සැලකිල්ලට ගත යුත්තේ කුමක්ද?", opts: ["සියලු මුහුණත්වල එකතුව", "පිටතට පෙනෙන පෘෂ්ඨ පමණි", "පතුලේ වර්ගඵලය පමණි", "වක්‍ර පෘෂ්ඨ පමණි"], ans: 1, exp: "එකට ඇලවුණු පෘෂ්ඨ වැසී යන බැවින් පිටතට පෙනෙන පෘෂ්ඨ පමණක් ගණනය කළ යුතුය." },
+            { q: "50. අරය r වූ අර්ධ ගෝලයක් හා පතුලේ අරය r වූ කේතුවක් පතුලෙන් පතුල සම්බන්ධ කර ඇත. කේතුවේ උස 2r නම් සංයුක්ත වස්තුවේ මුළු පරිමාව කීයද?", opts: ["(2/3)πr³", "(4/3)πr³", "2πr³", "(8/3)πr³"], ans: 1, exp: "අර්ධ ගෝලය (2/3)πr³ + කේතුව (1/3)πr²(2r) = (4/3)πr³." }
+        ];
+
+        let score = 0;
+        const quizContainer = document.getElementById('quiz-container');
+
+        mcqs.forEach((item) => {
+            const qCard = document.createElement('div');
+            qCard.className = 'question-card';
+            
+            const qTitle = document.createElement('div');
+            qTitle.className = 'q-text';
+            qTitle.innerText = item.q;
+            qCard.appendChild(qTitle);
+
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'options';
+
+            const expDiv = document.createElement('div');
+            expDiv.className = 'explanation';
+            expDiv.innerHTML = `<strong>පැහැදිලි කිරීම:</strong> ${item.exp}`;
+
+            item.opts.forEach((optText, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = `${optIndex + 1}) ${optText}`;
+                btn.onclick = () => {
+                    const buttons = optsDiv.querySelectorAll('.opt-btn');
+                    buttons.forEach(b => b.disabled = true);
+                    if (optIndex === item.ans) {
+                        btn.classList.add('correct');
+                        score++;
+                        document.getElementById('score').innerText = score;
+                    } else {
+                        btn.classList.add('wrong');
+                        buttons[item.ans].classList.add('correct');
+                    }
+                    expDiv.style.display = 'block';
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            qCard.appendChild(optsDiv);
+            qCard.appendChild(expDiv);
+            quizContainer.appendChild(qCard);
+        });
+    </script>
+    <footer>
+        <p><b><i>Created by Vinura Ransila</b></i></p>
+    </footer>
+</body>
+</html>
