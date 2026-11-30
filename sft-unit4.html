@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>සෛල සංවිධානයක් සහිත ජීවීන් | Study Notes, Comparative Tables & 140 MCQ Simulator</title>
+  <title>සෛල සංවිධානයක් සහිත ජීවීන් | TECH HUB AL - SFT Master</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +11,8 @@
   <style>
     body {
       font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #0f172a;
+      color: #f1f5f9;
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
@@ -39,43 +39,42 @@
     .anim-bubble { animation: bubbleRise 2.4s ease-in infinite; }
     .anim-spin { animation: spinSlow 14s linear infinite; transform-origin: center; }
     
-    /* Custom scrollbar for horizontal tables and question palette */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-track { background: #1e293b; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 bg-gradient-to-r from-emerald-800 via-teal-800 to-indigo-900 text-white shadow-lg">
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner">
-          <svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shadow-inner">
+          <svg class="w-7 h-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-emerald-200">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-emerald-200 to-teal-400">
               සෛල සංවිධානයක් සහිත ජීවීන්
             </h1>
-            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/30 border border-emerald-300/40 rounded-full text-emerald-100">
-              A/L SFT
+            <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 border border-emerald-500/30 rounded-full text-emerald-300">
+              TECH HUB AL • SFT
             </span>
           </div>
-          <p class="text-xs text-teal-100/90"> කෙටි සටහන්, සංසන්දනාත්මක වගු සහ බහුවරණ 140</p>
+          <p class="text-xs text-slate-400">කෙටි සටහන්, සංසන්දනාත්මක වගු සහ බහුවරණ 140</p>
         </div>
       </div>
 
       <!-- Main Mode Switcher -->
-      <nav class="flex bg-slate-900/40 p-1 rounded-2xl border border-white/15 w-full md:w-auto">
-        <button id="btnModeNotes" onclick="switchMainMode('notes')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-teal-900 shadow">
-          <span>📖 කෙටි සටහන් හා සංසන්දනාත්මක වගු</span>
+      <nav class="flex bg-slate-800/80 p-1 rounded-2xl border border-slate-700 w-full md:w-auto">
+        <button id="btnModeNotes" onclick="switchMainMode('notes')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-emerald-600 text-white shadow">
+          <span>📖 කෙටි සටහන් හා වගු</span>
         </button>
-        <button id="btnModeExam" onclick="switchMainMode('exam')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white">
+        <button id="btnModeExam" onclick="switchMainMode('exam')" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white">
           <span>📝 විභාග සිමියුලේටරය (140 MCQs)</span>
         </button>
       </nav>
@@ -88,10 +87,10 @@
     <!-- ==================== VIEW 1: STUDY NOTES & COMPARATIVE TABLES ==================== -->
     <section id="notesView" class="space-y-6">
       <!-- Unit Selector Pills -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+      <div class="bg-slate-900 rounded-2xl shadow-lg border border-slate-800 p-4">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider">ඒකක 07 තෝරන්න (Select Biology Unit)</h2>
-          <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">
+          <h2 class="text-sm font-bold text-slate-400 uppercase tracking-wider">ඒකක 07 තෝරන්න (Select Biology Unit)</h2>
+          <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
             සංසන්දනාත්මක වගු 19ක් ඇතුළත්ය
           </span>
         </div>
@@ -110,39 +109,39 @@
     <section id="examView" class="hidden space-y-6">
       
       <!-- Exam Setup Dashboard -->
-      <div id="examSetupCard" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div id="examSetupCard" class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-6 sm:p-8">
         <div class="max-w-3xl mx-auto text-center space-y-3 mb-8">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-200">
-            SFT Online Exam Simulator • පිළිතුරු 5 බැගින් (1 - 5)
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-bold text-xs border border-emerald-500/20">
+            TECH HUB AL • Online Exam Simulator • පිළිතුරු 5 බැගින් (1 - 5)
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ඔබේ විභාග පුහුණු මාදිලිය තෝරන්න</h2>
-          <p class="text-sm sm:text-base text-slate-600">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ඔබේ විභාග පුහුණු මාදිලිය තෝරන්න</h2>
+          <p class="text-sm sm:text-base text-slate-400">
             සෑම ඒකකයකටම විභාග මට්ටමේ බහුවරණ ප්‍රශ්න 20 බැගින් මුළු ප්‍රශ්න 140ක් ඇතුළත්ය. ඒකකය බැගින් හෝ සම්පූර්ණ ප්‍රශ්න 140ම එකවර පුහුණු විය හැක.
           </p>
         </div>
 
         <!-- Full Exam Banner -->
-        <div class="bg-gradient-to-r from-indigo-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+        <div class="bg-gradient-to-r from-emerald-900/60 via-teal-900/60 to-indigo-950 rounded-2xl p-5 sm:p-6 text-white mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-500/30 shadow-lg">
           <div class="space-y-1 text-center sm:text-left">
             <div class="flex items-center justify-center sm:justify-start gap-2">
-              <span class="px-2.5 py-0.5 bg-amber-400 text-slate-900 font-extrabold text-xs rounded-full">FULL MOCK EXAM</span>
-              <span class="text-xs text-indigo-100 font-medium">කාලය: විනාඩි 140</span>
+              <span class="px-2.5 py-0.5 bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-full">FULL MOCK EXAM</span>
+              <span class="text-xs text-emerald-200 font-medium">කාලය: විනාඩි 140</span>
             </div>
             <h3 class="text-xl font-extrabold">සම්පූර්ණ SFT ජීව විද්‍යා ආදර්ශ ප්‍රශ්න පත්‍රය (ප්‍රශ්න 140)</h3>
-            <p class="text-xs sm:text-sm text-indigo-100">ඒකක 7ම ආවරණය වන පරිදි සියලුම බහුවරණ ප්‍රශ්න 140 සඳහා පෙනී සිටින්න.</p>
+            <p class="text-xs sm:text-sm text-slate-300">ඒකක 7ම ආවරණය වන පරිදි සියලුම බහුවරණ ප්‍රශ්න 140 සඳහා පෙනී සිටින්න.</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
-            <button onclick="startExam('all', false)" class="px-5 py-3 bg-white text-indigo-900 hover:bg-indigo-50 font-bold rounded-xl text-sm shadow transition">
+            <button onclick="startExam('all', false)" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm shadow transition">
               පිළිවෙළට අරඹන්න
             </button>
-            <button onclick="startExam('all', true)" class="px-5 py-3 bg-indigo-900/50 hover:bg-indigo-900/70 border border-white/30 text-white font-bold rounded-xl text-sm transition">
+            <button onclick="startExam('all', true)" class="px-5 py-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-bold rounded-xl text-sm transition">
               🔀 මිශ්‍ර කර අරඹන්න
             </button>
           </div>
         </div>
 
         <!-- Unit-wise Exam Cards Grid -->
-        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">ඒකකය අනුව පුහුණු වන්න (එක් ඒකකයකට ප්‍රශ්න 20 බැගින්)</h3>
+        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">ඒකකය අනුව පුහුණු වන්න (එක් ඒකකයකට ප්‍රශ්න 20 බැගින්)</h3>
         <div id="examUnitGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Populated by JS -->
         </div>
@@ -151,26 +150,26 @@
       <!-- Active Exam Interface -->
       <div id="activeExamArea" class="hidden space-y-5">
         <!-- Exam Top Bar -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="bg-slate-900 rounded-2xl shadow-lg border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span id="examModeBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">ඒකකය 01</span>
-            <h3 id="examTitleText" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">ජීවී සෛල හා පටක</h3>
+            <span id="examModeBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">ඒකකය 01</span>
+            <h3 id="examTitleText" class="text-base sm:text-lg font-extrabold text-white mt-1">ජීවී සෛල හා පටක</h3>
           </div>
 
           <div class="flex items-center gap-3">
             <!-- Instant Check Toggle -->
-            <label class="flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
-              <input type="checkbox" id="instantCheckToggle" class="rounded text-teal-600 focus:ring-teal-500" checked>
+            <label class="flex items-center gap-2 cursor-pointer bg-slate-800 px-3 py-2 rounded-xl border border-slate-700 text-xs font-bold text-slate-300">
+              <input type="checkbox" id="instantCheckToggle" class="rounded text-emerald-600 focus:ring-emerald-500 bg-slate-900 border-slate-700" checked>
               <span>ක්ෂණික පිළිතුරු පෙන්වන්න</span>
             </label>
 
             <!-- Timer Box -->
-            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2 rounded-xl font-mono font-bold text-sm">
+            <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 text-amber-300 px-3.5 py-2 rounded-xl font-mono font-bold text-sm">
               <span>⏱️</span>
               <span id="examTimerDisplay">20:00</span>
             </div>
 
-            <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm transition">
+            <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition">
               විභාගය අවසන් කරන්න
             </button>
           </div>
@@ -179,29 +178,29 @@
         <!-- Question + Palette Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Question Card (8 cols) -->
-          <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between">
+          <div class="lg:col-span-8 bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-5 sm:p-7 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
                 <div class="flex items-center gap-2">
-                  <span id="qNumberBadge" class="px-3 py-1 bg-indigo-600 text-white font-extrabold text-sm rounded-xl">
+                  <span id="qNumberBadge" class="px-3 py-1 bg-emerald-600 text-white font-extrabold text-sm rounded-xl">
                     ප්‍රශ්නය 01 / 20
                   </span>
-                  <span id="qUnitTag" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  <span id="qUnitTag" class="text-xs font-semibold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg">
                     ඒකකය 1
                   </span>
                 </div>
-                <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-200 text-slate-600 hover:bg-amber-50">
+                <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-700 text-slate-300 hover:bg-amber-500/10 hover:border-amber-500/30">
                   <span>🚩</span>
                   <span id="flagBtnText">පසුව බැලීමට</span>
                 </button>
               </div>
 
               <!-- Optional Question Diagram -->
-              <div id="qDiagramBox" class="hidden mb-5 p-4 bg-slate-50 rounded-2xl border border-slate-200 flex justify-center">
+              <div id="qDiagramBox" class="hidden mb-5 p-4 bg-slate-950 rounded-2xl border border-slate-800 flex justify-center">
               </div>
 
               <!-- Question Stem -->
-              <p id="qStemText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+              <p id="qStemText" class="text-base sm:text-lg font-bold text-white leading-relaxed mb-6">
                 ප්‍රශ්නය මෙහි දිස්වේ...
               </p>
 
@@ -211,43 +210,43 @@
               </div>
 
               <!-- Instant Explanation Box -->
-              <div id="qExplanationBox" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm">
-                <div class="font-extrabold text-emerald-800 mb-1 flex items-center gap-1.5">
+              <div id="qExplanationBox" class="hidden mt-6 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-100 text-sm">
+                <div class="font-extrabold text-emerald-400 mb-1 flex items-center gap-1.5">
                   <span>💡 පැහැදිලි කිරීම (Explanation):</span>
                 </div>
-                <p id="qExplanationText" class="leading-relaxed"></p>
+                <p id="qExplanationText" class="leading-relaxed text-slate-300"></p>
               </div>
             </div>
 
             <!-- Prev / Next Navigation -->
-            <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
-              <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40">
+            <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-800">
+              <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition disabled:opacity-40">
                 ← පෙර ප්‍රශ්නය
               </button>
-              <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition">
+              <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
                 ඊළඟ ප්‍රශ්නය →
               </button>
             </div>
           </div>
 
           <!-- Question Palette (4 cols) -->
-          <div class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between h-fit">
+          <div class="lg:col-span-4 bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-5 flex flex-col justify-between h-fit">
             <div>
-              <h4 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center justify-between">
-                <span>ප්‍රශ්න පුවරුව (Question Palette)</span>
-                <span id="answeredCountBadge" class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">0 / 20</span>
+              <h4 class="text-sm font-extrabold text-white mb-3 flex items-center justify-between">
+                <span>ප්‍රශ්න පුවරුව (Palette)</span>
+                <span id="answeredCountBadge" class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">0 / 20</span>
               </h4>
-              <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600 mb-4 pb-3 border-b border-slate-100">
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> පිළිතුරු දුන්</span>
+              <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-400 mb-4 pb-3 border-b border-slate-800">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> පිළිතුරු දුන්</span>
                 <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> සලකුණු කළ</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> ඉතිරි</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span> ඉතිරි</span>
               </div>
               <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1">
                 <!-- Populated by JS -->
               </div>
             </div>
 
-            <button onclick="exitToSetup()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-xs transition">
+            <button onclick="exitToSetup()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 font-bold text-xs transition">
               ← ඒකක තේරීමේ මෙනුවට යන්න
             </button>
           </div>
@@ -256,54 +255,54 @@
 
       <!-- Exam Results & Review Section -->
       <div id="examResultsArea" class="hidden space-y-6">
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
-          <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">
+        <div class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-6 sm:p-8 text-center">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-extrabold text-xs border border-emerald-500/20">
             විභාග ප්‍රතිඵල වාර්තාව (Exam Report)
           </span>
-          <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">විශිෂ්ටයි! ඔබේ ලකුණු මට්ටම</h2>
+          <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">විශිෂ්ටයි! ඔබේ ලකුණු මට්ටම</h2>
           
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto my-6">
-            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
-              <div class="text-xs font-bold text-indigo-600">ප්‍රතිශතය (Score %)</div>
-              <div id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1">0%</div>
+            <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+              <div class="text-xs font-bold text-indigo-400">ප්‍රතිශතය (Score %)</div>
+              <div id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0%</div>
             </div>
-            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
-              <div class="text-xs font-bold text-emerald-600">නිවැරදි පිළිතුරු</div>
-              <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0</div>
+            <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+              <div class="text-xs font-bold text-emerald-400">නිවැරදි පිළිතුරු</div>
+              <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0</div>
             </div>
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
-              <div class="text-xs font-bold text-rose-600">වැරදි පිළිතුරු</div>
-              <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0</div>
+            <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+              <div class="text-xs font-bold text-rose-400">වැරදි පිළිතුරු</div>
+              <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1">0</div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
-              <div class="text-xs font-bold text-slate-600">පිළිතුරු නොදුන්</div>
-              <div id="resSkipped" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+              <div class="text-xs font-bold text-slate-400">පිළිතුරු නොදුන්</div>
+              <div id="resSkipped" class="text-2xl sm:text-3xl font-extrabold text-slate-300 mt-1">0</div>
             </div>
           </div>
 
           <!-- Unit-wise Breakdown -->
           <div id="unitBreakdownBox" class="max-w-3xl mx-auto text-left mb-6">
-            <h4 class="text-sm font-extrabold text-slate-700 mb-3">ඒකක අනුව ලකුණු විශ්ලේෂණය:</h4>
+            <h4 class="text-sm font-extrabold text-slate-300 mb-3">ඒකක අනුව ලකුණු විශ්ලේෂණය:</h4>
             <div id="unitBreakdownBars" class="space-y-2.5"></div>
           </div>
 
           <div class="flex flex-wrap justify-center gap-3">
-            <button onclick="exitToSetup()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+            <button onclick="exitToSetup()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm shadow transition">
               වෙනත් ඒකකයක් තෝරන්න
             </button>
-            <button onclick="retrySameExam()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition">
+            <button onclick="retrySameExam()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
               නැවත මෙම විභාගය කරන්න
             </button>
           </div>
         </div>
 
         <!-- Full Answer Review List -->
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-            <h3 class="text-lg font-extrabold text-slate-900">සම්පූර්ණ පිළිතුරු විවරණය (Answer Review)</h3>
+        <div class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+            <h3 class="text-lg font-extrabold text-white">සම්පූර්ණ පිළිතුරු විවරණය (Answer Review)</h3>
             <div class="flex gap-2">
-              <button onclick="filterReview('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white">සියල්ල</button>
-              <button onclick="filterReview('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">වැරදි පමණක්</button>
+              <button onclick="filterReview('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white border border-slate-700">සියල්ල</button>
+              <button onclick="filterReview('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-950 text-rose-300 border border-rose-900">වැරදි පමණක්</button>
             </div>
           </div>
           <div id="reviewQuestionsContainer" class="space-y-5">
@@ -316,26 +315,26 @@
 
   </main>
 
-  <!-- Custom Modal for Confirmations / Messages (Never uses alert/confirm) -->
-  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">විභාගය අවසන් කරන්නද?</h3>
-      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed">ඔබ තෝරාගත් පිළිතුරු සුරැකී අවසන් ප්‍රතිඵල වාර්තාව ලබා දෙනු ඇත.</p>
+  <!-- Custom Modal -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-white">විභාගය අවසන් කරන්නද?</h3>
+      <p id="modalMessage" class="text-sm text-slate-400 leading-relaxed">ඔබ තෝරාගත් පිළිතුරු සුරැකී අවසන් ප්‍රතිඵල වාර්තාව ලබා දෙනු ඇත.</p>
       <div class="flex justify-end gap-2.5 pt-2">
-        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">අවලංගු කරන්න</button>
-        <button id="modalConfirmBtn" onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">ඔව්, ප්‍රතිඵල බලන්න</button>
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm">අවලංගු කරන්න</button>
+        <button id="modalConfirmBtn" onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow">ඔව්, ප්‍රතිඵල බලන්න</button>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <div>
-        <span class="font-extrabold text-white tracking-wide">SFT BIO MASTER</span>
-        <span class="text-xs text-slate-400 block sm:inline sm:ml-2">අ.පො.ස. (උසස් පෙළ) තාක්ෂණය සඳහා විද්‍යාව (SFT) — ජීව විද්‍යා අත්වැල</span>
+        <span class="font-extrabold text-white tracking-wide">TECH HUB AL</span>
+        <span class="text-xs text-slate-500 block sm:inline sm:ml-2">අ.පො.ස. (උසස් පෙළ) තාක්ෂණය සඳහා විද්‍යාව (SFT)</span>
       </div>
-      <div class="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-emerald-300 tracking-wide">
+      <div class="px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs sm:text-sm font-bold text-emerald-400 tracking-wide">
         Created By Vinura Ransila
       </div>
     </div>
@@ -346,52 +345,52 @@
     const SVG_DIAGRAMS = {
       unit1: `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-emerald-800 mb-2">සූ න්‍යෂ්ටික ශාක සෛලය (Eukaryotic Plant Cell)</span>
+          <div class="bg-gradient-to-br from-emerald-950/40 to-teal-950/40 p-4 rounded-2xl border border-emerald-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-emerald-300 mb-2">සූ න්‍යෂ්ටික ශාක සෛලය (Eukaryotic Plant Cell)</span>
             <svg class="w-full max-w-[260px] h-44" viewBox="0 0 260 180">
-              <rect x="20" y="15" width="220" height="150" rx="24" fill="#15803d" />
-              <rect x="28" y="23" width="204" height="134" rx="18" fill="#dcfce7" stroke="#eab308" stroke-width="3" />
+              <rect x="20" y="15" width="220" height="150" rx="24" fill="#065f46" />
+              <rect x="28" y="23" width="204" height="134" rx="18" fill="#022c22" stroke="#facc15" stroke-width="3" />
               <!-- Large Central Vacuole -->
-              <path d="M95 45 Q165 40 175 90 Q170 135 110 135 Q85 115 95 45 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2" class="anim-pulse" />
-              <text x="132" y="92" font-size="10" font-weight="bold" fill="#0369a1" text-anchor="middle">රික්තකය</text>
+              <path d="M95 45 Q165 40 175 90 Q170 135 110 135 Q85 115 95 45 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="2" class="anim-pulse" opacity="0.8" />
+              <text x="132" y="92" font-size="10" font-weight="bold" fill="#bae6fd" text-anchor="middle">රික්තකය</text>
               <!-- Nucleus -->
-              <circle cx="62" cy="70" r="22" fill="#f472b6" stroke="#be185d" stroke-width="2" class="anim-float" />
+              <circle cx="62" cy="70" r="22" fill="#db2777" stroke="#f472b6" stroke-width="2" class="anim-float" />
               <circle cx="62" cy="70" r="8" fill="#831843" />
-              <text x="62" y="103" font-size="9" font-weight="bold" fill="#831843" text-anchor="middle">න්‍යෂ්ටිය</text>
+              <text x="62" y="103" font-size="9" font-weight="bold" fill="#fbcfe8" text-anchor="middle">න්‍යෂ්ටිය</text>
               <!-- Chloroplasts -->
-              <ellipse cx="198" cy="52" rx="16" ry="9" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="anim-float" />
-              <ellipse cx="198" cy="125" rx="16" ry="9" fill="#16a34a" stroke="#14532d" stroke-width="1.5" class="anim-float" />
-              <text x="195" y="72" font-size="8.5" font-weight="bold" fill="#14532d" text-anchor="middle">හරිතලව</text>
+              <ellipse cx="198" cy="52" rx="16" ry="9" fill="#15803d" stroke="#4ade80" stroke-width="1.5" class="anim-float" />
+              <ellipse cx="198" cy="125" rx="16" ry="9" fill="#15803d" stroke="#4ade80" stroke-width="1.5" class="anim-float" />
+              <text x="195" y="72" font-size="8.5" font-weight="bold" fill="#bbf7d0" text-anchor="middle">හරිතලව</text>
               <!-- Mitochondria -->
-              <ellipse cx="64" cy="132" rx="17" ry="9" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" class="anim-pulse" />
-              <text x="64" y="150" font-size="8.5" font-weight="bold" fill="#9a3412" text-anchor="middle">මයිටොකොන්ඩ්‍රියම</text>
+              <ellipse cx="64" cy="132" rx="17" ry="9" fill="#c2410c" stroke="#fb923c" stroke-width="1.5" class="anim-pulse" />
+              <text x="64" y="150" font-size="8.5" font-weight="bold" fill="#fed7aa" text-anchor="middle">මයිටොකොන්ඩ්‍රියම</text>
             </svg>
           </div>
-          <div class="bg-gradient-to-br from-indigo-50 to-sky-50 p-4 rounded-2xl border border-indigo-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-indigo-800 mb-2">සරල ස්ථීර ශාක පටක (Simple Permanent Tissues)</span>
+          <div class="bg-gradient-to-br from-indigo-950/40 to-sky-950/40 p-4 rounded-2xl border border-indigo-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-indigo-300 mb-2">සරල ස්ථීර ශාක පටක (Simple Permanent Tissues)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
               <!-- Parenchyma -->
               <g transform="translate(15,25)">
-                <circle cx="25" cy="35" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
-                <circle cx="58" cy="35" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
-                <circle cx="42" cy="66" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" class="anim-float" />
-                <text x="42" y="105" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">මෘදුස්ථර</text>
-                <text x="42" y="118" font-size="8" fill="#15803d" text-anchor="middle">(තුනී බිත්ති)</text>
+                <circle cx="25" cy="35" r="18" fill="#065f46" stroke="#34d399" stroke-width="2" class="anim-float" />
+                <circle cx="58" cy="35" r="18" fill="#065f46" stroke="#34d399" stroke-width="2" class="anim-float" />
+                <circle cx="42" cy="66" r="18" fill="#065f46" stroke="#34d399" stroke-width="2" class="anim-float" />
+                <text x="42" y="105" font-size="9.5" font-weight="bold" fill="#6ee7b7" text-anchor="middle">මෘදුස්ථර</text>
+                <text x="42" y="118" font-size="8" fill="#a7f3d0" text-anchor="middle">(තුනී බිත්ති)</text>
               </g>
               <!-- Collenchyma -->
               <g transform="translate(105,25)">
-                <rect x="12" y="18" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
-                <rect x="42" y="18" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
-                <rect x="27" y="48" width="26" height="26" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3.5" class="anim-pulse" />
-                <text x="40" y="105" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">ස්ථූලකෝණාස්ථර</text>
-                <text x="40" y="118" font-size="8" fill="#b45309" text-anchor="middle">(කොන් ඝන වී ඇත)</text>
+                <rect x="12" y="18" width="26" height="26" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="3.5" class="anim-pulse" />
+                <rect x="42" y="18" width="26" height="26" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="3.5" class="anim-pulse" />
+                <rect x="27" y="48" width="26" height="26" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="3.5" class="anim-pulse" />
+                <text x="40" y="105" font-size="9.5" font-weight="bold" fill="#fcd34d" text-anchor="middle">ස්ථූලකෝණාස්ථර</text>
+                <text x="40" y="118" font-size="8" fill="#fde68a" text-anchor="middle">(කොන් ඝන වී ඇත)</text>
               </g>
               <!-- Sclerenchyma -->
               <g transform="translate(198,25)">
-                <polygon points="35,15 58,28 58,55 35,68 12,55 12,28" fill="#cbd5e1" stroke="#334155" stroke-width="5" />
+                <polygon points="35,15 58,28 58,55 35,68 12,55 12,28" fill="#334155" stroke="#94a3b8" stroke-width="5" />
                 <circle cx="35" cy="41" r="7" fill="#64748b" />
-                <text x="35" y="105" font-size="9.5" font-weight="bold" fill="#1e293b" text-anchor="middle">දෘඪස්ථර</text>
-                <text x="35" y="118" font-size="8" fill="#475569" text-anchor="middle">(ලිග්නීන් / අජීවී)</text>
+                <text x="35" y="105" font-size="9.5" font-weight="bold" fill="#e2e8f0" text-anchor="middle">දෘඪස්ථර</text>
+                <text x="35" y="118" font-size="8" fill="#cbd5e1" text-anchor="middle">(ලිග්නීන් / අජීවී)</text>
               </g>
             </svg>
           </div>
@@ -399,220 +398,187 @@
       `,
       unit2: `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 rounded-2xl border border-amber-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-amber-900 mb-2">බැක්ටීරියා සෛලය (Prokaryotic Bacterium)</span>
+          <div class="bg-gradient-to-br from-amber-950/40 to-orange-950/40 p-4 rounded-2xl border border-amber-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-amber-300 mb-2">බැක්ටීරියා සෛලය (Prokaryotic Bacterium)</span>
             <svg class="w-full max-w-[270px] h-44" viewBox="0 0 270 180">
-              <!-- Flagellum -->
-              <path d="M55 90 Q30 65 15 90 T-10 90" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" class="anim-flow" />
-              <!-- Capsule & Cell Wall -->
-              <rect x="55" y="45" width="165" height="90" rx="45" fill="#fed7aa" stroke="#c2410c" stroke-width="4" />
-              <rect x="65" y="55" width="145" height="70" rx="35" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
-              <!-- Nucleoid DNA -->
-              <path d="M105 85 C115 65, 135 105, 145 80 C155 65, 165 100, 175 85" fill="none" stroke="#2563eb" stroke-width="3" class="anim-pulse" />
-              <!-- Plasmid -->
-              <circle cx="185" cy="75" r="8" fill="none" stroke="#7c3aed" stroke-width="2.5" class="anim-spin" />
-              <text x="138" y="112" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ද්විපට DNA + ප්ලාස්මිඩ</text>
-              <text x="138" y="155" font-size="9.5" font-weight="bold" fill="#9a3412" text-anchor="middle">පෙප්ටිඩොග්ලයිකෑන් සෛල බිත්තිය</text>
+              <path d="M55 90 Q30 65 15 90 T-10 90" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" class="anim-flow" />
+              <rect x="55" y="45" width="165" height="90" rx="45" fill="#7c2d12" stroke="#ea580c" stroke-width="4" />
+              <rect x="65" y="55" width="145" height="70" rx="35" fill="#431407" stroke="#f97316" stroke-width="2" />
+              <path d="M105 85 C115 65, 135 105, 145 80 C155 65, 165 100, 175 85" fill="none" stroke="#38bdf8" stroke-width="3" class="anim-pulse" />
+              <circle cx="185" cy="75" r="8" fill="none" stroke="#c084fc" stroke-width="2.5" class="anim-spin" />
+              <text x="138" y="112" font-size="9" font-weight="bold" fill="#7dd3fc" text-anchor="middle">ද්විපට DNA + ප්ලාස්මිඩ</text>
+              <text x="138" y="155" font-size="9.5" font-weight="bold" fill="#fdba74" text-anchor="middle">පෙප්ටිඩොග්ලයිකෑන් සෛල බිත්තිය</text>
             </svg>
           </div>
-          <div class="bg-gradient-to-br from-cyan-50 to-blue-50 p-4 rounded-2xl border border-cyan-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-cyan-900 mb-2">බැක්ටීරියා භක්ෂක වෛරසය (Bacteriophage)</span>
+          <div class="bg-gradient-to-br from-cyan-950/40 to-blue-950/40 p-4 rounded-2xl border border-cyan-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-cyan-300 mb-2">බැක්ටීරියා භක්ෂක වෛරසය (Bacteriophage)</span>
             <svg class="w-full max-w-[260px] h-44" viewBox="0 0 260 180">
-              <!-- Capsid Head -->
-              <polygon points="130,15 162,33 162,67 130,85 98,67 98,33" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" class="anim-float" />
-              <path d="M122 40 L138 50 L122 60" fill="none" stroke="#1e3a8a" stroke-width="2.5" />
-              <!-- Tail Sheath -->
-              <rect x="122" y="85" width="16" height="42" fill="#7dd3fc" stroke="#0369a1" stroke-width="2" />
-              <!-- Tail Fibers -->
-              <polyline points="122,127 95,142 82,165" fill="none" stroke="#0f172a" stroke-width="2.5" />
-              <polyline points="138,127 165,142 178,165" fill="none" stroke="#0f172a" stroke-width="2.5" />
-              <polyline points="125,127 108,148 100,168" fill="none" stroke="#0f172a" stroke-width="2" />
-              <polyline points="135,127 152,148 160,168" fill="none" stroke="#0f172a" stroke-width="2" />
-              <text x="198" y="45" font-size="9.5" font-weight="bold" fill="#0369a1">කැප්සිඩය</text>
-              <text x="198" y="62" font-size="9" font-weight="bold" fill="#1e3a8a">DNA හරය</text>
-              <text x="198" y="110" font-size="9.5" font-weight="bold" fill="#0369a1">වලිගය</text>
+              <polygon points="130,15 162,33 162,67 130,85 98,67 98,33" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5" class="anim-float" />
+              <path d="M122 40 L138 50 L122 60" fill="none" stroke="#e2e8f0" stroke-width="2.5" />
+              <rect x="122" y="85" width="16" height="42" fill="#0369a1" stroke="#38bdf8" stroke-width="2" />
+              <polyline points="122,127 95,142 82,165" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+              <polyline points="138,127 165,142 178,165" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+              <text x="198" y="45" font-size="9.5" font-weight="bold" fill="#38bdf8">කැප්සිඩය</text>
+              <text x="198" y="62" font-size="9" font-weight="bold" fill="#7dd3fc">DNA හරය</text>
+              <text x="198" y="110" font-size="9.5" font-weight="bold" fill="#38bdf8">වලිගය</text>
             </svg>
           </div>
         </div>
       `,
       unit3: `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-emerald-50 to-lime-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-emerald-900 mb-2">ජීව වායු ජීරකය (Biogas Digester - CH₄ + CO₂)</span>
+          <div class="bg-gradient-to-br from-emerald-950/40 to-lime-950/40 p-4 rounded-2xl border border-emerald-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-emerald-300 mb-2">ජීව වායු ජීරකය (Biogas Digester - CH₄ + CO₂)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
-              <!-- Inlet -->
-              <path d="M25 45 L65 45 L65 135 L215 135 L215 65 L255 65" fill="none" stroke="#475569" stroke-width="4" />
-              <!-- Slurry -->
-              <rect x="67" y="95" width="146" height="38" fill="#84cc16" opacity="0.55" />
-              <!-- Gas Dome -->
-              <path d="M75 95 A65 55 0 0 1 205 95 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" class="anim-pulse" />
-              <!-- Gas Outlet Pipe -->
-              <line x1="140" y1="40" x2="140" y2="15" stroke="#dc2626" stroke-width="4" />
-              <line x1="140" y1="15" x2="195" y2="15" stroke="#dc2626" stroke-width="4" class="anim-flow" />
-              <!-- Methane Bubbles -->
-              <circle cx="115" cy="115" r="4" fill="#ca8a04" class="anim-bubble" />
-              <circle cx="145" cy="120" r="5" fill="#ca8a04" class="anim-bubble" />
-              <circle cx="170" cy="112" r="3.5" fill="#ca8a04" class="anim-bubble" />
-              <text x="140" y="78" font-size="11" font-weight="bold" fill="#854d0e" text-anchor="middle">CH₄ + CO₂</text>
-              <text x="228" y="19" font-size="9.5" font-weight="bold" fill="#dc2626">ජීව වායුව</text>
-              <text x="140" y="155" font-size="9" font-weight="bold" fill="#3f6212" text-anchor="middle">නිර්වායු ජීරක කුටීරය (පියවර 4)</text>
+              <path d="M25 45 L65 45 L65 135 L215 135 L215 65 L255 65" fill="none" stroke="#64748b" stroke-width="4" />
+              <rect x="67" y="95" width="146" height="38" fill="#65a30d" opacity="0.6" />
+              <path d="M75 95 A65 55 0 0 1 205 95 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" class="anim-pulse" />
+              <line x1="140" y1="40" x2="140" y2="15" stroke="#ef4444" stroke-width="4" />
+              <line x1="140" y1="15" x2="195" y2="15" stroke="#ef4444" stroke-width="4" class="anim-flow" />
+              <circle cx="115" cy="115" r="4" fill="#fde047" class="anim-bubble" />
+              <circle cx="145" cy="120" r="5" fill="#fde047" class="anim-bubble" />
+              <circle cx="170" cy="112" r="3.5" fill="#fde047" class="anim-bubble" />
+              <text x="140" y="78" font-size="11" font-weight="bold" fill="#713f12" text-anchor="middle">CH₄ + CO₂</text>
+              <text x="228" y="19" font-size="9.5" font-weight="bold" fill="#f87171">ජීව වායුව</text>
+              <text x="140" y="155" font-size="9" font-weight="bold" fill="#bef264" text-anchor="middle">නිර්වායු ජීරක කුටීරය (පියවර 4)</text>
             </svg>
           </div>
-          <div class="bg-gradient-to-br from-sky-50 to-indigo-50 p-4 rounded-2xl border border-sky-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-sky-900 mb-2">නයිට්‍රජන් චක්‍රය (Nitrogen Cycle)</span>
+          <div class="bg-gradient-to-br from-sky-950/40 to-indigo-950/40 p-4 rounded-2xl border border-sky-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-sky-300 mb-2">නයිට්‍රජන් චක්‍රය (Nitrogen Cycle)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
               <rect x="75" y="10" width="130" height="26" rx="8" fill="#0284c7" />
               <text x="140" y="27" font-size="10" font-weight="bold" fill="white" text-anchor="middle">වායුගෝලීය N₂</text>
-              
               <rect x="18" y="78" width="90" height="28" rx="8" fill="#16a34a" />
               <text x="63" y="96" font-size="9.5" font-weight="bold" fill="white" text-anchor="middle">ඇමෝනියම් NH₄⁺</text>
-
               <rect x="172" y="78" width="90" height="28" rx="8" fill="#d97706" />
               <text x="217" y="96" font-size="9.5" font-weight="bold" fill="white" text-anchor="middle">නයිට්‍රේට් NO₃⁻</text>
-
-              <!-- Arrows -->
-              <path d="M95 36 L63 75" fill="none" stroke="#0284c7" stroke-width="2.5" class="anim-flow" />
-              <path d="M110 92 L170 92" fill="none" stroke="#16a34a" stroke-width="2.5" class="anim-flow" />
-              <path d="M217 75 L185 36" fill="none" stroke="#dc2626" stroke-width="2.5" class="anim-flow" />
-
-              <text x="48" y="55" font-size="8.5" font-weight="bold" fill="#0369a1">N₂ තිර කිරීම</text>
-              <text x="140" y="122" font-size="8.5" font-weight="bold" fill="#15803d" text-anchor="middle">නයිට්‍රීකරණය (ස්වායු)</text>
-              <text x="232" y="55" font-size="8.5" font-weight="bold" fill="#b91c1c">නයිට්‍රිහරණය</text>
-              <text x="140" y="160" font-size="9" font-weight="bold" fill="#334155" text-anchor="middle">රයිසෝබියම් / නයිට්‍රොසොමොනාස් / නයිට්‍රොබැක්ටර්</text>
+              <path d="M95 36 L63 75" fill="none" stroke="#38bdf8" stroke-width="2.5" class="anim-flow" />
+              <path d="M110 92 L170 92" fill="none" stroke="#4ade80" stroke-width="2.5" class="anim-flow" />
+              <path d="M217 75 L185 36" fill="none" stroke="#f87171" stroke-width="2.5" class="anim-flow" />
+              <text x="48" y="55" font-size="8.5" font-weight="bold" fill="#38bdf8">N₂ තිර කිරීම</text>
+              <text x="140" y="122" font-size="8.5" font-weight="bold" fill="#4ade80" text-anchor="middle">නයිට්‍රීකරණය (ස්වායු)</text>
+              <text x="232" y="55" font-size="8.5" font-weight="bold" fill="#f87171">නයිට්‍රිහරණය</text>
+              <text x="140" y="160" font-size="9" font-weight="bold" fill="#94a3b8" text-anchor="middle">රයිසෝබියම් / නයිට්‍රොසොමොනාස් / නයිට්‍රොබැක්ටර්</text>
             </svg>
           </div>
         </div>
       `,
       unit4: `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-2xl border border-green-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-green-900 mb-2">ප්‍රභාසංශ්ලේෂණ ක්‍රියාවලිය (Photosynthesis)</span>
+          <div class="bg-gradient-to-br from-green-950/40 to-emerald-950/40 p-4 rounded-2xl border border-green-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-green-300 mb-2">ප්‍රභාසංශ්ලේෂණ ක්‍රියාවලිය (Photosynthesis)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
-              <!-- Sun -->
               <circle cx="42" cy="36" r="18" fill="#facc15" class="anim-pulse" />
-              <line x1="65" y1="45" x2="105" y2="68" stroke="#eab308" stroke-width="3" class="anim-flow" />
-              <!-- Leaf -->
-              <path d="M100 85 Q145 35 205 85 Q145 135 100 85 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" class="anim-float" />
-              <line x1="100" y1="85" x2="195" y2="85" stroke="#14532d" stroke-width="2" />
-              <!-- Inputs & Outputs -->
-              <text x="48" y="95" font-size="10" font-weight="bold" fill="#dc2626">6CO₂ →</text>
-              <text x="48" y="118" font-size="10" font-weight="bold" fill="#0284c7">6H₂O →</text>
-              <text x="212" y="78" font-size="10" font-weight="bold" fill="#15803d">→ C₆H₁₂O₆</text>
-              <text x="212" y="102" font-size="10" font-weight="bold" fill="#0d9488">→ 6O₂ ↑</text>
-              <text x="140" y="160" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">හරිතලව තුළ ග්ලූකෝස් නිපදවීම</text>
+              <line x1="65" y1="45" x2="105" y2="68" stroke="#fde047" stroke-width="3" class="anim-flow" />
+              <path d="M100 85 Q145 35 205 85 Q145 135 100 85 Z" fill="#16a34a" stroke="#4ade80" stroke-width="2.5" class="anim-float" />
+              <line x1="100" y1="85" x2="195" y2="85" stroke="#86efac" stroke-width="2" />
+              <text x="48" y="95" font-size="10" font-weight="bold" fill="#f87171">6CO₂ →</text>
+              <text x="48" y="118" font-size="10" font-weight="bold" fill="#38bdf8">6H₂O →</text>
+              <text x="212" y="78" font-size="10" font-weight="bold" fill="#4ade80">→ C₆H₁₂O₆</text>
+              <text x="212" y="102" font-size="10" font-weight="bold" fill="#2dd4bf">→ 6O₂ ↑</text>
+              <text x="140" y="160" font-size="9.5" font-weight="bold" fill="#bbf7d0" text-anchor="middle">හරිතලව තුළ ග්ලූකෝස් නිපදවීම</text>
             </svg>
           </div>
-          <div class="bg-gradient-to-br from-teal-50 to-cyan-50 p-4 rounded-2xl border border-teal-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-teal-900 mb-2">ද්වී බීජ පත්‍රී vs ඒක බීජ පත්‍රී කඳ හරස්කඩ</span>
+          <div class="bg-gradient-to-br from-teal-950/40 to-cyan-950/40 p-4 rounded-2xl border border-teal-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-teal-300 mb-2">ද්වී බීජ පත්‍රී vs ඒක බීජ පත්‍රී කඳ හරස්කඩ</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
-              <!-- Dicot Stem -->
-              <circle cx="75" cy="80" r="52" fill="#dcfce7" stroke="#15803d" stroke-width="3" />
-              <circle cx="75" cy="80" r="34" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3" class="anim-spin" />
-              <circle cx="75" cy="46" r="6" fill="#16a34a" />
-              <circle cx="109" cy="80" r="6" fill="#16a34a" />
-              <circle cx="75" cy="114" r="6" fill="#16a34a" />
-              <circle cx="41" cy="80" r="6" fill="#16a34a" />
-              <text x="75" y="152" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">ද්වී බීජ පත්‍රී (වළයාකාර)</text>
+              <circle cx="75" cy="80" r="52" fill="#064e3b" stroke="#34d399" stroke-width="3" />
+              <circle cx="75" cy="80" r="34" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3" class="anim-spin" />
+              <circle cx="75" cy="46" r="6" fill="#4ade80" />
+              <circle cx="109" cy="80" r="6" fill="#4ade80" />
+              <circle cx="75" cy="114" r="6" fill="#4ade80" />
+              <circle cx="41" cy="80" r="6" fill="#4ade80" />
+              <text x="75" y="152" font-size="9.5" font-weight="bold" fill="#6ee7b7" text-anchor="middle">ද්වී බීජ පත්‍රී (වළයාකාර)</text>
 
-              <!-- Monocot Stem -->
-              <circle cx="205" cy="80" r="52" fill="#fef9c3" stroke="#ca8a04" stroke-width="3" />
-              <circle cx="185" cy="62" r="5" fill="#15803d" />
-              <circle cx="218" cy="58" r="5" fill="#15803d" />
-              <circle cx="202" cy="82" r="5" fill="#15803d" />
-              <circle cx="182" cy="95" r="5" fill="#15803d" />
-              <circle cx="222" cy="98" r="5" fill="#15803d" />
-              <circle cx="205" cy="112" r="5" fill="#15803d" />
-              <text x="205" y="152" font-size="9.5" font-weight="bold" fill="#854d0e" text-anchor="middle">ඒක බීජ පත්‍රී (විසිරී ඇත)</text>
+              <circle cx="205" cy="80" r="52" fill="#713f12" stroke="#facc15" stroke-width="3" />
+              <circle cx="185" cy="62" r="5" fill="#4ade80" />
+              <circle cx="218" cy="58" r="5" fill="#4ade80" />
+              <circle cx="202" cy="82" r="5" fill="#4ade80" />
+              <circle cx="182" cy="95" r="5" fill="#4ade80" />
+              <circle cx="222" cy="98" r="5" fill="#4ade80" />
+              <circle cx="205" cy="112" r="5" fill="#4ade80" />
+              <text x="205" y="152" font-size="9.5" font-weight="bold" fill="#fde047" text-anchor="middle">ඒක බීජ පත්‍රී (විසිරී ඇත)</text>
             </svg>
           </div>
         </div>
       `,
       unit5: `
-        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col items-center">
-          <span class="text-xs font-extrabold text-emerald-900 mb-2">නිවර්තන තෙත් සදාහරිත වනාන්තරයක ස්තරීභවනය (Forest Stratification)</span>
+        <div class="bg-gradient-to-br from-emerald-950/40 to-teal-950/40 p-4 rounded-2xl border border-emerald-500/30 flex flex-col items-center">
+          <span class="text-xs font-extrabold text-emerald-300 mb-2">නිවර්තන තෙත් සදාහරිත වනාන්තරයක ස්තරීභවනය (Forest Stratification)</span>
           <svg class="w-full max-w-[460px] h-48" viewBox="0 0 460 190">
-            <!-- Ground -->
-            <rect x="20" y="160" width="300" height="14" rx="4" fill="#78350f" />
-            <!-- Emergent Layer -->
-            <rect x="75" y="45" width="8" height="115" fill="#713f12" />
+            <rect x="20" y="160" width="300" height="14" rx="4" fill="#451a03" />
+            <rect x="75" y="45" width="8" height="115" fill="#78350f" />
             <ellipse cx="79" cy="36" rx="34" ry="20" fill="#14532d" class="anim-float" />
-            <!-- Canopy Layer -->
-            <rect x="155" y="72" width="7" height="88" fill="#713f12" />
-            <ellipse cx="158" cy="66" rx="42" ry="18" fill="#15803d" />
-            <!-- Sub-canopy -->
-            <rect x="230" y="98" width="6" height="62" fill="#713f12" />
+            <rect x="155" y="72" width="7" height="88" fill="#78350f" />
+            <ellipse cx="158" cy="66" rx="42" ry="18" fill="#16a34a" />
+            <rect x="230" y="98" width="6" height="62" fill="#78350f" />
             <ellipse cx="233" cy="95" rx="32" ry="15" fill="#22c55e" />
-            <!-- Shrub & Herb Layer -->
             <ellipse cx="115" cy="135" rx="26" ry="12" fill="#4ade80" />
             <ellipse cx="275" cy="148" rx="22" ry="9" fill="#86efac" />
 
-            <!-- Labels -->
-            <text x="335" y="38" font-size="10.5" font-weight="bold" fill="#14532d">1. නෙරු ස්තරය (40m+)</text>
-            <text x="335" y="68" font-size="10.5" font-weight="bold" fill="#15803d">2. වියන් ස්තරය</text>
-            <text x="335" y="98" font-size="10.5" font-weight="bold" fill="#16a34a">3. උප වියන් ස්තරය</text>
-            <text x="335" y="128" font-size="10.5" font-weight="bold" fill="#0d9488">4. පඳුරු ස්තරය</text>
-            <text x="335" y="156" font-size="10.5" font-weight="bold" fill="#0f766e">5. යටි වගා ස්තරය</text>
+            <text x="335" y="38" font-size="10.5" font-weight="bold" fill="#4ade80">1. නෙරු ස්තරය (40m+)</text>
+            <text x="335" y="68" font-size="10.5" font-weight="bold" fill="#34d399">2. වියන් ස්තරය</text>
+            <text x="335" y="98" font-size="10.5" font-weight="bold" fill="#2dd4bf">3. උප වියන් ස්තරය</text>
+            <text x="335" y="128" font-size="10.5" font-weight="bold" fill="#38bdf8">4. පඳුරු ස්තරය</text>
+            <text x="335" y="156" font-size="10.5" font-weight="bold" fill="#93c5fd">5. යටි වගා ස්තරය</text>
           </svg>
         </div>
       `,
       unit6: `
-        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-2xl border border-purple-200 flex flex-col items-center">
-          <span class="text-xs font-extrabold text-purple-900 mb-2">පටක රෝපණ ක්‍රියාවලිය (Plant Tissue Culture - Micropropagation)</span>
+        <div class="bg-gradient-to-br from-purple-950/40 to-indigo-950/40 p-4 rounded-2xl border border-purple-500/30 flex flex-col items-center">
+          <span class="text-xs font-extrabold text-purple-300 mb-2">පටක රෝපණ ක්‍රියාවලිය (Plant Tissue Culture - Micropropagation)</span>
           <svg class="w-full max-w-[460px] h-44" viewBox="0 0 460 180">
-            <!-- Step 1: Explant -->
-            <rect x="18" y="45" width="85" height="75" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+            <rect x="18" y="45" width="85" height="75" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2" />
             <circle cx="60" cy="82" r="14" fill="#22c55e" class="anim-pulse" />
-            <text x="60" y="138" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">1. පූර්වජය (Explant)</text>
+            <text x="60" y="138" font-size="9.5" font-weight="bold" fill="#a7f3d0" text-anchor="middle">1. පූර්වජය (Explant)</text>
             
-            <line x1="108" y1="82" x2="142" y2="82" stroke="#6366f1" stroke-width="3" class="anim-flow" />
+            <line x1="108" y1="82" x2="142" y2="82" stroke="#818cf8" stroke-width="3" class="anim-flow" />
 
-            <!-- Step 2: Callus -->
-            <rect x="148" y="45" width="90" height="75" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <rect x="148" y="45" width="90" height="75" rx="14" fill="#78350f" stroke="#f59e0b" stroke-width="2" />
             <circle cx="185" cy="80" r="12" fill="#f59e0b" class="anim-float" />
             <circle cx="202" cy="84" r="11" fill="#fbbf24" class="anim-float" />
-            <text x="193" y="138" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">2. කැලස් (Callus)</text>
+            <text x="193" y="138" font-size="9.5" font-weight="bold" fill="#fde68a" text-anchor="middle">2. කැලස් (Callus)</text>
 
-            <line x1="243" y1="82" x2="277" y2="82" stroke="#6366f1" stroke-width="3" class="anim-flow" />
+            <line x1="243" y1="82" x2="277" y2="82" stroke="#818cf8" stroke-width="3" class="anim-flow" />
 
-            <!-- Step 3: Plantlet in Jar -->
-            <rect x="285" y="32" width="155" height="95" rx="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
-            <rect x="300" y="102" width="125" height="18" rx="4" fill="#93c5fd" />
-            <path d="M362 102 L362 65 M362 78 L345 62 M362 74 L380 58" stroke="#15803d" stroke-width="3" stroke-linecap="round" class="anim-float" />
-            <text x="362" y="146" font-size="9.5" font-weight="bold" fill="#312e81" text-anchor="middle">3. අංකුර හා මුල් හටගැනීම</text>
+            <rect x="285" y="32" width="155" height="95" rx="16" fill="#312e81" stroke="#6366f1" stroke-width="2" />
+            <rect x="300" y="102" width="125" height="18" rx="4" fill="#38bdf8" />
+            <path d="M362 102 L362 65 M362 78 L345 62 M362 74 L380 58" stroke="#4ade80" stroke-width="3" stroke-linecap="round" class="anim-float" />
+            <text x="362" y="146" font-size="9.5" font-weight="bold" fill="#c7d2fe" text-anchor="middle">3. අංකුර හා මුල් හටගැනීම</text>
           </svg>
         </div>
       `,
       unit7: `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-amber-50 to-yellow-50 p-4 rounded-2xl border border-amber-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-amber-900 mb-2">මී පැණි වල රසායනික සංයුතිය (Honey Composition)</span>
+          <div class="bg-gradient-to-br from-amber-950/40 to-yellow-950/40 p-4 rounded-2xl border border-amber-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-amber-300 mb-2">මී පැණි වල රසායනික සංයුතිය (Honey Composition)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
               <circle cx="85" cy="90" r="54" fill="#f59e0b" class="anim-pulse" />
               <path d="M85 90 L85 36 A54 54 0 0 1 135 110 Z" fill="#2563eb" />
               <path d="M85 90 L135 110 A54 54 0 0 1 42 122 Z" fill="#dc2626" />
               <path d="M85 90 L42 122 A54 54 0 0 1 85 36 Z" fill="#16a34a" />
-              <circle cx="85" cy="90" r="20" fill="#fffbeb" />
+              <circle cx="85" cy="90" r="20" fill="#1e293b" />
               
-              <text x="155" y="55" font-size="10" font-weight="bold" fill="#1d4ed8">■ ෆෘක්ටෝස් (38%)</text>
-              <text x="155" y="78" font-size="10" font-weight="bold" fill="#b91c1c">■ ග්ලූකෝස් (31%)</text>
-              <text x="155" y="101" font-size="10" font-weight="bold" fill="#15803d">■ ඩෙක්ස්ට්‍රින් (5%)</text>
-              <text x="155" y="124" font-size="9.5" font-weight="bold" fill="#92400e">■ සුක්‍රෝස් (1.5-3%)</text>
+              <text x="155" y="55" font-size="10" font-weight="bold" fill="#60a5fa">■ ෆෘක්ටෝස් (38%)</text>
+              <text x="155" y="78" font-size="10" font-weight="bold" fill="#f87171">■ ග්ලූකෝස් (31%)</text>
+              <text x="155" y="101" font-size="10" font-weight="bold" fill="#4ade80">■ ඩෙක්ස්ට්‍රින් (5%)</text>
+              <text x="155" y="124" font-size="9.5" font-weight="bold" fill="#fcd34d">■ සුක්‍රෝස් (1.5-3%)</text>
             </svg>
           </div>
-          <div class="bg-gradient-to-br from-sky-50 to-teal-50 p-4 rounded-2xl border border-sky-200 flex flex-col items-center">
-            <span class="text-xs font-extrabold text-sky-900 mb-2">ආර්ථික වැදගත් සත්ත්ව කාණ්ඩ (Vertebrates & Invertebrates)</span>
+          <div class="bg-gradient-to-br from-sky-950/40 to-teal-950/40 p-4 rounded-2xl border border-sky-500/30 flex flex-col items-center">
+            <span class="text-xs font-extrabold text-sky-300 mb-2">ආර්ථික වැදගත් සත්ත්ව කාණ්ඩ (Vertebrates & Invertebrates)</span>
             <svg class="w-full max-w-[280px] h-44" viewBox="0 0 280 180">
-              <rect x="20" y="25" width="110" height="55" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" class="anim-float" />
-              <text x="75" y="48" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">අපෘෂ්ඨවංශීන්</text>
-              <text x="75" y="65" font-size="9" fill="#1d4ed8" text-anchor="middle">මී මැස්සා, ඉස්සා</text>
+              <rect x="20" y="25" width="110" height="55" rx="12" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2" class="anim-float" />
+              <text x="75" y="48" font-size="10" font-weight="bold" fill="#bfdbfe" text-anchor="middle">අපෘෂ්ඨවංශීන්</text>
+              <text x="75" y="65" font-size="9" fill="#93c5fd" text-anchor="middle">මී මැස්සා, ඉස්සා</text>
 
-              <rect x="150" y="25" width="110" height="55" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" class="anim-float" />
-              <text x="205" y="48" font-size="10" font-weight="bold" fill="#14532d" text-anchor="middle">පෘෂ්ඨවංශීන්</text>
-              <text x="205" y="65" font-size="9" fill="#15803d" text-anchor="middle">මසුන්, පක්ෂීන්, ගවයා</text>
+              <rect x="150" y="25" width="110" height="55" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2" class="anim-float" />
+              <text x="205" y="48" font-size="10" font-weight="bold" fill="#bbf7d0" text-anchor="middle">පෘෂ්ඨවංශීන්</text>
+              <text x="205" y="65" font-size="9" fill="#86efac" text-anchor="middle">මසුන්, පක්ෂීන්, ගවයා</text>
 
-              <rect x="45" y="105" width="190" height="48" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-              <text x="140" y="126" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">ප්‍රධාන නිෂ්පාදන:</text>
-              <text x="140" y="142" font-size="9" fill="#78350f" text-anchor="middle">මී පැණි, කයිටොසාන්, මෝර තෙල්, කිරි, සම්</text>
+              <rect x="45" y="105" width="190" height="48" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="2" />
+              <text x="140" y="126" font-size="9.5" font-weight="bold" fill="#fde68a" text-anchor="middle">ප්‍රධාන නිෂ්පාදන:</text>
+              <text x="140" y="142" font-size="9" fill="#fed7aa" text-anchor="middle">මී පැණි, කයිටොසාන්, මෝර තෙල්, කිරි, සම්</text>
             </svg>
           </div>
         </div>
@@ -918,7 +884,6 @@
     ];
 
     // ==================== 140 MCQs DATABASE (20 PER UNIT, 5 OPTIONS EACH) ====================
-    // ans: 0-based index (0 = option 1, 4 = option 5)
     const QUESTIONS_DB = [
       // -------------------- UNIT 1: ජීවී සෛල හා පටක (20 Questions) --------------------
       { id: 1, unit: 1, q: "ප්‍රාග් න්‍යෂ්ටික සෛල (Prokaryotic cells) සම්බන්ධයෙන් පහත සඳහන් කුමන ප්‍රකාශය සත්‍ය වේද?", opts: ["පටල දෙකකින් වට වූ සංවිධානය වූ න්‍යෂ්ටියක් ඇත.", "මයිටොකොන්ඩ්‍රියම හා ගොල්ගි දේහ වැනි පටලමය ඉන්ද්‍රිකා පවතී.", "සංවිධානය වූ න්‍යෂ්ටියක් හෝ පටලමය ඉන්ද්‍රිකා නොමැත.", "සෛල විශාලත්වය සාමාන්‍යයෙන් 50–100 μm අතර වේ.", "සියලුම දිලීර හා ප්‍රොටොසෝවාවන් මීට අයත් වේ."], ans: 2, exp: "ප්‍රාග් න්‍යෂ්ටික සෛලවල සංවිධානය වූ න්‍යෂ්ටියක් හෝ පටලමය ඉන්ද්‍රිකා නොමැත. උදා: බැක්ටීරියා." },
@@ -930,7 +895,7 @@
       { id: 7, unit: 1, q: "සෛලය තුළ ජල විච්ඡේදක එන්සයිම නිපදවමින් ජීරණ කෘත්‍ය ඉටු කරන ඉන්ද්‍රිකාව කුමක්ද?", opts: ["රික්තකය", "ලයිසොසෝම", "හරිතලව", "න්‍යෂ්ටිකාව", "සිනිඳු අන්තඃප්ලාස්මීය ජාලිකා"], ans: 1, exp: "ලයිසොසෝම ජල විච්ඡේදක එන්සයිම අඩංගු කර ගනිමින් අන්තඃසෛලීය ජීරණ කෘත්‍ය ඉටු කරයි." },
       { id: 8, unit: 1, q: "ස්‍රාවීය ද්‍රව්‍ය ඇසුරුම් කිරීම, ගබඩා කිරීම හා ස්‍රාවීය කෘත්‍යයන් ඉටු කරන ඉන්ද්‍රිකාව කවරේද?", opts: ["ගොල්ගි දේහ", "මයිටොකොන්ඩ්‍රියම", "රයිබොසෝම", "ප්ලාස්ම බන්ධ", "න්‍යෂ්ටිය"], ans: 0, exp: "ගොල්ගි දේහ (Golgi apparatus) ස්‍රාවීය ද්‍රව්‍ය සැකසීම, ගබඩා කිරීම සහ ස්‍රාවය කිරීම සිදු කරයි." },
       { id: 9, unit: 1, q: "ශාක පටක ප්‍රධාන කොටස් දෙකකට වර්ග කෙරේ. එම කොටස් දෙක කුමක්ද?", opts: ["මෘදුස්ථර සහ දෘඪස්ථර පටක", "ශෛලම සහ ෆ්ලෝයම පටක", "විභාජක පටක සහ ස්ථීර පටක", "සරල පටක සහ සනාල පටක", "අපිචර්මය සහ බාහික පටක"], ans: 2, exp: "ශාක පටක විභාජක පටක (Meristematic) සහ ස්ථීර පටක (Permanent) ලෙස ප්‍රධාන කොටස් 2කට බෙදේ." },
-      { id: 10, unit: 1, q: "මෘදුස්ථර පටකය (Parenchyma) පිළිබඳ අසත්‍ය ප්‍රකාශය තෝරන්න.", opts: ["සජීවී, ගෝලාකාර සෛල වලින් සමන්විත වේ.", "සෛල බිත්තිය තුනී වන අතර සෙලියුලෝස් වලින් සෑදී ඇත.", "සෛල අතර අන්තර් සෛලීය අවකාශ පවතී.", "සෛල බිත්ති මත ලිග්නීන් තැන්පත් වී ඇති අජීවී සෛල වේ.", "අර්තාපල් වල ආහාර සංචිත කිරීමට දායක වේ."], ans: 3, exp: "ලිග්නීන් තැන්පත් වූ අජීවී සෛල ඇත්තේ දෘඪස්ථර පටකයේ මිස මෘදුස්ථර පටකයේ නොවේ." },
+      { id: 10, unit: 1, q: "මෘදුස්ථර පටකය (Parenchyma) පිළිබඳ අසත්‍ය ප්‍රකාශය තෝරන්න.", opts: ["සජීවී, ගෝලාකාර සෛල වලින් සමන්විත වේ.", "සෛල බිත්තිය තුනී වන අතර සෙලියුලෝස් වලින් සෑදී ඇත.", "සෛල අතර අන්තර් සෛලීය අවකාශ පවතී.", "සෛල බිත්ති මත ලිග්නීන් තැන්පත් වී ඇති අජීවී සෛල වේ.", "අර්තාපල් වල ආහාර සංචිත කිරීමට දායක වේ."], ans: 3, exp: "ලිග්නීන් තැන්පත් වී ඇති අජීවී සෛල ඇත්තේ දෘඪස්ථර පටකයේ මිස මෘදුස්ථර පටකයේ නොවේ." },
       { id: 11, unit: 1, q: "නෙළුම් වැනි ජලජ ශාකවල වායු සංචය කරමින් ඉපිලීමට උපකාරී වන පටකය කුමක්ද?", opts: ["දෘඪස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "මෘදුස්ථර පටකය (වායුධර)", "ශෛලම පටකය", "වල්ක කැම්බියම"], ans: 2, exp: "නෙළුම් ශාකවල විශාල අන්තර් සෛලීය අවකාශ සහිත මෘදුස්ථර පටකය වායු සංචය කරයි." },
       { id: 12, unit: 1, q: "සෛල බිත්තිවල කොන්වල සෙලියුලෝස් හා පෙක්ටීන් තැන්පත් වී ඝන වී ඇති සජීවී සරල ස්ථීර පටකය කුමක්ද?", opts: ["මෘදුස්ථර පටකය", "ස්ථූලකෝණාස්ථර පටකය", "දෘඪස්ථර පටකය", "ශෛලම පටකය", "ෆ්ලෝයම පටකය"], ans: 1, exp: "ස්ථූලකෝණාස්ථර පටකයේ (Collenchyma) සෛල කොන්වල සෙලියුලෝස් හා පෙක්ටීන් තැන්පත් වී ඝන වී ඇත." },
       { id: 13, unit: 1, q: "දෘඪස්ථර පටකය (Sclerenchyma) සම්බන්ධයෙන් නිවැරදි වන්නේ කුමක්ද?", opts: ["සජීවී සෛල වලින් සමන්විතය.", "ප්‍රාථමික සෛල බිත්තිය පමණක් පවතී.", "ද්විතීයික සෛල බිත්තිය මත ලිග්නීන් තැන්පත් වූ අජීවී සෛල වේ.", "ප්‍රධාන කාර්යය ආහාර සංචිත කිරීමයි.", "අන්තර් සෛලීය අවකාශ බහුලව පවතී."], ans: 2, exp: "දෘඪස්ථර පටකය ලිග්නීන් තැන්පත් වූ අජීවී සෛල (තන්තු හා උපල සෛල) වලින් සමන්විත වේ." },
@@ -1079,20 +1044,18 @@
     let activeNoteUnitId = 1;
     let currentExamQuestions = [];
     let currentQuestionIndex = 0;
-    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let userAnswers = {};
     let flaggedQuestions = new Set();
     let timerInterval = null;
     let remainingSeconds = 0;
     let lastExamConfig = { unitFilter: 'all', shuffle: false };
 
-    // ==================== INITIALIZATION ====================
     window.onload = function() {
       renderNotesUnitTabs();
       renderNoteUnit(1);
       renderExamSetupGrid();
     };
 
-    // ==================== MODE SWITCHING ====================
     function switchMainMode(mode) {
       const notesView = document.getElementById('notesView');
       const examView = document.getElementById('examView');
@@ -1102,17 +1065,16 @@
       if (mode === 'notes') {
         notesView.classList.remove('hidden');
         examView.classList.add('hidden');
-        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-teal-900 shadow";
-        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white";
+        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-emerald-600 text-white shadow";
+        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
       } else {
         notesView.classList.add('hidden');
         examView.classList.remove('hidden');
-        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-900 shadow";
-        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-teal-100 hover:text-white";
+        btnExam.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-emerald-600 text-white shadow";
+        btnNotes.className = "flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white";
       }
     }
 
-    // ==================== STUDY NOTES & COMPARATIVE TABLES RENDERING ====================
     function renderNotesUnitTabs() {
       const container = document.getElementById('notesUnitTabs');
       container.innerHTML = UNITS_DATA.map(u => {
@@ -1121,11 +1083,11 @@
           <button onclick="renderNoteUnit(${u.id})"
             class="text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 ${
               isActive
-                ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white border-teal-600 shadow-md'
-                : 'bg-slate-50 hover:bg-teal-50/60 text-slate-800 border-slate-200'
+                ? 'bg-gradient-to-r from-emerald-700 to-teal-700 text-white border-emerald-600 shadow-md'
+                : 'bg-slate-800/60 hover:bg-slate-800 text-slate-300 border-slate-700'
             }">
             <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold shrink-0 ${
-              isActive ? 'bg-white/20 text-white' : 'bg-teal-100 text-teal-800'
+              isActive ? 'bg-white/20 text-white' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
             }">0${u.id}</span>
             <span class="text-xs sm:text-sm font-bold leading-snug line-clamp-2">${u.title}</span>
           </button>
@@ -1141,34 +1103,34 @@
       const area = document.getElementById('noteContentArea');
 
       const keyPointsHtml = unit.keyPoints.map(pt => `
-        <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">✓</span>
+        <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 border border-emerald-500/30">✓</span>
           <span>${pt}</span>
         </li>
       `).join('');
 
       const tablesHtml = unit.tables.map(tbl => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-gradient-to-r from-slate-800 to-indigo-900 px-4 py-3 flex items-center justify-between">
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
             <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
               <span>📊</span>
               <span>${tbl.title}</span>
             </h4>
-            <span class="text-[11px] font-semibold text-indigo-200 hidden sm:inline">සංසන්දනාත්මක වගුව</span>
+            <span class="text-[11px] font-semibold text-emerald-400 hidden sm:inline">සංසන්දනාත්මක වගුව</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr class="bg-indigo-50/90 border-b border-indigo-100 text-indigo-950 text-xs sm:text-sm font-extrabold">
-                  ${tbl.headers.map(h => `<th class="py-3 px-4 border-r border-indigo-100 last:border-r-0">${h}</th>`).join('')}
+                <tr class="bg-slate-800/90 border-b border-slate-700 text-emerald-300 text-xs sm:text-sm font-extrabold">
+                  ${tbl.headers.map(h => `<th class="py-3 px-4 border-r border-slate-700 last:border-r-0">${h}</th>`).join('')}
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <tbody class="divide-y divide-slate-800 text-xs sm:text-sm">
                 ${tbl.rows.map((row, rIdx) => `
-                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} hover:bg-teal-50/50 transition-colors">
+                  <tr class="${rIdx % 2 === 0 ? 'bg-slate-900' : 'bg-slate-950/60'} hover:bg-slate-800/50 transition-colors">
                     ${row.map((cell, cIdx) => `
-                      <td class="py-3 px-4 border-r border-slate-100 last:border-r-0 leading-relaxed ${
-                        cIdx === 0 ? 'font-bold text-slate-900 bg-slate-50/60 w-1/4' : 'text-slate-700'
+                      <td class="py-3 px-4 border-r border-slate-800 last:border-r-0 leading-relaxed ${
+                        cIdx === 0 ? 'font-bold text-white bg-slate-800/40 w-1/4' : 'text-slate-300'
                       }">${cell}</td>
                     `).join('')}
                   </tr>
@@ -1180,30 +1142,27 @@
       `).join('');
 
       area.innerHTML = `
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
-          <!-- Unit Header -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
             <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-extrabold text-xs mb-1.5">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-extrabold text-xs mb-1.5">
                 ${unit.code} • කෙටි සටහන් හා සංසන්දනාත්මක වගු
               </span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${unit.title}</h3>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">${unit.subtitle}</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">${unit.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">${unit.subtitle}</p>
             </div>
-            <button onclick="jumpToUnitExam(${unit.id})" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 shrink-0 transition">
+            <button onclick="jumpToUnitExam(${unit.id})" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 shrink-0 transition">
               <span>📝 මෙම ඒකකයේ ප්‍රශ්න 20 කරන්න</span>
             </button>
           </div>
 
-          <!-- Animated Diagram -->
           <div>
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">සජීවීකරණ රූප සටහන (Animated Diagram)</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">සජීවීකරණ රූප සටහන (Animated Diagram)</h4>
             ${unit.diagram}
           </div>
 
-          <!-- Key Summary Points -->
-          <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100">
-            <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 mb-3 flex items-center gap-2">
+          <div class="bg-emerald-950/30 rounded-2xl p-5 border border-emerald-500/20">
+            <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-3 flex items-center gap-2">
               <span>📌</span>
               <span>විභාග ඉලක්කගත ප්‍රධාන කරුණු (Key Summary Points)</span>
             </h4>
@@ -1212,11 +1171,10 @@
             </ul>
           </div>
 
-          <!-- Comparative Tables -->
           <div class="space-y-5">
             <div class="flex items-center justify-between">
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">සංසන්දනාත්මක වගු (Comparative Tables)</h4>
-              <span class="text-xs text-slate-500 sm:hidden">← වගුව දෙපසට අදින්න →</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">සංසන්දනාත්මක වගු (Comparative Tables)</h4>
+              <span class="text-xs text-slate-400 sm:hidden">← වගුව දෙපසට අදින්න →</span>
             </div>
             ${tablesHtml}
           </div>
@@ -1229,26 +1187,25 @@
       startExam(unitId, false);
     }
 
-    // ==================== EXAM SIMULATOR LOGIC ====================
     function renderExamSetupGrid() {
       const grid = document.getElementById('examUnitGrid');
       grid.innerHTML = UNITS_DATA.map(u => {
         const count = QUESTIONS_DB.filter(q => q.unit === u.id).length;
         return `
-          <div class="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 transition-all shadow-sm flex flex-col justify-between gap-4">
+          <div class="bg-slate-800/60 hover:bg-slate-800 rounded-2xl border border-slate-700 hover:border-emerald-500/50 p-5 transition-all shadow-sm flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-teal-100 text-teal-800 font-extrabold text-xs">${u.code}</span>
-                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100">ප්‍රශ්න ${count}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-extrabold text-xs">${u.code}</span>
+                <span class="text-xs font-bold text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20">ප්‍රශ්න ${count}</span>
               </div>
-              <h4 class="text-base font-extrabold text-slate-900">${u.title}</h4>
-              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${u.subtitle}</p>
+              <h4 class="text-base font-extrabold text-white">${u.title}</h4>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">${u.subtitle}</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="startExam(${u.id}, false)" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition shadow-sm">
+              <button onclick="startExam(${u.id}, false)" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-sm">
                 ප්‍රශ්න 20 අරඹන්න
               </button>
-              <button onclick="startExam(${u.id}, true)" title="ප්‍රශ්න මිශ්‍ර කරන්න" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition">
+              <button onclick="startExam(${u.id}, true)" title="ප්‍රශ්න මිශ්‍ර කරන්න" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-950 border border-slate-700 text-slate-300 font-bold text-xs transition">
                 🔀
               </button>
             </div>
@@ -1275,7 +1232,6 @@
       userAnswers = {};
       flaggedQuestions = new Set();
 
-      // Update Header Info
       if (unitFilter === 'all') {
         document.getElementById('examModeBadge').textContent = "FULL EXAM • ඒකක 07";
         document.getElementById('examTitleText').textContent = "සම්පූර්ණ SFT ජීව විද්‍යා ප්‍රශ්න පත්‍රය (ප්‍රශ්න 140)";
@@ -1285,12 +1241,10 @@
         document.getElementById('examTitleText').textContent = u.title;
       }
 
-      // Switch panels
       document.getElementById('examSetupCard').classList.add('hidden');
       document.getElementById('examResultsArea').classList.add('hidden');
       document.getElementById('activeExamArea').classList.remove('hidden');
 
-      // Start Timer (1 minute per question)
       startTimer(pool.length * 60);
       renderCurrentQuestion();
       renderPalette();
@@ -1329,36 +1283,34 @@
       document.getElementById('qUnitTag').textContent = `ඒකකය 0${qObj.unit}`;
       document.getElementById('qStemText').textContent = qObj.q;
 
-      // Flag button state
       const isFlagged = flaggedQuestions.has(qObj.id);
       const flagBtn = document.getElementById('btnFlagQuestion');
       if (isFlagged) {
-        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-amber-400 bg-amber-100 text-amber-900";
+        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-amber-500 bg-amber-500/20 text-amber-300";
         document.getElementById('flagBtnText').textContent = "සලකුණු කර ඇත";
       } else {
-        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-200 text-slate-600 hover:bg-amber-50";
+        flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 border-slate-700 text-slate-300 hover:bg-amber-500/10";
         document.getElementById('flagBtnText').textContent = "පසුව බැලීමට";
       }
 
-      // Render 5 options (1 to 5)
       const optionsContainer = document.getElementById('qOptionsList');
       optionsContainer.innerHTML = qObj.opts.map((optText, idx) => {
-        let btnStyle = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
-        let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+        let btnStyle = "border-slate-800 bg-slate-950 hover:bg-slate-800/60 text-slate-200";
+        let badgeStyle = "bg-slate-800 text-slate-300 border-slate-700";
 
         if (selected !== undefined) {
           if (instantCheck) {
             if (idx === qObj.ans) {
-              btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20";
+              btnStyle = "border-emerald-500 bg-emerald-950/40 text-emerald-100 ring-2 ring-emerald-500/30";
               badgeStyle = "bg-emerald-600 text-white border-emerald-600";
             } else if (idx === selected && selected !== qObj.ans) {
-              btnStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-500/20";
+              btnStyle = "border-rose-500 bg-rose-950/40 text-rose-100 ring-2 ring-rose-500/30";
               badgeStyle = "bg-rose-600 text-white border-rose-600";
             } else {
-              btnStyle = "border-slate-200 bg-slate-50/60 text-slate-500";
+              btnStyle = "border-slate-800 bg-slate-950/50 text-slate-500";
             }
           } else if (idx === selected) {
-            btnStyle = "border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500/20";
+            btnStyle = "border-indigo-500 bg-indigo-950/50 text-indigo-100 ring-2 ring-indigo-500/30";
             badgeStyle = "bg-indigo-600 text-white border-indigo-600";
           }
         }
@@ -1374,7 +1326,6 @@
         `;
       }).join('');
 
-      // Show explanation if instantCheck is ON and user selected an option
       const expBox = document.getElementById('qExplanationBox');
       if (selected !== undefined && instantCheck) {
         expBox.classList.remove('hidden');
@@ -1383,7 +1334,6 @@
         expBox.classList.add('hidden');
       }
 
-      // Prev/Next buttons
       document.getElementById('btnPrevQ').disabled = currentQuestionIndex === 0;
       document.getElementById('btnNextQ').textContent =
         currentQuestionIndex === total - 1 ? "ප්‍රතිඵල බලන්න ✓" : "ඊළඟ ප්‍රශ්නය →";
@@ -1434,14 +1384,14 @@
         const isAnswered = userAnswers[q.id] !== undefined;
         const isFlagged = flaggedQuestions.has(q.id);
 
-        let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        let cls = "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700";
         if (isFlagged) {
-          cls = "bg-amber-400 text-slate-900 border-amber-500 font-extrabold";
+          cls = "bg-amber-400 text-slate-950 border-amber-500 font-extrabold";
         } else if (isAnswered) {
-          cls = "bg-teal-600 text-white border-teal-600 font-bold";
+          cls = "bg-emerald-600 text-white border-emerald-600 font-bold";
         }
         if (isCurrent) {
-          cls += " ring-2 ring-indigo-600 ring-offset-1";
+          cls += " ring-2 ring-indigo-500 ring-offset-1 ring-offset-slate-900";
         }
 
         return `
@@ -1452,7 +1402,6 @@
       }).join('');
     }
 
-    // ==================== MODAL & SUBMISSION ====================
     function confirmSubmitExam() {
       const answered = Object.keys(userAnswers).length;
       const total = currentExamQuestions.length;
@@ -1510,20 +1459,19 @@
         document.getElementById('resultHeadline').textContent = "📖 කෙටි සටහන් හා වගු නැවත අධ්‍යයනය කර උත්සාහ කරන්න!";
       }
 
-      // Render unit breakdown bars
       const barsContainer = document.getElementById('unitBreakdownBars');
       barsContainer.innerHTML = Object.entries(unitStats)
         .filter(([_, st]) => st.total > 0)
         .map(([uId, st]) => {
           const uPct = Math.round((st.correct / st.total) * 100);
           return `
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
               <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span class="text-slate-800">ඒකකය 0${uId}: ${st.title}</span>
-                <span class="text-indigo-700">${st.correct} / ${st.total} (${uPct}%)</span>
+                <span class="text-slate-200">ඒකකය 0${uId}: ${st.title}</span>
+                <span class="text-emerald-400">${st.correct} / ${st.total} (${uPct}%)</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-teal-500 to-indigo-600 rounded-full" style="width: ${uPct}%"></div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 rounded-full" style="width: ${uPct}%"></div>
               </div>
             </div>
           `;
@@ -1545,7 +1493,7 @@
       });
 
       if (items.length === 0) {
-        container.innerHTML = `<p class="text-center text-sm font-bold text-emerald-700 py-6">වැරදි පිළිතුරු කිසිවක් නොමැත! සියල්ල නිවැරදියි 🎉</p>`;
+        container.innerHTML = `<p class="text-center text-sm font-bold text-emerald-400 py-6">වැරදි පිළිතුරු කිසිවක් නොමැත! සියල්ල නිවැරදියි 🎉</p>`;
         return;
       }
 
@@ -1553,30 +1501,30 @@
         const userAns = userAnswers[q.id];
         const isCorrect = userAns === q.ans;
         const statusBadge = userAns === undefined
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">පිළිතුරු දී නැත</span>`
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">පිළිතුරු දී නැත</span>`
           : isCorrect
-            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ නිවැරදියි</span>`
-            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">✕ වැරදියි</span>`;
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold border border-emerald-800">✓ නිවැරදියි</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-300 text-xs font-bold border border-rose-800">✕ වැරදියි</span>`;
 
         return `
-          <div class="p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'} space-y-3">
+          <div class="p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'border-emerald-500/30 bg-emerald-950/10' : 'border-rose-500/30 bg-rose-950/10'} space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-indigo-700">ප්‍රශ්නය #${q.id} • ඒකකය 0${q.unit}</span>
+              <span class="text-xs font-extrabold text-indigo-400">ප්‍රශ්නය #${q.id} • ඒකකය 0${q.unit}</span>
               ${statusBadge}
             </div>
-            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <p class="font-bold text-white text-sm sm:text-base">${q.q}</p>
             <div class="grid grid-cols-1 gap-1.5 text-xs sm:text-sm">
               ${q.opts.map((opt, oIdx) => {
-                let rowCls = "px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700";
+                let rowCls = "px-3 py-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-300";
                 if (oIdx === q.ans) {
-                  rowCls = "px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                  rowCls = "px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-950/40 text-emerald-100 font-bold";
                 } else if (oIdx === userAns && userAns !== q.ans) {
-                  rowCls = "px-3 py-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold";
+                  rowCls = "px-3 py-2 rounded-xl border-2 border-rose-500 bg-rose-950/40 text-rose-100 font-bold";
                 }
                 return `<div class="${rowCls}">(${oIdx + 1}) ${opt}</div>`;
               }).join('')}
             </div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+            <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs sm:text-sm text-amber-200">
               <strong>💡 විවරණය:</strong> ${q.exp}
             </div>
           </div>
