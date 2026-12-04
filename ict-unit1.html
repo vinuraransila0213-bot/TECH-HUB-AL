@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICT Unit 01 — තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳ මූලික සංකල්ප</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-2: #0d172a;
+      --card: rgba(17, 27, 46, 0.88);
+      --card-solid: #111b2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --shadow: 0 20px 45px rgba(2, 6, 23, 0.55);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 13, 25, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #041024;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051124;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(17, 27, 46, 0.94), rgba(13, 23, 42, 0.88));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 860px;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Filter & Search Bar for Notes */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 18px;
+      margin-bottom: 26px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 15, 29, 0.9);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--accent);
+      color: #051124;
+      border-color: transparent;
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin: 44px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #e0f2fe;
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      font-weight: 700;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .card h4 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .note-highlight {
+      background: rgba(56, 189, 248, 0.09);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Animated SVG Diagrams */
+    .diagram-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(10, 17, 32, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diagram-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .diagram-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .svg-box {
+      width: 100%;
+      background: #060b16;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Animations */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 320; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .anim-pulse {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-dash {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    .anim-float {
+      animation: floatY 2.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-curve {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 0;
+      animation: drawCurve 3s ease-out infinite alternate;
+    }
+
+    /* Quiz Section */
+    .quiz-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .q-card {
+      background: rgba(11, 19, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(23, 35, 60, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--success);
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: var(--danger);
+      color: #fecdd3;
+    }
+
+    .q-explain {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: none;
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    .action-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051124;
+      font-weight: 800;
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text);
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .pagination {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 28px 16px 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 50px;
+    }
+
+    @media (max-width: 640px) {
+      .hero, .card, .quiz-panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">ICT 01</div>
+        <div>
+          <h1>තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳ මූලික සංකල්ප</h1>
+          <p>සම්පූර්ණ සටහන් • සජීවීකරණ රූප සටහන් 10 • ප්‍රශ්න 100 (පිළිතුරු 5)</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-btn active" href="#notes-sec">සටහන්</a>
+        <a class="nav-btn" href="#diagrams-sec">සජීවීකරණ රූප (10)</a>
+        <a class="nav-btn" href="#quiz-sec">ප්‍රශ්න 100</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">📘 Unit 01 • Bacic Consept of ICT </div>
+      <h2>තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳ මූලික සංකල්ප</h2>
+      <p>
+        දත්ත, තොරතුරු, ස්වර්ණමය නීතිය, මහා දත්ත (Big Data), අත්හුරු හා ස්වයංක්‍රීය ක්‍රම, ජාලකරණය හා අන්තර්ජාලය, ව්‍යුක්ත ආකෘතිය, පරිගණක සංරචක, දත්ත වලංගුකරණය/සත්‍යාපනය/සැකසීම/ගබඩා කිරීම සහ විවිධ ක්ෂේත්‍රවල ICT භාවිතය ඇතුළු සියලුම විස්තර සිංහල හා ඉංග්‍රීසි පාරිභාෂික පද සමඟ මෙහි අන්තර්ගත වේ.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">22+</div>
+          <div class="stat-label">ප්‍රධාන පාඩම් මාතෘකා</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10</div>
+          <div class="stat-label">සජීවීකරණ රූප සටහන්</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100</div>
+          <div class="stat-label">පිළිතුරු 5 සහිත MCQ ප්‍රශ්න</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Search & Topic Filter -->
+    <div class="toolbar">
+      <input id="noteSearch" class="search-input" type="text" placeholder="🔍 සටහන් තුළ සොයන්න (උදා: Big Data, TDM, BIOS, Storage, Telemedicine)..." />
+      <div class="filter-chips" id="noteFilters">
+        <button class="chip active" data-filter="all">සියල්ල</button>
+        <button class="chip" data-filter="data">දත්ත & තොරතුරු</button>
+        <button class="chip" data-filter="net">ජාල, අන්තර්ජාලය & Cloud</button>
+        <button class="chip" data-filter="sys">පද්ධති, දෘඪාංග & මෘදුකාංග</button>
+        <button class="chip" data-filter="app">ක්ෂේත්‍ර යෙදුම් (Applications)</button>
+      </div>
+    </div>
+
+    <!-- ==================== NOTES SECTION ==================== -->
+    <section id="notes-sec">
+      <div class="section-header">
+        <h3>1. දත්ත ජීවන චක්‍රය, දත්ත, තොරතුරු සහ ස්වර්ණමය නීතිය</h3>
+        <span class="section-badge">Data & Information</span>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="data">
+        <div class="card">
+          <h4>🔄 දත්ත ජීවන චක්‍රය (Life Cycle of Data)</h4>
+          <p>දත්ත නිර්මාණය කිරීමේ සිට අවසානයේ මකා දැමීම හෝ සංරක්ෂණය කිරීම දක්වා ගමන් කරන අඛණඩ ක්‍රියාවලියයි.</p>
+          <ul>
+            <li><strong>1. Data Creation (දත්ත නිර්මාණය):</strong> විවිධ මූලාශ්‍ර හරහා අලුත් දත්ත නිර්මාණය කිරීම හෝ ලබා ගැනීම.</li>
+            <li><strong>2. Processing (දත්ත සැකසීම):</strong> අමු දත්ත (Raw data) භාවිතයට ගත හැකි සංවිධානාත්මක ආකෘතියකට පත් කිරීම.</li>
+            <li><strong>3. Storage (ගබඩා කිරීම):</strong> අනාගත ප්‍රයෝජනය සඳහා ආරක්ෂිත ඩිජිටල් අවකාශයක තැන්පත් කිරීම.</li>
+            <li><strong>4. Usage / Analysis (භාවිතය සහ විශ්ලේෂණය):</strong> ගැටලු විසඳීමට, වාර්තා සැකසීමට හෝ තීරණ ගැනීමට භාවිතා කිරීම.</li>
+            <li><strong>5. Archiving (ලේඛනගත කිරීම / සංරක්ෂණය):</strong> නීතිමය හෝ ඓතිහාසික අවශ්‍යතා සඳහා සක්‍රීයව භාවිත නොවන දත්ත දිගුකාලීනව සුරැකීම.</li>
+            <li><strong>6. Deletion (මකා දැමීම):</strong> තවදුරටත් අවශ්‍ය නොවන දත්ත ආරක්ෂිතව ස්ථිරව මකා දැමීම.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>📊 දත්ත (Data) සහ තොරතුරු (Information)</h4>
+          <p><strong>දත්ත:</strong> වෙන් වෙන් වශයෙන් ගත් විට අර්ථයක් දීමට නොහැකි, නිසි ලෙස සකස් කර නොමැති අමු කරුණු ය.</p>
+          <p><strong>තොරතුරු:</strong> අර්ථයක් හෝ සන්දර්භයක් සැපයීම සඳහා සකසන ලද, සංවිධානය කරන ලද හෝ ව්‍යුහගත කර ඇති දත්ත වේ.</p>
+          <div class="note-highlight">
+            <strong>සුවිශේෂී කරුණ:</strong> දත්ත සහ තොරතුරු අතර ආවේණික වෙනසක් නොමැත; එය කෙනෙකුගේ දැක්ම හා ක්‍රියාවලිය මත රඳා පවතී. එක් ක්‍රියාවලියක <strong>ප්‍රතිදානය (තොරතුර)</strong> තවත් ක්‍රියාවලියක <strong>ආදානය (දත්තය)</strong> විය හැකිය. (උදා: ශිෂ්‍යයෙකුගේ ලකුණු → සැකසීම → මුළු ලකුණු → සැකසීම → සාමාන්‍ය ලකුණු → සැකසීම → ස්ථානය).
+          </div>
+          <ul style="margin-top:10px;">
+            <li><strong>දත්ත පවතින ආකාර:</strong> පෙළ (සංඛ්‍යාංක 0-9, අකුරු a-z/A-Z, සංකේත !,@,#,$,%), දෘෂ්‍ය (හැඩතල, වර්ණ, රූප), ශ්‍රව්‍ය (කටහඬ, ස්වර, ඝෝෂාව).</li>
+            <li><strong>පංචේන්ද්‍රියන් අනුව:</strong> Visual (රූප), Auditory (ශබ්ද), Olfactory (ඝන්ධ), Gustatory (රස), Tactile (ස්පර්ශ).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap searchable-item" data-cat="data">
+        <table>
+          <thead>
+            <tr>
+              <th>පැතිකඩ (Aspect)</th>
+              <th>දත්ත (Data)</th>
+              <th>තොරතුරු (Information)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>අර්ථදැක්වීම</strong></td>
+              <td>සකස් නොකළ අමු අගයන් හෝ කරුණු.</td>
+              <td>සකසන ලද, විශ්ලේෂණය කරන ලද සහ අර්ථකථනය කරන ලද දත්ත.</td>
+            </tr>
+            <tr>
+              <td><strong>ආකාර</strong></td>
+              <td>සංඛ්‍යාත්මක, අක්ෂරාංක, පෙළ හෝ බහුමාධ්‍ය.</td>
+              <td>සාරාංශගත, සන්දර්භගත සහ ව්‍යුහගත වේ.</td>
+            </tr>
+            <tr>
+              <td><strong>ව්‍යුහය</strong></td>
+              <td>ව්‍යුහගත නොවේ (Unstructured); නිශ්චිත ආකෘතියක් නැත.</td>
+              <td>ව්‍යුහගත (Structured); පූර්ව නිශ්චිත ආකෘතියකින් සංවිධානය කර ඇත.</td>
+            </tr>
+            <tr>
+              <td><strong>සන්දර්භය</strong></td>
+              <td>සන්දර්භයක් හෝ අර්ථ නිරූපණයක් නොමැත.</td>
+              <td>දත්ත සඳහා සන්දර්භයක් සහ අර්ථයක් සපයයි.</td>
+            </tr>
+            <tr>
+              <td><strong>ප්‍රයෝජනය</strong></td>
+              <td>වැදගත් වීමට සැකසිය යුතුය.</td>
+              <td>තීරණ ගැනීමට, ගැටලු විසඳීමට සහ නව අවබෝධයට වැදගත් ය.</td>
+            </tr>
+            <tr>
+              <td><strong>උදාහරණ</strong></td>
+              <td>විකුණුම් සංඛ්‍යා, ප්‍රමාණ, නිෂ්පාදන කේත.</td>
+              <td>කාල සීමාවක සම්පූර්ණ විකුණුම්, විකුණුම් ප්‍රවණතා, වැඩියෙන්ම අලෙවි වන භාණ්ඩ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="data">
+        <div class="card">
+          <h4>🏷️ දත්ත සහ තොරතුරු වර්ගීකරණය (Classification)</h4>
+          <ul>
+            <li><strong>Qualitative (ගුණාත්මක) vs Quantitative (ප්‍රමාණාත්මක):</strong> වෙන්ව මැනිය නොහැකි විස්තරාත්මක ලක්ෂණ (වර්ණ, අදහස්) vs සංඛ්‍යාත්මක මිනුම් හෝ ගණන් (උස, බර).</li>
+            <li><strong>Primary (ප්‍රාථමික) vs Secondary (ද්විතියික):</strong> නිශ්චිත අරමුණකට ප්‍රථමයෙන් රැස් කරන දත්ත (සමීක්ෂණ, අත්හදා බැලීම්) vs වෙනත් අරමුණකට රැස් කළ දත්ත නැවත සකස් කිරීම (සංගණන, පර්යේෂණ ලිපි).</li>
+            <li><strong>Discrete (විචික්ත) vs Continuous (අඛණ්ඩ):</strong> නිශ්චිත අගයන් පමණක් ගන්නා (පූර්ණ සංඛ්‍යා) vs පරාසයක් තුළ ඕනෑම අගයක් ගත හැකි (තාත්වික සංඛ්‍යා).</li>
+            <li><strong>Spatial (අවකාශීය) vs Temporal (කාලීන):</strong> භූගෝලීය ස්ථාන හා බැඳි (GPS ඛණ්ඩාංක, සිතියම්) vs කාලය හා බැඳි (දින, වේලා මුද්‍රා).</li>
+            <li><strong>Static (ස්ථිතික) vs Dynamic (ගතික):</strong> කාලයත් සමඟ වෙනස් නොවන (ජනවිකාස දත්ත) vs වෙනස් වන (කොටස් මිල, කාලගුණ දත්ත).</li>
+            <li><strong>Personal (පුද්ගලික) vs Public (පොදු):</strong> පුද්ගලයන්ට අදාළ රහස්‍ය/පෞද්ගලික දත්ත vs ඕනෑම අයෙකුට ප්‍රවේශ විය හැකි දත්ත.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>👑 තොරතුරු පිළිබඳ ස්වර්ණමය න්‍යාය & වටිනා තොරතුරක ලක්ෂණ</h4>
+          <p><strong>ස්වර්ණමය න්‍යාය (Golden Rule):</strong> තොරතුරක වටිනාකම රඳා පවතින්නේ ගතවන කාලය මතයි. නිර්මාණය වූ මොහොතේ <strong>උපරිම</strong> වන අතර කාලය ගතවත්ම ශීඝ්‍රයෙන් අඩු වේ. නැවත සැකසීමේදී යම් වටිනාකමක් නැවත ලබා ගත හැක.</p>
+          <p><strong>බලපාන අවස්ථා:</strong> කොටස් වෙළඳපොළ, හදිසි ප්‍රතිචාර, නීතිමය ක්‍රියාදාම, ව්‍යාපාර තීරණ ගැනීම.</p>
+          <p><strong>වටිනා තොරතුරක ලක්ෂණ:</strong></p>
+          <ul>
+            <li><strong>Timeliness (කාලෝචිත භාවය):</strong> කාලීන විය යුතුය.</li>
+            <li><strong>Accuracy (නිරවද්‍යතාවය):</strong> නිවැරදි විය යුතුය.</li>
+            <li><strong>Completeness (පූර්ණත්වය):</strong> සම්පූර්ණ විය යුතුය.</li>
+            <li><strong>Understandability (තේරුම් ගැනීමේ හැකියාව):</strong> නිරවුල් සහ පැහැදිලි විය යුතුය.</li>
+            <li><strong>Relevance (අදාළ බව):</strong> අදාළ කාර්යයට හෝ තීරණයට අදාළ විය යුතුය.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Big Data -->
+      <div class="section-header">
+        <h3>2. මහා දත්ත (Big Data), එදිනෙදා භාවිතය සහ අත්හුරු ක්‍රමවල පසුබෑම්</h3>
+        <span class="section-badge">Big Data & Automation</span>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="data">
+        <div class="card">
+          <h4>🌐 මහා දත්ත (Big Data) — 4Vs</h4>
+          <p>සාම්ප්‍රදායික ක්‍රම හා මෙවලම් වලින් සාධාරණ කාලයක් තුළ සැකසීමට අපහසු තරම් විශාල සහ සංකීර්ණ දත්ත කට්ටල මහා දත්ත වේ.</p>
+          <ul>
+            <li><strong>Volume (පරිමාව):</strong> Terabytes, Petabytes, Exabytes දක්වා විශාල දත්ත ප්‍රමාණ.</li>
+            <li><strong>Velocity (ප්‍රවේගය):</strong> අධික වේගයකින් ජනනය වීම සහ වේගවත් සැකසුම් අවශ්‍යතාවය.</li>
+            <li><strong>Variety (විවිධත්වය):</strong> Structured, Semi-structured, Unstructured ආකෘති (පෙළ, වීඩියෝ, සංවේදක).</li>
+            <li><strong>Veracity (සත්‍යතාව):</strong> දත්තවල ගුණාත්මකභාවය, නිරවද්‍යතාව සහ විශ්වාසනීයත්වය.</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>යෙදුම් හා මෙවලම්:</strong> Healthcare (Apache Hadoop, IBM Watson Health), Finance (SAS, Apache Spark), Retail (Apache Hive, Amazon Redshift), Transportation (MapReduce, GeoSpock), Social Media (HDFS, Apache Storm).</p>
+        </div>
+
+        <div class="card">
+          <h4>🧭 එදිනෙදා ජීවිතයේ තොරතුරු භාවිතය & අත්හුරු ක්‍රමවල පසුබෑම්</h4>
+          <p><strong>එදිනෙදා භාවිතය:</strong> තීරණ ගැනීම (Decision Making), ප්‍රතිපත්ති සකස් කිරීම (Policy Making), අනාගතය පුරෝකථනය කිරීම (Predictions), සැලසුම් කිරීම හා අධීක්ෂණය කිරීම (Planning & Supervision).</p>
+          <p><strong>අත්හුරු (Manual) ක්‍රමවල පසුබෑම්:</strong></p>
+          <ul>
+            <li><strong>Inconsistency (නොගැළපීම)</strong> → මධ්‍යගත දත්ත සමුදා හා validation rules මඟින් විසඳේ.</li>
+            <li><strong>Duplication (දත්ත අනුපිටපත් වීම)</strong> → Primary keys & unique constraints මඟින් වැළකේ.</li>
+            <li><strong>Human errors & delay (මානව දෝෂ හා ප්‍රමාදය)</strong> → ස්වයංක්‍රීයකරණයෙන් අඩු වේ.</li>
+            <li><strong>Lack of sharing (තොරතුරු බෙදා ගැනීමේ අඩුපාඩු)</strong> → ජාලගත පද්ධති මඟින් විසඳේ.</li>
+            <li><strong>Reduced customer service (ඌන පාරිභෝගික සේවා)</strong> → ස්වයංක්‍රීය පද්ධති මඟින් වැඩිදියුණු වේ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card searchable-item" data-cat="data" style="margin-bottom:22px;">
+        <h4>🛡️ මිනිස් ජීවිතවලට අනතුරු විය හැකි අවස්ථාවල ස්වයංක්‍රීය පද්ධතිවල අවශ්‍යතාවය</h4>
+        <p>
+          හදිසි විකාශන සංඥා (Emergency Broadcast Signals), අයහපත් කාලගුණ අනතුරු ඇඟවීම් (Bad Weather Warnings), අහිතකර විකිරණ පරිසර (Harmful Radiation Environments — න්‍යෂ්ටික බලාගාර), මිනිස් ජීවිත ගලවා ගැනීම (බෝම්බ නිෂ්ක්‍රීය කිරීම, ගිනි නිවීම), විද්‍යාත්මක/අභ්‍යවාකාශ පරීක්ෂණ, හානිකර අපද්‍රව්‍ය කළමනාකරණය, Spraying Drones, Self-Driving Trucks, Recycling Sorting Robots, සහ Autonomous AUVs (SeaRaptor) ආදිය සඳහා ස්වයංක්‍රීය පද්ධති අත්‍යවශ්‍ය වේ.
+        </p>
+      </div>
+
+      <div class="table-wrap searchable-item" data-cat="data">
+        <table>
+          <thead>
+            <tr>
+              <th>පැතිකඩ (Aspect)</th>
+              <th>Big Data (මහා දත්ත)</th>
+              <th>Normal Data (සාමාන්‍ය දත්ත)</th>
+              <th>Automated Handling (ස්වයංක්‍රීය)</th>
+              <th>Manual Handling (අත්හුරු)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>පරිමාව / වේගය</strong></td>
+              <td>TB, PB, EB; ඉතා ඉහළ වේගය (Real-time).</td>
+              <td>MB, GB; මන්දගාමී සැකසුම.</td>
+              <td>වේගවත් හා ඉහළ කාර්යක්ෂමතාව.</td>
+              <td>මන්දගාමී සහ වැඩි කාලයක් ගතවේ.</td>
+            </tr>
+            <tr>
+              <td><strong>නිරවද්‍යතාව / විශ්වසනීයත්වය</strong></td>
+              <td>Veracity පරීක්ෂා කිරීම අභියෝගාත්මක විය හැක.</td>
+              <td>සාමාන්‍ය ව්‍යුහගත දත්ත.</td>
+              <td>දෝෂ ඉතා අඩුය; ස්ථාවර ප්‍රතිදාන.</td>
+              <td>දෝෂ ඇතිවීමේ ප්‍රවණතාව වැඩිය.</td>
+            </tr>
+            <tr>
+              <td><strong>ගබඩා කිරීම & පරිමාණය</strong></td>
+              <td>Hadoop, Cloud, NoSQL; පහසුවෙන් පරිමාණය කළ හැක.</td>
+              <td>Local servers, RDBMS; සීමිත පරිමාණය.</td>
+              <td>පහසුවෙන් විශාල කළ හැක; පහසු බෙදාහැරීම.</td>
+              <td>සීමිත ධාරිතාව; බෙදාගැනීම සීමිතය.</td>
+            </tr>
+            <tr>
+              <td><strong>පිරිවැය & ආරක්ෂාව</strong></td>
+              <td>ඉහළ යටිතල පහසුකම්/විශේෂඥ පිරිවැය.</td>
+              <td>සාමාන්‍ය දෘඪාංග/මෘදුකාංග නිසා අඩු පිරිවැය.</td>
+              <td>දිගුකාලීනව ලාභදායී; Log/Audit trails පවතී.</td>
+              <td>අඛණ්ඩ මෙහෙයුම් වියදම්; ආරක්ෂක අවදානම්.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Networks, Internet & Cloud -->
+      <div class="section-header">
+        <h3>3. තොරතුරු සමුද්ධරණය, පරිගණක ජාල, අන්තර්ජාලය, Multiplexing සහ Cloud Computing</h3>
+        <span class="section-badge">Networks & Cloud</span>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="net">
+        <div class="card">
+          <h4>🔎 තොරතුරු සමුද්ධරණය හා බෙදාගැනීමේ තාක්ෂණ</h4>
+          <ul>
+            <li><strong>Search Engines:</strong> Google, Bing, DuckDuckGo, Ecosia (මූල පද මඟින් සුචිගත කර ශ්‍රේණිගත කරයි).</li>
+            <li><strong>Cloud Storage:</strong> Google Drive, Dropbox, pCloud, iCloud, MEGA.</li>
+            <li><strong>CMS (Content Management Systems):</strong> WordPress, Joomla, Ghost, Craft CMS, Drupal.</li>
+            <li><strong>Collaborative Tools:</strong> Slack, Zoom, Google Meet, Microsoft Teams, Trello, Notion, Figma.</li>
+            <li><strong>DBMS:</strong> MySQL, MongoDB, Couchbase.</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>අවාසි:</strong> Information overload, Privacy/Security risks, Technology dependence, Miscommunication, Variable data accuracy.</p>
+        </div>
+
+        <div class="card">
+          <h4>🖧 පරිගණක ජාල (Computer Networks)</h4>
+          <p><strong>ව්‍යූහය අනුව:</strong></p>
+          <ul>
+            <li><strong>Client-Server Model:</strong> සේවා/සම්පත් සපයන බලවත් Server සහ ඉල්ලා සිටින Client උපාංග.</li>
+            <li><strong>Peer-to-Peer (P2P) Model:</strong> සෑම Peer උපාංගයකටම Client හා Server ලෙස ක්‍රියා කළ හැක; සියල්ල සමාන වේ.</li>
+          </ul>
+          <p><strong>විසිරීම අනුව:</strong></p>
+          <ul>
+            <li><strong>LAN (Local Area Network):</strong> නිවස, කාර්යාලය, ගොඩනැගිල්ල වැනි කුඩා ප්‍රදේශයක්.</li>
+            <li><strong>MAN (Metropolitan Area Network):</strong> LAN වඩා විශාල, WAN වඩා කුඩා (නගරයක් ආදී).</li>
+            <li><strong>WAN (Wide Area Network):</strong> රටක් හෝ ගෝලීය මට්ටම.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="net">
+        <div class="card">
+          <h4>🌍 අන්තර්ජාලය (The Internet) & WWW</h4>
+          <ul>
+            <li>1960 දශකයේ <strong>ARPANET</strong> (U.S. Dept. of Defense) මඟින් පදනම වැටුණු අතර 1990 දශකයේ මහජනයාට විවෘත විය. පදනම <strong>TCP/IP</strong> නියමාවලියයි; ගෝලීය ප්‍රතිපත්ති සඳහා <strong>The Internet Society</strong> පිහිටුවන ලදී.</li>
+            <li><strong>අන්තර්ජාල සේවා:</strong> FTP, Email, Video Conferencing (Zoom, Google Meet), IPTV (Netflix), Telnet, File Sharing, IRC, VoIP / IP Telephone.</li>
+            <li><strong>WWW:</strong> 1991 දී <strong>Tim Berners-Lee</strong> විසින් සොයා ගන්නා ලදී. ප්‍රමිති සකසන්නේ <strong>W3C</strong> මඟිනි. <strong>HTTP</strong>, <strong>Hyperlinks</strong>, <strong>Web browsers</strong> (Chrome, Firefox, Safari, Edge, Opera) සහ <strong>URL</strong> (Protocol, Subdomain, Domain, Path, Parameters, Fragment) මේ හා බැඳේ.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>📡 සන්නිවේදන ක්‍රම, Multiplexing & Cloud Computing</h4>
+          <ul>
+            <li><strong>Communication Modes:</strong> Simplex (එක් දිශාවකට — TV, Radio), Half-duplex (දෙපසට, එකවර නොවේ — Walkie-Talkie), Full-duplex (දෙපසට එකවර — Telephone).</li>
+            <li><strong>Multiplexing:</strong> එක් නාලිකාවකින් එකවර සංඥා කිහිපයක් යැවීම — <strong>TDM</strong> (Time slots), <strong>FDM</strong> (Frequency bands), <strong>CDM</strong> (Unique codes).</li>
+            <li><strong>Cloud Computing:</strong> <strong>IaaS</strong> (Virtual servers, storage, network), <strong>PaaS</strong> (Development platform, runtime, DB), <strong>SaaS</strong> (Ready-to-use apps — Gmail, CRM, Microsoft 365, Google Workspace).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Systems, Hardware, Software, Firmware, Liveware -->
+      <div class="section-header">
+        <h3>4. ව්‍යුක්ත ආකෘතිය, පරිගණක සංරචක, දත්ත සැකසීම සහ ගබඩා කිරීම</h3>
+        <span class="section-badge">Architecture & Data Handling</span>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="sys">
+        <div class="card">
+          <h4>🧩 පද්ධති සහ තොරතුරු වල ව්‍යුක්ත ආකෘතිය (Abstract Model)</h4>
+          <p><strong>System (පද්ධතිය):</strong> නිශ්චිත ඉලක්කයක් සපුරා ගැනීමට එක්ව ක්‍රියා කරන අන්තර් සම්බන්ධිත කොටස් සමූහයකි. මූලික ලක්ෂණ: <strong>Boundaries</strong>, <strong>Inputs</strong>, <strong>Outputs</strong>, <strong>Feedback</strong>.</p>
+          <p><strong>Abstract Model (IPO):</strong> <strong>INPUT (Raw data) → PROCESS (Analysis) → OUTPUT (New information)</strong>.</p>
+          <p><strong>අංකිත පරිගණකයක පියවර 5:</strong> (1) දත්ත ආදානය, (2) මතකයේ ගබඩා කිරීම, (3) සකස් කර තොරතුරු බවට පත් කිරීම, (4) ප්‍රතිදානය උත්පාදනය, (5) ඉහත 4ම පාලනය කිරීම.</p>
+        </div>
+
+        <div class="card">
+          <h4>💻 පරිගණක පද්ධතියක මූලික සංරචක 4</h4>
+          <ul>
+            <li><strong>Hardware (දෘඪාංග):</strong> Input (Keyboard, Pointing devices, Scanners [Flatbed, OCR, OMR, MICR, 3D, QR, Barcode], Cameras [Digital, Web, CCTV], Sensors, Microphone, Biometric), Output (Visual/VDU — Hard copy [Impact, Non-impact, Plotter, 3D printer] & Soft copy [CRT, LCD, LED screens, Projectors]; Audio [Speakers, Headphones]), Storage, Processing (CPU [ALU, CU, Registers], GPU), Networking (Router, Switch, Hub, Modem, Access Point, Firewall, Repeater, Gateway) සහ <strong>Motherboard</strong>.</li>
+            <li><strong>Software (මෘදුකාංග):</strong> System Software (OS [Windows, Linux, macOS], Utility Software [Antivirus, Disk management, Backup], Language Translators [Compilers, Interpreters]) සහ Application Software (COTS, Tailor-made, FOSS, Proprietary, Freeware, Shareware, SaaS).</li>
+            <li><strong>Firmware (ස්ථිරාංග):</strong> දෘඪාංග මත සෘජුව ස්ථාපිත (ROM, EEPROM, Flash, BIOS/UEFI) — <strong>BIOS</strong>, <strong>UEFI</strong>, <strong>Embedded Firmware</strong>.</li>
+            <li><strong>Liveware (ජීවාංග):</strong> මානව සංරචකය (End users, System admins, Developers, Network engineers, Cybersecurity professionals, DBAs).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2 searchable-item" data-cat="sys">
+        <div class="card">
+          <h4>📥 දත්ත රැස්කිරීම, වලංගුකරණය (Validation) සහ සත්‍යාපනය (Verification)</h4>
+          <ul>
+            <li><strong>දත්ත රැස්කිරීම:</strong> Manual (Interviews, Observations, Questionnaires, Sample document collection), Semi-automated (MICR, OMR, OCR, Barcode, RFID, NFC, Smart card, Sensors), Fully automated (Web Scraping, Mobile Apps, Data Loggers).</li>
+            <li><strong>Validation (ඇතුළත් කරන අතරතුර):</strong> Type check, Presence check, Range check, Length check, Uniqueness check, Format check.</li>
+            <li><strong>Verification (ඇතුළත් කිරීමෙන් පසු):</strong> Checking soft copy, Double entry verification, Printing & checking hard copy, Two-Factor Verification (2FA), One-Time Password (OTP).</li>
+            <li><strong>Input Methods:</strong> Direct vs Indirect; Remote vs Local; Online (Real-time) vs Offline.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>⚙️ දත්ත සැකසීමේ විධි, ප්‍රතිදානය සහ ගබඩා කිරීම (Storage)</h4>
+          <ul>
+            <li><strong>Processing Methods:</strong> Batch processing (කාණ්ඩ වශයෙන් — වැටුප් ලේඛන), Real-time processing (ක්ෂණිකව — Autopilot, Nuclear plant), Parallel processing (බහු සකසන එකවර — Scientific/Video rendering), Serial processing (අනුක්‍රමිකව — Printer queue).</li>
+            <li><strong>Output Methods:</strong> Direct Output (ක්ෂණික භාවිතයට — Screen, Immediate print) vs Storage (පසුකාලීන භාවිතයට — HDD, Cloud); Soft copy vs Hard copy.</li>
+            <li><strong>Storage Methods:</strong> Local vs Remote; Online vs Offline; Primary (Volatile [RAM, Cache, Registers] vs Non-volatile [ROM, Flash]) vs Secondary (Optical [CD, DVD, Blu-ray], Magnetic [HDD, Floppy], Flash [USB, SSD, SD]); Short-term vs Long-term.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Applications in IT -->
+      <div class="section-header">
+        <h3>5. විවිධ ක්ෂේත්‍රවල තොරතුරු තාක්ෂණයේ භාවිත (Applications of IT)</h3>
+        <span class="section-badge">Domains</span>
+      </div>
+
+      <div class="grid-3 searchable-item" data-cat="app">
+        <div class="card">
+          <h4>🎓 අධ්‍යාපන ක්ෂේත්‍රය (Education)</h4>
+          <ul>
+            <li><strong>CBE:</strong> Simulations (VR/AR), Distance & E-Learning, Online Classrooms (Google Classroom, Moodle, MS Teams, Edmodo, Skillshare).</li>
+            <li><strong>OER:</strong> schoolnet.lk, nenasala.lk, e-thaksalawa, edulanka.lk, vidumanpetha.com, dpeducation.lk, W3schools, Khan Academy.</li>
+            <li><strong>Individualized Learning & LMS:</strong> DreamBox, IXL, Quizlet, Duolingo, Brainly, Perplexity; LMS (24/7 access, e-libraries, grading, forums, online exams).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🏥 සෞඛ්‍ය ක්ෂේත්‍රය (Health)</h4>
+          <ul>
+            <li><strong>Diagnostics:</strong> CAT/CT Scan (X-rays), PET Scan (Radiotracer gamma rays — metabolic activity), MRI (Strong magnets & radio waves — soft tissues, no harmful radiation), Ultrasound.</li>
+            <li><strong>Monitoring & Labs:</strong> EEG (Brain), ECG (Heart), Blood Glucose Monitors, Wearables (Apple Watch, Fitbit, Oura ring), ICU Monitors, Home Health Supervision, Lab Systems (Sysmex XN, Abbott Alinity, Roche Cobas 8000), Pharmacy Systems.</li>
+            <li><strong>Surgery & Research:</strong> Telemedicine, Telesurgery, Robotic & Swarm Surgery, VR/AR surgical training, Bioinformatics, E-channeling.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🌾 කෘෂිකර්ම ක්ෂේත්‍රය (Agriculture)</h4>
+          <ul>
+            <li><strong>Plantation:</strong> Green House Control Systems, Weather Forecasting, Precision Farming, Telematics (GPS + sensors), Automated harvesters/planters/weed removers, Autonomous tractors, UAV/Drones, Smart irrigation, Crop health apps (Plantix, Agrio).</li>
+            <li><strong>Livestock:</strong> Animal health sensors, RFID tags, Automated milking (Lely Astronaut) & feeding, Farm databases.</li>
+            <li><strong>Fishing:</strong> GPS navigation, Sonar fish detection, Aquaculture management.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>💼 ව්‍යාපාර සහ මූල්‍ය (Business & Finance)</h4>
+          <ul>
+            <li>Payroll, Budgeting & Forecasting, Sales analysis, Employee databases, Inventory management.</li>
+            <li>Online banking, EFT, ATMs, CDMs, Kiosks, Card payments, Payment gateways (PayPal, Stripe, Square), Mobile payments, Cryptocurrencies (Blockchain, digital wallets).</li>
+            <li>E-Commerce & e-Business models: B2B, B2C, B2E, C2B, C2C, G2C; Personalized recommendations & AI chatbots.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🛠️ ඉංජිනේරු & සංචාරක (Engineering & Tourism)</h4>
+          <ul>
+            <li><strong>Engineering:</strong> CAD (2D/3D drawings), CAE (Analysis & simulation), 3D Printing, VR/AR 3D interaction, CASE tools (SDLC — design, coding, testing, debugging).</li>
+            <li><strong>Tourism:</strong> Online info access, Online booking, Virtual tours, Mobile apps (TripAdvisor, Google Maps, Yelp, Alipay), Online visa applications.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>📰 මාධ්‍ය, ආරක්ෂාව, විනෝදාස්වාදය & ප්‍රවාහනය</h4>
+          <ul>
+            <li><strong>Media:</strong> Graphic/Video/Audio/Animation/Web tools, AR/VR/Holograms, Real-time news, Citizen journalism, MoJo, Fact checking (Google Fact Check, Snopes).</li>
+            <li><strong>Security & Law:</strong> Crime databases, CCTV, Body cameras, Home security, Military command centers, GPS tracking, Digital forensics, Biometrics, Crime analysis.</li>
+            <li><strong>Entertainment & Transport:</strong> Streaming (Netflix, Hulu, Prime, Disney+), Cloud gaming (Stadia, Xbox Cloud), XR (VR/AR/MR), Dolby Atmos, AI content, Hologram concerts; Traffic lights, CCTV, Cargo systems, ADAS, DVR/Dash cams, Autonomous driving, Air traffic control, GPS (≥24 satellites, ≥4 signals).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10 ANIMATED DIAGRAMS ==================== -->
+    <section id="diagrams-sec">
+      <div class="section-header">
+        <h3>6. සජීවීකරණ රූප සටහන්  (Animated Diagrams)</h3>
+        <span class="section-badge"> Live SVG Animations</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Diagram 1 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 01: දත්ත ජීවන චක්‍රය (Life Cycle of Data)</span>
+            <span class="diagram-sub">6 Stages Loop</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="16" y="20" width="145" height="52" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="88" y="42" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle">1. Data Creation</text>
+              <text x="88" y="58" fill="#94a3b8" font-size="10" text-anchor="middle">දත්ත නිර්මාණය</text>
+
+              <rect x="188" y="20" width="145" height="52" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="260" y="42" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle">2. Processing</text>
+              <text x="260" y="58" fill="#94a3b8" font-size="10" text-anchor="middle">දත්ත සැකසීම</text>
+
+              <rect x="360" y="20" width="145" height="52" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="432" y="42" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle">3. Storage</text>
+              <text x="432" y="58" fill="#94a3b8" font-size="10" text-anchor="middle">ගබඩා කිරීම</text>
+
+              <rect x="360" y="145" width="145" height="52" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <text x="432" y="167" fill="#e0e7ff" font-size="12" font-weight="bold" text-anchor="middle">4. Usage / Analysis</text>
+              <text x="432" y="183" fill="#94a3b8" font-size="10" text-anchor="middle">භාවිතය / විශ්ලේෂණය</text>
+
+              <rect x="188" y="145" width="145" height="52" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <text x="260" y="167" fill="#e0e7ff" font-size="12" font-weight="bold" text-anchor="middle">5. Archiving</text>
+              <text x="260" y="183" fill="#94a3b8" font-size="10" text-anchor="middle">සංරක්ෂණය</text>
+
+              <rect x="16" y="145" width="145" height="52" rx="10" fill="#3f1022" stroke="#fb7185" stroke-width="2"/>
+              <text x="88" y="167" fill="#ffe4e6" font-size="12" font-weight="bold" text-anchor="middle">6. Deletion</text>
+              <text x="88" y="183" fill="#fda4af" font-size="10" text-anchor="middle">මකා දැමීම</text>
+
+              <line x1="161" y1="46" x2="188" y2="46" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+              <line x1="333" y1="46" x2="360" y2="46" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+              <line x1="432" y1="72" x2="432" y2="145" stroke="#818cf8" stroke-width="2.5" class="anim-dash"/>
+              <line x1="360" y1="171" x2="333" y2="171" stroke="#818cf8" stroke-width="2.5" class="anim-dash"/>
+              <line x1="188" y1="171" x2="161" y2="171" stroke="#fb7185" stroke-width="2.5" class="anim-dash"/>
+              <line x1="88" y1="145" x2="88" y2="72" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 2 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 02: දත්ත → තොරතුරු බහු-අදියර පරිවර්තනය</span>
+            <span class="diagram-sub">Multi-Stage Process</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="15" y="25" width="145" height="45" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.8"/>
+              <text x="87" y="45" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">Marks: 75, 75, 90</text>
+              <text x="87" y="60" fill="#94a3b8" font-size="9.5" text-anchor="middle">අමු දත්ත (Data)</text>
+
+              <circle cx="245" cy="47" r="20" fill="#0284c7" class="anim-pulse"/>
+              <text x="245" y="51" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">Process</text>
+
+              <rect x="330" y="25" width="175" height="45" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+              <text x="417" y="45" fill="#d1fae5" font-size="11" font-weight="bold" text-anchor="middle">Total Marks = 240</text>
+              <text x="417" y="60" fill="#6ee7b7" font-size="9.5" text-anchor="middle">තොරතුරු (Information)</text>
+
+              <line x1="160" y1="47" x2="225" y2="47" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+              <line x1="265" y1="47" x2="330" y2="47" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+
+              <rect x="15" y="145" width="180" height="48" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+              <text x="105" y="166" fill="#e0e7ff" font-size="10.5" font-weight="bold" text-anchor="middle">Average Marks (n Students)</text>
+              <text x="105" y="182" fill="#a5b4fc" font-size="9" text-anchor="middle">කලින් ලත් තොරතුරු → දත්ත</text>
+
+              <circle cx="260" cy="169" r="20" fill="#4f46e5" class="anim-pulse"/>
+              <text x="260" y="173" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">Rank</text>
+
+              <rect x="330" y="145" width="175" height="48" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="417" y="166" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle">Position: 1st, 2nd, 3rd</text>
+              <text x="417" y="182" fill="#7dd3fc" font-size="9.5" text-anchor="middle">නව තොරතුරු (Output)</text>
+
+              <line x1="195" y1="169" x2="240" y2="169" stroke="#818cf8" stroke-width="2" class="anim-dash"/>
+              <line x1="280" y1="169" x2="330" y2="169" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 3 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 03: තොරතුරු පිළිබඳ ස්වර්ණමය නීතිය (Golden Rule)</span>
+            <span class="diagram-sub">Value vs Time</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <line x1="70" y1="25" x2="70" y2="180" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="70" y1="180" x2="480" y2="180" stroke="#94a3b8" stroke-width="2"/>
+              <text x="22" y="105" fill="#7dd3fc" font-size="11" font-weight="bold" transform="rotate(-90 22 105)" text-anchor="middle">වටිනාකම (Value)</text>
+              <text x="275" y="205" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">කාලය (Time)</text>
+
+              <path d="M 85 35 Q 130 155 465 172" fill="none" stroke="#38bdf8" stroke-width="3.5" class="anim-curve"/>
+              <circle cx="85" cy="35" r="6" fill="#34d399" class="anim-pulse"/>
+              <text x="165" y="42" fill="#6ee7b7" font-size="10.5" font-weight="bold">නිර්මාණය වූ මොහොතේ උපරිමයි</text>
+              <text x="255" y="140" fill="#fda4af" font-size="10.5">කාලයත් සමඟ වේගයෙන් අඩු වේ</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 4 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 04: මහා දත්ත (Big Data — 4Vs)</span>
+            <span class="diagram-sub">Volume • Velocity • Variety • Veracity</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <circle cx="260" cy="110" r="38" fill="#0369a1" stroke="#38bdf8" stroke-width="2.5" class="anim-pulse"/>
+              <text x="260" y="106" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">BIG</text>
+              <text x="260" y="121" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle">DATA</text>
+
+              <rect x="25" y="22" width="165" height="58" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8" class="anim-float"/>
+              <text x="107" y="45" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">1. Volume (පරිමාව)</text>
+              <text x="107" y="63" fill="#cbd5e1" font-size="9.5" text-anchor="middle">TB / PB / Exabytes</text>
+
+              <rect x="330" y="22" width="165" height="58" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8" class="anim-float"/>
+              <text x="412" y="45" fill="#c7d2fe" font-size="11" font-weight="bold" text-anchor="middle">2. Velocity (ප්‍රවේගය)</text>
+              <text x="412" y="63" fill="#cbd5e1" font-size="9.5" text-anchor="middle">අධික වේගය / Real-time</text>
+
+              <rect x="25" y="140" width="165" height="58" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8" class="anim-float"/>
+              <text x="107" y="163" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">3. Variety (විවිධත්වය)</text>
+              <text x="107" y="181" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Structured / Semi / Unstructured</text>
+
+              <rect x="330" y="140" width="165" height="58" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="1.8" class="anim-float"/>
+              <text x="412" y="163" fill="#e9d5ff" font-size="11" font-weight="bold" text-anchor="middle">4. Veracity (සත්‍යතාව)</text>
+              <text x="412" y="181" fill="#cbd5e1" font-size="9.5" text-anchor="middle">නිරවද්‍යතාව / විශ්වාසනීයත්වය</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 5 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 05: Client-Server සහ Peer-to-Peer (P2P) ආකෘති</span>
+            <span class="diagram-sub">Network Structure</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <text x="130" y="24" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">Client - Server</text>
+              <rect x="85" y="36" width="90" height="40" rx="8" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="130" y="60" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">SERVER</text>
+
+              <rect x="20" y="145" width="68" height="36" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="54" y="167" fill="#e2e8f0" font-size="10" text-anchor="middle">Client 1</text>
+
+              <rect x="96" y="145" width="68" height="36" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="130" y="167" fill="#e2e8f0" font-size="10" text-anchor="middle">Client 2</text>
+
+              <rect x="172" y="145" width="68" height="36" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="206" y="167" fill="#e2e8f0" font-size="10" text-anchor="middle">Client 3</text>
+
+              <line x1="130" y1="76" x2="54" y2="145" stroke="#38bdf8" stroke-width="1.8" class="anim-dash"/>
+              <line x1="130" y1="76" x2="130" y2="145" stroke="#38bdf8" stroke-width="1.8" class="anim-dash"/>
+              <line x1="130" y1="76" x2="206" y2="145" stroke="#38bdf8" stroke-width="1.8" class="anim-dash"/>
+
+              <line x1="265" y1="20" x2="265" y2="200" stroke="#334155" stroke-dasharray="4 4"/>
+
+              <text x="392" y="24" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">Peer-to-Peer (P2P)</text>
+              <circle cx="392" cy="65" r="24" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+              <text x="392" y="69" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Peer A</text>
+
+              <circle cx="325" cy="160" r="24" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+              <text x="325" y="164" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Peer B</text>
+
+              <circle cx="458" cy="160" r="24" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+              <text x="458" y="164" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Peer C</text>
+
+              <line x1="392" y1="89" x2="325" y2="136" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+              <line x1="392" y1="89" x2="458" y2="136" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+              <line x1="349" y1="160" x2="434" y2="160" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 6 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 06: සන්නිවේදන ක්‍රම (Simplex, Half & Full Duplex)</span>
+            <span class="diagram-sub">Transmission Modes</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <text x="20" y="38" fill="#7dd3fc" font-size="11" font-weight="bold">1. Simplex (TV / Radio)</text>
+              <rect x="20" y="46" width="85" height="28" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="62" y="64" fill="#fff" font-size="10" text-anchor="middle">Sender</text>
+              <line x1="112" y1="60" x2="210" y2="60" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+              <rect x="218" y="46" width="90" height="28" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="263" y="64" fill="#fff" font-size="10" text-anchor="middle">Receiver</text>
+
+              <text x="20" y="106" fill="#fbbf24" font-size="11" font-weight="bold">2. Half-Duplex (Walkie-Talkie)</text>
+              <rect x="20" y="114" width="85" height="28" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+              <text x="62" y="132" fill="#fff" font-size="10" text-anchor="middle">Device A</text>
+              <line x1="112" y1="128" x2="210" y2="128" stroke="#fbbf24" stroke-width="2.2" class="anim-dash"/>
+              <rect x="218" y="114" width="90" height="28" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+              <text x="263" y="132" fill="#fff" font-size="10" text-anchor="middle">Device B</text>
+
+              <text x="20" y="174" fill="#34d399" font-size="11" font-weight="bold">3. Full-Duplex (Telephone)</text>
+              <rect x="20" y="182" width="85" height="28" rx="6" fill="#1e293b" stroke="#34d399"/>
+              <text x="62" y="200" fill="#fff" font-size="10" text-anchor="middle">Phone A</text>
+              <line x1="112" y1="192" x2="210" y2="192" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+              <line x1="210" y1="201" x2="112" y2="201" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+              <rect x="218" y="182" width="90" height="28" rx="6" fill="#1e293b" stroke="#34d399"/>
+              <text x="263" y="200" fill="#fff" font-size="10" text-anchor="middle">Phone B</text>
+
+              <rect x="335" y="45" width="168" height="162" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.6"/>
+              <text x="419" y="68" fill="#c7d2fe" font-size="10.5" font-weight="bold" text-anchor="middle">Multiplexing</text>
+              <text x="419" y="98" fill="#93c5fd" font-size="10" text-anchor="middle">• TDM (Time Slots)</text>
+              <text x="419" y="128" fill="#93c5fd" font-size="10" text-anchor="middle">• FDM (Frequency Bands)</text>
+              <text x="419" y="158" fill="#93c5fd" font-size="10" text-anchor="middle">• CDM (Unique Codes)</text>
+              <text x="419" y="188" fill="#6ee7b7" font-size="9.5" text-anchor="middle">1 Channel → Multiple Signals</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 7 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 07: තොරතුරු වල ව්‍යුක්ත ආකෘතිය (Abstract IPO Model)</span>
+            <span class="diagram-sub">Input • Process • Output</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="20" y="65" width="135" height="90" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="87" y="98" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle">INPUT</text>
+              <text x="87" y="116" fill="#7dd3fc" font-size="10" text-anchor="middle">ආදානය (Raw Data)</text>
+              <text x="87" y="134" fill="#94a3b8" font-size="9" text-anchor="middle">Keyboard, Sensors</text>
+
+              <line x1="155" y1="110" x2="195" y2="110" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+
+              <rect x="195" y="55" width="135" height="110" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.2" class="anim-pulse"/>
+              <text x="262" y="95" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">PROCESS</text>
+              <text x="262" y="114" fill="#c7d2fe" font-size="10" text-anchor="middle">සැකසීම (CPU / ALU)</text>
+              <text x="262" y="132" fill="#a5b4fc" font-size="9" text-anchor="middle">Analysis & Manipulation</text>
+
+              <line x1="330" y1="110" x2="370" y2="110" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+
+              <rect x="370" y="65" width="130" height="90" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="435" y="98" fill="#d1fae5" font-size="12" font-weight="bold" text-anchor="middle">OUTPUT</text>
+              <text x="435" y="116" fill="#6ee7b7" font-size="10" text-anchor="middle">ප්‍රතිදානය (Information)</text>
+              <text x="435" y="134" fill="#a7f3d0" font-size="9" text-anchor="middle">Monitor, Printer, Storage</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 8 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 08: CPU, Primary Memory සහ Secondary Storage</span>
+            <span class="diagram-sub">Processing & Memory</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="165" y="22" width="190" height="105" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="260" y="43" fill="#7dd3fc" font-size="11.5" font-weight="bold" text-anchor="middle">CPU (මධ්‍ය සැකසුම් ඒකකය)</text>
+              <rect x="178" y="54" width="78" height="30" rx="6" fill="#0f172a" stroke="#60a5fa"/>
+              <text x="217" y="73" fill="#e0f2fe" font-size="10" text-anchor="middle">ALU</text>
+              <rect x="264" y="54" width="78" height="30" rx="6" fill="#0f172a" stroke="#60a5fa"/>
+              <text x="303" y="73" fill="#e0f2fe" font-size="10" text-anchor="middle">CU</text>
+              <rect x="178" y="90" width="164" height="26" rx="6" fill="#312e81" stroke="#818cf8"/>
+              <text x="260" y="107" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Registers (Fastest Temporary)</text>
+
+              <rect x="25" y="155" width="220" height="48" rx="9" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+              <text x="135" y="175" fill="#e0e7ff" font-size="10.5" font-weight="bold" text-anchor="middle">Primary Memory (Main)</text>
+              <text x="135" y="191" fill="#a5b4fc" font-size="9" text-anchor="middle">Volatile: RAM, Cache | Non-volatile: ROM</text>
+
+              <rect x="275" y="155" width="220" height="48" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+              <text x="385" y="175" fill="#d1fae5" font-size="10.5" font-weight="bold" text-anchor="middle">Secondary Storage (Persistent)</text>
+              <text x="385" y="191" fill="#6ee7b7" font-size="9" text-anchor="middle">Magnetic (HDD), Optical (CD/DVD), Flash (SSD/USB)</text>
+
+              <line x1="210" y1="127" x2="145" y2="155" stroke="#818cf8" stroke-width="2" class="anim-dash"/>
+              <line x1="310" y1="127" x2="375" y2="155" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 9 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 09: Cloud Computing සේවා ආකෘති (IaaS, PaaS, SaaS)</span>
+            <span class="diagram-sub">Service Models</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="22" y="35" width="148" height="150" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+              <text x="96" y="62" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">IaaS</text>
+              <text x="96" y="80" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Infrastructure as a Service</text>
+              <text x="96" y="112" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Virtual Servers</text>
+              <text x="96" y="132" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Storage & Backup</text>
+              <text x="96" y="152" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Web Hosting</text>
+
+              <rect x="186" y="35" width="148" height="150" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+              <text x="260" y="62" fill="#c7d2fe" font-size="13" font-weight="bold" text-anchor="middle">PaaS</text>
+              <text x="260" y="80" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Platform as a Service</text>
+              <text x="260" y="112" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Dev Frameworks</text>
+              <text x="260" y="132" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Build & Deploy Apps</text>
+              <text x="260" y="152" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Managed Databases</text>
+
+              <rect x="350" y="35" width="148" height="150" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+              <text x="424" y="62" fill="#6ee7b7" font-size="13" font-weight="bold" text-anchor="middle">SaaS</text>
+              <text x="424" y="80" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Software as a Service</text>
+              <text x="424" y="112" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Gmail, CRM</text>
+              <text x="424" y="132" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Microsoft 365</text>
+              <text x="424" y="152" fill="#e2e8f0" font-size="9.5" text-anchor="middle">• Google Workspace</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Diagram 10 -->
+        <div class="diagram-card">
+          <div class="diagram-title">
+            <span>රූපය 10: ක්ෂේත්‍රගත ICT යෙදුම් (Agri, Health, Transport)</span>
+            <span class="diagram-sub">Smart Domains</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 520 220">
+              <rect x="20" y="30" width="150" height="160" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.8" class="anim-float"/>
+              <text x="95" y="55" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">🌾 කෘෂිකර්මය</text>
+              <text x="95" y="82" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Greenhouse & Sensors</text>
+              <text x="95" y="104" fill="#e2e8f0" font-size="9.5" text-anchor="middle">UAV Drones & Telematics</text>
+              <text x="95" y="126" fill="#e2e8f0" font-size="9.5" text-anchor="middle">RFID & Auto Milking</text>
+              <text x="95" y="148" fill="#e2e8f0" font-size="9.5" text-anchor="middle">GPS & Sonar Fishing</text>
+
+              <rect x="185" y="30" width="150" height="160" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="1.8" class="anim-float"/>
+              <text x="260" y="55" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">🏥 සෞඛ්‍යය</text>
+              <text x="260" y="82" fill="#e2e8f0" font-size="9.5" text-anchor="middle">CT, PET, MRI, Ultrasound</text>
+              <text x="260" y="104" fill="#e2e8f0" font-size="9.5" text-anchor="middle">EEG, ECG & ICU Monitors</text>
+              <text x="260" y="126" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Telemedicine & Robotics</text>
+              <text x="260" y="148" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Bioinformatics & E-Channel</text>
+
+              <rect x="350" y="30" width="150" height="160" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8" class="anim-float"/>
+              <text x="425" y="55" fill="#c7d2fe" font-size="11" font-weight="bold" text-anchor="middle">🚗 ප්‍රවාහනය</text>
+              <text x="425" y="82" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Traffic & CCTV Control</text>
+              <text x="425" y="104" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Driver Assist & DVR</text>
+              <text x="425" y="126" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Autonomous Driving</text>
+              <text x="425" y="148" fill="#e2e8f0" font-size="9.5" text-anchor="middle">GPS & Air Traffic Radar</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 100 PRACTICE QUESTIONS (5 OPTIONS EACH) ==================== -->
+    <section id="quiz-sec">
+      <div class="section-header">
+        <h3>7. සම්පූර්ණ බහුවරණ ප්‍රශ්න 100 — පිළිතුරු 5 බැගින් (100 5-Option MCQs)</h3>
+        <span class="section-badge">Interactive 5-Option Quiz</span>
+      </div>
+
+      <div class="quiz-panel">
+        <div class="quiz-top">
+          <div>
+            <h4 style="color:#f8fafc; font-size:1.12rem; margin-bottom:4px;">පුහුණු ප්‍රශ්න පත්‍රය — ප්‍රශ්න 100 (පිළිතුරු 1, 2, 3, 4, 5)</h4>
+            <p style="color:var(--muted); font-size:0.86rem;">පිළිතුර තේරූ විට නිවැරදි පිළිතුර සහ පැහැදිලි කිරීම පෙන්වයි.</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <div class="score-pill" id="scoreDisplay">ලකුණු: 0 / 100</div>
+            <button class="secondary-btn" id="resetQuizBtn">යළි අරඹන්න</button>
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="pagination" id="paginationBar"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><center>
+    ICT Unit 01 — තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳ මූලික සංකල්ප <b><i><p style="color:darkred"> Create By Vinura Ransila</i></b>  </center></footer>
+
+  <script>
+    // Search & Category Filter for Notes
+    const noteSearch = document.getElementById("noteSearch");
+    const filterChips = document.querySelectorAll("#noteFilters .chip");
+    const searchableItems = document.querySelectorAll(".searchable-item");
+
+    let activeCat = "all";
+
+    function applyNoteFilter() {
+      const q = noteSearch.value.trim().toLowerCase();
+      searchableItems.forEach((el) => {
+        const cat = el.getAttribute("data-cat");
+        const text = el.innerText.toLowerCase();
+        const catMatch = activeCat === "all" || cat === activeCat;
+        const textMatch = !q || text.includes(q);
+        el.style.display = catMatch && textMatch ? "" : "none";
+      });
+    }
+
+    noteSearch.addEventListener("input", applyNoteFilter);
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.getAttribute("data-filter");
+        applyNoteFilter();
+      });
+    });
+
+    // 100 5-Option MCQs covering Unit 01
+    const baseQuestions = [
+      { s: "දත්ත ජීවන චක්‍රය", q: "දත්ත ජීවන චක්‍රයේ (Life Cycle of Data) නිවැරදි අනුපිළිවෙල වන්නේ කුමක්ද?", o: ["Data Creation → Processing → Storage → Usage/Analysis → Archiving → Deletion", "Storage → Data Creation → Processing → Deletion → Archiving → Usage", "Data Creation → Archiving → Processing → Storage → Usage → Deletion", "Processing → Data Creation → Usage → Storage → Archiving → Deletion", "Usage → Data Creation → Storage → Processing → Archiving → Deletion"], a: 0, e: "දත්ත නිර්මාණය කිරීමෙන් ඇරඹී සැකසීම, ගබඩා කිරීම, භාවිතය/විශ්ලේෂණය, සංරක්ෂණය සහ අවසානයේ මකා දැමීම දක්වා ගමන් කරයි." },
+      { s: "දත්ත ජීවන චක්‍රය", q: "නීතිමය හෝ ඓතිහාසික අවශ්‍යතා සඳහා සක්‍රීයව භාවිත නොවන දත්ත දිගුකාලීනව සුරැකීම හඳුන්වන්නේ කුමන නමකින්ද?", o: ["Deletion", "Archiving", "Processing", "Data Creation", "Validation"], a: 1, e: "Archiving යනු සක්‍රීයව භාවිත නොවන දත්ත දිගුකාලීනව සුරැකීමයි." },
+      { s: "දත්ත ජීවන චක්‍රය", q: "තවදුරටත් අවශ්‍ය නොවන දත්ත ආරක්ෂිතව හා ස්ථිරව ඉවත් කිරීමේ අදියර කුමක්ද?", o: ["Archiving", "Usage", "Deletion", "Storage", "Verification"], a: 2, e: "Deletion මඟින් අනවශ්‍ය දත්ත ස්ථිරව මකා දමයි." },
+      { s: "දත්ත සහ තොරතුරු", q: "වෙන් වෙන් වශයෙන් ගත් විට පැහැදිලි අර්ථයක් නොදෙන අමු කරුණු හඳුන්වන්නේ කුමක් ලෙසද?", o: ["Information", "Data", "Feedback", "Protocol", "Archive"], a: 1, e: "සකස් නොකළ අමු කරුණු (Unprocessed raw facts) දත්ත (Data) වේ." },
+      { s: "දත්ත සහ තොරතුරු", q: "අර්ථයක් හෝ සන්දර්භයක් සැපයීම සඳහා සකසන ලද හා සංවිධානය කරන ලද දත්ත වන්නේ:", o: ["Raw Data", "Information", "Noise", "Archive", "Duplication"], a: 1, e: "සකසන ලද සහ අර්ථවත් දත්ත තොරතුරු (Information) ලෙස හැඳින්වේ." },
+      { s: "දත්ත සහ තොරතුරු", q: "ශිෂ්‍යයෙකුගේ විෂය 3ක ලකුණු (75, 75, 90) සකස් කර මුළු ලකුණු 240 ලබා ගැනීමේදී, මුළු ලකුණු 240:", o: ["සැමවිටම දත්තයකි", "සැකසීමේ ප්‍රතිදානය (තොරතුර) වන අතර සාමාන්‍ය ලකුණු සෙවීමේදී ආදානය (දත්තය) විය හැක", "කිසිවිටෙක දත්තයක් නොවේ", "ගුණාත්මක දත්තයකි", "අවකාශීය දත්තයකි"], a: 1, e: "එක් ක්‍රියාවලියක තොරතුරක් තවත් ක්‍රියාවලියක දත්තයක් විය හැකිය." },
+      { s: "දත්ත වර්ගීකරණය", q: "පහත ඒවායින් ප්‍රමාණාත්මක (Quantitative) දත්තයකට නිදසුන වන්නේ:", o: ["මල් වර්ණය", "පාරිභෝගික මතය", "ශිෂ්‍යයෙකුගේ උස (165 cm)", "හඬ පටිගත කිරීමක්", "පුද්ගලයෙකුගේ නම"], a: 2, e: "උස, බර, ගණන වැනි සංඛ්‍යාත්මක මිනුම් ප්‍රමාණාත්මක දත්ත වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "පරාසයක් තුළ ඇති ඕනෑම අගයක් ගත හැකි දත්ත වර්ගය කුමක්ද?", o: ["Discrete", "Continuous", "Static", "Personal", "Public"], a: 1, e: "Continuous (අඛණ්ඩ) දත්ත පරාසයක් තුළ ඕනෑම අගයක් ගනී (උදා: තාත්වික සංඛ්‍යා)." },
+      { s: "දත්ත වර්ගීකරණය", q: "GPS ඛණ්ඩාංක සහ සිතියම් අයත් වන්නේ කුමන දත්ත වර්ගයටද?", o: ["Temporal", "Spatial", "Qualitative", "Secondary", "Discrete"], a: 1, e: "භූගෝලීය ස්ථාන හා සම්බන්ධ දත්ත Spatial (අවකාශීය) දත්ත වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "කාලයත් සමඟ වේගයෙන් වෙනස් වන කොටස් මිල සහ කාලගුණ දත්ත අයත් වන්නේ:", o: ["Static data", "Dynamic data", "Primary data", "Discrete data", "Spatial data"], a: 1, e: "කාලයත් සමඟ වෙනස් වන දත්ත Dynamic (ගතික) දත්ත වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "සමීක්ෂණයක් මඟින් නිශ්චිත පර්යේෂණයක් සඳහා ප්‍රථමයෙන් රැස් කරන දත්ත වන්නේ:", o: ["Secondary data", "Primary data", "Public data", "Archive data", "Continuous data"], a: 1, e: "ප්‍රථමයෙන් නිශ්චිත අරමුණකට රැස් කරන දත්ත Primary (ප්‍රාථමික) දත්ත වේ." },
+      { s: "ස්වර්ණමය නීතිය", q: "තොරතුරු පිළිබඳ ස්වර්ණමය නීතියට අනුව තොරතුරක වටිනාකම වැඩිම වන්නේ කවදාද?", o: ["කාලය ගත වූ පසු", "නිර්මාණය වූ මොහොතේදී", "සංරක්ෂණය කළ පසු", "මකා දැමූ පසු", "ප්‍රතිචක්‍රීකරණය කළ පසු"], a: 1, e: "තොරතුරක වටිනාකම නිර්මාණය වූ අවස්ථාවේදී උපරිම වන අතර කාලයත් සමඟ අඩු වේ." },
+      { s: "ස්වර්ණමය නීතිය", q: "ප්‍රයෝජනවත් තොරතුරක ලක්ෂණයක් නොවන්නේ කුමක්ද?", o: ["Timeliness", "Accuracy", "Completeness", "Duplication", "Relevance"], a: 3, e: "Timeliness, Accuracy, Completeness, Understandability සහ Relevance වටිනා තොරතුරක ලක්ෂණ වේ." },
+      { s: "Big Data", q: "Big Data හි 4Vs වලට අයත් වන්නේ පහත කුමන කාණ්ඩයද?", o: ["Volume, Velocity, Variety, Veracity", "Voltage, Velocity, Value, Vector", "Volume, Vision, Variety, Validity", "Velocity, Variety, Volatility, Veracity", "Volume, Velocity, Virtual, Veracity"], a: 0, e: "Big Data හි ප්‍රධාන ලක්ෂණ 4 (4Vs) වන්නේ Volume, Velocity, Variety සහ Veracity ය." },
+      { s: "Big Data", q: "සෞඛ්‍ය ක්ෂේත්‍රයේ Big Data විශ්ලේෂණය සඳහා භාවිතා වන උදාහරණයක් වන්නේ:", o: ["Apache Hadoop / IBM Watson Health", "Adobe Photoshop", "Notepad", "Paint", "VLC Media Player"], a: 0, e: "Apache Hadoop සහ IBM Watson Health සෞඛ්‍ය ක්ෂේත්‍රයේ Big Data යෙදුම් වේ." },
+      { s: "Big Data", q: "Big Data ගබඩා කිරීමට බහුලව භාවිතා වන ක්‍රමයක් වන්නේ:", o: ["Distributed systems / Cloud / NoSQL", "තනි Floppy Disk", "කඩදාසි ලේඛන", "Typewriter", "Thermal paper"], a: 0, e: "Big Data සඳහා Hadoop වැනි ව්‍යාප්ත පද්ධති, Cloud storage හෝ NoSQL භාවිතා වේ." },
+      { s: "අත්හුරු ක්‍රමවල පසුබෑම්", q: "අත්හුරු ක්‍රමවල දත්ත නැවත නැවත ඇතුළත් කිරීමෙන් ඇති වන ගැටලුව කුමක්ද?", o: ["Duplication in data", "High speed", "Instant backup", "Zero human error", "Automatic validation"], a: 0, e: "නිසි සත්‍යාපනයකින් තොරව නැවත ඇතුළත් කිරීමෙන් Duplication (අනුපිටපත්) ඇති වේ." },
+      { s: "අත්හුරු ක්‍රමවල පසුබෑම්", q: "දත්ත සමුදායක දත්ත අනුපිටපත් වීම වැළැක්වීමට භාවිතා කරන්නේ:", o: ["Primary keys & unique constraints", "මකා දැමීම", "අතින් ලිවීම", "කඩදාසි ගොනු", "Simplex transmission"], a: 0, e: "Primary keys සහ unique constraints මඟින් අනුපිටපත් වාර්තා ඇතුළත් වීම වළක්වයි." },
+      { s: "ස්වයංක්‍රීය පද්ධති", q: "න්‍යෂ්ටික බලාගාර හෝ අධික විකිරණ පරිසරවල ස්වයංක්‍රීය පද්ධති යොදන්නේ ඇයි?", o: ["මිනිස් ජීවිතවලට ඇති අවදානම අවම කිරීමට", "වියදම් වැඩි කිරීමට", "වැඩ ප්‍රමාද කිරීමට", "ලේඛන වැඩි කිරීමට", "ආරක්ෂාව අඩු කිරීමට"], a: 0, e: "අහිතකර විකිරණ සහ අනතුරුදායක පරිසරවල මිනිස් ආරක්ෂාව සඳහා ස්වයංක්‍රීය පද්ධති යොදයි." },
+      { s: "ස්වයංක්‍රීය පද්ධති", q: "ගැඹුරු මුහුදේ ගවේෂණ සඳහා භාවිතා කරන ස්වයංක්‍රීය යානා වර්ගයකි:", o: ["Autonomous Underwater Vehicles (AUVs)", "CRT Monitor", "Dot Matrix Printer", "Scanner", "Plotter"], a: 0, e: "AUVs (උදා: SeaRaptor) කිමිදුම්කරුවන්ට අනතුරුදායක ගැඹුරු මුහුදේ දත්ත රැස් කරයි." },
+      { s: "තොරතුරු තාක්ෂණ යුගය", q: "තොරතුරු තාක්ෂණ යුගය ආරම්භ වූයේ කවදාද?", o: ["20 වැනි සියවසේ මැද භාගයේ ප්‍රථම විද්‍යුත් පරිගණකය සොයා ගැනීමත් සමඟ", "15 වැනි සියවසේ", "1800 දී", "2025 දී", "1750 දී"], a: 0, e: "20 වැනි සියවසේ මැද භාගයේදී ප්‍රථම විද්‍යුත් පරිගණකය සමඟ ICT යුගය ඇරඹිණි." },
+      { s: "සමුද්ධරණය හා බෙදාගැනීම", q: "පහත ඒවායින් Search Engine එකක් නොවන්නේ කුමක්ද?", o: ["Google", "Bing", "DuckDuckGo", "MySQL", "Ecosia"], a: 3, e: "MySQL යනු DBMS එකකි; Google, Bing, DuckDuckGo, Ecosia Search Engines වේ." },
+      { s: "සමුද්ධරණය හා බෙදාගැනීම", q: "WordPress, Joomla සහ Ghost අයත් වන්නේ කුමන වර්ගයකටද?", o: ["Content Management Systems (CMS)", "Operating Systems", "Antivirus", "Input Devices", "Optical Storage"], a: 0, e: "වෙබ් අන්තර්ගතය පහසුවෙන් නිර්මාණය/කළමනාකරණය කරන CMS මෙවලම් වේ." },
+      { s: "සමුද්ධරණය හා බෙදාගැනීම", q: "තොරතුරු සමුද්ධරණය හා බෙදාගැනීමේ අවාසියක් වන්නේ:", o: ["Information overload & privacy risks", "ඉක්මන් ප්‍රවේශය", "සහයෝගීතාව වැඩිවීම", "කාර්යක්ෂමතාව ඉහළ යාම", "දුරස්ථව වැඩ කිරීමේ හැකියාව"], a: 0, e: "අධික තොරතුරු (Information overload), පෞද්ගලිකත්ව/ආරක්ෂක අවදානම් අවාසි වේ." },
+      { s: "පරිගණක ජාල", q: "සෑම උපාංගයකටම Client සහ Server යන දෙආකාරයෙන්ම ක්‍රියා කළ හැකි ආකෘතිය කුමක්ද?", o: ["Client-Server Model", "Peer-to-Peer (P2P) Model", "Star Only", "Simplex Model", "Batch Model"], a: 1, e: "P2P ජාලයක සෑම Peer උපාංගයක්ම සමාන වන අතර Client/Server ලෙස ක්‍රියා කරයි." },
+      { s: "පරිගණක ජාල", q: "ගොඩනැගිල්ලක් හෝ කාර්යාලයක් වැනි කුඩා භූගෝලීය ප්‍රදේශයක ජාලය හඳුන්වන්නේ:", o: ["WAN", "MAN", "LAN", "VPN", "PAN"], a: 2, e: "LAN (Local Area Network) කුඩා ප්‍රදේශයකට සීමා වේ." },
+      { s: "පරිගණක ජාල", q: "LAN වඩා විශාල නමුත් WAN වඩා කුඩා ජාලය කුමක්ද?", o: ["PAN", "MAN", "LAN", "USB", "BIOS"], a: 1, e: "MAN (Metropolitan Area Network) LAN සහ WAN අතර ප්‍රමාණයකින් යුක්තය." },
+      { s: "අන්තර්ජාලය", q: "අන්තර්ජාලයේ පදනම ලෙස 1960 දශකයේ ආරම්භ වූ ජාලය කුමක්ද?", o: ["ARPANET", "HTTP", "HTML", "FTP", "SMTP"], a: 0, e: "1960 දශකයේ U.S. Dept. of Defense මඟින් ARPANET නිර්මාණය කරන ලදී." },
+      { s: "අන්තර්ජාලය", q: "පරිගණක අතර විශ්වසනීයව දත්ත හුවමාරුවට අන්තර්ජාලය පදනම් කරගන්නා නියමාවලිය (Protocol) කුමක්ද?", o: ["TCP/IP", "BIOS", "PDF", "JPEG", "OMR"], a: 0, e: "TCP/IP නියමාවලිය මත අන්තර්ජාල දත්ත සම්ප්‍රේෂණය පදනම් වේ." },
+      { s: "අන්තර්ජාල සේවා", q: "අන්තර්ජාලය හරහා පරිගණක අතර ගොනු (Files) උඩුගත කිරීමට සහ බාගත කිරීමට භාවිතා කරන්නේ:", o: ["FTP (File Transfer Protocol)", "LCD", "ALU", "BIOS", "RAM"], a: 0, e: "FTP මඟින් FTP සේවාදායකයකට සම්බන්ධ වී ගොනු හුවමාරු කරයි." },
+      { s: "අන්තර්ජාල සේවා", q: "බාගත කිරීමකින් තොරව ඉල්ලුම මත වීඩියෝ/මාධ්‍ය ප්‍රවාහනය කරන (Streaming) සේවාවකි:", o: ["IPTV (උදා: Netflix)", "Telnet", "OCR", "Batch Processing", "EEPROM"], a: 0, e: "IPTV මඟින් අන්තර්ජාලය හරහා තත්‍ය කාලීනව මාධ්‍ය ප්‍රවාහනය කරයි." },
+      { s: "අන්තර්ජාල සේවා", q: "සම්ප්‍රදායික දුරකථන ජාල වෙනුවට අන්තර්ජාලය හරහා දුරකථන ඇමතුම් ලබා දෙන්නේ:", o: ["IP Telephone (VoIP)", "Plotter", "Barcode Reader", "EEPROM", "HDD"], a: 0, e: "VoIP (Voice over Internet Protocol) අන්තර්ජාලය හරහා හඬ ඇමතුම් ලබා දෙයි." },
+      { s: "WWW", q: "1991 දී World Wide Web (WWW) සොයා ගත් විද්‍යාඥයා කවුද?", o: ["Tim Berners-Lee", "Charles Babbage", "Alan Turing", "Vint Cerf", "Ada Lovelace"], a: 0, e: "Tim Berners-Lee විසින් 1991 දී WWW නිර්මාණය කරන ලදී." },
+      { s: "WWW", q: "වෙබ් තාක්ෂණයන්හි ප්‍රමිති සංවර්ධනය කර පවත්වා ගෙන යන සංවිධානය කුමක්ද?", o: ["W3C (World Wide Web Consortium)", "WHO", "UNESCO", "NASA", "FAO"], a: 0, e: "W3C මඟින් වෙබ් ප්‍රමිතීන් සකස් කර පවත්වා ගෙන යයි." },
+      { s: "WWW", q: "URL (Uniform Resource Locator) එකක කොටස් වන්නේ:", o: ["Protocol, Subdomain, Domain, Path, Parameters, Fragment", "RAM, ROM, CPU, GPU", "ALU, CU, Registers", "LAN, MAN, WAN", "IaaS, PaaS, SaaS"], a: 0, e: "උදා: https://www.example.com/about/team?member=kevin#experience හි මෙම කොටස් ඇත." },
+      { s: "සන්නිවේදන ක්‍රම", q: "දත්ත සම්ප්‍රේෂණය එක් දිශාවකට පමණක් සිදු වන ක්‍රමය (උදා: රූපවාහිනිය, ගුවන් විදුලිය) කුමක්ද?", o: ["Simplex transmission", "Half-duplex transmission", "Full-duplex transmission", "Parallel transmission", "Batch transmission"], a: 0, e: "Simplex ක්‍රමයේදී එක් පාර්ශ්වයක් යවන අතර අනෙක ලබා ගනී; ආපසු යැවිය නොහැක." },
+      { s: "සන්නිවේදන ක්‍රම", q: "දෙපසටම දත්ත යැවිය හැකි නමුත් එකම මොහොතේ නොවන ක්‍රමය (උදා: Walkie-Talkie) කුමක්ද?", o: ["Simplex", "Half-duplex", "Full-duplex", "TDM", "FDM"], a: 1, e: "Half-duplex හිදී එක් අයෙකු යවන විට අනෙකා බලා සිටී." },
+      { s: "සන්නිවේදන ක්‍රම", q: "දෙපසටම එකවර දත්ත සම්ප්‍රේෂණය කළ හැකි ක්‍රමය (උදා: Telephone) කුමක්ද?", o: ["Simplex", "Half-duplex", "Full-duplex", "FDM", "CDM"], a: 2, e: "Full-duplex මඟින් දෙපසටම එකවර සන්නිවේදනය කළ හැක." },
+      { s: "Multiplexing", q: "සම්ප්‍රේෂණ කාලය Slots වලට බෙදා තනි නාලිකාවකින් සංඥා කිහිපයක් යැවීම:", o: ["TDM (Time Division Multiplexing)", "FDM (Frequency Division Multiplexing)", "CDM (Code Division Multiplexing)", "FTP", "HTTP"], a: 0, e: "TDM මඟින් කාලය Slots වලට බෙදා සංඥා සම්ප්‍රේෂණය කරයි." },
+      { s: "Multiplexing", q: "සෑම සංඥාවකටම වෙනස් සංඛ්‍යාත කලාපයක් (Frequency band) ලබා දී එක් නාලිකාවකින් යැවීම:", o: ["TDM", "FDM", "CDM", "HTTP", "BIOS"], a: 1, e: "FDM හිදී සංඛ්‍යාත කලාප වෙන් කරයි." },
+      { s: "Multiplexing", q: "එකම සංඛ්‍යාත කලාපයක් තුළ එකවර සංඥා යවමින් එක් එක් සංඥාවට අනන්‍ය කේතයක් ලබා දීම:", o: ["TDM", "FDM", "CDM", "SMTP", "UEFI"], a: 2, e: "CDM මඟින් අනන්‍ය කේත (Unique code) භාවිතයෙන් එකම සංඛ්‍යාතයේ සංඥා යවයි." },
+      { s: "Cloud Computing", q: "අතථ්‍ය පරිගණක සම්පත්, සැකසුම් බලය සහ ගබඩා පහසුකම් සපයන Cloud ආකෘතිය කුමක්ද?", o: ["IaaS", "PaaS", "SaaS", "LAN", "WAN"], a: 0, e: "IaaS (Infrastructure as a Service) යටිතල පහසුකම් (Virtual machines, storage, network) සපයයි." },
+      { s: "Cloud Computing", q: "සංවර්ධකයින්ට යෙදුම් නිර්මාණය, පරීක්ෂා කිරීම සහ යෙදවීම සඳහා වේදිකාවක් සපයන ආකෘතිය:", o: ["IaaS", "PaaS", "SaaS", "BIOS", "CDM"], a: 1, e: "PaaS (Platform as a Service) මඟින් development frameworks, DB සහ hosting platform සපයයි." },
+      { s: "Cloud Computing", q: "Web browser හරහා භාවිතයට සූදානම් මෘදුකාංග (Gmail, CRM, Google Workspace) සපයන ආකෘතිය:", o: ["IaaS", "PaaS", "SaaS", "HDD", "ALU"], a: 2, e: "SaaS (Software as a Service) මඟින් මෘදුකාංග සේවාවක් ලෙස ලබා දෙයි." },
+      { s: "Cloud Computing", q: "Cloud Computing හි වාසියක් වන්නේ:", o: ["Pay-as-you-go pricing & instant scalability", "අන්තර්ජාලය නොමැතිව ක්‍රියා කිරීම", "සැමවිටම ඉහළ මූලික පිරිවැය", "දෘඪාංග භෞතිකව upgrade කිරීම", "සීමිත ගබඩා ධාරිතාව"], a: 0, e: "භාවිතයට අනුව ගෙවීම සහ අවශ්‍යතාවය මත ක්ෂණිකව පරිමාණය කළ හැකි වීම Cloud හි වාසි වේ." },
+      { s: "පද්ධති සහ ව්‍යුක්ත ආකෘතිය", q: "පද්ධතියක ක්‍රියාකාරීත්වය නිරීක්ෂණය කර අවශ්‍ය පරිදි ගැලපීම් කිරීමට භාවිතා කරන්නේ:", o: ["Feedback (ප්‍රතිපෝෂණ)", "Deletion", "Virus", "Fragment", "Overflow"], a: 0, e: "Feedback මඟින් පද්ධතියේ ක්‍රියාකාරීත්වය සමාලෝචනය කර සකස් කිරීම් සිදු කරයි." },
+      { s: "පද්ධති සහ ව්‍යුක්ත ආකෘතිය", q: "තොරතුරු වල ව්‍යුක්ත ආකෘතියේ ප්‍රධාන අදියර 3 වන්නේ:", o: ["Input → Process → Output", "Scan → Print → Delete", "Boot → Shutdown → Sleep", "Send → Receive → Reply", "Create → Archive → Delete"], a: 0, e: "ව්‍යුක්ත ආකෘතියේ මූලික පියවර Input, Process සහ Output වේ." },
+      { s: "පරිගණක සංරචක", q: "පරිගණක පද්ධතියක මූලික සංරචක කාණ්ඩ 4 වන්නේ:", o: ["Hardware, Software, Firmware, Liveware", "Input, Output, Mouse, Keyboard", "RAM, ROM, HDD, SSD", "LAN, MAN, WAN, PAN", "ALU, CU, GPU, PSU"], a: 0, e: "පරිගණක පද්ධතියක මූලික සංරචක Hardware, Software, Firmware සහ Liveware වේ." },
+      { s: "පරිගණක සංරචක", q: "සියලුම දෘඪාංග සංරචක එකිනෙක සම්බන්ධ කරන ප්‍රධාන පරිපථ පුවරුව කුමක්ද?", o: ["Motherboard", "Monitor", "Scanner", "Speaker", "Plotter"], a: 0, e: "Motherboard මඟින් පරිගණකයේ සියලුම දෘඪාංග එකිනෙක සම්බන්ධ කරයි." },
+      { s: "ආදාන උපාංග", q: "පහත ඒවායින් Pointing Device එකක් නොවන්නේ කුමක්ද?", o: ["Trackball", "Lightpen", "Joystick", "Plotter", "Touchpad"], a: 3, e: "Plotter යනු Hard copy visual output device එකකි; අනෙක්වා Pointing devices වේ." },
+      { s: "ආදාන උපාංග", q: "චෙක්පත්වල ඇති විශේෂ චුම්භක තීන්ත අනුලක්ෂණ කියවීමට භාවිතා කරන්නේ:", o: ["MICR", "OMR", "OCR", "HDMI", "GPU"], a: 0, e: "MICR (Magnetic Ink Character Recognition) බැංකු චෙක්පත් කියවීමට භාවිතා වේ." },
+      { s: "ආදාන උපාංග", q: "බහුවරණ පිළිතුරු පත්‍ර (MCQ sheets) හඳුනා ගැනීමට භාවිතා කරන උපාංගය කුමක්ද?", o: ["OMR (Optical Mark Reader)", "MICR", "Speaker", "Projector", "Router"], a: 0, e: "OMR මඟින් ලකුණු කළ ස්ථාන (Marks) ප්‍රකාශමය ලෙස හඳුනා ගනී." },
+      { s: "ප්‍රතිදාන උපාංග", q: "Soft copy ප්‍රතිදාන උපාංගයක් වන්නේ:", o: ["Dot Matrix Printer", "Plotter", "LCD Monitor / Projector", "3D Printer", "Line Printer"], a: 2, e: "Screens (CRT, LCD, LED) සහ Projectors Soft copy devices වේ." },
+      { s: "ප්‍රතිදාන උපාංග", q: "Non-impact printer වර්ගයකට උදාහරණයක් වන්නේ:", o: ["Dot matrix printer", "Line printer", "Laser / Inkjet printer", "Daisy wheel printer", "Drum printer"], a: 2, e: "Laser සහ Inkjet printers Non-impact printers වන අතර Dot matrix/Line Impact වේ." },
+      { s: "ගබඩා උපාංග", q: "බලය විසන්ධි කළ විට දත්ත මැකී යන නශ්‍ය මතකය (Volatile Memory) වන්නේ:", o: ["ROM", "RAM / Cache / Registers", "HDD", "CD-ROM", "Blu-ray"], a: 1, e: "RAM, Cache සහ Registers Volatile මතක වන අතර ROM Non-volatile වේ." },
+      { s: "ගබඩා උපාංග", q: "ලේසර් කිරණ භාවිතයෙන් දත්ත කියවන/ලියන ද්විතීයික ආචයනය (Optical Storage) වන්නේ:", o: ["CD, DVD, Blu-ray", "HDD, Floppy Disk", "SSD, USB Flash", "SRAM, DRAM", "Registers"], a: 0, e: "CD, DVD සහ Blu-ray Optical storage වේ; HDD Magnetic වන අතර SSD/USB Flash වේ." },
+      { s: "සැකසුම් උපාංග", q: "අංක ගණිතමය සහ තාර්කික මෙහෙයුම් සිදු කරන CPU කොටස කුමක්ද?", o: ["ALU (Arithmetic & Logic Unit)", "CU (Control Unit)", "Monitor", "Modem", "Firewall"], a: 0, e: "ALU ගණිතමය හා තාර්කික ක්‍රියා සිදු කරන අතර CU සියලු ප්‍රවාහය පාලනය කරයි." },
+      { s: "සැකසුම් උපාංග", q: "CPU තුළ ඇති ඉතා වේගවත්, කුඩා තාවකාලික ගබඩා ස්ථාන හඳුන්වන්නේ:", o: ["Registers", "Blu-ray", "Plotter", "Scanner", "Switch"], a: 0, e: "Registers යනු CPU තුළ ඇති වේගවත් තාවකාලික මතක ස්ථාන වේ." },
+      { s: "ජාලකරණ උපාංග", q: "MAC ලිපින භාවිතයෙන් ස්ථානීය ජාලයක් තුළ දත්ත නිවැරදි උපාංගයට යොමු කරන්නේ:", o: ["Switch", "Hub", "Monitor", "Webcam", "OMR"], a: 0, e: "Switch මඟින් MAC ලිපින අනුව දත්ත යොමු කරන අතර Hub සියල්ලටම Broadcast කරයි." },
+      { s: "ජාලකරණ උපාංග", q: "ජාලයට ඇතුළු වන අනවසර ගමනාගමනය පාලනය කර අවහිර කරන්නේ:", o: ["Firewall", "Repeater", "Speaker", "Mouse", "Plotter"], a: 0, e: "Firewall මඟින් අනවසර ජාල ගමනාගමනය අවහිර කර ආරක්ෂාව සපයයි." },
+      { s: "ජාලකරණ උපාංග", q: "දුරකථන හෝ කේබල් මාර්ග හරහා Digital සංඥා Analog බවටත්, Analog Digital බවටත් හරවන්නේ:", o: ["Modem", "Plotter", "OMR", "Projector", "Scanner"], a: 0, e: "Modem (Modulator-Demodulator) සංඥා පරිවර්තනය සිදු කරයි." },
+      { s: "මෘදුකාංග", q: "පද්ධති මෘදුකාංග (System Software) ප්‍රධාන වර්ග 3 වන්නේ:", o: ["Operating Systems, Utility Software, Language Translators", "Word, Excel, PowerPoint", "Games, Browsers, Media Players", "BIOS, UEFI, CMOS", "CAD, CAE, CAM"], a: 0, e: "OS, Utility Software සහ Language Translators (Compilers, Interpreters) පද්ධති මෘදුකාංග වේ." },
+      { s: "මෘදුකාංග", q: "මූලාශ්‍ර කේතය (Source code) නොමිලේ ලබා ගත හැකි, වෙනස් කිරීමට හා බෙදා හැරීමට හැකි මෘදුකාංග:", o: ["FOSS (Free and Open-Source Software)", "Proprietary Software", "COTS", "Paid Firmware", "Tailor-made"], a: 0, e: "Linux, Mozilla Firefox වැනිවා FOSS වලට නිදසුන් වේ." },
+      { s: "මෘදුකාංග", q: "සීමිත කාලයකට හෝ ක්‍රියාකාරීත්වයකට නොමිලේ අත්හදා බැලීමට ලබා දෙන මෘදුකාංග වර්ගය:", o: ["Shareware", "Freeware", "Tailor-made", "Mainframe", "FOSS"], a: 0, e: "Shareware අත්හදා බැලීමෙන් පසු මිලදී ගැනීමට ඉල්ලා සිටී (උදා: WinRAR)." },
+      { s: "ස්ථිරාංග (Firmware)", q: "පරිගණකයක් බල ගැන්වූ විට මුලින්ම ක්‍රියාත්මක වන, දෘඪාංග පරීක්ෂා කර OS පූරණය කරන මෘදුකාංගය:", o: ["BIOS / UEFI", "MS Word", "Google Chrome", "Antivirus", "Excel"], a: 0, e: "BIOS/UEFI Firmware මඟින් POST/Hardware initialization කර OS boot කරයි." },
+      { s: "ස්ථිරාංග (Firmware)", q: "Keyboard, Mouse, Printer වැනි උපාංගවල ඇති ස්ථිරාංග වර්ගය හඳුන්වන්නේ:", o: ["Embedded Firmware", "Application Software", "Liveware", "SaaS", "IaaS"], a: 0, e: "විශේෂිත උපාංගවල ක්‍රියා පාලනය කරන ස්ථිරාංග Embedded Firmware වේ." },
+      { s: "ජීවාංග (Liveware)", q: "පරිගණක පද්ධතියක මානව සංරචකය (End users, System admins, Programmers) හඳුන්වන්නේ:", o: ["Liveware", "Firmware", "Hardware", "Optical Storage", "Malware"], a: 0, e: "Liveware යන්නෙන් පද්ධති භාවිතා කරන සහ කළමනාකරණය කරන මිනිසුන් හැඳින්වේ." },
+      { s: "දත්ත රැස්කිරීම", q: "පූර්ණ ස්වයංක්‍රීය (Fully automated) දත්ත රැස්කිරීමේ ක්‍රමයකට නිදසුනක් වන්නේ:", o: ["Web Scraping / Data Loggers / Background Mobile Apps", "Face-to-face interview", "Paper questionnaire", "Manual ledger", "Oral survey"], a: 0, e: "Web scraping bots, Data loggers සහ Mobile apps මිනිස් මැදිහත්වීමකින් තොරව දත්ත රැස් කරයි." },
+      { s: "දත්ත රැස්කිරීම", q: "අර්ධ ස්වයංක්‍රීය (Semi-automated) දත්ත රැස්කිරීමේ ක්‍රමයක් වන්නේ:", o: ["Barcode / RFID / NFC / OCR / OMR / Sensors", "Handwritten diary", "Oral interview", "Printed book", "Postal letter"], a: 0, e: "Barcode, RFID, NFC, OCR, OMR සහ Sensors අර්ධ ස්වයංක්‍රීය ක්‍රම වේ." },
+      { s: "Validation", q: "වයස (Age) සඳහා අකුරු වෙනුවට සංඛ්‍යාවක් ඇතුළත් කර ඇත්දැයි පරීක්ෂා කරන Validation ක්‍රමය:", o: ["Type check", "Presence check", "Range check", "Format check", "Length check"], a: 0, e: "Type check මඟින් අපේක්ෂිත දත්ත වර්ගය (Integer/Text) තහවුරු කරයි." },
+      { s: "Validation", q: "Username ක්ෂේත්‍රය හිස්ව නොතබා පුරවා ඇත්දැයි Submit කිරීමට පෙර පරීක්ෂා කිරීම:", o: ["Presence check", "Range check", "Length check", "Uniqueness check", "Type check"], a: 0, e: "Presence check මඟින් අනිවාර්ය ක්ෂේත්‍ර හිස්ව තිබේදැයි පරීක්ෂා කරයි." },
+      { s: "Validation", q: "වයස අවුරුදු 18 සහ 99 අතර පවතීදැයි පරීක්ෂා කරන Validation ක්‍රමය:", o: ["Range check", "Type check", "Double entry", "OTP", "Format check"], a: 0, e: "Range check මඟින් අගය නිශ්චිත සීමාවක් තුළ පවතීදැයි තහවුරු කරයි." },
+      { s: "Validation", q: "මුරපදයක් අවම අක්ෂර 8කින් යුක්තදැයි පරීක්ෂා කිරීම:", o: ["Length check", "Uniqueness check", "Format check", "Batch check", "Presence check"], a: 0, e: "Length check මඟින් අක්ෂර ගණන පරීක්ෂා කරයි." },
+      { s: "Validation", q: "දිනයක් MM/DD/YYYY වැනි නිශ්චිත රටාවකට අනුව ඇතුළත් කර ඇත්දැයි පරීක්ෂා කිරීම:", o: ["Format check", "Presence check", "Range check", "Archiving", "Deletion"], a: 0, e: "Format check මඟින් ආකෘතිය/ව්‍යුහය පරීක්ෂා කරයි." },
+      { s: "Verification", q: "දත්ත ඇතුළත් කළ පසු නැවත වරක් ඇතුළත් කර සැසඳීම හඳුන්වන්නේ:", o: ["Double entry verification", "Type check", "Range check", "Simplex", "Length check"], a: 0, e: "Double entry verification දත්ත ඇතුළත් කිරීමෙන් පසු සත්‍යාපනය කිරීමේ ක්‍රමයකි." },
+      { s: "Verification", q: "මුරපදය (දන්නා දෙයක්) සහ ස්මාර්ට් ජංගම දුරකතනය/OTP (සතු දෙයක්) භාවිතා කිරීම:", o: ["Two-Factor Verification (2FA)", "Format check", "Batch processing", "Serial processing", "Type check"], a: 0, e: "2FA මඟින් ආරක්ෂක සාධක දෙකක් (Something you know + Something you have) භාවිතා කරයි." },
+      { s: "Input Methods", q: "මිනිස් අන්තර්ක්‍රියා ඉතා අවමව හෝ නොමැතිව ඉහළ වේගයෙන් දත්ත ග්‍රහණය කරන ක්‍රමය (RFID, OMR, OCR):", o: ["Direct method", "Indirect method", "Manual interview", "Offline diary", "Serial method"], a: 0, e: "Direct input methods වේගවත් හා නිරවද්‍ය වන අතර ස්ථාපන පිරිවැය ඉහළ විය හැක." },
+      { s: "Processing Methods", q: "මාසයකට වරක් සේවක වැටුප් සැකසීම වැනි නියමිත කාලවලදී කාණ්ඩ වශයෙන් දත්ත සැකසීම:", o: ["Batch processing", "Real-time processing", "Parallel processing", "Serial processing", "Simplex"], a: 0, e: "Batch processing හිදී දත්ත එක්රැස් කර නියමිත වේලාවකදී කාණ්ඩ ලෙස සකසයි." },
+      { s: "Processing Methods", q: "ගුවන් යානා ස්වයංක්‍රීය නියමු (Autopilot) සහ න්‍යෂ්ටික බලාගාර පාලනය සඳහා භාවිතා වන්නේ:", o: ["Real-time data processing", "Batch processing", "Manual ledger", "Offline archiving", "Serial queue"], a: 0, e: "Real-time processing මඟින් දත්ත ආදානය වූ සැණින් ක්ෂණික ප්‍රතිචාර ලබා දෙයි." },
+      { s: "Processing Methods", q: "සැකසීම වේගවත් කිරීමට බහු සකසන (Multiple processors) දත්තවල විවිධ කොටස් මත එකවර ක්‍රියා කිරීම:", o: ["Parallel processing", "Serial processing", "Simplex", "Archiving", "Batch"], a: 0, e: "Parallel processing හිදී විවිධ කොටස් මත එකවර සැකසුම් සිදු වේ." },
+      { s: "Processing Methods", q: "ලැබෙන අනුපිළිවෙලට වරකට එක බැගින් දත්ත සැකසීම (උදා: මුද්‍රණ යන්ත්‍ර පෝලිම):", o: ["Serial processing", "Parallel processing", "Cloud computing", "IaaS", "PaaS"], a: 0, e: "Serial processing හිදී අනුක්‍රමිකව එකින් එක සකසනු ලැබේ." },
+      { s: "Storage Methods", q: "ප්‍රධාන පද්ධතියට සෘජුව සම්බන්ධ නොවන, අවශ්‍ය විට භෞතිකව සම්බන්ධ කරන ගබඩා ක්‍රමය (External HDD, USB):", o: ["Offline storage", "Online storage", "Cache memory", "Registers", "SRAM"], a: 0, e: "Offline storage භෞතිකව සම්බන්ධ කළ යුතු බාහිර මාධ්‍ය වේ." },
+      { s: "Storage Methods", q: "වේගවත් හා ක්ෂණික භාවිතය සඳහා දත්ත රඳවා තබා ගන්නා ගබඩා වර්ගය (RAM, Cache):", o: ["Short-term storage", "Long-term archiving", "Optical DVD", "Magnetic tape", "Blu-ray"], a: 0, e: "Short-term storage ධාවනය වන යෙදුම් සහ වේගවත් සැකසුම් සඳහා භාවිතා වේ." },
+      { s: "අධ්‍යාපන ක්ෂේත්‍රය", q: "සැබෑ ලෝකයේ අවදානම් නොමැතිව අතථ්‍ය පරිසරයක පුහුණුවීම් හා අත්හදා බැලීම් කිරීම:", o: ["Simulations (VR/AR)", "Batch processing", "EEPROM", "Telnet", "CDM"], a: 0, e: "Simulations මඟින් වෛද්‍ය, ගුවන් සේවා සහ භෞතික විද්‍යා පුහුණු සිදු කළ හැක." },
+      { s: "අධ්‍යාපන ක්ෂේත්‍රය", q: "විවෘත අධ්‍යාපන සම්පත් (OER) වලට නිදසුනක් වන්නේ:", o: ["e-thaksalawa / Khan Academy / W3schools", "Adobe Photoshop", "Oracle Database", "Firewall", "ATM"], a: 0, e: "e-thaksalawa, schoolnet.lk, Khan Academy, W3schools OER වේ." },
+      { s: "අධ්‍යාපන ක්ෂේත්‍රය", q: "සියලුම සිසුන්ට තාක්ෂණයට සමාන ප්‍රවේශයක් නොමැති වීම හඳුන්වන්නේ:", o: ["Digital Divide (අංකිත බෙදුම)", "Cloud Computing", "Bioinformatics", "Telemetry", "Simplex"], a: 0, e: "තාක්ෂණික ප්‍රවේශයේ ඇති පරතරය Digital Divide ලෙස හැඳින්වේ." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "භ්‍රමණය වන X-ray නලයක් සහ අනාවරක භාවිතයෙන් 2D/3D රූප ලබා දෙන ස්කෑන් ක්‍රමය:", o: ["CT Scan (Computed Tomography)", "EEG", "ECG", "Sonar", "CAD"], a: 0, e: "CT Scan මඟින් X-කිරණ භාවිතයෙන් අභ්‍යන්තර ව්‍යුහවල 2D/3D රූප ලබා දෙයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "Radiotracer එන්නත් කර ගැමා කිරණ හඳුනා ගනිමින් පටක පරිවෘත්තීය ක්‍රියාකාරකම් පෙන්වන ස්කෑන්:", o: ["PET Scan", "Ultrasound", "ECG", "X-Ray only", "MRI"], a: 0, e: "PET (Positron Emission Tomography) පරිවෘත්තීය ක්‍රියාකාරකම් (උදා: පිළිකා/මොළය) හඳුනා ගනී." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "හානිකර විකිරණ භාවිත නොකර බලගතු චුම්බක ක්ෂේත්‍ර සහ රේඩියෝ තරංග භාවිත කරන රූපකරණ ක්‍රමය:", o: ["MRI (Magnetic Resonance Imaging)", "CT Scan", "PET Scan", "Body Camera", "EEG"], a: 0, e: "MRI මඟින් චුම්බක ක්ෂේත්‍ර හා රේඩියෝ තරංග මඟින් මෘදු පටක රූප ලබා දෙයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "මොළයේ විද්‍යුත් සංඥා වාර්තා කරන පරීක්ෂණය කුමක්ද?", o: ["EEG (Electroencephalography)", "ECG (Electrocardiogram)", "CAD", "CAE", "Sonar"], a: 0, e: "EEG මොළයේ සංඥා වාර්තා කරන අතර ECG හෘදයේ විද්‍යුත් ක්‍රියාකාරකම් වාර්තා කරයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "පරිගණක විද්‍යාව සහ ජීව විද්‍යාව ඒකාබද්ධ කර ජීව විද්‍යාත්මක දත්ත විශ්ලේෂණය කරන ක්ෂේත්‍රය:", o: ["Bioinformatics (ජෛව තොරතුරු විද්‍යාව)", "Telemetry", "Cyberbullying", "MoJo", "TDM"], a: 0, e: "Bioinformatics මඟින් ජාන විද්‍යාව හා අණුක ජීව විද්‍යා දත්ත විශ්ලේෂණය කරයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "වෙනත් ස්ථානයක සිටින රෝගියෙකුට ශල්‍ය වෛද්‍යවරයෙකු දුරස්ථව ශල්‍යකර්මයක් සිදු කිරීම:", o: ["Remote surgery (Telesurgery)", "Batch processing", "E-channeling", "TDM", "FDM"], a: 0, e: "Telesurgery මඟින් දුරස්ථව ශල්‍යකර්ම සිදු කළ හැක." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "GPS සහ සංවේදක භාවිතයෙන් ක්ෂේත්‍ර තත්ත්වයන් හා යන්ත්‍ර පිළිබඳ සජීවී දත්ත රැස් කිරීම:", o: ["Telematics", "Bioinformatics", "ECG", "Phishing", "CAD"], a: 0, e: "Telematics මඟින් GPS සහ සංවේදක මඟින් දත්ත රැස් කරයි." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "UAV යන්නෙන් අදහස් වන්නේ කුමක්ද?", o: ["Unmanned Aerial Vehicle (ඩ්‍රෝන යානා)", "Universal Audio Video", "Unified Access Vault", "User Array View", "Ultra Analog Video"], a: 0, e: "UAV යනු Unmanned Aerial Vehicle (Drones) වේ." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "ගවයන්ගේ චලනයන්, සෞඛ්‍යය සහ අභිජනන දත්ත ලුහුබැඳීමට සතුන්ට සවි කරන ටැග් වර්ගය:", o: ["RFID tags", "CRT monitors", "Laser printers", "Modems", "Plotters"], a: 0, e: "RFID tags සතුන් හඳුනා ගැනීමට හා නිරීක්ෂණය කිරීමට භාවිතා වේ." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "ධීවර කර්මාන්තයේදී ශබ්ද තරංග හා දෝංකාර භාවිතයෙන් මත්ස්‍ය කණ්ඩායම් සොයා ගැනීම:", o: ["Sonar fish detection", "EEG", "CAD", "FTP", "MRI"], a: 0, e: "Sonar මඟින් ශබ්ද තරංග පරාවර්තනයෙන් මත්ස්‍ය කණ්ඩායම් හඳුනා ගනී." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "ගනුදෙනුකරුවන්ට බැංකුවකට නොගොස් සෘජුවම මුදල් තැන්පත් කිරීමට ඇති යන්ත්‍රය:", o: ["CDM (Cash Deposit Machine)", "Plotter", "OMR", "Webcam", "Scanner"], a: 0, e: "CDM මඟින් මුදල් තැන්පතු සෘජුවම ගිණුමට බැර කළ හැක." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "Blockchain තාක්ෂණය මත පදනම් වූ ඩිජිටල් මුදල් ආකාරය (Digital wallets හරහා):", o: ["Cryptocurrencies", "Cash cheque", "Dot matrix", "Floppy disk", "Thermal print"], a: 0, e: "Cryptocurrency blockchain මත පදනම් වන අතර digital wallets හරහා ගෙවීම් කරයි." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "මාර්ගගත ගනුදෙනු සත්‍යාපනය කර අවසර දෙන අතරමැදි සේවාව (උදා: PayPal, Stripe):", o: ["Payment gateways", "Search engines", "Compilers", "Scanners", "Switches"], a: 0, e: "Payment gateways මඟින් ආරක්ෂිත මාර්ගගත ගෙවීම් සිදු කරයි." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "සාමාන්‍ය පාරිභෝගිකයින් එකිනෙකා අතර භාණ්ඩ/සේවා හුවමාරු කරන e-Business ආකෘතිය:", o: ["C2C (Consumer to Consumer)", "B2B", "G2C", "B2E", "C2B"], a: 0, e: "C2C හිදී පාරිභෝගිකයාගෙන් පාරිභෝගිකයාට ගනුදෙනු සිදු වේ." },
+      { s: "ඉංජිනේරු ක්ෂේත්‍රය", q: "2D සහ 3D ඇඳීම් හා ආකෘති නිර්මාණයට සහ සංස්කරණයට භාවිතා කරන මෘදුකාංග:", o: ["CAD (Computer-Aided Design)", "EEG", "IPTV", "POP3", "ATM"], a: 0, e: "CAD මඟින් 2D/3D drawings සහ models නිර්මාණය කරයි." },
+      { s: "ඉංජිනේරු ක්ෂේත්‍රය", q: "නිෂ්පාදන හා නිෂ්පාදන ක්‍රියාවලීන් විශ්ලේෂණය, අනුකරණය සහ ප්‍රශස්ත කිරීම:", o: ["CAE (Computer-Aided Engineering)", "ATM", "CDM", "OMR", "VoIP"], a: 0, e: "CAE මඟින් engineering simulation සහ optimization සිදු කරයි." },
+      { s: "ඉංජිනේරු ක්ෂේත්‍රය", q: "මෘදුකාංග සංවර්ධන ජීවන චක්‍රයේදී සැලසුම් කිරීම, කේතනය, පරීක්ෂා කිරීම හා දෝෂහරණයට සහාය වන මෙවලම්:", o: ["CASE Tools (Computer-Aided Software Engineering)", "Ultrasound", "RFID", "Sonar", "EEG"], a: 0, e: "CASE tools මෘදුකාංග ඉංජිනේරු ක්‍රියාවලියට සහාය වේ." },
+      { s: "මාධ්‍ය සහ ජනමාධ්‍ය", q: "වෘත්තීය මාධ්‍යවේදීන් වෙනුවට සාමාන්‍ය පුරවැසියන් සමාජ මාධ්‍ය/බ්ලොග් හරහා ප්‍රවෘත්ති වාර්තා කිරීම:", o: ["Citizen Journalism", "Telemedicine", "CAD", "Batch Processing", "EEPROM"], a: 0, e: "Citizen journalism මඟින් සාමාන්‍ය ජනතාව තොරතුරු/සිදුවීම් වාර්තා කරයි." },
+      { s: "මාධ්‍ය සහ ජනමාධ්‍ය", q: "ස්මාර්ට්ෆෝන් හෝ ටැබ්ලට් භාවිතයෙන් තත්‍ය කාලීනව පුවත් ග්‍රහණය කර ප්‍රකාශයට පත් කිරීම:", o: ["Mobile Journalism (MoJo)", "Mainframe Batch", "Magnetic Tape", "CRT", "Plotter"], a: 0, e: "MoJo මඟින් ජංගම උපාංග භාවිතයෙන් ක්ෂණික පුවත් වාර්තාකරණය සිදු කරයි." },
+      { s: "ආරක්ෂාව සහ නීතිය", q: "සයිබර් අපරාධ සහ නීති විරෝධී ක්‍රියා සඳහා ඩිජිටල් උපාංගවලින් දත්ත ප්‍රතිසාධනය කර විමර්ශනය කිරීම:", o: ["Digital Forensics", "3D Printing", "VoIP", "FDM", "OMR"], a: 0, e: "Digital forensics මඟින් ඩිජිටල් සාක්ෂි සොයා විමර්ශනය කරයි." },
+      { s: "විනෝදාස්වාදය", q: "VR, AR සහ MR තාක්ෂණයන් ඇතුළත් වන පුළුල් යථාර්ථ සංකල්පය:", o: ["Extended Reality (XR)", "BIOS", "SQL", "LAN", "TDM"], a: 0, e: "XR (Extended Reality) තුළ AR, VR සහ MR ඇතුළත් වේ." },
+      { s: "ගමනාගමනය සහ ප්‍රවාහනය", q: "වාහනවල ඩිජිටල් වීඩියෝ පටිගත කරන උපාංග (Dash cams) හඳුන්වන්නේ:", o: ["DVR (Digital Video Recorder)", "OMR", "MICR", "ALU", "CU"], a: 0, e: "DVR / Dash cams වාහනවල වීඩියෝ ඩිජිටල් ලෙස පටිගත කරයි." },
+      { s: "ගමනාගමනය සහ ප්‍රවාහනය", q: "GPS පද්ධතියක පෘථිවි ග්‍රාහකයකට (Receiver) ඕනෑම අවස්ථාවක චන්ද්‍රිකා කීයකින් සංඥා ලැබේද?", o: ["අවම වශයෙන් චන්ද්‍රිකා 4කින් (මුළු චන්ද්‍රිකා ≥24)", "චන්ද්‍රිකා 1කින්", "චන්ද්‍රිකා 2කින් පමණි", "චන්ද්‍රිකා 3කින් පමණි", "චන්ද්‍රිකා නොමැත"], a: 0, e: "GPS හි චන්ද්‍රිකා ≥24ක් ඇති අතර ග්‍රාහකයකට අවම වශයෙන් 4කින් සංඥා ලැබේ." },
+      { s: "දත්ත සහ තොරතුරු", q: "පහත ඒවායින් ගුණාත්මක (Qualitative) දත්තයකට නිදසුනක් වන්නේ:", o: ["පාරිභෝගිකයෙකුගේ අදහස / වර්ණය", "වයස අවුරුදු 25", "කිලෝග්‍රෑම් 60", "සේවකයින් 120ක්", "උෂ්ණත්වය 32°C"], a: 0, e: "වර්ණ, අදහස්, මනාප Qualitative දත්ත වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "පුද්ගලයන්ගේ නම්, හැඳුනුම්පත්, සම්බන්ධතා තොරතුරු අයත් වන්නේ:", o: ["Personal data", "Public data", "Spatial data", "Continuous data", "Static data"], a: 0, e: "Personal data පුද්ගලයන්ට අදාළ වන අතර පෞද්ගලිකත්වය/ආරක්ෂාව වැදගත් වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "රජයේ ප්‍රකාශන සහ ශාස්ත්‍රීය පර්යේෂණ පත්‍රිකා බොහෝ විට අයත් වන්නේ:", o: ["Public data", "Confidential secret only", "Volatile data", "Archive deletion", "Cache data"], a: 0, e: "Public data පොදු ප්‍රවේශය සඳහා ලබා ගත හැකි දත්ත වේ." },
+      { s: "ස්වර්ණමය නීතිය", q: "කොටස් වෙළඳපොළේ හෝ හදිසි ආපදාවකදී තොරතුරු ප්‍රමාද වී ලැබුණහොත් සිදු වන්නේ:", o: ["තොරතුරේ වටිනාකම විශාල ලෙස අඩු වීම", "වටිනාකම දෙගුණ වීම", "කිසිදු බලපෑමක් නොවීම", "දත්ත ස්වයංක්‍රීයව මැකී යාම", "නිරවද්‍යතාව 100% වීම"], a: 0, e: "කාලය ගතවත්ම තොරතුරු වටිනාකම ශීඝ්‍රයෙන් අඩු වේ." },
+      { s: "Big Data", q: "සමාජ මාධ්‍යවල Big Data සඳහා භාවිතා වන තාක්ෂණයකි:", o: ["HDFS / Apache Storm", "MS Paint", "Calculator", "Typewriter", "Thermal Printer"], a: 0, e: "HDFS සහ Apache Storm සමාජ මාධ්‍ය දත්ත සැකසීමේදී භාවිතා වේ." },
+      { s: "අත්හුරු ක්‍රමවල පසුබෑම්", q: "අත්හුරු පද්ධතිවල දත්ත ආරක්ෂාව සම්බන්ධයෙන් පවතින දුර්වලතාවය:", o: ["ආරක්ෂක බිඳවැටීම් හා අවදානම්වලට ලක්වීමේ හැකියාව", "ස්වයංක්‍රීය Log trails", "ක්ෂණික Backup", "අසීමිත වේගය", "පූර්ණ දත්ත අනුකූලතාව"], a: 0, e: "අත්හුරු ක්‍රම ආරක්ෂක අවදානම් සහ වෙනස්කම් සොයා ගැනීමේ අපහසුතාවලට ලක් වේ." },
+      { s: "සමුද්ධරණය හා බෙදාගැනීම", q: "කණ්ඩායම් සාමාජිකයින්ට තත්‍ය කාලීනව එකට වැඩ කිරීමට, ගොනු හුවමාරුවට සහ ව්‍යාපෘති කළමනාකරණයට භාවිතා කරන්නේ:", o: ["Collaborative tools (Slack, Zoom, Notion, Figma)", "Optical storage", "CRT monitors", "Line printers", "Floppy disks"], a: 0, e: "Collaborative tools කණ්ඩායම් ක්‍රියාකාරකම් සහ සන්නිවේදනය පහසු කරයි." },
+      { s: "පරිගණක ජාල", q: "Client-Server ආකෘතියේදී සේවා හා සම්පත් සපයන බලවත් මධ්‍යගත පරිගණකය:", o: ["Server", "Client", "Peer", "Terminal only", "Repeater"], a: 0, e: "Server සේවා/සම්පත් සපයන අතර Client ඒවා ඉල්ලා සිටී." },
+      { s: "අන්තර්ජාල සේවා", q: "දුරස්ථ පරිගණකයකට හෝ සේවාදායකයකට අන්තර්ජාලය හරහා පිවිසීමට භාවිතා කරන සේවාවකි:", o: ["Telnet", "OMR", "MICR", "Plotter", "Scanner"], a: 0, e: "Telnet මඟින් දුරස්ථ පරිගණකයකට/සේවාදායකයකට ප්‍රවේශ විය හැක." },
+      { s: "අන්තර්ජාල සේවා", q: "Chat rooms හෝ පුද්ගලික සංවාදවල තත්‍ය කාලීන පෙළ (Text) කතාබස් සේවාව:", o: ["IRC (Internet Relay Chat)", "CAD", "MRI", "RAID", "ATM"], a: 0, e: "IRC යනු තත්‍ය කාලීන පෙළ පාදක කතාබස් සේවාවකි." },
+      { s: "WWW", q: "WWW හරහා පෙළ, රූප, ශ්‍රව්‍ය, වීඩියෝ හුවමාරුව පාලනය කරන නීති මාලාව:", o: ["HTTP (Hypertext Transfer Protocol)", "BIOS", "ALU", "EEPROM", "RAM"], a: 0, e: "HTTP මඟින් වෙබ් අන්තර්ගත හුවමාරුව පාලනය කරයි." },
+      { s: "WWW", q: "වෙබ් අඩවියක ප්‍රධාන පිවිසුම් පිටුව සාමාන්‍යයෙන් හැඳින්වෙන්නේ:", o: ["Home page", "Fragment", "Subdomain", "Log file", "Cache"], a: 0, e: "වෙබ් අඩවියක පළමු/ප්‍රධාන පිටුව Home page ලෙස හැඳින්වේ." },
+      { s: "ජංගම සන්නිවේදනය", q: "රැහැන් හෝ කේබල් නොමැතිව තොරතුරු සම්ප්‍රේෂණයට නිදසුනක් වන්නේ:", o: ["Wi-Fi, Bluetooth, Cellular Networks", "Coaxial cable only", "Copper landline only", "Serial cable", "Parallel port"], a: 0, e: "Wi-Fi, Bluetooth සහ Cellular networks රැහැන් රහිත සන්නිවේදන ක්‍රම වේ." },
+      { s: "Cloud Computing", q: "සාම්ප්‍රදායික පරිගණනයට සාපේක්ෂව Cloud Computing හි පිරිවැය ආකෘතිය:", o: ["Pay-as-you-go operational cost", "ඉහළ ආරම්භක භෞතික දෘඪාංග ආයෝජනය", "ප්‍රමාණය වෙනස් කළ නොහැකි වීම", "දේශීය ජාලයට පමණක් සීමා වීම", "භෞතික සර්වර් අනිවාර්ය වීම"], a: 0, e: "Cloud හි භාවිතයට අනුව ගෙවන (Pay-as-you-go) ක්‍රමය පවතී." },
+      { s: "පද්ධති සහ ව්‍යුක්ත ආකෘතිය", q: "පාසල් පද්ධතියක ප්‍රතිදානයක් (Output) ලෙස සැලකිය හැක්කේ:", o: ["දැනුම, කුසලතා හා සුදුසුකම් සහිත ශිෂ්‍යයන්", "පෙළපොත්", "අරමුදල්", "පාසල් භූමිය", "පරිගණක විද්‍යාගාරය"], a: 0, e: "Inputs (සිසුන්, ගුරුවරුන්, පොත්, අරමුදල්) සකස් වී Outputs (සුදුසුකම් ලත් ශිෂ්‍යයන්) ලැබේ." },
+      { s: "පරිගණක සංරචක", q: "සංවේදක (Sensors) වල කාර්යය වන්නේ:", o: ["පරිසරයේ උෂ්ණත්වය, චලිතය, ආලෝකය වැනි භෞතික ගුණ ඩිජිටල් දත්ත බවට පත් කිරීම", "දෘඩ පිටපත් මුද්‍රණය", "දත්ත ස්ථිරව සුරැකීම", "වීඩියෝ විදැහුම්කරණය", "ජාල ගමනාගමනය අවහිර කිරීම"], a: 0, e: "Sensors පාරිසරික දත්ත ග්‍රහණය කර ඩිජිටල් දත්ත බවට හරවයි." },
+      { s: "ප්‍රතිදාන උපාංග", q: "විශාල ඉංජිනේරු සැලසුම් හෝ සිතියම් මුද්‍රණයට භාවිතා කරන Hard copy උපාංගය:", o: ["Plotter", "Webcam", "Microphone", "Fingerprint scanner", "Trackball"], a: 0, e: "Plotter විශාල ග්‍රැෆික්/සැලසුම් මුද්‍රණයට භාවිතා වේ." },
+      { s: "ගබඩා උපාංග", q: "වේගවත් කියවීමේ/ලිවීමේ වේගයක් සහ අතේ ගෙන යා හැකි බවක් ඇති Flash Storage උපාංගයකි:", o: ["SSD / USB Flash Drive / SD Card", "Floppy Disk", "Magnetic Tape", "CRT", "Punch Card"], a: 0, e: "SSD, USB සහ SD Cards Flash storage වර්ග වේ." },
+      { s: "සැකසුම් උපාංග", q: "චිත්‍රක, ක්‍රීඩා සහ AI වැනි අධික පරිගණක බලයක් අවශ්‍ය කාර්යයන් සඳහා භාවිතා කරන විශේෂ සකසනය:", o: ["GPU (Graphics Processing Unit)", "Barcode Reader", "Speaker", "Hub", "Modem"], a: 0, e: "GPU සමාන්තර ගණනය කිරීම් සහ චිත්‍රක/AI කාර්යයන් සඳහා නිර්මාණය කර ඇත." },
+      { s: "ජාලකරණ උපාංග", q: "ජාල සංඥාවක පරාසය දිගු දුරක් දක්වා විහිදුවීමට (Extend signal range) භාවිතා කරන්නේ:", o: ["Repeater", "Monitor", "Keyboard", "OMR", "Plotter"], a: 0, e: "Repeater සංඥා නැවත ශක්තිමත් කර පරාසය දීර්ඝ කරයි." },
+      { s: "ජාලකරණ උපාංග", q: "විවිධ නියමාවලි (Protocols) හරහා සන්නිවේදනයට ඉඩ සලසමින් විවිධ ජාල සම්බන්ධ කරන්නේ:", o: ["Gateway", "Mouse", "LED", "CD", "RAM"], a: 0, e: "Gateway විවිධ ජාල/ප්‍රොටෝකෝල අතර සම්බන්ධකයක් ලෙස ක්‍රියා කරයි." },
+      { s: "මෘදුකාංග", q: "ක්‍රමලේඛන භාෂාවකින් ලියූ කේතය වෙනත් භාෂාවකට පරිවර්තනය කරන මෘදුකාංග:", o: ["Language Translators (Compilers & Interpreters)", "Spreadsheets", "Browsers", "Antivirus", "Media Players"], a: 0, e: "Compilers සහ Interpreters Language translators වේ." },
+      { s: "මෘදුකාංග", q: "නිශ්චිත ආයතනයක හෝ පරිශීලකයෙකුගේ විශේෂ අවශ්‍යතා සඳහාම සකසන මෘදුකාංග:", o: ["Tailor-made (Custom) Software", "COTS", "Freeware", "Firmware", "Shareware"], a: 0, e: "Tailor-made software විශේෂිත අවශ්‍යතාවලට අනුව සකස් කරයි." },
+      { s: "මෘදුකාංග", q: "කිසිදු ගාස්තුවකින් තොරව බාගත කර භාවිතා කළ හැකි නමුත් Source code සාමාන්‍යයෙන් නොමැති මෘදුකාංග:", o: ["Freeware", "Tailor-made", "BIOS", "RAM", "UEFI"], a: 0, e: "Freeware නොමිලේ භාවිත කළ හැකි මෘදුකාංග වේ." },
+      { s: "ස්ථිරාංග", q: "BIOS වලට වඩා වේගවත් ඇරඹුමක්, විශාල දෘඪ තැටි සහය සහ Secure boot ලබා දෙන නවීන ස්ථිරාංගය:", o: ["UEFI", "Floppy BIOS", "MS Paint", "HTTP", "FTP"], a: 0, e: "UEFI (Unified Extensible Firmware Interface) BIOS සඳහා නවීන විකල්පයයි." },
+      { s: "දත්ත රැස්කිරීම", q: "ප්‍රතිචාර දක්වන්නන්ට තමන්ගේම වචනවලින් පිළිතුරු දිය හැකි ප්‍රශ්නාවලී වර්ගය:", o: ["Open-Ended Questionnaire", "Closed-Ended", "Multiple Choice", "Barcode", "RFID"], a: 0, e: "Open-Ended ප්‍රශ්නාවලියේදී නිදහස් පිළිතුරු ලබා දිය හැක." },
+      { s: "දත්ත රැස්කිරීම", q: "නිරීක්ෂකයා නිරීක්ෂිත කණ්ඩායමේම කොටසක් ලෙස සිටිමින් නිරීක්ෂණය කිරීම:", o: ["Participant Observation", "Non-Participant Observation", "Controlled Observation", "Web Scraping", "Data Logging"], a: 0, e: "Participant observation හිදී නිරීක්ෂකයා කණ්ඩායම තුළ සිටී." },
+      { s: "දත්ත රැස්කිරීම", q: "පාරිසරික තත්ත්ව හෝ පද්ධති ක්‍රියාකාරීත්වය කාලයත් සමඟ ස්වයංක්‍රීයව වාර්තා කරන උපාංගය/මෘදුකාංගය:", o: ["Data Logger", "Plotter", "Speaker", "LCD", "Keyboard"], a: 0, e: "Data logger හස්තීය මැදිහත්වීමකින් තොරව දත්ත වාර්තා කරයි." },
+      { s: "Input Methods", q: "මාර්ගගත ක්‍රීඩාවකදී (Online game) සිදු වන ක්‍රියාව වහාම සකසා ප්‍රතිචාර දැක්වීම:", o: ["Online / Real-time data entry", "Offline batch entry", "Archiving", "Deletion", "Printing"], a: 0, e: "ක්ෂණික ප්‍රතිචාර අවශ්‍ය දත්ත ආදානය Online/Real-time data entry වේ." },
+      { s: "Verification", q: "තනි පිවිසුම් සැසියකට හෝ ගනුදෙනුවකට පමණක් භාවිතා කරන තාවකාලික කේතය:", o: ["One-Time Password (OTP)", "Primary Key", "Static Data", "Simplex", "FDM"], a: 0, e: "OTP තනි ගනුදෙනුවකට/පිවිසුමකට භාවිතා වන තාවකාලික කේතයකි." },
+      { s: "Output Methods", q: "දත්ත ක්ෂණිකව ප්‍රදර්ශනය නොකර පසුකාලීන භාවිතය සඳහා සුරැකීම:", o: ["Storage", "Direct Output", "Simplex", "TDM", "Half-duplex"], a: 0, e: "පසුකාලීන භාවිතය සඳහා දත්ත සුරැකීම Storage ලෙස හැඳින්වේ." },
+      { s: "අධ්‍යාපන ක්ෂේත්‍රය", q: "24/7 මාර්ගගත ඉගෙනුම් මධ්‍යස්ථානයක් ලෙස ක්‍රියා කරන පද්ධතිය:", o: ["LMS (Learning Management System)", "ATM", "CDM", "Sonar", "CAD"], a: 0, e: "LMS මඟින් පාඩම්, පැවරුම්, විභාග, සාකච්ඡා සහ විද්‍යුත් පුස්තකාල සපයයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "රසායනාගාර රෝග විනිශ්චය පද්ධතියකට (Lab-diagnostic system) නිදසුනක් වන්නේ:", o: ["Sysmex XN-Series / Abbott Alinity / Roche Cobas 8000", "Google Chrome", "MS Word", "YouTube", "WinRAR"], a: 0, e: "මේවා වෛද්‍ය පරීක්ෂණ වේගවත් හා නිවැරදිව සිදු කරන Lab systems වේ." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "බෝග රූප විශ්ලේෂණය කර රෝග හා පළිබෝධ හඳුනා ගන්නා ජංගම යෙදුම්:", o: ["Plantix / Agrio", "Netflix / Hulu", "Zoom / Teams", "WinRAR", "Spotify"], a: 0, e: "Plantix සහ Agrio බෝග රෝග හඳුනා ගැනීමේ යෙදුම් වේ." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "ස්වයංක්‍රීය කිරි දෙවීමේ පද්ධතියකට (Automated Milking) උදාහරණයකි:", o: ["Lely Astronaut", "DALL-E", "Snopes", "PayPal", "Stripe"], a: 0, e: "Lely Astronaut ස්වයංක්‍රීය කිරි දෙවීමේ පද්ධතියකි." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "ආයතනයක් තම සේවකයින්ට ගනුදෙනු කරන e-Business වර්ගය:", o: ["B2E (Business to Employee)", "C2B", "G2C", "P2P", "C2C"], a: 0, e: "B2E හිදී ව්‍යාපාරය සහ සේවකයින් අතර ගනුදෙනු සිදු වේ." },
+      { s: "සංචාරක ක්ෂේත්‍රය", q: "සංචාරකයින්ට නිවසේ සිටම ගමනාන්ත හෝ හෝටල් ගවේෂණය කිරීමට ඇති පහසුකම:", o: ["Virtual Tours", "Batch Processing", "EEPROM", "Firewall", "TDM"], a: 0, e: "Virtual tours මඟින් දුරස්ථව ස්ථාන ගවේෂණය කළ හැක." },
+      { s: "මාධ්‍ය සහ ජනමාධ්‍ය", q: "වැරදි තොරතුරු හා ව්‍යාජ පුවත් පරීක්ෂා කිරීමට භාවිතා කරන මෙවලම්:", o: ["Google Fact Check / Snopes", "Plotter / Scanner", "TDM / FDM", "RAM / ROM", "ATM / CDM"], a: 0, e: "Google Fact Check සහ Snopes කරුණු සත්‍යාපනයට භාවිතා වේ." },
+      { s: "විනෝදාස්වාදය", q: "ඉහළ මට්ටමේ දෘඩාංග නොමැතිව Streaming හරහා ක්‍රීඩා කිරීමට ඇති සේවා:", o: ["Cloud gaming (Google Stadia, Xbox Cloud Gaming)", "Local floppy boot", "Serial port", "MICR", "OMR"], a: 0, e: "Cloud gaming මඟින් දුරස්ථ සේවාදායක හරහා ක්‍රීඩා ප්‍රවාහනය කරයි." },
+      { s: "ගමනාගමනය සහ ප්‍රවාහනය", q: "රියදුරුට මංතීරුවේ සිටීමට, ගැටීම් වළක්වා ගැනීමට සහ වාහන නැවැත්වීමට සහාය වන පද්ධති:", o: ["Driver Assist Systems (ADAS)", "Batch Payroll", "OER", "CMS", "LMS"], a: 0, e: "Driver assist systems සංවේදක හා පරිගණක මඟින් ආරක්ෂාව වැඩි කරයි." },
+      { s: "දත්ත වර්ගීකරණය", q: "පංචේන්ද්‍රියන්ගෙන් ලැබෙන ආදාන අනුව සුවඳ හා රසායනික සංයෝග අයත් වන්නේ:", o: ["Olfactory (ඝන්ධ)", "Gustatory (රස)", "Tactile (ස්පර්ශ)", "Auditory (ශ්‍රව්‍ය)", "Visual (දෘෂ්‍ය)"], a: 0, e: "Olfactory ඝන්ධ/සුවඳ හා බැඳුණු දත්ත වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "රස පැතිකඩ (Flavor profiles) අයත් වන්නේ:", o: ["Gustatory (රස)", "Olfactory", "Spatial", "Temporal", "Tactile"], a: 0, e: "Gustatory රසය හා සම්බන්ධ වේ." },
+      { s: "දත්ත වර්ගීකරණය", q: "Haptic feedback සහ පීඩන දත්ත අයත් වන්නේ:", o: ["Tactile (ස්පර්ශ)", "Auditory", "Visual", "Secondary", "Gustatory"], a: 0, e: "Tactile ස්පර්ශය/පීඩනය හා සම්බන්ධ වේ." },
+      { s: "දත්ත සැකසීම", q: "යන්ත්‍ර සූත්‍ර නොමැතිව කඩදාසි, පෑන් හෝ පොත් භාවිතයෙන් සිදු කරන සැකසීම:", o: ["Manual Processing", "Mechanical Processing", "Electronic Processing", "Parallel Processing", "Real-time Processing"], a: 0, e: "කිසිදු යන්ත්‍රයක් නොමැතිව සිදු කරන සැකසීම Manual processing වේ." },
+      { s: "දත්ත සැකසීම", q: "යතුරු ලියන (Typewriters) හෝ ගණක යන්ත්‍ර (Calculators) භාවිතයෙන් සිදු කරන සැකසීම:", o: ["Mechanical Processing", "Manual Processing", "Electronic Processing", "Cloud Processing", "Batch Processing"], a: 0, e: "මූලික යාන්ත්‍රික මෙවලම් භාවිතය Mechanical processing වේ." },
+      { s: "දත්ත සැකසීම", q: "පරිගණක සහ මෘදුකාංග භාවිතයෙන් වේගයෙන් හා නිවැරදිව දත්ත සැකසීම:", o: ["Electronic Processing", "Manual Processing", "Mechanical Processing", "Offline Archiving", "Typewriter Processing"], a: 0, e: "පරිගණක හා මෘදුකාංග මඟින් සිදු කරන සැකසීම Electronic processing වේ." },
+      { s: "අන්තර්ජාල සේවා", q: "වීඩියෝ සම්මන්ත්‍රණයක් පැවැත්වීමට අවශ්‍ය මූලික අංග අතර නොවන්නේ:", o: ["Camera, Microphone, Screen, Speaker, Internet & Software", "Floppy disk & Typewriter", "Magnetic tape only", "OMR sheet", "Plotter"], a: 1, e: "වීඩියෝ සම්මන්ත්‍රණයට Camera, Mic, Screen, Speaker, Internet සහ Zoom/Meet වැනි මෘදුකාංග අවශ්‍ය වේ." },
+      { s: "WWW", q: "වෙබ් පිටු අතර සහ විවිධ වෙබ් අඩවි අතර සැරිසැරීමට ඉඩ සලසන ක්ලික් කළ හැකි මූලාංග:", o: ["Hyperlinks (අධි සබැඳි)", "Registers", "Cables", "ALU", "EEPROM"], a: 0, e: "Hyperlinks වෙබ් පිටු හා සම්පත් එකිනෙක සම්බන්ධ කරයි." },
+      { s: "Cloud Computing", q: "Cloud Computing හි අවාසියක් වන්නේ:", o: ["විශ්වසනීය අන්තර්ජාල සම්බන්ධතාවක් අවශ්‍ය වීම / Downtime අවදානම්", "Pay-as-you-go පහසුකම", "ස්වයංක්‍රීය Backup", "වේගවත් සැකසුම", "පහසු පරිමාණය"], a: 0, e: "අන්තර්ජාලය නොමැති විට ප්‍රවේශය සීමා වීම සහ provider downtime අවාසි වේ." },
+      { s: "පද්ධති සහ ව්‍යුක්ත ආකෘතිය", q: "සංකීර්ණ පද්ධති කුඩා කොටස්වලට කඩා තේරුම් ගැනීමට ව්‍යුක්ත ආකෘතිය (Abstract model) උපකාරී වන්නේ ඇයි?", o: ["තොරතුරු ගලායාම විශ්ලේෂණය කර පද්ධති සරල කිරීමට", "දෘඪාංග මකා දැමීමට", "වෛරස් නිර්මාණයට", "මිල ඉහළ දැමීමට", "ජාල විසන්ධි කිරීමට"], a: 0, e: "ව්‍යුක්ත ආකෘතිය තොරතුරු ගලායාම විශ්ලේෂණය කර සංකීර්ණ පද්ධති සරල කරයි." },
+      { s: "පරිගණක සංරචක", q: "Digital camera, Web camera සහ CCTV camera අයත් වන්නේ:", o: ["Input Devices (Cameras)", "Output Devices", "Storage Devices", "Firmware", "Liveware"], a: 0, e: "කැමරා නිශ්චල රූප හෝ වීඩියෝ ග්‍රහණය කරන Input devices වේ." },
+      { s: "පරිගණක සංරචක", q: "Fingerprint scanner, Iris scanner සහ Facial recognition අයත් වන්නේ:", o: ["Biometric Devices", "Optical Storage", "Compilers", "Modems", "Plotters"], a: 0, e: "අනන්‍ය ජීව විද්‍යාත්මක දත්ත ග්‍රහණය කරන්නේ Biometric devices මඟිනි." },
+      { s: "ගබඩා උපාංග", q: "ප්‍රාථමික ආචයනය (Primary storage) ලෙසද හැඳින්වෙන්නේ:", o: ["Main memory", "Optical disc", "External HDD", "USB drive", "Floppy disk"], a: 0, e: "Primary storage Main memory ලෙසද හැඳින්වෙන අතර CPU සෘජුවම ප්‍රවේශ වේ." },
+      { s: "මෘදුකාංග", q: "පරිගණක සම්පත් නඩත්තු කිරීමට සහ ප්‍රශස්ත කිරීමට භාවිතා කරන පද්ධති මෘදුකාංග:", o: ["Utility Software (Antivirus, Disk tools, Backup)", "MS Word", "Chrome", "Photoshop", "Excel"], a: 0, e: "Utility software පද්ධති කළමනාකරණයට හා නඩත්තුවට උපකාරී වේ." },
+      { s: "මෘදුකාංග", q: "පෙට්ටියෙන් පිටත (Out-of-the-box) වාණිජමය වශයෙන් ලබා ගත හැකි පූර්ව ඇසුරුම් කළ මෘදුකාංග:", o: ["Commercial Off-the-Shelf (COTS)", "Tailor-made", "BIOS", "Liveware", "UEFI"], a: 0, e: "COTS පුළුල් පරිශීලක පිරිසකට සකස් කළ වාණිජ මෘදුකාංග වේ." },
+      { s: "දත්ත රැස්කිරීම", q: "සම්මුඛ සාකච්ඡාවලදී (Interviews) දක්නට ලැබෙන වාසියක් වන්නේ:", o: ["සවිස්තරාත්මක තොරතුරු රැස් කිරීමට සහ ප්‍රශ්න පැහැදිලි කිරීමට හැකි වීම", "කිසිදු කාලයක් හෝ ශ්‍රමයක් නොයාම", "සැමවිටම මිල අඩු වීම", "පරිගණකයක් අවශ්‍ය නොවීම", "දත්ත ස්වයංක්‍රීයව සුරැකීම"], a: 0, e: "Interviews මඟින් සවිස්තර තොරතුරු ලබාගෙන ප්‍රතිචාර අනුව ප්‍රශ්න සකස් කළ හැක." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "දියවැඩියාව නිරීක්ෂණය හා කළමනාකරණය සඳහා භාවිතා කරන්නේ:", o: ["Blood Glucose Monitors", "Plotters", "Scanners", "Switches", "Routers"], a: 0, e: "Blood glucose monitors රුධිරයේ ග්ලූකෝස් මට්ටම මනියි." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "ජලජීවී වගා ගොවිපලවල ජලයේ ගුණාත්මකභාවය, ආහාර මට්ටම් සහ මත්ස්‍ය සෞඛ්‍යය නිරීක්ෂණය:", o: ["Aquaculture Management", "E-channeling", "3D Printing", "MoJo", "ATM"], a: 0, e: "Aquaculture management මඟින් ජලජීවී වගා නිෂ්පාදනය ප්‍රශස්ත කරයි." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "සේවක වැටුප්, අඩු කිරීම් සහ බදු ගණනය කිරීමට භාවිතා කරන්නේ:", o: ["Payroll Management", "Sonar", "EEG", "UEFI", "CDM"], a: 0, e: "Payroll management පද්ධති වැටුප් හා බදු ගණනය කරයි." },
+      { s: "මාධ්‍ය සහ ජනමාධ්‍ය", q: "සජීවී සිදුවීම් හා මාධ්‍ය නිවේදන ත්‍රිමාණ (3D) ජීවමාන දර්ශන ලෙස ඉදිරිපත් කිරීම:", o: ["Holographic Technology", "Floppy Disk", "Batch File", "Line Printer", "OMR"], a: 0, e: "Holographic තාක්ෂණය ත්‍රිමාණ දර්ශන නිර්මාණය කරයි." },
+      { s: "විනෝදාස්වාදය", q: "ශ්‍රවන්නන්ගේ පරිසරයට ගතිකව අනුවර්තනය වන 3D ශබ්ද දර්ශන නිර්මාණයට නිදසුනක්:", o: ["Dolby Atmos (Spatial/Object-based audio)", "Dot Matrix", "BIOS", "OMR", "MICR"], a: 0, e: "Dolby Atmos 3D spatial audio අත්දැකීමක් ලබා දෙයි." }
+    ];
+
+    const extraQuestions = [
+      { s: "දත්ත සහ තොරතුරු", q: "දත්ත සැකසීමේදී භාවිතා කරන මෙහෙයුම් (Operations) වන්නේ:", o: ["Sorting, Filtering, Aggregation", "Deleting Motherboards", "Printing Toners", "Formatting Cables", "Unplugging Monitors"], a: 0, e: "Sorting, Filtering, Aggregation වැනි මෙහෙයුම් මඟින් දත්ත සකසයි." },
+      { s: "දත්ත සහ තොරතුරු", q: "දත්ත විශ්ලේෂණයේදී (Data Analysis) සිදු කරන්නේ:", o: ["රටා (Patterns), ප්‍රවණතා (Trends) සහ සහ-සම්බන්ධතා හඳුනා ගැනීම", "කඩදාසි මුද්‍රණය", "රැහැන් ඇදීම", "පරිගණකය නිවා දැමීම", "සංඥා විසන්ධි කිරීම"], a: 0, e: "Data analysis මඟින් රටා, ප්‍රවණතා සහ සම්බන්ධතා හඳුනා ගනී." },
+      { s: "Big Data", q: "වෙළඳ ක්ෂේත්‍රයේ Big Data සඳහා භාවිතා වන මෙවලම් වන්නේ:", o: ["Apache Hive / Amazon Redshift", "Adobe Audition", "Notepad++", "Paint", "Calculator"], a: 0, e: "Retail ක්ෂේත්‍රයේ Apache Hive සහ Amazon Redshift භාවිතා වේ." },
+      { s: "Big Data", q: "ප්‍රවාහන ක්ෂේත්‍රයේ Big Data සඳහා භාවිතා වන මෙවලම්:", o: ["MapReduce / GeoSpock", "MS Word / Excel", "Canva / Figma", "VLC Media Player", "Snopes"], a: 0, e: "MapReduce සහ GeoSpock ප්‍රවාහන/භූගෝලීය දත්ත සඳහා භාවිතා වේ." },
+      { s: "එදිනෙදා භාවිතය", q: "පැරණි ප්‍රතිපත්තිවල බලපෑම් හඳුනාගෙන සාක්ෂි මත පදනම්ව නව ප්‍රතිපත්ති සැකසීම:", o: ["Policy Making", "Deletion", "Simplex", "Archiving", "Formatting"], a: 0, e: "තොරතුරු ප්‍රතිපත්ති සම්පාදනයට මඟ පෙන්වයි." },
+      { s: "සමුද්ධරණය හා බෙදාගැනීම", q: "Cloud storage සේවාවකට නිදසුනක් වන්නේ:", o: ["Google Drive / Dropbox / pCloud / iCloud / MEGA", "LaserJet Printer", "Flatbed Scanner", "ALU", "CU"], a: 0, e: "අන්තර්ජාලය හරහා දත්ත ගබඩා කර බෙදා ගැනීමට Cloud storage භාවිතා වේ." },
+      { s: "අන්තර්ජාල සේවා", q: "අන්තර්ජාලයේ ගෝලීය ප්‍රතිපත්ති සැකසීමට හා භාවිතය කළමනාකරණයට පිහිටුවන ලද ආයතනය:", o: ["The Internet Society", "W3C only", "IEEE", "ISO", "WHO"], a: 0, e: "අන්තර්ජාලය කිසිවකුට අයත් නොවන බැවින් The Internet Society පිහිටුවන ලදී." },
+      { s: "WWW", q: "Web browser මෘදුකාංගයකට උදාහරණයක් වන්නේ:", o: ["Google Chrome, Mozilla Firefox, Safari, MS Edge, Opera", "MySQL, MongoDB", "Zoom, Meet", "Windows, Linux", "Apache, Hadoop"], a: 0, e: "Web browsers වෙබ් පිටු ලබාගෙන විදැහුම් කර පෙන්වයි." },
+      { s: "Cloud Computing", q: "වෙබ් අඩවියක ගොනු සේවාදායකයක ගබඩා කර වසම් නාමයක් හරහා 24/7 ලබා දීම:", o: ["Web hosting (IaaS/Hosting)", "Offline storage", "Manual typing", "OMR scanning", "Batch processing"], a: 0, e: "Web hosting මඟින් වෙබ් අඩවිය අන්තර්ජාලය ඔස්සේ ප්‍රවේශ විය හැකි කරයි." },
+      { s: "Cloud Computing", q: "Microsoft 365 සහ Google Workspace අයත් වන්නේ:", o: ["Cloud-based Office packages / SaaS", "Physical Hard drives", "CRT Monitors", "Dot Matrix Printers", "Floppy Disks"], a: 0, e: "Microsoft 365 සහ Google Workspace වලාකුළු මත පදනම් වූ කාර්යාල පැකේජ වේ." },
+      { s: "පරිගණක සංරචක", q: "පරිගණක තිරය මත පින්තූර, වීඩියෝ, පෙළ පෙන්වන Visual output devices හඳුන්වන්නේ:", o: ["Visual Display Units (VDU)", "Audio Output", "Storage", "Firmware", "Biometric"], a: 0, e: "Visual output devices VDU ලෙසද හැඳින්වේ." },
+      { s: "පරිගණක සංරචක", q: "ශ්‍රව්‍ය ප්‍රතිදාන (Audio output) උපාංග වන්නේ:", o: ["Speakers සහ Headphones", "Scanners සහ Plotters", "Keyboards සහ Mice", "Routers සහ Switches", "OMR සහ MICR"], a: 0, e: "Digital audio signals ශබ්දය බවට හරවන්නේ Speakers සහ Headphones මඟිනි." },
+      { s: "ගබඩා උපාංග", q: "චුම්බක රටා (Magnetic patterns) මඟින් දත්ත ගබඩා කරන ආචයනය:", o: ["Magnetic Storage (HDD, Floppy Disk)", "Optical Storage", "Flash Storage", "Cache", "Registers"], a: 0, e: "HDD සහ Floppy Disk Magnetic storage වර්ග වේ." },
+      { s: "ජාලකරණ උපාංග", q: "ස්ථානීය ජාලයකට Wi-Fi ප්‍රවේශය සපයන උපාංගය:", o: ["Access Point", "Plotter", "Scanner", "Speaker", "OMR"], a: 0, e: "Access Point මඟින් රැහැන්ගත ජාලයකට Wi-Fi ප්‍රවේශය සපයයි." },
+      { s: "ජාලකරණ උපාංග", q: "විවිධ ජාල අතර දත්ත හුවමාරු කරමින් ස්ථානීය උපාංග අන්තර්ජාලයට සම්බන්ධ කරන්නේ:", o: ["Router", "Hub", "Webcam", "Microphone", "Plotter"], a: 0, e: "Router ජාල අතර දත්ත මාර්ගගත කරයි." },
+      { s: "මෘදුකාංග", q: "Proprietary Software වලට නිදසුනක් වන්නේ:", o: ["Windows / Adobe Photoshop", "Linux / Firefox", "HTML", "CSS", "Python"], a: 0, e: "Proprietary software හිමිකාරිත්වය සමාගමකට/පුද්ගලයෙකුට හිමි අතර Source code රහස්‍ය වේ." },
+      { s: "ස්ථිරාංග", q: "ස්ථිරාංග (Firmware) සාමාන්‍යයෙන් ගබඩා කර ඇත්තේ:", o: ["Non-volatile memory (ROM, EEPROM, Flash, BIOS/UEFI chips)", "RAM පමණක්", "Paper", "Optical CD", "Cache"], a: 0, e: "බලය විසන්ධි කළත් දත්ත රඳවා ගැනීමට Firmware Non-volatile මතකයේ තැන්පත් කරයි." },
+      { s: "දත්ත රැස්කිරීම", q: "සැබෑ ස්වාභාවික පරිසරයක හැසිරීම් නිරීක්ෂණය කිරීම:", o: ["Naturalistic Observation", "Participant Observation", "Questionnaire", "Batch Processing", "Web Scraping"], a: 0, e: "Naturalistic observation ස්වාභාවික පරිසරයක සිදු කෙරේ." },
+      { s: "දත්ත රැස්කිරීම", q: "Bots හෝ scripts භාවිතයෙන් වෙබ් අඩවි වලින් දත්ත ස්වයංක්‍රීයව උපුටා ගැනීම:", o: ["Web Scraping", "Manual Interview", "Printing", "Archiving", "Sorting"], a: 0, e: "Web scraping යනු පූර්ණ ස්වයංක්‍රීය දත්ත රැස්කිරීමේ ක්‍රමයකි." },
+      { s: "Input Methods", q: "ප්‍රධාන පද්ධතියෙන් දුරස්ථ ස්ථානයක සිට දත්ත ඇතුළත් කිරීම (උදා: වෙබ් අඩවියකට පිවිස දත්ත යැවීම):", o: ["Remote method", "Local method", "Serial method", "Magnetic method", "Simplex method"], a: 0, e: "දුරස්ථ ස්ථානයක සිට දත්ත ඇතුළත් කිරීම Remote method වේ." },
+      { s: "Verification", q: "ඇතුළත් කළ දත්තවල මුද්‍රිත පිටපතක් (Hard copy) ලබාගෙන මුල් පිටපත සමඟ සැසඳීම:", o: ["Printing and checking entered data", "Type check", "Range check", "Format check", "Length check"], a: 0, e: "Hard copy එකක් මුල් පිටපත හා සැසඳීම Verification ක්‍රමයකි." },
+      { s: "අධ්‍යාපන ක්ෂේත්‍රය", q: "සිසුන්ගේ ඉගෙනුම් විලාසයට ගැළපෙන පරිදි පුද්ගලාරෝපිත ඉගැන්වීම් සපයන මෘදුකාංග:", o: ["Adaptive learning software (DreamBox, IXL, Smart Sparrow)", "ATM", "CDM", "Sonar", "RFID"], a: 0, e: "Adaptive learning software සෑම ශිෂ්‍යයෙකුටම ගැළපෙන ලෙස ඉගැන්වීම් සකසයි." },
+      { s: "සෞඛ්‍ය ක්ෂේත්‍රය", q: "වෛද්‍යවරුන් සමඟ මාර්ගගතව හමුවීම් (Appointments) වෙන් කර ගැනීමේ පහසුකම:", o: ["E-channeling", "3D Printing", "TDM", "FTP", "CDM"], a: 0, e: "E-channeling සෞඛ්‍ය සේවා හමුවීම් පහසු කරයි." },
+      { s: "කෘෂිකර්ම ක්ෂේත්‍රය", q: "පාංශු තෙතමනය මැන අවශ්‍ය වේලාවට නිවැරදි ජල ප්‍රමාණයක් සපයන පද්ධති:", o: ["Smart / Automated Irrigation Systems", "Body Cameras", "Flight Simulators", "POS", "ATM"], a: 0, e: "Smart irrigation ජලය සහ ශක්තිය ඉතිරි කරයි." },
+      { s: "ව්‍යාපාර සහ මූල්‍ය", q: "බැංකු ගිණුම් අතර ඉලෙක්ට්‍රොනිකව මුදල් මාරු කිරීම හඳුන්වන්නේ:", o: ["EFT (Electronic Funds Transfer)", "OMR", "OCR", "EEG", "MRI"], a: 0, e: "EFT මඟින් මාර්ගගතව ඉලෙක්ට්‍රොනික මුදල් හුවමාරු කළ හැක." },
+      { s: "ඉංජිනේරු ක්ෂේත්‍රය", q: "සංකීර්ණ කොටස් සහ මූලාකෘති (Prototypes) භෞතිකව නිපදවීමට භාවිතා කරන තාක්ෂණය:", o: ["3D Printing", "Telnet", "IRC", "Batch", "EEPROM"], a: 0, e: "3D printing මඟින් prototypes සහ සංකීර්ණ කොටස් නිර්මාණය කළ හැක." },
+      { s: "මාධ්‍ය සහ ජනමාධ්‍ය", q: "සජීවී විකාශන, වෙබ් අඩවි හා සමාජ මාධ්‍ය හරහා ක්ෂණිකව පුවත් වාර්තා කිරීම:", o: ["Real-Time News", "Manual Archiving", "Floppy Backup", "Offline Ledger", "Thermal Print"], a: 0, e: "ICT මඟින් Real-time news වාර්තාකරණය පහසු වී ඇත." },
+      { s: "ආරක්ෂාව සහ නීතිය", q: "පොලිස් නිලධාරීන් මහජනයා සමඟ අන්තර්ක්‍රියා වාර්තා කිරීමට පැළඳ සිටින කැමරා:", o: ["Body Cameras", "Plotters", "Projectors", "Modems", "Switches"], a: 0, e: "Body cameras සාක්ෂි හා විනිවිදභාවය සඳහා භාවිතා වේ." }
+    ];
+
+    const questions = [...baseQuestions, ...extraQuestions].slice(0, 100);
+
+    const perPage = 20;
+    let currentPage = 1;
+    let score = 0;
+    const answered = {};
+
+    const quizContainer = document.getElementById("quizContainer");
+    const paginationBar = document.getElementById("paginationBar");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const resetQuizBtn = document.getElementById("resetQuizBtn");
+
+    function updateScore() {
+      scoreDisplay.textContent = `ලකුණු: ${score} / ${questions.length}`;
+    }
+
+    function renderPage(page) {
+      currentPage = page;
+      quizContainer.innerHTML = "";
+      const start = (page - 1) * perPage;
+      const end = Math.min(start + perPage, questions.length);
+
+      for (let i = start; i < end; i++) {
+        const item = questions[i];
+        const qCard = document.createElement("div");
+        qCard.className = "q-card";
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span>ප්‍රශ්නය ${i + 1} / ${questions.length}</span><span>${item.s}</span>`;
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.textContent = item.q;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const explainDiv = document.createElement("div");
+        explainDiv.className = "q-explain";
+        explainDiv.textContent = "💡 පැහැදිලි කිරීම: " + item.e;
+
+        item.o.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = `${idx + 1}. ${opt}`;
+
+          if (answered[i] !== undefined) {
+            btn.disabled = true;
+            if (idx === item.a) btn.classList.add("correct");
+            else if (idx === answered[i]) btn.classList.add("wrong");
+            explainDiv.classList.add("show");
+          }
+
+          btn.addEventListener("click", () => {
+            if (answered[i] !== undefined) return;
+            answered[i] = idx;
+            if (idx === item.a) {
+              score++;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+              optionsDiv.children[item.a].classList.add("correct");
+            }
+            Array.from(optionsDiv.children).forEach((b) => (b.disabled = true));
+            explainDiv.classList.add("show");
+            updateScore();
+          });
+
+          optionsDiv.appendChild(btn);
+        });
+
+        qCard.appendChild(meta);
+        qCard.appendChild(qText);
+        qCard.appendChild(optionsDiv);
+        qCard.appendChild(explainDiv);
+        quizContainer.appendChild(qCard);
+      }
+
+      renderPagination();
+    }
+
+    function renderPagination() {
+      paginationBar.innerHTML = "";
+      const totalPages = Math.ceil(questions.length / perPage);
+      for (let p = 1; p <= totalPages; p++) {
+        const b = document.createElement("button");
+        b.className = p === currentPage ? "action-btn" : "secondary-btn";
+        const sNum = (p - 1) * perPage + 1;
+        const eNum = Math.min(p * perPage, questions.length);
+        b.textContent = `${sNum}–${eNum}`;
+        b.addEventListener("click", () => {
+          renderPage(p);
+          document.getElementById("quiz-sec").scrollIntoView({ behavior: "smooth" });
+        });
+        paginationBar.appendChild(b);
+      }
+    }
+
+    resetQuizBtn.addEventListener("click", () => {
+      score = 0;
+      for (const k in answered) delete answered[k];
+      updateScore();
+      renderPage(1);
+    });
+
+    updateScore();
+    renderPage(1);
+  </script>
+</body>
+</html>
