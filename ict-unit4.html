@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Gate Simulator | තර්ක ද්වාර සිමියුලේටරය</title>
+  <!-- Google Fonts: Poppins, Plus Jakarta Sans & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'Poppins', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Poppins', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Toggle Switch Styling */
+    .toggle-track {
+      transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.28s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animated Wire Flow for Active State */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .wire-active {
+      stroke: #10b981;
+      stroke-dasharray: 8 4;
+      animation: dashFlow 0.8s linear infinite;
+      transition: stroke 0.25s ease;
+    }
+    .wire-inactive {
+      stroke: #94a3b8;
+      stroke-dasharray: none;
+      transition: stroke 0.25s ease;
+    }
+
+    /* Output Lamp Glow */
+    .lamp-on {
+      background: radial-gradient(circle at 35% 35%, #fef08a 0%, #facc15 55%, #eab308 100%);
+      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.22), 0 0 36px rgba(234, 179, 8, 0.65);
+      border-color: #eab308;
+    }
+    .lamp-off {
+      background: radial-gradient(circle at 35% 35%, #e2e8f0 0%, #cbd5e1 65%, #94a3b8 100%);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.15);
+      border-color: #cbd5e1;
+    }
+
+    /* Smooth Transition for Input B Disabling */
+    .input-card-transition {
+      transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white flex items-center justify-center shadow-md shadow-sky-500/20">
+          <!-- Logic Gate Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 8h5" />
+            <path d="M2 16h5" />
+            <path d="M17 12h5" />
+            <path d="M7 5h5a7 7 0 0 1 0 14H7V5z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight font-display">Logic Gate Simulator</h1>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
+              ICT Interactive Lab
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">තර්ක ද්වාර (Logic Gates) & සත්‍යතා වගු (Truth Tables) ප්‍රායෝගික පරීක්ෂණය</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+        <span>1 = ON (High)</span>
+        <span class="text-slate-300">|</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span>
+        <span>0 = OFF (Low)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Step 1: Gate Selector Card -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 01 • Gate Selection</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Gate eka thoranna (තර්ක ද්වාරය තෝරන්න)</h2>
+        </div>
+        <span id="gateCategoryBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
+          Basic Gate (මූලික ද්වාරයකි)
+        </span>
+      </div>
+
+      <!-- Interactive Gate Pills -->
+      <div id="gateButtons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" role="group" aria-label="Select Logic Gate">
+        <button type="button" data-gate="AND" class="gate-pill active py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          AND
+        </button>
+        <button type="button" data-gate="OR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          OR
+        </button>
+        <button type="button" data-gate="NOT" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          NOT
+        </button>
+        <button type="button" data-gate="NAND" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          NAND
+        </button>
+        <button type="button" data-gate="NOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          NOR
+        </button>
+        <button type="button" data-gate="XOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          XOR
+        </button>
+        <button type="button" data-gate="XNOR" class="gate-pill col-span-2 sm:col-span-1 py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
+          XNOR
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Interactive Circuit Workspace (Inputs + SVG Diagram + Output) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Left Column: Input Switches (4 cols on lg) -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 02 • Digital Inputs</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Input Agayan Wenas Karanna</h2>
+          <p class="text-xs text-slate-500">ස්විචය Click/Tap කර Input අගය 0 හෝ 1 ලෙස වෙනස් කරන්න.</p>
+        </div>
+
+        <div class="space-y-4 my-auto">
+          <!-- Input A Control Card -->
+          <div id="cardA" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70 transition-all">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center">A</span>
+                  <span class="font-bold text-slate-800 text-sm sm:text-base">Input A</span>
+                </div>
+                <p id="statusTextA" class="text-xs font-semibold text-slate-500 mt-1">A = 0 (OFF / අක්‍රියයි)</p>
+              </div>
+
+              <button type="button" id="toggleA" onclick="toggleInput('A')" aria-pressed="false"
+                class="relative inline-flex items-center gap-2 focus:outline-none cursor-pointer group">
+                <span id="badgeA" class="font-display font-extrabold text-base w-6 text-right text-slate-600">0</span>
+                <div id="trackA" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-400/40">
+                  <div id="thumbA" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input B Control Card -->
+          <div id="cardB" class="input-card-transition p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="iconB" class="w-7 h-7 rounded-lg bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center">B</span>
+                  <span class="font-bold text-slate-800 text-sm sm:text-base">Input B</span>
+                </div>
+                <p id="statusTextB" class="text-xs font-semibold text-slate-500 mt-1">B = 0 (OFF / අක්‍රියයි)</p>
+              </div>
+
+              <button type="button" id="toggleB" onclick="toggleInput('B')" aria-pressed="false"
+                class="relative inline-flex items-center gap-2 focus:outline-none cursor-pointer group">
+                <span id="badgeB" class="font-display font-extrabold text-base w-6 text-right text-slate-600">0</span>
+                <div id="trackB" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-400/40">
+                  <div id="thumbB" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
+                </div>
+              </button>
+            </div>
+            <!-- Notice when NOT gate is selected -->
+            <div id="notNotice" class="hidden mt-2.5 pt-2 border-t border-slate-200/80 text-xs font-medium text-amber-700 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>NOT gate ekata thiyenne eka Input ekak (A) witharai!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helper Legend -->
+        <div class="bg-sky-50/80 border border-sky-200/80 rounded-xl p-3 text-xs text-sky-900 leading-relaxed">
+          <strong class="font-bold">💡 Mathaka Thiyaganna:</strong><br>
+          <span class="font-display font-bold text-emerald-700">1</span> kiyanne <strong>ON (විදුලිය ඇත / True)</strong> saha
+          <span class="font-display font-bold text-slate-600">0</span> kiyanne <strong>OFF (විදුලිය නැත / False)</strong>.
+        </div>
+      </div>
+
+      <!-- Center Column: Dynamic SVG Circuit Diagram (5 cols on lg) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 03 • Live Circuit</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Gate Symbol & Signal Flow</h2>
+          </div>
+          <span id="svgGateLabel" class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200">
+            AND GATE
+          </span>
+        </div>
+
+        <!-- SVG Canvas Area -->
+        <div class="my-auto py-4 px-2 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center">
+          <svg id="circuitSvg" viewBox="0 0 360 200" class="w-full max-w-[360px] h-auto select-none" aria-label="Logic Gate Circuit Diagram">
+            <!-- Subtle Grid Background -->
+            <defs>
+              <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect width="360" height="200" rx="10" fill="url(#smallGrid)" />
+
+            <!-- Input A Wire & Node -->
+            <g id="groupWireA">
+              <line id="wireA" x1="36" y1="68" x2="122" y2="68" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+              <circle id="nodeA" cx="36" cy="68" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+              <text x="36" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">A</text>
+              <rect x="60" y="42" width="26" height="19" rx="5" id="pillWireA" fill="#e2e8f0" />
+              <text id="valWireA" x="73" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#334155">0</text>
+            </g>
+
+            <!-- Input B Wire & Node (Hidden for NOT gate) -->
+            <g id="groupWireB">
+              <line id="wireB" x1="36" y1="132" x2="122" y2="132" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+              <circle id="nodeB" cx="36" cy="132" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+              <text x="36" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">B</text>
+              <rect x="60" y="140" width="26" height="19" rx="5" id="pillWireB" fill="#e2e8f0" />
+              <text id="valWireB" x="73" y="153" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#334155">0</text>
+            </g>
+
+            <!-- Output Wire & Node -->
+            <g id="groupWireOut">
+              <line id="wireOut" x1="234" y1="100" x2="322" y2="100" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+              <circle id="nodeOut" cx="322" cy="100" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+              <text x="322" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">Q</text>
+              <rect x="266" y="73" width="28" height="20" rx="5" id="pillWireOut" fill="#e2e8f0" />
+              <text id="valWireOut" x="280" y="87" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" fill="#334155">0</text>
+            </g>
+
+            <!-- Dynamic Logic Gate Body Container -->
+            <g id="gateShapeGroup"></g>
+          </svg>
+        </div>
+
+        <!-- Boolean Formula Box -->
+        <div class="mt-4 bg-sky-50 border border-dashed border-sky-400 rounded-xl p-3.5 text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700 block mb-0.5">Boolean Expression (බූලීය ප්‍රකාශනය)</span>
+          <div id="formulaDisplay" class="font-mono text-lg sm:text-xl font-extrabold text-sky-900 tracking-wide">
+            Q = A · B
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Output Lamp & Status (3 cols on lg) -->
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col items-center justify-between text-center">
+        <div class="w-full">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 04 • Result</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Output (ප්‍රතිදානය)</h2>
+        </div>
+
+        <!-- Glowing Lamp Indicator -->
+        <div class="my-5 flex flex-col items-center">
+          <div id="lampVisual" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 lamp-off flex items-center justify-center transition-all duration-300 relative">
+            <!-- Bulb Filament SVG -->
+            <svg id="bulbIcon" class="w-12 h-12 text-slate-600 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+            </svg>
+          </div>
+
+          <div id="outputValueBadge" class="mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-slate-100 text-slate-800 border border-slate-200 transition-all">
+            Output = 0
+          </div>
+          <p id="outputStateText" class="text-xs font-bold text-slate-500 mt-1.5">
+            Bulb eka OFF (නිවී ඇත)
+          </p>
+        </div>
+
+        <!-- Quick Reset Button -->
+        <button type="button" onclick="resetInputs()"
+          class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset Inputs (0, 0)</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Step 3: Educational Explanation & Live Truth Table -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Sinhala / Singlish Gate Explanation Card (6 cols) -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 border-l-4 border-l-sky-600 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+            📘
+          </div>
+          <div>
+            <h3 id="explainTitle" class="text-base sm:text-lg font-extrabold text-slate-900">AND Gate (AND තර්ක ද්වාරය)</h3>
+            <p id="explainSubtitle" class="text-xs font-semibold text-sky-600">Logical Multiplication • තාර්කික ගුණ කිරීම</p>
+          </div>
+        </div>
+
+        <p id="explainSinhala" class="text-sm text-slate-700 leading-relaxed">
+          <strong>AND Gate</strong> ekakadi Output eka <strong>1 (ON)</strong> wenne <strong>Input A saha Input B dekama 1 (ON)</strong> unoth witharai. Eka input ekak hari 0 nam Output eka 0 wenawa.
+        </p>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Sarala Rule Eka (පහසු නීතිය):</div>
+          <p id="explainRule" class="text-sm font-bold text-slate-800">
+            "Dekama 1 nam witharak Output eka 1" (Both inputs must be 1)
+          </p>
+        </div>
+
+        <!-- Live Current State Reasoning -->
+        <div id="liveReasoningBox" class="rounded-xl p-3.5 bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-medium">
+          Dan A = 0 saha B = 0 nisa Output eka 0 we.
+        </div>
+      </div>
+
+      <!-- Live Truth Table Card (6 cols) -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Truth Table (සත්‍යතා වගුව)</h3>
+            <p class="text-xs text-slate-500">දැනට තෝරා ඇති Input අගයන්ට අදාළ පේළිය Highlight වේ.</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+            Live Highlight
+          </span>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-slate-200">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr id="truthHead" class="bg-slate-100 text-slate-800 font-display text-sm border-b border-slate-200">
+                <th class="py-3 px-4 font-extrabold">Input A</th>
+                <th class="py-3 px-4 font-extrabold">Input B</th>
+                <th class="py-3 px-4 font-extrabold text-sky-700">Output (Q)</th>
+                <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
+              </tr>
+            </thead>
+            <tbody id="truthBody" class="divide-y divide-slate-200 text-sm font-medium">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-3 text-xs text-slate-500 text-center">
+          Tip: Table eke onaama row ekak click karalath A saha B agayan maru karanna puluwan!
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <p class="font-semibold text-slate-700">ICT Interactive Learning Tool • Logic Gates Simulator</p>
+    <p class="mt-1">A = 1 kiyanne ON (High) | A = 0 kiyanne OFF (Low)</p>
+  </footer>
+
+  <script>
+    // Application State
+    let state = {
+      gate: 'AND',
+      A: 0,
+      B: 0
+    };
+
+    // Comprehensive Gate Metadata (Formulas, Categories, Sinhala/Singlish Explanations)
+    const gateData = {
+      AND: {
+        name: 'AND Gate',
+        category: 'Basic Gate (මූලික ද්වාරයකි)',
+        formula: 'Q = A · B',
+        title: 'AND Gate (AND තර්ක ද්වාරය)',
+        subtitle: 'Logical Multiplication • තාර්කික ගුණ කිරීම',
+        explanation: '<strong>AND Gate</strong> ekakadi Output eka <strong>1 (ON)</strong> wenne <strong>Input A saha Input B dekama 1 (ON)</strong> unoth witharai. Eka input ekak hari 0 nam Output eka 0 wenawa.',
+        rule: '"Dekama 1 nam witharak Output eka 1" (Both A and B must be 1)'
+      },
+      OR: {
+        name: 'OR Gate',
+        category: 'Basic Gate (මූලික ද්වාරයකි)',
+        formula: 'Q = A + B',
+        title: 'OR Gate (OR තර්ක ද්වාරය)',
+        subtitle: 'Logical Addition • තාර්කික එකතු කිරීම',
+        explanation: '<strong>OR Gate</strong> ekakadi Input A ho Input B dekama ho <strong>eka input ekak hari 1 (ON)</strong> nam Output eka <strong>1 (ON)</strong> wenawa. Dekama 0 unoth witharai Output eka 0 wenne.',
+        rule: '"Eka input ekak hari 1 nam Output eka 1" (At least one input is 1)'
+      },
+      NOT: {
+        name: 'NOT Gate (Inverter)',
+        category: 'Basic Gate (මූලික ද්වාරයකි)',
+        formula: 'Q = Ā  (NOT A)',
+        title: 'NOT Gate / Inverter (NOT තර්ක ද්වාරය)',
+        subtitle: 'Logical Negation / Inversion • ප්‍රතිලෝම කිරීම',
+        explanation: '<strong>NOT Gate</strong> ekata thiyenne <strong>eka Input ekak (A) witharai</strong>. Meken karanne input eke anith paththa (Opposite) output eka widihata dena eka. A = 1 nam Output eka 0; A = 0 nam Output eka 1.',
+        rule: '"Input eke anith paththa Output eka we" (0 → 1, 1 → 0)'
+      },
+      NAND: {
+        name: 'NAND Gate',
+        category: 'Combinational / Universal Gate',
+        formula: 'Q = (A · B)̅  [NOT (A · B)]',
+        title: 'NAND Gate (NOT + AND ද්වාරය)',
+        subtitle: 'Inverted AND • AND හි ප්‍රතිලෝමය',
+        explanation: '<strong>NAND Gate</strong> eka hadila thiyenne AND gate ekakata passe NOT gate ekak sambandha karala. AND gate eke labena output eke <strong>anith paththa</strong> thamai NAND gate eken labenne.',
+        rule: '"Dekama 1 unoth witharak Output eka 0" (Opposite of AND)'
+      },
+      NOR: {
+        name: 'NOR Gate',
+        category: 'Combinational / Universal Gate',
+        formula: 'Q = (A + B)̅  [NOT (A + B)]',
+        title: 'NOR Gate (NOT + OR ද්වාරය)',
+        subtitle: 'Inverted OR • OR හි ප්‍රතිලෝමය',
+        explanation: '<strong>NOR Gate</strong> eka hadila thiyenne OR gate ekakata passe NOT gate ekak sambandha karala. Input dekama <strong>0 (OFF)</strong> unoth witharai Output eka <strong>1 (ON)</strong> wenne.',
+        rule: '"Dekama 0 unoth witharak Output eka 1" (Opposite of OR)'
+      },
+      XOR: {
+        name: 'XOR Gate (Exclusive OR)',
+        category: 'Special Combinational Gate',
+        formula: 'Q = A ⊕ B',
+        title: 'XOR Gate (Exclusive OR ද්වාරය)',
+        subtitle: 'Inequality Detector • අසමානතා පරීක්ෂකය',
+        explanation: '<strong>XOR Gate</strong> ekakadi Input A saha Input B <strong>ekinekata wenas (Different)</strong> nam witharai Output eka <strong>1 (ON)</strong> wenne. Input deka samana nam (0,0 ho 1,1) Output eka 0 wenawa.',
+        rule: '"Input deka wenas nam (0,1 ho 1,0) Output eka 1" (Inputs must differ)'
+      },
+      XNOR: {
+        name: 'XNOR Gate (Exclusive NOR)',
+        category: 'Special Combinational Gate',
+        formula: 'Q = (A ⊕ B)̅  [A ⊙ B]',
+        title: 'XNOR Gate (Exclusive NOR ද්වාරය)',
+        subtitle: 'Equality Detector • සමානතා පරීක්ෂකය',
+        explanation: '<strong>XNOR Gate</strong> eka XOR gate eke anith paththai. Input A saha Input B <strong>dekama samana (Equal)</strong> nam (0,0 ho 1,1) Output eka <strong>1 (ON)</strong> wenawa.',
+        rule: '"Input deka samana nam (0,0 ho 1,1) Output eka 1" (Inputs must match)'
+      }
+    };
+
+    // Pure Logic Function
+    function computeGateOutput(gate, a, b) {
+      switch (gate) {
+        case 'AND':  return (a && b) ? 1 : 0;
+        case 'OR':   return (a || b) ? 1 : 0;
+        case 'NOT':  return a ? 0 : 1;
+        case 'NAND': return (a && b) ? 0 : 1;
+        case 'NOR':  return (a || b) ? 0 : 1;
+        case 'XOR':  return (a !== b) ? 1 : 0;
+        case 'XNOR': return (a === b) ? 1 : 0;
+        default:     return 0;
+      }
+    }
+
+    // Generate Clean SVG Symbol Paths for Each Gate
+    function renderGateSVG(gate, outVal) {
+      const strokeColor = outVal ? '#0284c7' : '#334155';
+      const fillColor = outVal ? '#f0f9ff' : '#ffffff';
+      const bubbleFill = '#ffffff';
+      let svgMarkup = '';
+
+      switch (gate) {
+        case 'AND':
+          svgMarkup = `
+            <path d="M 122 50 L 172 50 A 50 50 0 0 1 172 150 L 122 150 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="163" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="${strokeColor}">AND</text>
+          `;
+          break;
+
+        case 'NAND':
+          svgMarkup = `
+            <path d="M 122 50 L 166 50 A 50 50 0 0 1 166 150 L 122 150 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="225" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="160" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NAND</text>
+          `;
+          break;
+
+        case 'OR':
+          svgMarkup = `
+            <path d="M 118 50 Q 145 100 118 150 Q 185 150 232 100 Q 185 50 118 50 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="168" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="${strokeColor}">OR</text>
+          `;
+          break;
+
+        case 'NOR':
+          svgMarkup = `
+            <path d="M 118 50 Q 145 100 118 150 Q 178 150 218 100 Q 178 50 118 50 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="226" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="163" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NOR</text>
+          `;
+          break;
+
+        case 'XOR':
+          svgMarkup = `
+            <path d="M 108 50 Q 135 100 108 150"
+                  fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
+            <path d="M 122 50 Q 149 100 122 150 Q 186 150 232 100 Q 186 50 122 50 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="171" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">XOR</text>
+          `;
+          break;
+
+        case 'XNOR':
+          svgMarkup = `
+            <path d="M 108 50 Q 135 100 108 150"
+                  fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
+            <path d="M 122 50 Q 149 100 122 150 Q 179 150 218 100 Q 179 50 122 50 Z"
+                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="226" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="165" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" fill="${strokeColor}">XNOR</text>
+          `;
+          break;
+
+        case 'NOT':
+          svgMarkup = `
+            <polygon points="126,56 126,144 214,100"
+                     fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="223" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="158" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NOT</text>
+          `;
+          break;
+      }
+
+      document.getElementById('gateShapeGroup').innerHTML = svgMarkup;
+    }
+
+    // Update Wire Styles in SVG
+    function updateWireVisual(wireId, nodeId, pillId, textId, value) {
+      const wire = document.getElementById(wireId);
+      const node = document.getElementById(nodeId);
+      const pill = document.getElementById(pillId);
+      const text = document.getElementById(textId);
+
+      if (value === 1) {
+        wire.setAttribute('class', 'wire-active');
+        node.setAttribute('stroke', '#10b981');
+        node.setAttribute('fill', '#ecfdf5');
+        pill.setAttribute('fill', '#d1fae5');
+        text.setAttribute('fill', '#065f46');
+      } else {
+        wire.setAttribute('class', 'wire-inactive');
+        node.setAttribute('stroke', '#94a3b8');
+        node.setAttribute('fill', '#ffffff');
+        pill.setAttribute('fill', '#e2e8f0');
+        text.setAttribute('fill', '#334155');
+      }
+      text.textContent = value;
+    }
+
+    // Toggle Input A or B
+    function toggleInput(inputKey) {
+      if (inputKey === 'B' && state.gate === 'NOT') return;
+      state[inputKey] = state[inputKey] ? 0 : 1;
+      updateSimulator();
+    }
+
+    // Set specific inputs (used when clicking a Truth Table row)
+    function setInputs(a, b) {
+      state.A = a;
+      if (state.gate !== 'NOT') {
+        state.B = b;
+      }
+      updateSimulator();
+    }
+
+    // Reset Inputs to 0
+    function resetInputs() {
+      state.A = 0;
+      state.B = 0;
+      updateSimulator();
+    }
+
+    // Handle Gate Pill Click
+    document.getElementById('gateButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.gate-pill');
+      if (!btn) return;
+      state.gate = btn.dataset.gate;
+      updateSimulator();
+    });
+
+    // Main UI Render & Synchronization Function
+    function updateSimulator() {
+      const { gate, A, B } = state;
+      const isNot = gate === 'NOT';
+      const out = computeGateOutput(gate, A, B);
+      const info = gateData[gate];
+
+      // 1. Update Gate Pills Active Styling
+      document.querySelectorAll('.gate-pill').forEach(btn => {
+        const active = btn.dataset.gate === gate;
+        if (active) {
+          btn.className = 'gate-pill active py-3 px-3 rounded-xl font-display font-bold text-sm border-2 border-sky-600 bg-sky-600 text-white shadow-md shadow-sky-600/20 transition-all cursor-pointer';
+        } else {
+          btn.className = 'gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 text-slate-700 transition-all cursor-pointer';
+        }
+      });
+
+      // 2. Update Gate Category & Labels
+      document.getElementById('gateCategoryBadge').textContent = info.category;
+      document.getElementById('svgGateLabel').textContent = `${gate} GATE`;
+      document.getElementById('formulaDisplay').textContent = info.formula;
+
+      // 3. Update Input A Card
+      const toggleA = document.getElementById('toggleA');
+      const trackA = document.getElementById('trackA');
+      const thumbA = document.getElementById('thumbA');
+      const badgeA = document.getElementById('badgeA');
+      const cardA = document.getElementById('cardA');
+      const statusTextA = document.getElementById('statusTextA');
+
+      toggleA.setAttribute('aria-pressed', A === 1);
+      badgeA.textContent = A;
+      if (A === 1) {
+        trackA.classList.remove('bg-slate-300');
+        trackA.classList.add('bg-emerald-500');
+        thumbA.classList.remove('translate-x-0');
+        thumbA.classList.add('translate-x-6');
+        badgeA.classList.replace('text-slate-600', 'text-emerald-600');
+        cardA.classList.replace('border-slate-200', 'border-emerald-400');
+        cardA.classList.replace('bg-slate-50/70', 'bg-emerald-50/40');
+        statusTextA.textContent = 'A = 1 (ON / සක්‍රියයි)';
+        statusTextA.classList.replace('text-slate-500', 'text-emerald-700');
+      } else {
+        trackA.classList.remove('bg-emerald-500');
+        trackA.classList.add('bg-slate-300');
+        thumbA.classList.remove('translate-x-6');
+        thumbA.classList.add('translate-x-0');
+        badgeA.classList.replace('text-emerald-600', 'text-slate-600');
+        cardA.classList.replace('border-emerald-400', 'border-slate-200');
+        cardA.classList.replace('bg-emerald-50/40', 'bg-slate-50/70');
+        statusTextA.textContent = 'A = 0 (OFF / අක්‍රියයි)';
+        statusTextA.classList.replace('text-emerald-700', 'text-slate-500');
+      }
+
+      // 4. Update Input B Card & Handle NOT Gate Graceful Disable
+      const cardB = document.getElementById('cardB');
+      const toggleB = document.getElementById('toggleB');
+      const trackB = document.getElementById('trackB');
+      const thumbB = document.getElementById('thumbB');
+      const badgeB = document.getElementById('badgeB');
+      const statusTextB = document.getElementById('statusTextB');
+      const notNotice = document.getElementById('notNotice');
+      const iconB = document.getElementById('iconB');
+
+      if (isNot) {
+        cardB.classList.add('opacity-55', 'bg-slate-100', 'border-slate-200');
+        cardB.classList.remove('border-emerald-400', 'bg-emerald-50/40');
+        toggleB.disabled = true;
+        toggleB.classList.remove('cursor-pointer');
+        toggleB.classList.add('cursor-not-allowed');
+        iconB.classList.replace('bg-sky-600', 'bg-slate-400');
+        statusTextB.textContent = 'Disabled (NOT gate ekata adala natha)';
+        statusTextB.className = 'text-xs font-semibold text-slate-400 mt-1';
+        notNotice.classList.remove('hidden');
+      } else {
+        cardB.classList.remove('opacity-55', 'bg-slate-100');
+        toggleB.disabled = false;
+        toggleB.classList.add('cursor-pointer');
+        toggleB.classList.remove('cursor-not-allowed');
+        iconB.classList.replace('bg-slate-400', 'bg-sky-600');
+        notNotice.classList.add('hidden');
+
+        toggleB.setAttribute('aria-pressed', B === 1);
+        badgeB.textContent = B;
+        if (B === 1) {
+          trackB.classList.remove('bg-slate-300');
+          trackB.classList.add('bg-emerald-500');
+          thumbB.classList.remove('translate-x-0');
+          thumbB.classList.add('translate-x-6');
+          badgeB.classList.replace('text-slate-600', 'text-emerald-600');
+          cardB.classList.replace('border-slate-200', 'border-emerald-400');
+          cardB.classList.replace('bg-slate-50/70', 'bg-emerald-50/40');
+          statusTextB.textContent = 'B = 1 (ON / සක්‍රියයි)';
+          statusTextB.className = 'text-xs font-semibold text-emerald-700 mt-1';
+        } else {
+          trackB.classList.remove('bg-emerald-500');
+          trackB.classList.add('bg-slate-300');
+          thumbB.classList.remove('translate-x-6');
+          thumbB.classList.add('translate-x-0');
+          badgeB.classList.replace('text-emerald-600', 'text-slate-600');
+          cardB.classList.replace('border-emerald-400', 'border-slate-200');
+          cardB.classList.replace('bg-emerald-50/40', 'bg-slate-50/70');
+          statusTextB.textContent = 'B = 0 (OFF / අක්‍රියයි)';
+          statusTextB.className = 'text-xs font-semibold text-slate-500 mt-1';
+        }
+      }
+
+      // 5. Update SVG Circuit Wires & Gate Symbol
+      const wireA = document.getElementById('wireA');
+      const nodeA = document.getElementById('nodeA');
+      const groupWireB = document.getElementById('groupWireB');
+
+      if (isNot) {
+        // Center Wire A vertically for single-input NOT gate
+        wireA.setAttribute('y1', '100');
+        wireA.setAttribute('y2', '100');
+        wireA.setAttribute('x2', '126');
+        nodeA.setAttribute('cy', '100');
+        nodeA.nextElementSibling.setAttribute('y', '105');
+        document.getElementById('pillWireA').setAttribute('y', '74');
+        document.getElementById('valWireA').setAttribute('y', '87');
+        groupWireB.style.display = 'none';
+      } else {
+        // Two-input alignment
+        wireA.setAttribute('y1', '68');
+        wireA.setAttribute('y2', '68');
+        wireA.setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
+        nodeA.setAttribute('cy', '68');
+        nodeA.nextElementSibling.setAttribute('y', '73');
+        document.getElementById('pillWireA').setAttribute('y', '42');
+        document.getElementById('valWireA').setAttribute('y', '55');
+
+        groupWireB.style.display = 'inline';
+        const wireB = document.getElementById('wireB');
+        wireB.setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
+      }
+
+      updateWireVisual('wireA', 'nodeA', 'pillWireA', 'valWireA', A);
+      if (!isNot) {
+        updateWireVisual('wireB', 'nodeB', 'pillWireB', 'valWireB', B);
+      }
+      updateWireVisual('wireOut', 'nodeOut', 'pillWireOut', 'valWireOut', out);
+      renderGateSVG(gate, out);
+
+      // 6. Update Glowing Lamp & Output Badge
+      const lampVisual = document.getElementById('lampVisual');
+      const bulbIcon = document.getElementById('bulbIcon');
+      const outputValueBadge = document.getElementById('outputValueBadge');
+      const outputStateText = document.getElementById('outputStateText');
+
+      outputValueBadge.textContent = `Output = ${out}`;
+      if (out === 1) {
+        lampVisual.classList.remove('lamp-off');
+        lampVisual.classList.add('lamp-on');
+        bulbIcon.classList.replace('text-slate-600', 'text-amber-900');
+        outputValueBadge.className = 'mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-emerald-100 text-emerald-800 border border-emerald-300 transition-all';
+        outputStateText.textContent = 'Bulb eka ON (දැල්වී ඇත) ✨';
+        outputStateText.className = 'text-xs font-bold text-emerald-700 mt-1.5';
+      } else {
+        lampVisual.classList.remove('lamp-on');
+        lampVisual.classList.add('lamp-off');
+        bulbIcon.classList.replace('text-amber-900', 'text-slate-600');
+        outputValueBadge.className = 'mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-slate-100 text-slate-800 border border-slate-200 transition-all';
+        outputStateText.textContent = 'Bulb eka OFF (නිවී ඇත)';
+        outputStateText.className = 'text-xs font-bold text-slate-500 mt-1.5';
+      }
+
+      // 7. Update Sinhala / Singlish Explanation Card
+      document.getElementById('explainTitle').textContent = info.title;
+      document.getElementById('explainSubtitle').textContent = info.subtitle;
+      document.getElementById('explainSinhala').innerHTML = info.explanation;
+      document.getElementById('explainRule').textContent = info.rule;
+
+      const reasoningBox = document.getElementById('liveReasoningBox');
+      if (isNot) {
+        reasoningBox.innerHTML = `⚡ <strong>Dan Thathwaya:</strong> Input <strong>A = ${A}</strong> nisa NOT gate eken eya invert wii Output eka <strong>${out} (${out ? 'ON' : 'OFF'})</strong> labade.`;
+      } else {
+        reasoningBox.innerHTML = `⚡ <strong>Dan Thathwaya:</strong> Input <strong>A = ${A}</strong> saha Input <strong>B = ${B}</strong> nisa ${gate} gate eke Output eka <strong>${out} (${out ? 'ON' : 'OFF'})</strong> we.`;
+      }
+      reasoningBox.className = out === 1
+        ? 'rounded-xl p-3.5 bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-medium'
+        : 'rounded-xl p-3.5 bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900 font-medium';
+
+      // 8. Build & Highlight Truth Table
+      const truthHead = document.getElementById('truthHead');
+      const truthBody = document.getElementById('truthBody');
+
+      if (isNot) {
+        truthHead.innerHTML = `
+          <th class="py-3 px-4 font-extrabold">Input A</th>
+          <th class="py-3 px-4 font-extrabold text-sky-700">Output (Ā)</th>
+          <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
+        `;
+        let rowsHtml = '';
+        for (let a = 0; a <= 1; a++) {
+          const o = computeGateOutput('NOT', a, 0);
+          const isCurrent = (a === A);
+          rowsHtml += `
+            <tr onclick="setInputs(${a}, 0)" title="Click to test A=${a}"
+                class="cursor-pointer transition-colors ${isCurrent ? 'bg-amber-100/90 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}">
+              <td class="py-3 px-4 font-display">${a}</td>
+              <td class="py-3 px-4 font-display font-extrabold ${o ? 'text-emerald-600' : 'text-slate-600'}">${o}</td>
+              <td class="py-3 px-4 text-xs">
+                ${isCurrent
+                  ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-300/70 text-amber-950 font-bold">◀ Active</span>'
+                  : (o ? '<span class="text-emerald-600 font-semibold">ON</span>' : '<span class="text-slate-400">OFF</span>')}
+              </td>
+            </tr>
+          `;
+        }
+        truthBody.innerHTML = rowsHtml;
+      } else {
+        truthHead.innerHTML = `
+          <th class="py-3 px-4 font-extrabold">Input A</th>
+          <th class="py-3 px-4 font-extrabold">Input B</th>
+          <th class="py-3 px-4 font-extrabold text-sky-700">Output (Q)</th>
+          <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
+        `;
+        let rowsHtml = '';
+        for (let a = 0; a <= 1; a++) {
+          for (let b = 0; b <= 1; b++) {
+            const o = computeGateOutput(gate, a, b);
+            const isCurrent = (a === A && b === B);
+            rowsHtml += `
+              <tr onclick="setInputs(${a}, ${b})" title="Click to test A=${a}, B=${b}"
+                  class="cursor-pointer transition-colors ${isCurrent ? 'bg-amber-100/90 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}">
+                <td class="py-3 px-4 font-display">${a}</td>
+                <td class="py-3 px-4 font-display">${b}</td>
+                <td class="py-3 px-4 font-display font-extrabold ${o ? 'text-emerald-600' : 'text-slate-600'}">${o}</td>
+                <td class="py-3 px-4 text-xs">
+                  ${isCurrent
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-300/70 text-amber-950 font-bold">◀ Active</span>'
+                    : (o ? '<span class="text-emerald-600 font-semibold">ON</span>' : '<span class="text-slate-400">OFF</span>')}
+                </td>
+              </tr>
+            `;
+          }
+        }
+        truthBody.innerHTML = rowsHtml;
+      }
+    }
+
+    // Initialize Simulator on Page Load
+    window.addEventListener('DOMContentLoaded', updateSimulator);
+  </script>
+</body>
+</html>
