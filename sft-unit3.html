@@ -18,14 +18,14 @@
     <style>
         html, body {
             font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f1f5f9;
+            background-color: #f8fafc;
+            color: #0f172a;
             overflow-x: hidden;
             max-width: 100%;
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #1e293b; border-radius: 8px; }
-        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
 
         .formula-line {
             display: flex;
@@ -48,36 +48,36 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
 
     <!-- Top Header & Laptop Style Tabs -->
-    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg w-full">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3 w-full xl:w-auto min-w-0">
-                <a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 hover:bg-indigo-500/30 transition">
+                <a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 hover:bg-indigo-100 transition">
                     ←
                 </a>
                 <div class="min-w-0">
-                    <span class="text-xs font-semibold text-slate-400 tracking-wider uppercase block">— TECH HUB AL</span>
-                    <h1 class="text-base sm:text-xl font-extrabold text-white truncate">SFT - 03: පයිතගරස් සම්බන්ධය</h1>
+                    <span class="text-xs font-semibold text-slate-600 tracking-wider uppercase block"></span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-indigo-700 to-cyan-600">Unit 03 . පයිතගරස් සම්බන්ධය</h1>
                 </div>
             </div>
 
             <!-- Laptop Style Tabs Bar -->
-            <div class="flex flex-wrap items-center justify-center gap-1.5 bg-slate-950/70 p-1.5 rounded-2xl border border-slate-800 max-w-full">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 max-w-full">
                 <button onclick="openTab('theory', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow">
                     <span>1. සිද්ධාන්ත</span>
                 </button>
-                <button onclick="openTab('diagrams2d', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <button onclick="openTab('diagrams2d', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-700 hover:bg-slate-200 hover:text-slate-900">
                     <span>2. ද්විමාන රූප</span>
                 </button>
-                <button onclick="openTab('diagrams3d', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <button onclick="openTab('diagrams3d', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-700 hover:bg-slate-200 hover:text-slate-900">
                     <span>3. ත්‍රිමාණ රූප</span>
                 </button>
-                <button onclick="openTab('examples', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <button onclick="openTab('examples', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-700 hover:bg-slate-200 hover:text-slate-900">
                     <span>✏️ ගණන් (30)</span>
                 </button>
-                <button onclick="openTab('quiz', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <button onclick="openTab('quiz', this)" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-700 hover:bg-slate-200 hover:text-slate-900">
                     <span>📝 MCQ (50)</span>
                 </button>
             </div>
@@ -88,12 +88,12 @@
 
         <!-- TAB 1: THEORY -->
         <div id="theory" class="tab-content space-y-6 min-w-0">
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-4 min-w-0">
-                <h2 class="text-xl font-extrabold text-indigo-400">3.1 පයිතගරස් ප්‍රමේයය (Pythagoras Theorem)</h2>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 min-w-0">
+                <h2 class="text-xl font-extrabold text-indigo-700">3.1 පයිතගරස් ප්‍රමේයය (Pythagoras Theorem)</h2>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
                     ඍජුකෝණික ත්‍රිකෝණයක කර්ණය මත ඇඳි සමචතුරස්‍රයේ වර්ගඵලය, ඉතිරි පාද දෙක මත ඇඳි සමචතුරස්‍රවල වර්ගඵලයන්හි ඓක්‍යයට (එකතුවට) සමාන වේ.
                 </p>
-                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                     <svg class="w-32 h-24 shrink-0" viewBox="0 0 150 110">
                         <polygon points="25,90 120,90 25,20" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
                         <rect x="25" y="78" width="12" height="12" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
@@ -104,27 +104,27 @@
                         <text x="14" y="102" font-size="12" fill="#94a3b8">B</text>
                         <text x="124" y="96" font-size="12" fill="#94a3b8">C</text>
                     </svg>
-                    <div class="space-y-2 text-sm text-slate-300 min-w-0 flex-1">
-                        <div class="formula-line"><span class="font-semibold text-white">සම්බන්ධය:</span> <span>$c^2 = a^2 + b^2$</span> <span>(හෝ $AC^2 = AB^2 + BC^2$)</span></div>
-                        <p class="text-xs text-amber-300">• දිගක් කිසිවිටෙක ඍණ ($-$) විය නොහැකි බැවින් ධන වර්ගමූලය පමණක් ගනු ලැබේ.</p>
-                        <p class="text-xs text-slate-400">• ත්‍රිමාණ වස්තුවල (ඝනක, ඝනකාභ, පිරමීඩ, ප්‍රිස්ම) විකර්ණ හෝ උස සෙවීමේදී තලයකට ලම්බ රේඛාවක් $90^\circ$ කෝණයක් සාදන බව සලකා පියවර දෙකකින් විසඳනු ලැබේ.</p>
+                    <div class="space-y-2 text-sm text-slate-700 min-w-0 flex-1">
+                        <div class="formula-line"><span class="font-semibold text-slate-900">සම්බන්ධය:</span> <span>$c^2 = a^2 + b^2$</span> <span>(හෝ $AC^2 = AB^2 + BC^2$)</span></div>
+                        <p class="text-xs text-amber-800">• දිගක් කිසිවිටෙක ඍණ ($-$) විය නොහැකි බැවින් ධන වර්ගමූලය පමණක් ගනු ලැබේ.</p>
+                        <p class="text-xs text-slate-600">• ත්‍රිමාණ වස්තුවල (ඝනක, ඝනකාභ, පිරමීඩ, ප්‍රිස්ම) විකර්ණ හෝ උස සෙවීමේදී තලයකට ලම්බ රේඛාවක් $90^\circ$ කෝණයක් සාදන බව සලකා පියවර දෙකකින් විසඳනු ලැබේ.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-4 min-w-0">
-                <h2 class="text-xl font-extrabold text-indigo-400">3.2 පයිතගරස් ප්‍රමේයයේ විලෝමය (Converse)</h2>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    ත්‍රිකෝණයක යම් පාද දෙකක වර්ගවල ඓක්‍යය, ඉතිරි (විශාලතම) පාදයෙහි වර්ගයට සමාන වේ නම් එම ත්‍රිකෝණය <span class="font-semibold text-white">ඍජුකෝණික ත්‍රිකෝණයකි</span> (විශාලතම පාදයට සම්මුඛ කෝණය $90^\circ$ වේ).
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 min-w-0">
+                <h2 class="text-xl font-extrabold text-indigo-700">3.2 පයිතගරස් ප්‍රමේයයේ විලෝමය (Converse)</h2>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    ත්‍රිකෝණයක යම් පාද දෙකක වර්ගවල ඓක්‍යය, ඉතිරි (විශාලතම) පාදයෙහි වර්ගයට සමාන වේ නම් එම ත්‍රිකෝණය <span class="font-semibold text-slate-900">ඍජුකෝණික ත්‍රිකෝණයකි</span> (විශාලතම පාදයට සම්මුඛ කෝණය $90^\circ$ වේ).
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm min-w-0">
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-emerald-500/30 space-y-1 min-w-0">
-                        <div class="font-semibold text-emerald-400">✓ ඍජුකෝණික වන විට ($a^2 + b^2 = c^2$)</div>
-                        <p class="text-slate-300 math-wrap">උදා: $8^2 + 15^2 = 64 + 225 = 289 = 17^2 \implies$ ඍජුකෝණික ත්‍රිකෝණයකි.</p>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-1 min-w-0">
+                        <div class="font-semibold text-emerald-700">✓ ඍජුකෝණික වන විට ($a^2 + b^2 = c^2$)</div>
+                        <p class="text-slate-700 math-wrap">උදා: $8^2 + 15^2 = 64 + 225 = 289 = 17^2 \implies$ ඍජුකෝණික ත්‍රිකෝණයකි.</p>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-rose-500/30 space-y-1 min-w-0">
-                        <div class="font-semibold text-rose-400">✗ ඍජුකෝණික නොවන විට ($a^2 + b^2 \neq c^2$)</div>
-                        <p class="text-slate-300 math-wrap">උදා: $4^2 + 8^2 = 16 + 64 = 80 \neq 10^2$ ($100$) $\implies$ ඍජුකෝණික ත්‍රිකෝණයක් නොවේ.</p>
+                    <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200 space-y-1 min-w-0">
+                        <div class="font-semibold text-rose-700">✗ ඍජුකෝණික නොවන විට ($a^2 + b^2 \neq c^2$)</div>
+                        <p class="text-slate-700 math-wrap">උදා: $4^2 + 8^2 = 16 + 64 = 80 \neq 10^2$ ($100$) $\implies$ ඍජුකෝණික ත්‍රිකෝණයක් නොවේ.</p>
                     </div>
                 </div>
             </div>
@@ -132,90 +132,90 @@
 
         <!-- TAB 2: 2D DIAGRAMS -->
         <div id="diagrams2d" class="tab-content hidden space-y-6 min-w-0">
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6 min-w-0">
-                <h2 class="text-xl font-extrabold text-indigo-400">2. ද්විමාන තලයේ පයිතගරස් යෙදීම් (2D Diagrams)</h2>
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 min-w-0">
+                <h2 class="text-xl font-extrabold text-indigo-700">2. ද්විමාන තලයේ පයිතගරස් යෙදීම් (2D Diagrams)</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
                     <!-- 1. Right Triangle -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 150 120">
-                                <polygon points="25,95 120,95 25,22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.4"/>
-                                <rect x="25" y="83" width="12" height="12" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
-                                <text x="12" y="62" font-size="13" fill="#38bdf8" font-weight="bold">8</text>
-                                <text x="72" y="110" text-anchor="middle" font-size="13" fill="#38bdf8" font-weight="bold">15</text>
-                                <text x="82" y="52" font-size="13" fill="#f43f5e" font-weight="bold">x</text>
+                                <polygon points="25,95 120,95 25,22" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.4"/>
+                                <rect x="25" y="83" width="12" height="12" fill="none" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="12" y="62" font-size="13" fill="#0284c7" font-weight="bold">8</text>
+                                <text x="72" y="110" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="bold">15</text>
+                                <text x="82" y="52" font-size="13" fill="#e11d48" font-weight="bold">x</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">1. කර්ණය සෙවීම</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">1. කර්ණය සෙවීම</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>$x^2 = 8^2 + 15^2 = 64 + 225 = 289$</span></div>
-                                <div class="formula-line"><span>$x = \sqrt{289} =$ <span class="font-semibold text-white">$17\text{ cm}$</span></span></div>
+                                <div class="formula-line"><span>$x = \sqrt{289} =$ <span class="font-semibold text-slate-900">$17\text{ cm}$</span></span></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Split Triangle PQR -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 150 120">
-                                <polygon points="75,18 22,95 128,95" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
-                                <line x1="75" y1="18" x2="75" y2="95" stroke="#fbbf24" stroke-width="2"/>
-                                <rect x="75" y="84" width="11" height="11" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
-                                <text x="48" y="110" text-anchor="middle" font-size="12" fill="#38bdf8" font-weight="bold">8</text>
-                                <text x="102" y="110" text-anchor="middle" font-size="12" fill="#38bdf8" font-weight="bold">7</text>
-                                <text x="112" y="54" font-size="12" fill="#38bdf8" font-weight="bold">25</text>
-                                <text x="64" y="62" font-size="12" fill="#fbbf24" font-weight="bold">h</text>
-                                <text x="42" y="54" font-size="12" fill="#f43f5e" font-weight="bold">x</text>
+                                <polygon points="75,18 22,95 128,95" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.2"/>
+                                <line x1="75" y1="18" x2="75" y2="95" stroke="#d97706" stroke-width="2"/>
+                                <rect x="75" y="84" width="11" height="11" fill="none" stroke="#d97706" stroke-width="1.6"/>
+                                <text x="48" y="110" text-anchor="middle" font-size="12" fill="#0284c7" font-weight="bold">8</text>
+                                <text x="102" y="110" text-anchor="middle" font-size="12" fill="#0284c7" font-weight="bold">7</text>
+                                <text x="112" y="54" font-size="12" fill="#0284c7" font-weight="bold">25</text>
+                                <text x="64" y="62" font-size="12" fill="#d97706" font-weight="bold">h</text>
+                                <text x="42" y="54" font-size="12" fill="#e11d48" font-weight="bold">x</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">2. ලම්බය හරහා සම්බන්ධ ත්‍රිකෝණ</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">2. ලම්බය හරහා සම්බන්ධ ත්‍රිකෝණ</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>$h^2 = 25^2 - 7^2 = 576 \implies h = 24$</span></div>
-                                <div class="formula-line"><span>$x^2 = 24^2 + 8^2 = 640 \implies x =$ <span class="font-semibold text-white">$8\sqrt{10}$</span></span></div>
+                                <div class="formula-line"><span>$x^2 = 24^2 + 8^2 = 640 \implies x =$ <span class="font-semibold text-slate-900">$8\sqrt{10}$</span></span></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Poles Height Difference -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 150 120">
-                                <line x1="25" y1="100" x2="130" y2="100" stroke="#94a3b8" stroke-width="2"/>
-                                <line x1="35" y1="100" x2="35" y2="68" stroke="#38bdf8" stroke-width="3.5"/>
-                                <line x1="115" y1="100" x2="115" y2="25" stroke="#38bdf8" stroke-width="3.5"/>
-                                <line x1="35" y1="68" x2="115" y2="68" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3"/>
-                                <line x1="35" y1="68" x2="115" y2="25" stroke="#f43f5e" stroke-width="2.2"/>
-                                <text x="75" y="114" text-anchor="middle" font-size="12" fill="#38bdf8" font-weight="bold">12 m</text>
-                                <text x="128" y="50" font-size="12" fill="#fbbf24" font-weight="bold">5 m</text>
-                                <text x="68" y="42" font-size="12" fill="#f43f5e" font-weight="bold">x</text>
+                                <line x1="25" y1="100" x2="130" y2="100" stroke="#64748b" stroke-width="2"/>
+                                <line x1="35" y1="100" x2="35" y2="68" stroke="#0284c7" stroke-width="3.5"/>
+                                <line x1="115" y1="100" x2="115" y2="25" stroke="#0284c7" stroke-width="3.5"/>
+                                <line x1="35" y1="68" x2="115" y2="68" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3"/>
+                                <line x1="35" y1="68" x2="115" y2="25" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="75" y="114" text-anchor="middle" font-size="12" fill="#0284c7" font-weight="bold">12 m</text>
+                                <text x="128" y="50" font-size="12" fill="#d97706" font-weight="bold">5 m</text>
+                                <text x="68" y="42" font-size="12" fill="#e11d48" font-weight="bold">x</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">3. කණු දෙකක මුදුන් අතර දුර</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">3. කණු දෙකක මුදුන් අතර දුර</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>උස වෙනස = $8 - 3 = 5\text{ m}$</span></div>
-                                <div class="formula-line"><span>$x = \sqrt{5^2 + 12^2} =$ <span class="font-semibold text-white">$13\text{ m}$</span></span></div>
+                                <div class="formula-line"><span>$x = \sqrt{5^2 + 12^2} =$ <span class="font-semibold text-slate-900">$13\text{ m}$</span></span></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 4. Rhombus Diagonals -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 150 120">
-                                <polygon points="75,15 125,60 75,105 25,60" fill="#1e293b" stroke="#38bdf8" stroke-width="2.3"/>
-                                <line x1="75" y1="15" x2="75" y2="105" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3"/>
-                                <line x1="25" y1="60" x2="125" y2="60" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3"/>
-                                <text x="108" y="34" font-size="12" fill="#38bdf8" font-weight="bold">a</text>
-                                <text x="98" y="55" font-size="11" fill="#fbbf24" font-weight="bold">d₂/2</text>
-                                <text x="80" y="86" font-size="11" fill="#f43f5e" font-weight="bold">d₁/2</text>
+                                <polygon points="75,15 125,60 75,105 25,60" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.3"/>
+                                <line x1="75" y1="15" x2="75" y2="105" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3"/>
+                                <line x1="25" y1="60" x2="125" y2="60" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3"/>
+                                <text x="108" y="34" font-size="12" fill="#0284c7" font-weight="bold">a</text>
+                                <text x="98" y="55" font-size="11" fill="#d97706" font-weight="bold">d₂/2</text>
+                                <text x="80" y="86" font-size="11" fill="#e11d48" font-weight="bold">d₁/2</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">4. රොම්බසයක විකර්ණ</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">4. රොම්බසයක විකර්ණ</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>විකර්ණ ලම්බව සමච්ඡේදනය වේ</span></div>
                                 <div class="formula-line"><span>$a^2 = \left(\frac{d_1}{2}\right)^2 + \left(\frac{d_2}{2}\right)^2$</span></div>
                             </div>
@@ -227,48 +227,48 @@
 
         <!-- TAB 3: 3D DIAGRAMS -->
         <div id="diagrams3d" class="tab-content hidden space-y-6 min-w-0">
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-6 min-w-0">
-                <h2 class="text-xl font-extrabold text-indigo-400">3. ත්‍රිමාණ වස්තුවල පයිතගරස් යෙදීම් (3D Diagrams)</h2>
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 min-w-0">
+                <h2 class="text-xl font-extrabold text-indigo-700">3. ත්‍රිමාණ වස්තුවල පයිතගරස් යෙදීම් (3D Diagrams)</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
                     <!-- 1. Cuboid Space Diagonal -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 155 120">
-                                <rect x="22" y="42" width="76" height="48" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="22,42 44,20 120,20 98,42" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="98,42 120,20 120,68 98,90" fill="#475569" stroke="#38bdf8" stroke-width="2"/>
-                                <line x1="22" y1="90" x2="98" y2="90" stroke="#fbbf24" stroke-width="2"/>
-                                <line x1="22" y1="90" x2="120" y2="20" stroke="#f43f5e" stroke-width="2.2"/>
-                                <text x="60" y="106" text-anchor="middle" font-size="12" fill="#fbbf24" font-weight="bold">a</text>
-                                <text x="114" y="85" font-size="12" fill="#38bdf8" font-weight="bold">b</text>
-                                <text x="128" y="48" font-size="12" fill="#38bdf8" font-weight="bold">c</text>
+                                <rect x="22" y="42" width="76" height="48" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+                                <polygon points="22,42 44,20 120,20 98,42" fill="#e2e8f0" stroke="#0284c7" stroke-width="2"/>
+                                <polygon points="98,42 120,20 120,68 98,90" fill="#cbd5e1" stroke="#0284c7" stroke-width="2"/>
+                                <line x1="22" y1="90" x2="98" y2="90" stroke="#d97706" stroke-width="2"/>
+                                <line x1="22" y1="90" x2="120" y2="20" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="60" y="106" text-anchor="middle" font-size="12" fill="#d97706" font-weight="bold">a</text>
+                                <text x="114" y="85" font-size="12" fill="#0284c7" font-weight="bold">b</text>
+                                <text x="128" y="48" font-size="12" fill="#0284c7" font-weight="bold">c</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">1. ඝනකාභයක සම්මුඛ ශීර්ෂ දුර</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">1. ඝනකාභයක සම්මුඛ ශීර්ෂ දුර</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>පතුල් විකර්ණ² = $a^2 + b^2$</span></div>
-                                <div class="formula-line"><span>විකර්ණය = <span class="font-semibold text-white">$\sqrt{a^2 + b^2 + c^2}$</span></span></div>
+                                <div class="formula-line"><span>විකර්ණය = <span class="font-semibold text-slate-900">$\sqrt{a^2 + b^2 + c^2}$</span></span></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Square Pyramid -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 155 120">
-                                <polygon points="26,82 80,100 126,74 72,56" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-                                <line x1="78" y1="16" x2="26" y2="82" stroke="#38bdf8" stroke-width="2.2"/>
-                                <line x1="78" y1="16" x2="80" y2="100" stroke="#38bdf8" stroke-width="2.2"/>
-                                <line x1="78" y1="16" x2="126" y2="74" stroke="#38bdf8" stroke-width="2.2"/>
-                                <line x1="78" y1="16" x2="76" y2="78" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3"/>
-                                <text x="84" y="52" font-size="12" fill="#fbbf24" font-weight="bold">h</text>
-                                <text x="110" y="96" font-size="12" fill="#f43f5e" font-weight="bold">a</text>
+                                <polygon points="26,82 80,100 126,74 72,56" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/>
+                                <line x1="78" y1="16" x2="26" y2="82" stroke="#0284c7" stroke-width="2.2"/>
+                                <line x1="78" y1="16" x2="80" y2="100" stroke="#0284c7" stroke-width="2.2"/>
+                                <line x1="78" y1="16" x2="126" y2="74" stroke="#0284c7" stroke-width="2.2"/>
+                                <line x1="78" y1="16" x2="76" y2="78" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3"/>
+                                <text x="84" y="52" font-size="12" fill="#d97706" font-weight="bold">h</text>
+                                <text x="110" y="96" font-size="12" fill="#e11d48" font-weight="bold">a</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">2. සවිධ පිරමීඩයක උස හා දාරය</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">2. සවිධ පිරමීඩයක උස හා දාරය</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>පතුල් විකර්ණය = $a\sqrt{2}$ (අර්ධය = $\frac{a\sqrt{2}}{2}$)</span></div>
                                 <div class="formula-line"><span>ඇල දාරය² = $h^2 + \left(\frac{a\sqrt{2}}{2}\right)^2$</span></div>
                             </div>
@@ -276,20 +276,20 @@
                     </div>
 
                     <!-- 3. Right Prism -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 155 120">
-                                <polygon points="24,90 48,46 72,90" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="48,46 108,30 132,74 72,90" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-                                <line x1="48" y1="46" x2="48" y2="90" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3"/>
-                                <text x="53" y="75" font-size="12" fill="#fbbf24" font-weight="bold">h</text>
-                                <text x="48" y="106" text-anchor="middle" font-size="12" fill="#f43f5e" font-weight="bold">b</text>
-                                <text x="108" y="93" font-size="12" fill="#38bdf8" font-weight="bold">l</text>
+                                <polygon points="24,90 48,46 72,90" fill="#e2e8f0" stroke="#0284c7" stroke-width="2"/>
+                                <polygon points="48,46 108,30 132,74 72,90" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+                                <line x1="48" y1="46" x2="48" y2="90" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3"/>
+                                <text x="53" y="75" font-size="12" fill="#d97706" font-weight="bold">h</text>
+                                <text x="48" y="106" text-anchor="middle" font-size="12" fill="#e11d48" font-weight="bold">b</text>
+                                <text x="108" y="93" font-size="12" fill="#0284c7" font-weight="bold">l</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">3. ඍජු ප්‍රිස්මයක විකර්ණ</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">3. ඍජු ප්‍රිස්මයක විකර්ණ</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>පතුලේ විකර්ණ² = $b^2 + l^2$</span></div>
                                 <div class="formula-line"><span>ප්‍රිස්ම විකර්ණ² = පතුල් විකර්ණ² + $h^2$</span></div>
                             </div>
@@ -297,22 +297,22 @@
                     </div>
 
                     <!-- 4. Cube Diagonal -->
-                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-5 min-w-0">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-5 min-w-0">
                         <div class="shrink-0">
                             <svg class="w-28 h-24" viewBox="0 0 155 120">
-                                <rect x="34" y="42" width="54" height="54" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="34,42 56,20 110,20 88,42" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="88,42 110,20 110,74 88,96" fill="#475569" stroke="#38bdf8" stroke-width="2"/>
-                                <line x1="34" y1="96" x2="110" y2="20" stroke="#f43f5e" stroke-width="2.2"/>
-                                <text x="61" y="110" text-anchor="middle" font-size="13" fill="#38bdf8" font-weight="bold">a</text>
-                                <text x="120" y="52" font-size="13" fill="#38bdf8" font-weight="bold">a</text>
+                                <rect x="34" y="42" width="54" height="54" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+                                <polygon points="34,42 56,20 110,20 88,42" fill="#e2e8f0" stroke="#0284c7" stroke-width="2"/>
+                                <polygon points="88,42 110,20 110,74 88,96" fill="#cbd5e1" stroke="#0284c7" stroke-width="2"/>
+                                <line x1="34" y1="96" x2="110" y2="20" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="61" y="110" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="bold">a</text>
+                                <text x="120" y="52" font-size="13" fill="#0284c7" font-weight="bold">a</text>
                             </svg>
                         </div>
                         <div class="flex-1 min-w-0 w-full space-y-1.5">
-                            <h3 class="font-semibold text-white text-sm">4. ඝනකයක සම්මුඛ ශීර්ෂ දුර</h3>
-                            <div class="bg-slate-900 p-3 rounded-xl text-xs sm:text-sm text-indigo-300 space-y-1 min-w-0">
+                            <h3 class="font-semibold text-slate-900 text-sm">4. ඝනකයක සම්මුඛ ශීර්ෂ දුර</h3>
+                            <div class="bg-slate-100 p-3 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1 min-w-0 border border-slate-200">
                                 <div class="formula-line"><span>විකර්ණය² = $a^2 + a^2 + a^2 = 3a^2$</span></div>
-                                <div class="formula-line"><span>විකර්ණය = <span class="font-semibold text-white">$a\sqrt{3}$</span></span></div>
+                                <div class="formula-line"><span>විකර්ණය = <span class="font-semibold text-slate-900">$a\sqrt{3}$</span></span></div>
                             </div>
                         </div>
                     </div>
@@ -322,240 +322,240 @@
 
         <!-- TAB 4: 30 WORKED EXAMPLES -->
         <div id="examples" class="tab-content hidden space-y-6 min-w-0">
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-5 min-w-0">
-                <h2 class="text-xl font-extrabold text-indigo-400">✏️ පයිතගරස් සම්බන්ධය — සුළු කිරීම් (ගණන් 30)</h2>
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5 min-w-0">
+                <h2 class="text-xl font-extrabold text-indigo-700">✏️ පයිතගරස් සම්බන්ධය — සුළු කිරීම් (ගණන් 30)</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(1) සෘජුකෝණික ත්‍රිකෝණයක පාද 8 cm සහ 15 cm නම් කර්ණය සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">කර්ණය² = $8^2 + 15^2 = 64 + 225 = 289 \implies$ <span class="font-semibold text-white">$17\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(1) සෘජුකෝණික ත්‍රිකෝණයක පාද 8 cm සහ 15 cm නම් කර්ණය සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">කර්ණය² = $8^2 + 15^2 = 64 + 225 = 289 \implies$ <span class="font-semibold text-slate-900">$17\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(2) කර්ණය 25 cm හා එක් පාදයක් 7 cm වූ ඍජුකෝණික ත්‍රිකෝණයක අනෙක් පාදය සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">පාදය² = $25^2 - 7^2 = 625 - 49 = 576 \implies$ <span class="font-semibold text-white">$24\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(2) කර්ණය 25 cm හා එක් පාදයක් 7 cm වූ ඍජුකෝණික ත්‍රිකෝණයක අනෙක් පාදය සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">පාදය² = $25^2 - 7^2 = 625 - 49 = 576 \implies$ <span class="font-semibold text-slate-900">$24\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(3) කුඩා පාද 9 cm සහ 12 cm වන ඍජුකෝණික ත්‍රිකෝණයක කර්ණය සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">කර්ණය² = $9^2 + 12^2 = 81 + 144 = 225 \implies$ <span class="font-semibold text-white">$15\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(3) කුඩා පාද 9 cm සහ 12 cm වන ඍජුකෝණික ත්‍රිකෝණයක කර්ණය සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">කර්ණය² = $9^2 + 12^2 = 81 + 144 = 225 \implies$ <span class="font-semibold text-slate-900">$15\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(4) වැඩි පාද 24 cm සහ 25 cm වන ඍජුකෝණික ත්‍රිකෝණයක අනෙක් පාදය සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">පාදය² = $25^2 - 24^2 = 625 - 576 = 49 \implies$ <span class="font-semibold text-white">$7\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(4) වැඩි පාද 24 cm සහ 25 cm වන ඍජුකෝණික ත්‍රිකෝණයක අනෙක් පාදය සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">පාදය² = $25^2 - 24^2 = 625 - 576 = 49 \implies$ <span class="font-semibold text-slate-900">$7\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(5) රූපයේ $PS \perp QR$, $PR = 25\text{ cm}$, $SR = 7\text{ cm}$, $QS = 8\text{ cm}$ නම් $PQ$ සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$PS^2 = 25^2 - 7^2 = 576 \implies PS = 24$; $PQ^2 = 24^2 + 8^2 = 640 \implies$ <span class="font-semibold text-white">$8\sqrt{10}\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(5) රූපයේ $PS \perp QR$, $PR = 25\text{ cm}$, $SR = 7\text{ cm}$, $QS = 8\text{ cm}$ නම් $PQ$ සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$PS^2 = 25^2 - 7^2 = 576 \implies PS = 24$; $PQ^2 = 24^2 + 8^2 = 640 \implies$ <span class="font-semibold text-slate-900">$8\sqrt{10}\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(6) ඍජුකෝණික ත්‍රිකෝණයක කුඩා පාදය 5 cm වන අතර අනෙක් පාදය කර්ණයට වඩා 1 cm අඩු නම් පාද දෙක සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$5^2 + x^2 = (x+1)^2 \implies 25 = 2x + 1 \implies x =$ <span class="font-semibold text-white">$12\text{ cm}$</span>, කර්ණය = <span class="font-semibold text-white">$13\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(6) ඍජුකෝණික ත්‍රිකෝණයක කුඩා පාදය 5 cm වන අතර අනෙක් පාදය කර්ණයට වඩා 1 cm අඩු නම් පාද දෙක සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$5^2 + x^2 = (x+1)^2 \implies 25 = 2x + 1 \implies x =$ <span class="font-semibold text-slate-900">$12\text{ cm}$</span>, කර්ණය = <span class="font-semibold text-slate-900">$13\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(7) 12 m පරතරයකින් ඇති 3 m සහ 8 m උස පහන් කණු දෙකක මුදුන් අතර දුර සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">උස වෙනස = $8 - 3 = 5\text{ m}$; දුර = $\sqrt{5^2 + 12^2} =$ <span class="font-semibold text-white">$13\text{ m}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(7) 12 m පරතරයකින් ඇති 3 m සහ 8 m උස පහන් කණු දෙකක මුදුන් අතර දුර සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">උස වෙනස = $8 - 3 = 5\text{ m}$; දුර = $\sqrt{5^2 + 12^2} =$ <span class="font-semibold text-slate-900">$13\text{ m}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(8) පැත්ත 109 cm වන රොම්බසයක එක් විකර්ණයක් 120 cm නම් අනෙක් විකර්ණය සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$(d_2/2)^2 = 109^2 - 60^2 = 11881 - 3600 = 8281 \implies d_2/2 = 91 \implies$ <span class="font-semibold text-white">$182\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(8) පැත්ත 109 cm වන රොම්බසයක එක් විකර්ණයක් 120 cm නම් අනෙක් විකර්ණය සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$(d_2/2)^2 = 109^2 - 60^2 = 11881 - 3600 = 8281 \implies d_2/2 = 91 \implies$ <span class="font-semibold text-slate-900">$182\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(9) දිග 8 cm, පළල 5 cm, උස 3 cm වූ ඝනකාභයක සම්මුඛ ශීර්ෂ දෙකක් අතර දුර සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$AC^2 = 8^2 + 5^2 = 89$; $AF^2 = 89 + 3^2 = 98 \implies$ <span class="font-semibold text-white">$7\sqrt{2}\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(9) දිග 8 cm, පළල 5 cm, උස 3 cm වූ ඝනකාභයක සම්මුඛ ශීර්ෂ දෙකක් අතර දුර සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$AC^2 = 8^2 + 5^2 = 89$; $AF^2 = 89 + 3^2 = 98 \implies$ <span class="font-semibold text-slate-900">$7\sqrt{2}\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(10) ඝනකාභයක $PQ = 12\text{ cm}$, $QR = 8\text{ cm}$, $RV = 9\text{ cm}$ නම් $SQ$ සහ $QW$ සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$SQ = \sqrt{12^2 + 8^2} =$ <span class="font-semibold text-white">$4\sqrt{13}\text{ cm}$</span>; $QW = \sqrt{208 + 81} =$ <span class="font-semibold text-white">$17\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(10) ඝනකාභයක $PQ = 12\text{ cm}$, $QR = 8\text{ cm}$, $RV = 9\text{ cm}$ නම් $SQ$ සහ $QW$ සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$SQ = \sqrt{12^2 + 8^2} =$ <span class="font-semibold text-slate-900">$4\sqrt{13}\text{ cm}$</span>; $QW = \sqrt{208 + 81} =$ <span class="font-semibold text-slate-900">$17\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(11) පතුලේ පැත්ත 8 m හා ඇල දාරය 10 m වන සමචතුරස්‍රාකාර පිරමීඩයක $LN$ සහ සිරස් උස $OR$ සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$LN = \sqrt{8^2 + 8^2} =$ <span class="font-semibold text-white">$8\sqrt{2}\text{ m}$</span>; $NR = 4\sqrt{2}\text{ m} \implies OR = \sqrt{10^2 - (4\sqrt{2})^2} =$ <span class="font-semibold text-white">$\sqrt{68} = 2\sqrt{17}\text{ m}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(11) පතුලේ පැත්ත 8 m හා ඇල දාරය 10 m වන සමචතුරස්‍රාකාර පිරමීඩයක $LN$ සහ සිරස් උස $OR$ සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$LN = \sqrt{8^2 + 8^2} =$ <span class="font-semibold text-slate-900">$8\sqrt{2}\text{ m}$</span>; $NR = 4\sqrt{2}\text{ m} \implies OR = \sqrt{10^2 - (4\sqrt{2})^2} =$ <span class="font-semibold text-slate-900">$\sqrt{68} = 2\sqrt{17}\text{ m}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(12) සෘජු ප්‍රිස්මයක පතුල $4.5\text{ cm} \times 2\text{ cm}$ සහ උස $EC = 1.5\text{ cm}$ නම් $BE$ සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$BE = \sqrt{2^2 + 1.5^2} = \sqrt{4 + 2.25} = \sqrt{6.25} =$ <span class="font-semibold text-white">$2.5\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(12) සෘජු ප්‍රිස්මයක පතුල $4.5\text{ cm} \times 2\text{ cm}$ සහ උස $EC = 1.5\text{ cm}$ නම් $BE$ සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$BE = \sqrt{2^2 + 1.5^2} = \sqrt{4 + 2.25} = \sqrt{6.25} =$ <span class="font-semibold text-slate-900">$2.5\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(13) (12) ගැටලුවේ ප්‍රිස්මයේ $AE$ දිග සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$AC^2 = 4.5^2 + 2^2 = 20.25 + 4 = 24.25$; $AE = \sqrt{24.25 + 1.5^2} = \sqrt{26.5} =$ <span class="font-semibold text-white">$\frac{\sqrt{106}}{2}\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(13) (12) ගැටලුවේ ප්‍රිස්මයේ $AE$ දිග සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$AC^2 = 4.5^2 + 2^2 = 20.25 + 4 = 24.25$; $AE = \sqrt{24.25 + 1.5^2} = \sqrt{26.5} =$ <span class="font-semibold text-slate-900">$\frac{\sqrt{106}}{2}\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(14) සෘජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 8 cm, 15 cm, 17 cm.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$8^2 + 15^2 = 64 + 225 = 289 = 17^2 \implies$ <span class="font-semibold text-emerald-400">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(14) සෘජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 8 cm, 15 cm, 17 cm.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$8^2 + 15^2 = 64 + 225 = 289 = 17^2 \implies$ <span class="font-semibold text-emerald-600">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(15) ඍජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 6 cm, 9 cm, 11 cm.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$6^2 + 9^2 = 36 + 81 = 117 \neq 121$ ($11^2$) $\implies$ <span class="font-semibold text-rose-400">නොවේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(15) ඍජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 6 cm, 9 cm, 11 cm.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$6^2 + 9^2 = 36 + 81 = 117 \neq 121$ ($11^2$) $\implies$ <span class="font-semibold text-rose-600">නොවේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(16) ඍජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 4.5 cm, 6.0 cm, 7.5 cm.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$4.5^2 + 6.0^2 = 20.25 + 36 = 56.25 = 7.5^2 \implies$ <span class="font-semibold text-emerald-400">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(16) ඍජුකෝණික ත්‍රිකෝණයක් වේදැයි පරීක්ෂා කරන්න: 4.5 cm, 6.0 cm, 7.5 cm.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$4.5^2 + 6.0^2 = 20.25 + 36 = 56.25 = 7.5^2 \implies$ <span class="font-semibold text-emerald-600">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(17) 4 cm, 8 cm, 10 cm රේඛා ඛණ්ඩ ත්‍රිත්වය ඍජුකෝණික ත්‍රිකෝණයක පාද වේද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$4^2 + 8^2 = 16 + 64 = 80 \neq 100$ ($10^2$) $\implies$ <span class="font-semibold text-rose-400">නොපිහිටයි.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(17) 4 cm, 8 cm, 10 cm රේඛා ඛණ්ඩ ත්‍රිත්වය ඍජුකෝණික ත්‍රිකෝණයක පාද වේද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$4^2 + 8^2 = 16 + 64 = 80 \neq 100$ ($10^2$) $\implies$ <span class="font-semibold text-rose-600">නොපිහිටයි.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(18) $A \to B$ පියවර 60, $B \to C$ පියවර 32, $C \to A$ පියවර 68 නම් $\hat{B}$ ඍජු කෝණයක්ද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$60^2 + 32^2 = 3600 + 1024 = 4624 = 68^2 \implies$ <span class="font-semibold text-emerald-400">ඔව්, $\hat{B} = 90^\circ$ වේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(18) $A \to B$ පියවර 60, $B \to C$ පියවර 32, $C \to A$ පියවර 68 නම් $\hat{B}$ ඍජු කෝණයක්ද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$60^2 + 32^2 = 3600 + 1024 = 4624 = 68^2 \implies$ <span class="font-semibold text-emerald-600">ඔව්, $\hat{B} = 90^\circ$ වේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(19) ත්‍රිකෝණයක පාද 21 m, 28 m, 35 m නම් $M$ ශීර්ෂ කෝණය කීයද? (කර්ණය $LN = 35\text{ m}$)</div>
-                        <div class="text-slate-300 text-sm math-wrap">$21^2 + 28^2 = 441 + 784 = 1225 = 35^2 \implies \hat{M} =$ <span class="font-semibold text-white">$90^\circ$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(19) ත්‍රිකෝණයක පාද 21 m, 28 m, 35 m නම් $M$ ශීර්ෂ කෝණය කීයද? (කර්ණය $LN = 35\text{ m}$)</div>
+                        <div class="text-slate-700 text-sm math-wrap">$21^2 + 28^2 = 441 + 784 = 1225 = 35^2 \implies \hat{M} =$ <span class="font-semibold text-slate-900">$90^\circ$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(20) $AB = 41\text{ cm}$, $AO = 9\text{ cm}$, $OB = 40\text{ cm}$ නම් $\widehat{AOB}$ කුමක්ද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$9^2 + 40^2 = 81 + 1600 = 1681 = 41^2 \implies$ <span class="font-semibold text-emerald-400">ඍජු කෝණයකි ($90^\circ$).</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(20) $AB = 41\text{ cm}$, $AO = 9\text{ cm}$, $OB = 40\text{ cm}$ නම් $\widehat{AOB}$ කුමක්ද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$9^2 + 40^2 = 81 + 1600 = 1681 = 41^2 \implies$ <span class="font-semibold text-emerald-600">ඍජු කෝණයකි ($90^\circ$).</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(21) $ABC$ ත්‍රිකෝණයේ $AB = 7\text{ cm}$, $BC = 25\text{ cm}$, $CA = 24\text{ cm}$ නම් එය ඍජුකෝණිකද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$7^2 + 24^2 = 49 + 576 = 625 = 25^2 \implies$ <span class="font-semibold text-emerald-400">ඔව්, $\hat{A} = 90^\circ$ වේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(21) $ABC$ ත්‍රිකෝණයේ $AB = 7\text{ cm}$, $BC = 25\text{ cm}$, $CA = 24\text{ cm}$ නම් එය ඍජුකෝණිකද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$7^2 + 24^2 = 49 + 576 = 625 = 25^2 \implies$ <span class="font-semibold text-emerald-600">ඔව්, $\hat{A} = 90^\circ$ වේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(22) $3\text{ cm}$, $3\text{ cm}$, $3\sqrt{2}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$3^2 + 3^2 = 18 = (3\sqrt{2})^2 \implies$ <span class="font-semibold text-emerald-400">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(22) $3\text{ cm}$, $3\text{ cm}$, $3\sqrt{2}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$3^2 + 3^2 = 18 = (3\sqrt{2})^2 \implies$ <span class="font-semibold text-emerald-600">ඔව්, ඍජුකෝණික ත්‍රිකෝණයකි.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(23) $\sqrt{2}\text{ cm}$, $\sqrt{3}\text{ cm}$, $\sqrt{6}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$(\sqrt{2})^2 + (\sqrt{3})^2 = 2 + 3 = 5 \neq 6 = (\sqrt{6})^2 \implies$ <span class="font-semibold text-rose-400">නොවේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(23) $\sqrt{2}\text{ cm}$, $\sqrt{3}\text{ cm}$, $\sqrt{6}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$(\sqrt{2})^2 + (\sqrt{3})^2 = 2 + 3 = 5 \neq 6 = (\sqrt{6})^2 \implies$ <span class="font-semibold text-rose-600">නොවේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(24) $\sqrt{3}\text{ cm}$, $6\text{ cm}$, $2\sqrt{39}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$(\sqrt{3})^2 + 6^2 = 3 + 36 = 39$; $(2\sqrt{39})^2 = 156 \neq 39 \implies$ <span class="font-semibold text-rose-400">නොවේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(24) $\sqrt{3}\text{ cm}$, $6\text{ cm}$, $2\sqrt{39}\text{ cm}$ පාද ඇති ත්‍රිකෝණය ඍජුකෝණිකද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$(\sqrt{3})^2 + 6^2 = 3 + 36 = 39$; $(2\sqrt{39})^2 = 156 \neq 39 \implies$ <span class="font-semibold text-rose-600">නොවේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(25) නිවසක මුල්ලක $AB = 4\text{ m}$, $BC = 3\text{ m}$, $CA = 5\text{ m}$ නම් මුල්ල ගැන කුමක් කිව හැකිද?</div>
-                        <div class="text-slate-300 text-sm math-wrap">$4^2 + 3^2 = 16 + 9 = 25 = 5^2 \implies$ <span class="font-semibold text-emerald-400">බිත්ති දෙක එකිනෙකට ලම්බ ($90^\circ$) වේ.</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(25) නිවසක මුල්ලක $AB = 4\text{ m}$, $BC = 3\text{ m}$, $CA = 5\text{ m}$ නම් මුල්ල ගැන කුමක් කිව හැකිද?</div>
+                        <div class="text-slate-700 text-sm math-wrap">$4^2 + 3^2 = 16 + 9 = 25 = 5^2 \implies$ <span class="font-semibold text-emerald-600">බිත්ති දෙක එකිනෙකට ලම්බ ($90^\circ$) වේ.</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(26) $AB = AC = kx$, $BC = k^2x$ සමද්විපාද ත්‍රිකෝණය ඍජුකෝණික නම් $k$ සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">$(kx)^2 + (kx)^2 = (k^2x)^2 \implies 2k^2 = k^4 \implies k^2 = 2 \implies$ <span class="font-semibold text-white">$k = \sqrt{2}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(26) $AB = AC = kx$, $BC = k^2x$ සමද්විපාද ත්‍රිකෝණය ඍජුකෝණික නම් $k$ සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">$(kx)^2 + (kx)^2 = (k^2x)^2 \implies 2k^2 = k^4 \implies k^2 = 2 \implies$ <span class="font-semibold text-slate-900">$k = \sqrt{2}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(27) පැත්ත 10 cm වූ ඝනකයක සම්මුඛ ශීර්ෂ දෙකක් අතර දුර සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">විකර්ණය = $\sqrt{10^2 + 10^2 + 10^2} = \sqrt{300} =$ <span class="font-semibold text-white">$10\sqrt{3}\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(27) පැත්ත 10 cm වූ ඝනකයක සම්මුඛ ශීර්ෂ දෙකක් අතර දුර සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">විකර්ණය = $\sqrt{10^2 + 10^2 + 10^2} = \sqrt{300} =$ <span class="font-semibold text-slate-900">$10\sqrt{3}\text{ cm}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(28) පාද 1.5 m සහ 2.0 m වූ සෘජුකෝණාස්‍රාකාර රාමුවක විකර්ණයේ දිග සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">විකර්ණය = $\sqrt{1.5^2 + 2^2} = \sqrt{2.25 + 4} = \sqrt{6.25} =$ <span class="font-semibold text-white">$2.5\text{ m}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(28) පාද 1.5 m සහ 2.0 m වූ සෘජුකෝණාස්‍රාකාර රාමුවක විකර්ණයේ දිග සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">විකර්ණය = $\sqrt{1.5^2 + 2^2} = \sqrt{2.25 + 4} = \sqrt{6.25} =$ <span class="font-semibold text-slate-900">$2.5\text{ m}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(29) ගසක් පොළොවේ සිට 1 m ඉහළින් කැඩී මුලේ සිට 2.4 m දුරින් බිම වැටුණි නම් කැඩුණු කොටසේ දිග සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">කැඩුණු කොටස = $\sqrt{1^2 + 2.4^2} = \sqrt{1 + 5.76} = \sqrt{6.76} =$ <span class="font-semibold text-white">$2.6\text{ m}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(29) ගසක් පොළොවේ සිට 1 m ඉහළින් කැඩී මුලේ සිට 2.4 m දුරින් බිම වැටුණි නම් කැඩුණු කොටසේ දිග සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">කැඩුණු කොටස = $\sqrt{1^2 + 2.4^2} = \sqrt{1 + 5.76} = \sqrt{6.76} =$ <span class="font-semibold text-slate-900">$2.6\text{ m}$</span></div>
                     </div>
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-1.5 min-w-0">
-                        <div class="font-semibold text-amber-300 text-sm">(30) දිග 6 cm, පළල 5 cm, උස 12 cm වන ඝනකාභයක විකර්ණයේ දිග සොයන්න.</div>
-                        <div class="text-slate-300 text-sm math-wrap">විකර්ණය = $\sqrt{6^2 + 5^2 + 12^2} = \sqrt{36 + 25 + 144} = \sqrt{205} =$ <span class="font-semibold text-white">$\sqrt{205}\text{ cm}$</span></div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 min-w-0">
+                        <div class="font-semibold text-amber-800 text-sm">(30) දිග 6 cm, පළල 5 cm, උස 12 cm වන ඝනකාභයක විකර්ණයේ දිග සොයන්න.</div>
+                        <div class="text-slate-700 text-sm math-wrap">විකර්ණය = $\sqrt{6^2 + 5^2 + 12^2} = \sqrt{36 + 25 + 144} = \sqrt{205} =$ <span class="font-semibold text-slate-900">$\sqrt{205}\text{ cm}$</span></div>
                     </div>
                 </div>
             </div>
 
             <!-- Interactive Pythagoras & Converse Calculator -->
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-xl space-y-4 min-w-0">
-                <h3 class="text-lg font-semibold text-indigo-400">🧮 ඉක්මන් පයිතගරස් හා ත්‍රිමාණ විකර්ණ ගණකය</h3>
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 min-w-0">
+                <h3 class="text-lg font-semibold text-indigo-700">🧮 ඉක්මන් පයිතගරස් හා ත්‍රිමාණ විකර්ණ ගණකය</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">1 වන අගය ($a$):</label>
-                        <input type="number" id="py-a" placeholder="උදා: 8" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">1 වන අගය ($a$):</label>
+                        <input type="number" id="py-a" placeholder="උදා: 8" step="any" class="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 shadow-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">2 වන අගය ($b$):</label>
-                        <input type="number" id="py-b" placeholder="උදා: 5" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">2 වන අගය ($b$):</label>
+                        <input type="number" id="py-b" placeholder="උදා: 5" step="any" class="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 shadow-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">3 වන අගය ($c$ - 3D සඳහා):</label>
-                        <input type="number" id="py-c" placeholder="උදා: 3 (නැත්නම් 0)" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">3 වන අගය ($c$ - 3D සඳහා):</label>
+                        <input type="number" id="py-c" placeholder="උදා: 3 (නැත්නම් 0)" step="any" class="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 shadow-sm">
                     </div>
                 </div>
-                <button onclick="runPythagorasCalc()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-sm transition">ගණනය කරන්න</button>
-                <div id="py-output" class="hidden p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-sm space-y-1 math-wrap"></div>
+                <button onclick="runPythagorasCalc()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm transition">ගණනය කරන්න</button>
+                <div id="py-output" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-1 math-wrap"></div>
             </div>
         </div>
 
         <!-- TAB 5: 50 MCQS EXAM SIMULATOR -->
         <div id="quiz" class="tab-content hidden space-y-6 min-w-0">
-            <div id="quizSetupCard" class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 text-center space-y-4 shadow-xl">
-                <span class="px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 font-semibold text-xs border border-indigo-500/20">TECH HUB AL • Online Exam Simulator</span>
-                <h2 class="text-2xl font-extrabold text-white">SFT 3 වන ඒකකය - MCQ ප්‍රශ්නාවලිය (ප්‍රශ්න 50)</h2>
-                <p class="text-sm text-slate-400 max-w-xl mx-auto">පයිතගරස් ප්‍රමේයය, ද්විමාන/ත්‍රිමාණ භාවිත සහ විලෝමය ඇසුරෙන් සකස් කළ බහුවරණ ප්‍රශ්න 50ක්.</p>
-                <button onclick="startExamSession()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-sm shadow transition">ප්‍රශ්න පත්‍රය අරඹන්න 🚀</button>
+            <div id="quizSetupCard" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+                <span class="px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 font-semibold text-xs border border-indigo-500/20">TECH HUB AL • Online Exam Simulator</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">SFT 3 වන ඒකකය - MCQ ප්‍රශ්නාවලිය (ප්‍රශ්න 50)</h2>
+                <p class="text-sm text-slate-600 max-w-xl mx-auto">පයිතගරස් ප්‍රමේයය, ද්විමාන/ත්‍රිමාණ භාවිත සහ විලෝමය ඇසුරෙන් සකස් කළ බහුවරණ ප්‍රශ්න 50ක්.</p>
+                <button onclick="startExamSession()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm shadow transition">ප්‍රශ්න පත්‍රය අරඹන්න 🚀</button>
             </div>
 
             <!-- Active Exam Area -->
             <div id="activeExamArea" class="hidden space-y-5 min-w-0">
-                <div class="bg-slate-900 rounded-2xl shadow-lg border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">SFT - Unit 3</span>
-                        <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">පයිතගරස් සම්බන්ධය</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">SFT - Unit 3</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">පයිතගරස් සම්බන්ධය</h3>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
-                        <label class="flex items-center gap-2 cursor-pointer bg-slate-800 px-3 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">
-                            <input type="checkbox" id="instantCheckToggle" class="rounded text-indigo-600 focus:ring-indigo-500 bg-slate-900 border-slate-700" checked>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">
+                            <input type="checkbox" id="instantCheckToggle" class="rounded text-indigo-600 focus:ring-indigo-500 bg-white border-slate-300" checked>
                             <span>ක්ෂණික පිළිතුරු පෙන්වන්න</span>
                         </label>
-                        <div class="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 text-amber-300 px-3.5 py-2 rounded-xl font-mono font-bold text-sm">
+                        <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-3.5 py-2 rounded-xl font-mono font-bold text-sm">
                             <span>⏱️</span>
                             <span id="examTimerDisplay">50:00</span>
                         </div>
-                        <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-xl text-xs sm:text-sm shadow transition">විභාගය අවසන් කරන්න</button>
+                        <button onclick="confirmSubmitExam()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl text-xs sm:text-sm shadow transition">විභාගය අවසන් කරන්න</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0">
-                    <div class="lg:col-span-8 bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-5 sm:p-7 flex flex-col justify-between min-w-0">
+                    <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between min-w-0">
                         <div>
-                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
                                 <span id="qNumberBadge" class="px-3 py-1 bg-indigo-600 text-white font-extrabold text-sm rounded-xl">ප්‍රශ්නය 01 / 50</span>
-                                <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-slate-700 text-slate-300 hover:bg-amber-500/10">
+                                <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-slate-300 text-slate-700 hover:bg-amber-500/10">
                                     <span>🚩</span>
                                     <span id="flagBtnText">පසුව බැලීමට</span>
                                 </button>
                             </div>
 
-                            <p id="qStemText" class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-6 break-words">ප්‍රශ්නය මෙහි දිස්වේ...</p>
+                            <p id="qStemText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6 break-words">ප්‍රශ්නය මෙහි දිස්වේ...</p>
                             <div id="qOptionsList" class="space-y-3"></div>
 
-                            <div id="qExplanationBox" class="hidden mt-6 p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 text-indigo-100 text-sm">
-                                <div class="font-semibold text-indigo-400 mb-1">💡 පැහැදිලි කිරීම (Explanation):</div>
-                                <p id="qExplanationText" class="leading-relaxed text-slate-300 break-words"></p>
+                            <div id="qExplanationBox" class="hidden mt-6 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-sm">
+                                <div class="font-semibold text-indigo-700 mb-1">💡 පැහැදිලි කිරීම (Explanation):</div>
+                                <p id="qExplanationText" class="leading-relaxed text-slate-700 break-words"></p>
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-800 gap-2">
-                            <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition disabled:opacity-40">← පෙර ප්‍රශ්නය</button>
-                            <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow transition">ඊළඟ ප්‍රශ්නය →</button>
+                        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-200 gap-2">
+                            <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition disabled:opacity-40">← පෙර ප්‍රශ්නය</button>
+                            <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow transition">ඊළඟ ප්‍රශ්නය →</button>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-4 bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-5 flex flex-col justify-between h-fit min-w-0">
+                    <div class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between h-fit min-w-0">
                         <div>
-                            <h4 class="text-sm font-semibold text-white mb-3 flex items-center justify-between">
+                            <h4 class="text-sm font-semibold text-slate-900 mb-3 flex items-center justify-between">
                                 <span>ප්‍රශ්න පුවරුව (Palette)</span>
-                                <span id="answeredCountBadge" class="text-xs font-semibold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">0 / 50</span>
+                                <span id="answeredCountBadge" class="text-xs font-semibold text-indigo-700 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20">0 / 50</span>
                             </h4>
                             <div id="questionPaletteGrid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1"></div>
                         </div>
-                        <button onclick="exitToSetup()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">← මෙනුවට යන්න</button>
+                        <button onclick="exitToSetup()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-xs transition">← මෙනුවට යන්න</button>
                     </div>
                 </div>
             </div>
 
             <!-- Exam Results Section -->
             <div id="examResultsArea" class="hidden space-y-6 min-w-0">
-                <div class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-6 sm:p-8 text-center">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">විභාග ප්‍රතිඵල වාර්තාව</h2>
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">විභාග ප්‍රතිඵල වාර්තාව</h2>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto my-6">
-                        <div class="p-4 rounded-2xl bg-slate-800"><div class="text-xs font-semibold text-indigo-400">ප්‍රතිශතය</div><div id="resPercent" class="text-2xl font-extrabold text-white mt-1">0%</div></div>
-                        <div class="p-4 rounded-2xl bg-slate-800"><div class="text-xs font-semibold text-emerald-400">නිවැරදි</div><div id="resCorrect" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div></div>
-                        <div class="p-4 rounded-2xl bg-slate-800"><div class="text-xs font-semibold text-rose-400">වැරදි</div><div id="resWrong" class="text-2xl font-extrabold text-rose-400 mt-1">0</div></div>
-                        <div class="p-4 rounded-2xl bg-slate-800"><div class="text-xs font-semibold text-slate-400">නොදුන්</div><div id="resSkipped" class="text-2xl font-extrabold text-slate-300 mt-1">0</div></div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200"><div class="text-xs font-semibold text-indigo-700">ප්‍රතිශතය</div><div id="resPercent" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div></div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200"><div class="text-xs font-semibold text-emerald-600">නිවැරදි</div><div id="resCorrect" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div></div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200"><div class="text-xs font-semibold text-rose-600">වැරදි</div><div id="resWrong" class="text-2xl font-extrabold text-rose-600 mt-1">0</div></div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200"><div class="text-xs font-semibold text-slate-600">නොදුන්</div><div id="resSkipped" class="text-2xl font-extrabold text-slate-700 mt-1">0</div></div>
                     </div>
                     <div class="flex flex-wrap justify-center gap-3">
-                        <button onclick="exitToSetup()" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-semibold text-sm">මෙනුවට යන්න</button>
-                        <button onclick="startExamSession()" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm">නැවත උත්සාහ කරන්න</button>
+                        <button onclick="exitToSetup()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">මෙනුවට යන්න</button>
+                        <button onclick="startExamSession()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">නැවත උත්සාහ කරන්න</button>
                     </div>
                 </div>
-                <div class="bg-slate-900 rounded-3xl shadow-lg border border-slate-800 p-6">
-                    <h3 class="text-lg font-semibold text-white mb-4">සම්පූර්ණ පිළිතුරු විවරණය</h3>
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-semibold text-slate-900 mb-4">සම්පූර්ණ පිළිතුරු විවරණය</h3>
                     <div id="reviewQuestionsContainer" class="space-y-5"></div>
                 </div>
             </div>
@@ -564,25 +564,25 @@
     </div>
 
     <!-- Modal -->
-    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-800 space-y-4">
-            <h3 class="text-lg font-semibold text-white">විභාගය අවසන් කරන්නද?</h3>
-            <p class="text-sm text-slate-400">ඔබේ පිළිතුරු සුරැකී ප්‍රතිඵල ලබා දෙනු ඇත.</p>
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <h3 class="text-lg font-semibold text-slate-900">විභාගය අවසන් කරන්නද?</h3>
+            <p class="text-sm text-slate-600">ඔබේ පිළිතුරු සුරැකී ප්‍රතිඵල ලබා දෙනු ඇත.</p>
             <div class="flex justify-end gap-2.5 pt-2">
-                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm">අවලංගු කරන්න</button>
-                <button onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-sm">ඔව්, ප්‍රතිඵල බලන්න</button>
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">අවලංගු කරන්න</button>
+                <button onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">ඔව්, ප්‍රතිඵල බලන්න</button>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 mt-12 w-full">
+    <footer class="bg-white text-slate-600 border-t border-slate-200 mt-12 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div>
-                <span class="font-extrabold text-white tracking-wide">TECH HUB AL</span>
+                <span class="font-extrabold text-slate-900 tracking-wide">TECH HUB AL</span>
                 <span class="text-xs text-slate-500 block sm:inline sm:ml-2">අ.පො.ස. (උසස් පෙළ) තාක්ෂණය සඳහා විද්‍යාව (SFT)</span>
             </div>
-            <div class="px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs sm:text-sm font-semibold text-indigo-400 tracking-wide">
+            <div class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold text-indigo-600 tracking-wide">
                 Created By Vinura Ransila
             </div>
         </div>
@@ -592,7 +592,7 @@
         function openTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(b => {
-                b.className = "tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800 hover:text-white";
+                b.className = "tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-slate-700 hover:bg-slate-200 hover:text-slate-900";
             });
             document.getElementById(tabName).classList.remove('hidden');
             if (btn) {
@@ -617,12 +617,12 @@
             const diag3d = Math.sqrt(a * a + b * b + c * c);
             const diffLeg = b > a ? Math.sqrt(b * b - a * a) : null;
 
-            let html = `<div>2D කර්ණය ($\\sqrt{a^2 + b^2}$): <span class="font-semibold text-white">${hyp2d.toFixed(4)}</span></div>`;
+            let html = `<div>2D කර්ණය ($\\sqrt{a^2 + b^2}$): <span class="font-semibold text-slate-900">${hyp2d.toFixed(4)}</span></div>`;
             if (c > 0) {
-                html += `<div>3D විකර්ණය ($\\sqrt{a^2 + b^2 + c^2}$): <span class="font-semibold text-white">${diag3d.toFixed(4)}</span></div>`;
+                html += `<div>3D විකර්ණය ($\\sqrt{a^2 + b^2 + c^2}$): <span class="font-semibold text-slate-900">${diag3d.toFixed(4)}</span></div>`;
             }
             if (diffLeg !== null) {
-                html += `<div>$b$ කර්ණය නම් අනෙක් පාදය ($\\sqrt{b^2 - a^2}$): <span class="font-semibold text-white">${diffLeg.toFixed(4)}</span></div>`;
+                html += `<div>$b$ කර්ණය නම් අනෙක් පාදය ($\\sqrt{b^2 - a^2}$): <span class="font-semibold text-slate-900">${diffLeg.toFixed(4)}</span></div>`;
             }
 
             out.classList.remove('hidden');
@@ -665,7 +665,7 @@
             { q: "32. පැත්ත a වූ ඝනකයක සම්මුඛ ශීර්ෂ දෙකක් අතර දුර:", opts: ["a√2", "a√3", "3a", "2a"], ans: 1, exp: "√(a² + a² + a²) = √(3a²) = a√3." },
             { q: "33. ඍජුකෝණික ත්‍රිකෝණයක කර්ණය h සහ අනෙක් පාද a, b නම්:", opts: ["h = a + b", "h² = a² + b²", "h² = a² - b²", "a² = b² + h²"], ans: 1, exp: "පයිතගරස් ප්‍රමේයයට අනුව කර්ණයේ වර්ගය = පාද දෙකේ වර්ගවල ඓක්‍යය." },
             { q: "34. දිග 6 cm, පළල 8 cm වූ සෘජුකෝණාස්‍රයක විකර්ණය:", opts: ["10 cm", "14 cm", "48 cm", "100 cm"], ans: 0, exp: "√(6² + 8²) = √(36 + 64) = √100 = 10 cm." },
-            { q: "35. සෘජුකෝණික ත්‍රිකෝණයක පාද 1.5 cm හා 2.0 cm නම් කර්ණය:", opts: ["2.5 cm", "3.5 cm", "5 cm", "6.25 cm"], ans: 0, exp: "√(1.5² + 2²) = √(2.25 + 4) = √6.25 = 2.5 cm." },
+            { q: "35. ඍජුකෝණික ත්‍රිකෝණයක පාද 1.5 cm හා 2.0 cm නම් කර්ණය:", opts: ["2.5 cm", "3.5 cm", "5 cm", "6.25 cm"], ans: 0, exp: "√(1.5² + 2²) = √(2.25 + 4) = √6.25 = 2.5 cm." },
             { q: "36. දිග 2 cm, පළල 3 cm, උස 6 cm වන ඝනකාභයක විකර්ණය:", opts: ["7 cm", "11 cm", "√49 cm", "49 cm"], ans: 0, exp: "√(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 cm." },
             { q: "37. ගසක් 1 m ඉහළින් කැඩී මුලේ සිට 2.4 m දුරින් බිම වැටුණි නම් කැඩුණු කොටස:", opts: ["2.5 m", "2.6 m", "3.4 m", "6.76 m"], ans: 1, exp: "√(1² + 2.4²) = √(1 + 5.76) = √6.76 = 2.6 m." },
             { q: "38. (37) ගැටලුවේ කඩා වැටීමට පෙර ගසේ මුළු උස:", opts: ["2.6 m", "3.6 m", "4.4 m", "5.0 m"], ans: 1, exp: "ඉතිරි කොටස (1 m) + කැඩුණු කොටස (2.6 m) = 3.6 m." },
@@ -739,31 +739,31 @@
             const isFlagged = flaggedQuestions.has(currentQuestionIndex);
             const flagBtn = document.getElementById('btnFlagQuestion');
             if (isFlagged) {
-                flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-amber-500 bg-amber-500/20 text-amber-300";
+                flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-amber-500 bg-amber-50 text-amber-800";
                 document.getElementById('flagBtnText').textContent = "සලකුණු කර ඇත";
             } else {
-                flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-slate-700 text-slate-300 hover:bg-amber-500/10";
+                flagBtn.className = "px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 border-slate-300 text-slate-700 hover:bg-amber-500/10";
                 document.getElementById('flagBtnText').textContent = "පසුව බැලීමට";
             }
 
             const optionsContainer = document.getElementById('qOptionsList');
             optionsContainer.innerHTML = qObj.opts.map((optText, idx) => {
-                let btnStyle = "border-slate-800 bg-slate-950 hover:bg-slate-800/60 text-slate-200";
-                let badgeStyle = "bg-slate-800 text-slate-300 border-slate-700";
+                let btnStyle = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
 
                 if (selected !== undefined) {
                     if (instantCheck) {
                         if (idx === qObj.ans) {
-                            btnStyle = "border-emerald-500 bg-emerald-950/40 text-emerald-100 ring-2 ring-emerald-500/30";
+                            btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20";
                             badgeStyle = "bg-emerald-600 text-white border-emerald-600";
                         } else if (idx === selected && selected !== qObj.ans) {
-                            btnStyle = "border-rose-500 bg-rose-950/40 text-rose-100 ring-2 ring-rose-500/30";
+                            btnStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-500/20";
                             badgeStyle = "bg-rose-600 text-white border-rose-600";
                         } else {
-                            btnStyle = "border-slate-800 bg-slate-950/50 text-slate-500";
+                            btnStyle = "border-slate-200 bg-slate-50 text-slate-400";
                         }
                     } else if (idx === selected) {
-                        btnStyle = "border-indigo-500 bg-indigo-950/50 text-indigo-100 ring-2 ring-indigo-500/30";
+                        btnStyle = "border-indigo-500 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500/20";
                         badgeStyle = "bg-indigo-600 text-white border-indigo-600";
                     }
                 }
@@ -835,14 +835,14 @@
                 const isAnswered = userAnswers[idx] !== undefined;
                 const isFlagged = flaggedQuestions.has(idx);
 
-                let cls = "bg-slate-800 text-slate-300 border-slate-700";
+                let cls = "bg-slate-100 text-slate-700 border-slate-300";
                 if (isFlagged) {
                     cls = "bg-amber-400 text-slate-950 border-amber-500 font-extrabold";
                 } else if (isAnswered) {
                     cls = "bg-indigo-600 text-white border-indigo-600 font-semibold";
                 }
                 if (isCurrent) {
-                    cls += " ring-2 ring-cyan-400";
+                    cls += " ring-2 ring-indigo-400";
                 }
 
                 return `
@@ -895,10 +895,10 @@
                 const userAns = userAnswers[idx];
                 const isCorrect = userAns === q.ans;
                 return `
-                  <div class="p-4 rounded-2xl border ${isCorrect ? 'border-emerald-500/30 bg-emerald-950/10' : 'border-rose-500/30 bg-rose-950/10'} space-y-2 min-w-0">
-                    <p class="font-semibold text-white text-sm break-words">${q.q}</p>
-                    <div class="text-xs text-slate-300 break-words">නිවැරදි පිළිතුර: <span class="text-emerald-400 font-semibold">(${q.ans + 1}) ${q.opts[q.ans]}</span></div>
-                    <div class="text-xs text-amber-200 break-words">💡 ${q.exp}</div>
+                  <div class="p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/60' : 'border-rose-200 bg-rose-50/60'} space-y-2 min-w-0">
+                    <p class="font-semibold text-slate-900 text-sm break-words">${q.q}</p>
+                    <div class="text-xs text-slate-700 break-words">නිවැරදි පිළිතුර: <span class="text-emerald-600 font-semibold">(${q.ans + 1}) ${q.opts[q.ans]}</span></div>
+                    <div class="text-xs text-amber-800 break-words">💡 ${q.exp}</div>
                   </div>
                 `;
             }).join('');
