@@ -3,24 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති | TECH HUB AL</title>
+    <title>ET-Unit 05-චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති </title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: #f0f4f8; color: #2c3e50; line-height: 1.6; }
+        body { background-color: #f8fafc; color: #0f172a; line-height: 1.6; }
         
         /* Header */
         .header {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: white;
-            padding: 30px 20px;
+            font-size: 1.4rem;
+            background: #FFF;
+            color: #000;
+            padding: 12px 20px;
             text-align: center;
             position: relative;
         }
+       
         .back-btn {
             position: absolute;
-            left: 20px;
-            top: 20px;
+            left: 40px;
+            top: 32px;
             background: rgba(255,255,255,0.2);
             color: white;
             padding: 8px 15px;
@@ -31,14 +33,14 @@
             transition: 0.3s;
         }
         .back-btn:hover { background: rgba(255,255,255,0.4); }
-        .header h1 { font-size: 1.8rem; margin-top: 15px; }
+        .header h1 { font-size: 2.4rem; margin-top: 0px; }
         .header p { opacity: 0.9; font-size: 0.95rem; }
 
         /* Navigation Tabs */
         .tabs {
             display: flex;
             justify-content: center;
-            background: white;
+            background: #ffffff;
             box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             position: sticky;
             top: 0;
@@ -51,15 +53,15 @@
             background: none;
             font-size: 1rem;
             font-weight: 600;
-            color: #555;
+            color: #64748b;
             cursor: pointer;
             border-bottom: 3px solid transparent;
             transition: 0.3s;
         }
         .tab-btn.active {
-            color: #203a43;
-            border-bottom: 3px solid #203a43;
-            background: #f8fafc;
+            color: #0284c7;
+            border-bottom: 3px solid #0284c7;
+            background: #f1f5f9;
         }
 
         /* Container */
@@ -70,48 +72,55 @@
 
         /* Note Cards */
         .card {
-            background: white;
+            background: #ffffff;
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             margin-bottom: 25px;
-            border-left: 5px solid #2c5364;
+            border-left: 5px solid #0284c7;
+            border-top: 1px solid rgba(100, 116, 139, 0.15);
+            border-right: 1px solid rgba(100, 116, 139, 0.15);
+            border-bottom: 1px solid rgba(100, 116, 139, 0.15);
         }
-        .card h2 { color: #203a43; margin-bottom: 15px; font-size: 1.4rem; }
-        .card h3 { color: #2980b9; margin: 15px 0 8px 0; font-size: 1.15rem; }
+        .card h2 { color: #0f172a; margin-bottom: 15px; font-size: 1.4rem; }
+        .card h3 { color: #0284c7; margin: 15px 0 8px 0; font-size: 1.15rem; }
         ul { margin-left: 20px; margin-bottom: 10px; }
-        li { margin-bottom: 6px; }
+        li { margin-bottom: 6px; color: #334155; }
+        p { color: #334155; }
         
         /* Formula Box */
         .formula-box {
-            background: #eef7fa;
-            border: 1px dashed #2980b9;
+            background: #f0f9ff;
+            border: 1px dashed #0284c7;
             padding: 15px;
             border-radius: 8px;
             margin: 15px 0;
             font-weight: 600;
-            color: #1a5276;
+            color: #0369a1;
             text-align: center;
             font-size: 1.05rem;
         }
 
         /* Calculator */
-        .calc-box { background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 25px; }
-        .calc-box label { font-weight: 600; font-size: 0.9rem; display: block; margin-top: 10px; }
+        .calc-box { background: #ffffff; padding: 20px; border-radius: 10px; border: 1px solid rgba(100, 116, 139, 0.2); margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .calc-box h3 { color: #0284c7; margin-bottom: 10px; }
+        .calc-box label { font-weight: 600; font-size: 0.9rem; display: block; margin-top: 10px; color: #0f172a; }
         .calc-box input, .calc-box select {
             width: 100%;
             padding: 10px;
             margin: 5px 0 10px 0;
-            border: 1px solid #ccc;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 0.95rem;
+            background: #f8fafc;
+            color: #0f172a;
         }
         .input-group { display: flex; gap: 10px; }
         .input-group input { flex: 2; }
         .input-group select { flex: 1; }
         
         .calc-btn {
-            background: #2c5364;
+            background: #0284c7;
             color: white;
             border: none;
             padding: 12px 20px;
@@ -121,18 +130,20 @@
             font-weight: 600;
             margin-top: 10px;
             font-size: 1rem;
+            transition: 0.2s;
         }
-        .calc-btn:hover { background: #203a43; }
+        .calc-btn:hover { background: #0369a1; }
         .calc-result {
             margin-top: 15px;
             padding: 15px;
-            background: #d4edda;
-            color: #155724;
+            background: #dcfce7;
+            color: #166534;
             border-radius: 6px;
             font-weight: 600;
             display: none;
             font-size: 0.95rem;
             line-height: 1.5;
+            border: 1px solid #bbf7d0;
         }
 
         /* Quiz Styles */
@@ -140,48 +151,353 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #203a43;
+            background: #0369a1;
             color: white;
             padding: 15px 20px;
             border-radius: 10px;
             margin-bottom: 20px;
         }
         .question-card {
-            background: white;
+            background: #ffffff;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 15px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(100, 116, 139, 0.15);
         }
-        .q-text { font-weight: 600; margin-bottom: 12px; font-size: 1.05rem; }
+        .q-text { font-weight: 600; margin-bottom: 12px; font-size: 1.05rem; color: #0f172a; }
         .options { display: grid; gap: 8px; }
         .opt-btn {
             text-align: left;
             padding: 10px 15px;
-            border: 1px solid #dce1e5;
+            border: 1px solid #cbd5e1;
             background: #f8fafc;
             border-radius: 8px;
             cursor: pointer;
             transition: 0.2s;
             font-size: 0.95rem;
+            color: #334155;
         }
-        .opt-btn.hover:not(:disabled) { background: #e2e8f0; }
-        .opt-btn.correct { background: #2ecc71 !important; color: white; border-color: #27ae60; }
-        .opt-btn.wrong { background: #e74c3c !important; color: white; border-color: #c0392b; }
+        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .opt-btn.correct { background: #16a34a !important; color: white !important; border-color: #15803d; }
+        .opt-btn.wrong { background: #dc2626 !important; color: white !important; border-color: #b91c1c; }
         .opt-btn:disabled { cursor: not-allowed; }
 
-        @media (max-width: 600px) {
-            .back-btn { position: static; display: inline-block; margin-bottom: 10px; }
-            .header h1 { font-size: 1.4rem; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 30px;
         }
-    </style>
+
+    :root {
+      --bg-dark: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #ea580c;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-purple: #9333ea;
+      --accent-rose: #e11d48;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-subtle: rgba(100, 116, 139, 0.2);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.88;
+      overflow-x: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-emerald));
+      z-index: 2000;
+      transition: width 0.12s ease-out;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-primary), #0369a1);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    nav.quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    nav.quick-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    nav.quick-nav a:hover,
+    nav.quick-nav a.active {
+      color: var(--accent-primary);
+      background: rgba(2, 132, 199, 0.1);
+      border-color: rgba(2, 132, 199, 0.3);
+    }
+
+    .hero {
+      max-width: 1320px;
+      margin: 26px auto 12px;
+      padding: 36px 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin-bottom: 14px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #0284c7);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      background: #e0f2fe;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px 90px;
+    }
+
+    section.unit-section {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.28rem, 2.2vw, 1.72rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    h3.sub-heading {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+        .back-btn { position: static; display: inline-block; margin-bottom: 10px; }
+        .header h1 { font-size: 1.8rem; }
+    }
+</style>
 </head>
 <body>
-
+  <!-- Top Header & Laptop Style Tabs -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full xl:w-auto">
+                <a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 hover:bg-indigo-100 transition">
+                    ←
+                </a>
     <header class="header">
-        <a href="index.html" class="back-btn">← TECH HUB AL</a>
-        <h1>ET - 5 වන ඒකකය: චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති</h1>
-        <p>Engineering Technology | සම්පූර්ණ සටහන්, සමීකරණ සහ MCQ 50 ප්‍රශ්නාවලිය</p>
+        <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">ET • UNIT 05</span>
+        <span><h1>Unit 05 . චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති </h1></span>
+      </a>
+
+
     </header>
 
     <div class="tabs">
@@ -533,7 +849,7 @@
             { q: "21. වර්තමාන මෝටර් රථ ගියර පෙට්ටිවල (Gear Boxes) බහුලව භාවිතා වන, ශබ්දය අඩු ගියර වර්ගය කුමක්ද?", opts: ["කෙළින් දැති ගියර", "ඇල හැඩ දැති ගියර (Helical Gears)", "ගැඩවිලි ගියර", "දැති තලව්ව"], ans: 1 },
             { q: "22. නාවික යාත්‍රා වැනි ඉතා විශාල ජවයක් සම්ප්‍රේෂණය කරන පද්ධතිවල යොදාගන්නා ගියර වර්ගය කුමක්ද?", opts: ["ද්විත්ව හෙලික්සීය ගියර (Double Helical)", "කෙළින් දැති ගියර", "දැති තලව්ව", "රවුම් පටි"], ans: 0 },
             { q: "23. භ්‍රමණ අක්ෂය 90° කින් වෙනස් කර ජවය සම්ප්‍රේෂණය කිරීමට යොදාගන්නා ගියර වර්ගය කුමක්ද?", opts: ["කෙළින් දැති ගියර", "පට්ටම් ගියර රෝද (Bevel Gears)", "ඇල හැඩ දැති ගියර", "අකම් ගියර"], ans: 1 },
-            { q: "24. අතින් ක්‍රියාකරවන විදුම් යන්ත්‍රයක (Hand Drill) සහ වාහන ආන්තර කට්ටලයේ (Differential) ඇති ගියර වර්ගය කුමක්ද?", opts: ["පට්ටම් ගියර (Bevel Gears)", "දැති තලව්ව", "ද්විත්ව හෙලික්සීය ගියර", "අකම් ගියර"], ans: 0 },
+            { q: "24. අත් විදුම් යන්ත්‍රයක (Hand Drill) සහ වාහන ආන්තර කට්ටලයේ (Differential) ඇති ගියර වර්ගය කුමක්ද?", opts: ["පට්ටම් ගියර (Bevel Gears)", "දැති තලව්ව", "ද්විත්ව හෙලික්සීය ගියර", "අකම් ගියර"], ans: 0 },
             { q: "25. ඉතා වැඩි ගියර අනුපාතයක් ලබාගැනීමට සහ වේගය විශාල ලෙස අඩු කර වැඩි බලයක් ගැනීමට යොදාගන්නේ කුමක්ද?", opts: ["ගැඩවිලි දණ්ඩ හා ගැඩවිලි රෝදය (Worm & Worm Wheel)", "කෙළින් දැති ගියර", "පටි එළවුම", "දම්වැල් එළවුම"], ans: 0 },
             { q: "26. ගැඩවිලි දණ්ඩ හා ගැඩවිලි රෝදය (Worm & Worm Wheel) සහිත පද්ධතියක සෑමවිටම එළවන කොටස (Driver) වන්නේ කුමක්ද?", opts: ["ගැඩවිලි රෝදය", "ගැඩවිලි දණ්ඩ (Worm)", "දෙකම", "අකම් ගියරය"], ans: 1 },
             { q: "27. දොඹකර (Cranes) සහ මේස විදුලි පංකා දෙපසට හැරවීමේ යාන්ත්‍රණයේ භාවිතා වන ගියර ක්‍රමය කුමක්ද?", opts: ["පට්ටම් ගියර", "ගැඩවිලි දණ්ඩ හා රෝදය", "දැති තලව්ව", "කෙළින් දැති ගියර"], ans: 1 },
@@ -604,7 +920,7 @@
         }
     </script>
     <footer>
-        <p><b>&copy;  Created by Vinura Ransila.</b></p>
+        <p><b>&copy; Created by Vinura Ransila.</b></p>
     </footer>
 </body>
 </html>

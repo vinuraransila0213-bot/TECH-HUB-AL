@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ET Unit 06 — මූලික ස්වයංචල තාක්ෂණවේදය (සම්පූර්ණ විශේෂ සංස්කරණය)</title>
+  <title>ET-Unit 06 — මූලික ස්වයංචල තාක්ෂණවේදය (සම්පූර්ණ විශේෂ සංස්කරණය - ප්‍රශ්න 50)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-card: #101827;
-      --bg-card-elevated: #172236;
-      --accent-primary: #38bdf8;
-      --accent-secondary: #f97316;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-purple: #a855f7;
-      --accent-rose: #f43f5e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.48);
+      --bg-dark: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #ea580c;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-purple: #9333ea;
+      --accent-rose: #e11d48;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-subtle: rgba(100, 116, 139, 0.2);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.08);
       --radius-lg: 22px;
       --radius-md: 15px;
       --radius-sm: 10px;
@@ -39,11 +39,7 @@
 
     body {
       font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.13), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.11), transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.08), transparent 45%),
-        var(--bg-dark);
+      background: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.88;
       overflow-x: hidden;
@@ -66,7 +62,7 @@
       z-index: 1000;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -92,7 +88,7 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--accent-primary), #2563eb);
+      background: linear-gradient(135deg, var(--accent-primary), #0369a1);
       color: #fff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.78rem;
@@ -121,9 +117,9 @@
 
     nav.quick-nav a:hover,
     nav.quick-nav a.active {
-      color: #fff;
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent-primary);
+      background: rgba(2, 132, 199, 0.1);
+      border-color: rgba(2, 132, 199, 0.3);
     }
 
     .hero {
@@ -131,7 +127,7 @@
       margin: 26px auto 12px;
       padding: 36px 28px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(16, 24, 39, 0.96), rgba(15, 23, 42, 0.9));
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-lg);
       display: grid;
@@ -147,8 +143,8 @@
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent-primary);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -204,7 +200,7 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-primary), #0284c7);
-      color: #05121d;
+      color: #ffffff;
     }
 
     .btn-primary:hover {
@@ -212,18 +208,18 @@
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
+      background: #f1f5f9;
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: #e2e8f0;
       transform: translateY(-2px);
     }
 
     .hero-visual {
-      background: #090e1a;
+      background: #e0f2fe;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 14px;
@@ -269,7 +265,7 @@
     .section-title {
       font-size: clamp(1.28rem, 2.2vw, 1.72rem);
       font-weight: 800;
-      color: #fff;
+      color: var(--text-main);
     }
 
     .section-en {
@@ -313,39 +309,39 @@
 
     .info-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.38);
+      border-color: rgba(2, 132, 199, 0.4);
     }
 
     .info-card h4 {
       font-size: 1.02rem;
       font-weight: 700;
       margin-bottom: 8px;
-      color: #fff;
+      color: var(--text-main);
     }
 
     .info-card p,
     .info-card li {
       font-size: 0.93rem;
-      color: #cbd5e1;
+      color: #334155;
     }
 
     .note-box {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.11), rgba(16, 185, 129, 0.06));
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.06), rgba(5, 150, 105, 0.04));
       border-left: 4px solid var(--accent-primary);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       padding: 16px 20px;
       margin: 16px 0;
-      color: #e2e8f0;
+      color: #1e293b;
       font-size: 0.94rem;
     }
 
     .note-box.warn {
-      background: linear-gradient(90deg, rgba(249, 115, 22, 0.13), rgba(244, 63, 94, 0.06));
+      background: linear-gradient(90deg, rgba(234, 88, 12, 0.07), rgba(225, 29, 72, 0.04));
       border-left-color: var(--accent-secondary);
     }
 
     .note-box.success {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.13), rgba(56, 189, 248, 0.06));
+      background: linear-gradient(90deg, rgba(5, 150, 105, 0.07), rgba(2, 132, 199, 0.04));
       border-left-color: var(--accent-emerald);
     }
 
@@ -354,7 +350,7 @@
       font-size: 0.96rem;
       margin-bottom: 6px;
       display: block;
-      color: #fff;
+      color: var(--text-main);
     }
 
     ul.styled-list {
@@ -364,17 +360,17 @@
 
     ul.styled-list li {
       margin-bottom: 7px;
-      color: #cbd5e1;
+      color: #334155;
       font-size: 0.93rem;
     }
 
     ul.styled-list li strong {
-      color: #fff;
+      color: var(--text-main);
     }
 
     .formula-box {
-      background: #090e1a;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: #f1f5f9;
+      border: 1px dashed rgba(2, 132, 199, 0.4);
       border-radius: var(--radius-md);
       padding: 16px 20px;
       margin: 16px 0;
@@ -392,11 +388,11 @@
     .formula-expr {
       font-size: 1.02rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--text-main);
     }
 
     .visual-card {
-      background: #090e1a;
+      background: #f1f5f9;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px;
@@ -419,27 +415,27 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(5, 150, 105, 0.12);
+      color: #047857;
+      border: 1px solid rgba(5, 150, 105, 0.25);
     }
 
     .pill.blue {
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.25);
     }
 
     .pill.orange {
-      background: rgba(249, 115, 22, 0.15);
-      color: #fdba74;
-      border-color: rgba(249, 115, 22, 0.35);
+      background: rgba(234, 88, 12, 0.12);
+      color: #c2410c;
+      border-color: rgba(234, 88, 12, 0.25);
     }
 
     /* Interactive Simulators */
     .sim-panel {
-      background: #090e1a;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #f1f5f9;
+      border: 1px solid rgba(2, 132, 199, 0.25);
       border-radius: var(--radius-md);
       padding: 20px;
       margin: 18px 0;
@@ -467,9 +463,9 @@
     }
 
     .stroke-tab.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.24));
+      background: rgba(2, 132, 199, 0.15);
       border-color: var(--accent-primary);
-      color: #fff;
+      color: var(--accent-primary);
     }
 
     .sim-grid {
@@ -504,8 +500,8 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
+      background: #e2e8f0;
+      color: #1e293b;
     }
 
     .table-wrap {
@@ -520,7 +516,7 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 650px;
-      background: #090e1a;
+      background: #ffffff;
     }
 
     th, td {
@@ -529,17 +525,17 @@
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.9rem;
       vertical-align: top;
-      color: #e2e8f0;
+      color: #1e293b;
     }
 
     th {
-      background: #131d33;
+      background: #f1f5f9;
       color: var(--accent-primary);
       font-weight: 800;
     }
 
     tr:hover td {
-      background: rgba(56, 189, 248, 0.04);
+      background: rgba(2, 132, 199, 0.03);
     }
 
     .quiz-box {
@@ -553,7 +549,7 @@
     .q-header {
       font-weight: 700;
       font-size: 0.97rem;
-      color: #fff;
+      color: var(--text-main);
       margin-bottom: 12px;
     }
 
@@ -567,9 +563,9 @@
       text-align: left;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      background: #090e1a;
+      background: #ffffff;
       border: 1px solid var(--border-subtle);
-      color: #cbd5e1;
+      color: #334155;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
@@ -579,26 +575,26 @@
 
     .opt-btn:hover:not(:disabled) {
       border-color: var(--accent-primary);
-      color: #fff;
+      color: var(--text-main);
     }
 
     .opt-btn.correct {
-      background: rgba(16, 185, 129, 0.22);
+      background: rgba(5, 150, 105, 0.12);
       border-color: var(--accent-emerald);
-      color: #6ee7b7;
+      color: #065f46;
     }
 
     .opt-btn.wrong {
-      background: rgba(244, 63, 94, 0.22);
+      background: rgba(225, 29, 72, 0.1);
       border-color: var(--accent-rose);
-      color: #fda4af;
+      color: #9f1239;
     }
 
     .q-explain {
       margin-top: 10px;
       font-size: 0.87rem;
-      color: #93c5fd;
-      background: rgba(37, 99, 235, 0.14);
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.08);
       padding: 9px 12px;
       border-radius: 8px;
       display: none;
@@ -608,8 +604,8 @@
       margin-top: 20px;
       padding: 20px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.08), rgba(2, 132, 199, 0.08));
+      border: 1px solid rgba(2, 132, 199, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -642,8 +638,15 @@
     <div class="nav-inner">
       <a href="#top" class="brand">
         <span class="brand-badge">ET • UNIT 06</span>
-        <span>මූලික ස්වයංචල තාක්ෂණවේදය</span>
+        <span><h1>Unit 06 . මූලික ස්වයංචල තාක්ෂණවේදය</h1></span>
       </a>
+        <!-- Top Header & Laptop Style Tabs -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full xl:w-auto">
+                <a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 hover:bg-indigo-100 transition">
+                    ←
+                </a>
       <nav class="quick-nav" aria-label="Section Navigation">
         <a href="#sec-1">1. පද්ධති</a>
         <a href="#sec-2">2. එන්ජින් වර්ග</a>
@@ -652,73 +655,13 @@
         <a href="#sec-5">5. වර්ගීකරණය</a>
         <a href="#sec-6">6. ඉන්ධන & ජ්වලනය</a>
         <a href="#sec-7">7. FIP, Injector & චක්‍ර</a>
-        <a href="#quiz">8. ප්‍රශ්න 15</a>
+        <a href="#quiz">8. ප්‍රශ්න 50</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="hero-tag">🚗 ඉංජිනේරු තාක්ෂණවේදය (Engineering Technology) • 06 ඒකකය (සම්පූර්ණ විශේෂ සංස්කරණය)</div>
-        <h1>මූලික <span>ස්වයංචල තාක්ෂණවේදය</span></h1>
-        <div class="hero-subtitle">Basic Automobile Technology — Complete Notes, Animations, Diagrams, FIP/Injector, Cycles & 15 MCQs</div>
-        <p class="lead">
-          පාඩමේ සියලුම මාතෘකා සහ උප-මාතෘකා සමඟ <strong>ඩීසල් ඉන්ධන විදුම් පොම්පය (FIP) සහ Injector ක්‍රියාකාරිත්වය</strong>, <strong>ඔටෝ (Otto) සහ ඩීසල් (Diesel) තාප විද්‍යා චක්‍ර</strong>, සජීවී රූප (Animated SVG), පැහැදිලි රූපසටහන් (Diagrams) සහ <strong>ප්‍රශ්න 15ක</strong> අභ්‍යාස පත්‍රයක් ඇතුළත් සම්පූර්ණ අධ්‍යයන වේදිකාව.
-        </p>
-        <div class="hero-actions">
-          <a href="#sec-2" class="btn btn-primary">▶ සජීවී 4-Stroke එන්ජිම</a>
-          <a href="#sec-7" class="btn btn-secondary">💉 FIP, Injector & චක්‍ර</a>
-          <a href="#quiz" class="btn btn-secondary">📝 ප්‍රශ්න 15 පත්‍රය</a>
-        </div>
-      </div>
 
-      <div class="hero-visual">
-        <svg viewBox="0 0 420 225" width="100%" height="auto" role="img" aria-label="ප්‍රවාහන තාක්ෂණයේ පරිණාමය">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b2545"/>
-              <stop offset="100%" stop-color="#182234"/>
-            </linearGradient>
-            <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#2563eb"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="420" height="175" rx="12" fill="url(#skyGrad)"/>
-          <rect x="0" y="172" width="420" height="53" rx="8" fill="#161f30"/>
-          <line x1="12" y1="196" x2="408" y2="196" stroke="#475569" stroke-width="2" stroke-dasharray="10 8"/>
-
-          <circle cx="136" cy="96" r="6" fill="#cbd5e1" opacity="0.65">
-            <animate attributeName="cy" values="96;52" dur="2.2s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="6;16" dur="2.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.65;0" dur="2.2s" repeatCount="indefinite"/>
-          </circle>
-          <rect x="52" y="128" width="92" height="28" rx="5" fill="#78350f" stroke="#d97706" stroke-width="1.5"/>
-          <rect x="128" y="100" width="14" height="28" fill="#64748b"/>
-          <circle cx="74" cy="160" r="13" fill="#090e1a" stroke="#e2e8f0" stroke-width="3"/>
-          <circle cx="126" cy="160" r="13" fill="#090e1a" stroke="#e2e8f0" stroke-width="3"/>
-
-          <g>
-            <animateTransform attributeName="transform" type="translate" values="0,0; 22,0; 0,0" dur="3.6s" repeatCount="indefinite"/>
-            <path d="M215 152 L229 123 L270 116 L312 121 L342 134 L364 140 L364 156 L215 156 Z" fill="url(#carGrad)"/>
-            <path d="M236 125 L268 119 L290 134 L231 134 Z" fill="#0b1322" opacity="0.85"/>
-            <path d="M296 121 L310 123 L329 134 L298 134 Z" fill="#0b1322" opacity="0.85"/>
-            <circle cx="250" cy="158" r="15" fill="#070b14" stroke="#f8fafc" stroke-width="3"/>
-            <circle cx="250" cy="158" r="5" fill="#38bdf8"/>
-            <circle cx="328" cy="158" r="15" fill="#070b14" stroke="#f8fafc" stroke-width="3"/>
-            <circle cx="328" cy="158" r="5" fill="#38bdf8"/>
-          </g>
-
-          <text x="102" y="30" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">මිනිස් / සත්ත්ව / වාෂ්ප ජවය</text>
-          <text x="302" y="30" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">නූතන අභ්‍යන්තර දහන එන්ජින්</text>
-        </svg>
-        <div class="visual-caption">
-          <span>ප්‍රවාහන තාක්ෂණයේ පරිණාමය</span>
-          <span class="pill">Animated Visual</span>
-        </div>
-      </div>
+        
     </section>
 
     <!-- SECTION 1 -->
@@ -760,33 +703,33 @@
 
       <div class="visual-card">
         <svg viewBox="0 0 840 165" width="100%" height="auto" role="img" aria-label="ජව සම්ප්‍රේෂණ පද්ධතිය">
-          <rect x="12" y="34" width="128" height="76" rx="10" fill="#162238" stroke="#38bdf8" stroke-width="2"/>
-          <text x="76" y="64" fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle">එන්ජිම</text>
-          <text x="76" y="85" fill="#cbd5e1" font-size="10.5" text-anchor="middle">(Prime Mover)</text>
+          <rect x="12" y="34" width="128" height="76" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <text x="76" y="64" fill="#0284c7" font-size="12.5" font-weight="800" text-anchor="middle">එන්ජිම</text>
+          <text x="76" y="85" fill="#64748b" font-size="10.5" text-anchor="middle">(Prime Mover)</text>
 
-          <rect x="170" y="42" width="104" height="60" rx="10" fill="#162238" stroke="#f59e0b" stroke-width="2"/>
-          <text x="222" y="68" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">ක්ලචය</text>
-          <text x="222" y="86" fill="#cbd5e1" font-size="10" text-anchor="middle">(Clutch)</text>
+          <rect x="170" y="42" width="104" height="60" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+          <text x="222" y="68" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">ක්ලචය</text>
+          <text x="222" y="86" fill="#64748b" font-size="10" text-anchor="middle">(Clutch)</text>
 
-          <rect x="304" y="34" width="132" height="76" rx="10" fill="#162238" stroke="#10b981" stroke-width="2"/>
-          <text x="370" y="64" fill="#34d399" font-size="12" font-weight="800" text-anchor="middle">ගියර පෙට්ටිය</text>
-          <text x="370" y="85" fill="#cbd5e1" font-size="10" text-anchor="middle">(Gear Box)</text>
+          <rect x="304" y="34" width="132" height="76" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+          <text x="370" y="64" fill="#047857" font-size="12" font-weight="800" text-anchor="middle">ගියර පෙට්ටිය</text>
+          <text x="370" y="85" fill="#64748b" font-size="10" text-anchor="middle">(Gear Box)</text>
 
-          <rect x="466" y="55" width="124" height="34" rx="8" fill="#162238" stroke="#a855f7" stroke-width="2"/>
-          <text x="528" y="76" fill="#d8b4fe" font-size="11" font-weight="700" text-anchor="middle">අවරපෙති කඳ</text>
+          <rect x="466" y="55" width="124" height="34" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+          <text x="528" y="76" fill="#7e22ce" font-size="11" font-weight="700" text-anchor="middle">අවරපෙති කඳ</text>
 
-          <rect x="620" y="34" width="208" height="76" rx="10" fill="#162238" stroke="#f43f5e" stroke-width="2"/>
-          <text x="724" y="62" fill="#fda4af" font-size="12" font-weight="800" text-anchor="middle">නිමි එළවුම + ආන්තරය</text>
-          <text x="724" y="84" fill="#cbd5e1" font-size="10" text-anchor="middle">අක්ෂ දඬු → පදවන රෝද</text>
+          <rect x="620" y="34" width="208" height="76" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+          <text x="724" y="62" fill="#be123c" font-size="12" font-weight="800" text-anchor="middle">නිමි එළවුම + ආන්තරය</text>
+          <text x="724" y="84" fill="#64748b" font-size="10" text-anchor="middle">අක්ෂ දඬු → පදවන රෝද</text>
 
-          <circle cx="145" cy="72" r="6" fill="#38bdf8">
+          <circle cx="145" cy="72" r="6" fill="#0284c7">
             <animate attributeName="cx" values="142;825" dur="3.4s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="145" cy="72" r="6" fill="#f97316">
+          <circle cx="145" cy="72" r="6" fill="#ea580c">
             <animate attributeName="cx" values="142;825" dur="3.4s" begin="1.7s" repeatCount="indefinite"/>
           </circle>
 
-          <text x="420" y="142" fill="#94a3b8" font-size="11" text-anchor="middle">ඉදිරිපස එන්ජින් — පිටුපස රෝද එළවුම් (Front Engine, Rear Wheel Drive) ජව සම්ප්‍රේෂණ ගමන් මඟ</text>
+          <text x="420" y="142" fill="#64748b" font-size="11" text-anchor="middle">ඉදිරිපස එන්ජින් — පිටුපස රෝද එළවුම් (Front Engine, Rear Wheel Drive) ජව සම්ප්‍රේෂණ ගමන් මඟ</text>
         </svg>
         <div class="visual-caption">
           <span>රූපය 1.2 ඇසුරින් සකස් කළ ජව සම්ප්‍රේෂණ ගලනය</span>
@@ -873,7 +816,7 @@
         <span class="section-en">Engine Principles, 4-Stroke, 2-Stroke, SI & CI Engines</span>
       </div>
 
-      <p style="color:#cbd5e1; margin-bottom:14px;">
+      <p style="color:#334155; margin-bottom:14px;">
         ඉන්ධන දහනයෙන් නිපදවන <strong>තාප ශක්තිය (Thermal energy)</strong> <strong>චාලක ශක්තිය (Kinetic energy)</strong> බවට පරිවර්තනය කිරීම එන්ජිමක මූලික කාර්යයයි. පිස්ටනයේ ඉහළ-පහළ රේඛීය චලිතය <strong>අනුවැටුම් චලිතය (Reciprocating motion)</strong> වන අතර, සබැඳුම් දණ්ඩ (Connecting rod) මගින් එය දඟර කඳේ (Crank shaft) භ්‍රමණ චලිතය බවට පත් කරයි.
       </p>
 
@@ -911,43 +854,43 @@
         <div class="sim-grid">
           <div class="visual-card" style="margin:0;">
             <svg viewBox="0 0 280 310" width="100%" height="auto" id="engineSvg">
-              <rect x="75" y="75" width="110" height="145" rx="6" fill="#162238" stroke="#94a3b8" stroke-width="2.5"/>
-              <path d="M50 75 L75 75 L75 102 L50 102" fill="#253654" stroke="#f59e0b" stroke-width="2"/>
-              <path d="M185 75 L210 75 L210 102 L185 102" fill="#253654" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="75" y="75" width="110" height="145" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M50 75 L75 75 L75 102 L50 102" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+              <path d="M185 75 L210 75 L210 102 L185 102" fill="#e2e8f0" stroke="#0284c7" stroke-width="2"/>
 
               <line x1="70" y1="108" x2="190" y2="108" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.2"/>
-              <text x="194" y="112" fill="#94a3b8" font-size="10" font-weight="700">TDC</text>
+              <text x="194" y="112" fill="#64748b" font-size="10" font-weight="700">TDC</text>
               <line x1="70" y1="196" x2="190" y2="196" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.2"/>
-              <text x="194" y="200" fill="#94a3b8" font-size="10" font-weight="700">BDC</text>
+              <text x="194" y="200" fill="#64748b" font-size="10" font-weight="700">BDC</text>
 
-              <rect id="gasFill" x="78" y="78" width="104" height="118" fill="#38bdf8" opacity="0.22"/>
+              <rect id="gasFill" x="78" y="78" width="104" height="118" fill="#0284c7" opacity="0.15"/>
 
               <g id="exhaustValve" transform="translate(0,0)">
-                <line x1="96" y1="52" x2="96" y2="86" stroke="#f59e0b" stroke-width="3.5"/>
-                <polygon points="84,86 108,86 96,79" fill="#f59e0b"/>
+                <line x1="96" y1="52" x2="96" y2="86" stroke="#d97706" stroke-width="3.5"/>
+                <polygon points="84,86 108,86 96,79" fill="#d97706"/>
               </g>
 
               <g id="intakeValve" transform="translate(0,10)">
-                <line x1="164" y1="52" x2="164" y2="86" stroke="#38bdf8" stroke-width="3.5"/>
-                <polygon points="152,86 176,86 164,79" fill="#38bdf8"/>
+                <line x1="164" y1="52" x2="164" y2="86" stroke="#0284c7" stroke-width="3.5"/>
+                <polygon points="152,86 176,86 164,79" fill="#0284c7"/>
               </g>
 
-              <rect x="125" y="45" width="10" height="28" fill="#cbd5e1"/>
-              <polygon id="sparkFlash" points="130,73 122,82 138,82" fill="#facc15" opacity="0"/>
+              <rect x="125" y="45" width="10" height="28" fill="#64748b"/>
+              <polygon id="sparkFlash" points="130,73 122,82 138,82" fill="#eab308" opacity="0"/>
 
               <g id="pistonGroup" transform="translate(0, 65)">
-                <rect x="78" y="105" width="104" height="28" rx="4" fill="#64748b" stroke="#f8fafc" stroke-width="2"/>
+                <rect x="78" y="105" width="104" height="28" rx="4" fill="#475569" stroke="#0f172a" stroke-width="2"/>
                 <line x1="78" y1="112" x2="182" y2="112" stroke="#cbd5e1" stroke-width="2"/>
                 <line x1="78" y1="118" x2="182" y2="118" stroke="#cbd5e1" stroke-width="2"/>
-                <circle cx="130" cy="123" r="5" fill="#162238"/>
+                <circle cx="130" cy="123" r="5" fill="#f1f5f9"/>
               </g>
 
-              <circle cx="130" cy="260" r="34" fill="#090e1a" stroke="#94a3b8" stroke-width="2.5"/>
-              <circle cx="130" cy="260" r="7" fill="#38bdf8"/>
-              <line id="conRod" x1="130" y1="188" x2="148" y2="246" stroke="#a855f7" stroke-width="7" stroke-linecap="round"/>
-              <circle id="crankPin" cx="148" cy="246" r="6" fill="#f97316"/>
+              <circle cx="130" cy="260" r="34" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+              <circle cx="130" cy="260" r="7" fill="#0284c7"/>
+              <line id="conRod" x1="130" y1="188" x2="148" y2="246" stroke="#9333ea" stroke-width="7" stroke-linecap="round"/>
+              <circle id="crankPin" cx="148" cy="246" r="6" fill="#ea580c"/>
 
-              <text id="flowArrow" x="172" y="94" fill="#38bdf8" font-size="16" font-weight="800">↘</text>
+              <text id="flowArrow" x="172" y="94" fill="#0284c7" font-size="16" font-weight="800">↘</text>
             </svg>
           </div>
 
@@ -958,7 +901,7 @@
               <span class="meta-chip">චූෂණ කපාටය: විවෘතයි</span>
               <span class="meta-chip">පිටාර කපාටය: වැසී ඇත</span>
             </div>
-            <p style="color:#cbd5e1; font-size:0.93rem;">
+            <p style="color:#334155; font-size:0.93rem;">
               පිස්ටනය TDC සිට BDC දක්වා පහළට යන විට දහන කුටීරයේ පරිමාව වැඩි වී පීඩනය වායුගෝලීය පීඩනයට වඩා අඩු වේ. එවිට වාතය (හෝ වාත-ඉන්ධන මිශ්‍රණය) චූෂණ කවුළුව හරහා සිලින්ඩරය තුළට ඇද ගැනේ.
             </p>
           </div>
@@ -968,26 +911,26 @@
       <h3 class="sub-heading">⏱️ කපාට මුහුර්තනය (Valve Timing) සහ උපරිපතන කාල පරාසය (Valve Overlap)</h3>
       <div class="visual-card">
         <svg viewBox="0 0 760 220" width="100%" height="auto" role="img" aria-label="කපාට මුහුර්තන චක්‍ර රූපසටහන">
-          <circle cx="190" cy="110" r="76" fill="#101827" stroke="#38bdf8" stroke-width="3"/>
-          <circle cx="190" cy="110" r="8" fill="#38bdf8"/>
-          <line x1="190" y1="22" x2="190" y2="198" stroke="#475569" stroke-dasharray="4 4"/>
-          <line x1="102" y1="110" x2="278" y2="110" stroke="#475569" stroke-dasharray="4 4"/>
-          <text x="190" y="16" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">TDC (0° / 360° / 720°)</text>
-          <text x="190" y="213" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">BDC (180° / 540°)</text>
+          <circle cx="190" cy="110" r="76" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+          <circle cx="190" cy="110" r="8" fill="#0284c7"/>
+          <line x1="190" y1="22" x2="190" y2="198" stroke="#94a3b8" stroke-dasharray="4 4"/>
+          <line x1="102" y1="110" x2="278" y2="110" stroke="#94a3b8" stroke-dasharray="4 4"/>
+          <text x="190" y="16" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">TDC (0° / 360° / 720°)</text>
+          <text x="190" y="213" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">BDC (180° / 540°)</text>
 
-          <path d="M 190 34 A 76 76 0 0 1 236 52" fill="none" stroke="#f97316" stroke-width="7"/>
-          <circle cx="215" cy="38" r="4.5" fill="#facc15">
+          <path d="M 190 34 A 76 76 0 0 1 236 52" fill="none" stroke="#ea580c" stroke-width="7"/>
+          <circle cx="215" cy="38" r="4.5" fill="#eab308">
             <animateTransform attributeName="transform" type="rotate" from="0 190 110" to="360 190 110" dur="5s" repeatCount="indefinite"/>
           </circle>
 
           <g transform="translate(310, 28)">
-            <rect x="0" y="0" width="420" height="164" rx="12" fill="#131d33" stroke="#263554"/>
-            <text x="18" y="28" fill="#38bdf8" font-size="13" font-weight="800">කපාට මුහුර්තන සටහන (1.14 රූපය ඇසුරින්)</text>
-            <text x="18" y="54" fill="#e2e8f0" font-size="12">• එක් සම්පූර්ණ චක්‍රයකට දඟර කඳ <strong>වට 2ක් (720°)</strong> භ්‍රමණය වේ.</text>
-            <text x="18" y="78" fill="#e2e8f0" font-size="12">• පිටාර පහර අවසන් වීමට පෙර චූෂණ කපාටය විවෘත වන අතර, TDC පසු වූ පසු පිටාර කපාටය වැසේ.</text>
-            <text x="18" y="102" fill="#fbbf24" font-size="12">• <strong>උපරිපතන කාල පරාසය (Valve overlap):</strong> කපාට දෙකම එකවර විවෘතව පවතින කාලය.</text>
-            <text x="18" y="126" fill="#34d399" font-size="12">• චූෂණ කපාටය 226° ක් ද, පිටාර කපාටය 242° ක් ද විවෘතව පවතී.</text>
-            <text x="18" y="150" fill="#cbd5e1" font-size="11.5">• ඉන්ධන විදීම: බල පහරට සුළු මොහොතකට පෙර (~350°–355°) | පුලිඟුව: ~340°–350°</text>
+            <rect x="0" y="0" width="420" height="164" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+            <text x="18" y="28" fill="#0284c7" font-size="13" font-weight="800">කපාට මුහුර්තන සටහන (1.14 රූපය ඇසුරින්)</text>
+            <text x="18" y="54" fill="#334155" font-size="12">• එක් සම්පූර්ණ චක්‍රයකට දඟර කඳ <strong>වට 2ක් (720°)</strong> භ්‍රමණය වේ.</text>
+            <text x="18" y="78" fill="#334155" font-size="12">• පිටාර පහර අවසන් වීමට පෙර චූෂණ කපාටය විවෘත වන අතර, TDC පසු වූ පසු පිටාර කපාටය වැසේ.</text>
+            <text x="18" y="102" fill="#b45309" font-size="12">• <strong>උපරිපතන කාල පරාසය (Valve overlap):</strong> කපාට දෙකම එකවර විවෘතව පවතින කාලය.</text>
+            <text x="18" y="126" fill="#047857" font-size="12">• චූෂණ කපාටය 226° ක් ද, පිටාර කපාටය 242° ක් ද විවෘතව පවතී.</text>
+            <text x="18" y="150" fill="#475569" font-size="11.5">• ඉන්ධන විදීම: බල පහරට සුළු මොහොතකට පෙර (~350°–355°) | පුලිඟුව: ~340°–350°</text>
           </g>
         </svg>
         <div class="visual-caption">
@@ -1066,16 +1009,16 @@
 
       <div class="visual-card">
         <svg viewBox="0 0 800 185" width="100%" height="auto" role="img" aria-label="එන්ජිම් සංරචක සැකැස්ම">
-          <rect x="20" y="16" width="760" height="42" rx="8" fill="#1a2740" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="400" y="35" fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle">එන්ජිම් හිස (Engine Head)</text>
-          <text x="400" y="51" fill="#cbd5e1" font-size="10.5" text-anchor="middle">කපාට (Valves) • කැමි දණ්ඩ (Camshaft) • පුලිඟු පේනු / විදින (Spark Plug / Injector)</text>
+          <rect x="20" y="16" width="760" height="42" rx="8" fill="#f1f5f9" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="400" y="35" fill="#0284c7" font-size="12" font-weight="800" text-anchor="middle">එන්ජිම් හිස (Engine Head)</text>
+          <text x="400" y="51" fill="#334155" font-size="10.5" text-anchor="middle">කපාට (Valves) • කැමි දණ්ඩ (Camshaft) • පුලිඟු පේනු / විදින (Spark Plug / Injector)</text>
 
-          <rect x="20" y="66" width="760" height="62" rx="8" fill="#131d33" stroke="#10b981" stroke-width="1.8"/>
-          <text x="400" y="88" fill="#34d399" font-size="12" font-weight="800" text-anchor="middle">එන්ජිම් බඳ (Engine Block) + චලනය වන කොටස්</text>
-          <text x="400" y="108" fill="#cbd5e1" font-size="10.5" text-anchor="middle">පිස්ටනය හා වළලු • සබැඳුම් දණ්ඩ • දඟර කඳ (Crankshaft) • ජව රෝදය (Flywheel)</text>
+          <rect x="20" y="66" width="760" height="62" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.8"/>
+          <text x="400" y="88" fill="#047857" font-size="12" font-weight="800" text-anchor="middle">එන්ජිම් බඳ (Engine Block) + චලනය වන කොටස්</text>
+          <text x="400" y="108" fill="#334155" font-size="10.5" text-anchor="middle">පිස්ටනය හා වළලු • සබැඳුම් දණ්ඩ • දඟර කඳ (Crankshaft) • ජව රෝදය (Flywheel)</text>
 
-          <rect x="20" y="136" width="760" height="36" rx="8" fill="#1d1b2e" stroke="#f59e0b" stroke-width="1.8"/>
-          <text x="400" y="159" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">තෙල් දෙන (Oil Sump / Oil Pan) — ස්නේහන තෙල් ගබඩාව හා Drain Plug</text>
+          <rect x="20" y="136" width="760" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="400" y="159" fill="#b45309" font-size="11.5" font-weight="800" text-anchor="middle">තෙල් දෙන (Oil Sump / Oil Pan) — ස්නේහන තෙල් ගබඩාව හා Drain Plug</text>
         </svg>
         <div class="visual-caption">
           <span>එන්ජිමක ප්‍රධාන සංරචක ස්ථර සැකැස්ම</span>
@@ -1247,33 +1190,33 @@
       </div>
 
       <h3 class="sub-heading">⛽ පෙට්‍රල් ඉන්ධන සැපයුම් පද්ධතිය සහ කාබියුරේටරය</h3>
-      <p style="color:#cbd5e1; margin-bottom:10px;">
+      <p style="color:#334155; margin-bottom:10px;">
         ප්‍රධාන කොටස්: <strong>ඉන්ධන ටැංකිය</strong> (වාරක තහඩු / Baffle plates, වාතන සිදුර / Air vent, Drain plug, ඉපිල්ල හා විචල්‍ය ප්‍රතිරෝධකය සහිත Fuel gauge), <strong>ඉන්ධන නළ මාර්ග</strong>, <strong>පෙරහන්</strong>, <strong>පෝෂණ පොම්පය</strong> (යාන්ත්‍රික ප්‍රාචීර / Diaphragm පොම්පය, විදුලි, රික්ත) සහ <strong>කාබියුරේටරය</strong> (නූතනයේ Fuel injection භාවිත වේ).
       </p>
 
       <div class="visual-card">
         <svg viewBox="0 0 760 190" width="100%" height="auto" role="img" aria-label="කාබියුරේටරයේ වෙන්චූරි හා ඉපිලි කුටීර ක්‍රියාකාරිත්වය">
-          <rect x="20" y="20" width="720" height="150" rx="12" fill="#101827" stroke="#263554"/>
-          <path d="M 55 55 L 175 55 L 210 76 L 250 76 L 285 55 L 395 55" fill="none" stroke="#38bdf8" stroke-width="3"/>
-          <path d="M 55 115 L 175 115 L 210 94 L 250 94 L 285 115 L 395 115" fill="none" stroke="#38bdf8" stroke-width="3"/>
-          <text x="115" y="43" fill="#7dd3fc" font-size="11" font-weight="700">වාතය (Air)</text>
-          <text x="230" y="64" fill="#fbbf24" font-size="11" font-weight="800" text-anchor="middle">Venturi (පටු කොටස)</text>
-          <text x="345" y="135" fill="#34d399" font-size="11" font-weight="700">වාත-ඉන්ධන මිශ්‍රණය</text>
+          <rect x="20" y="20" width="720" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+          <path d="M 55 55 L 175 55 L 210 76 L 250 76 L 285 55 L 395 55" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <path d="M 55 115 L 175 115 L 210 94 L 250 94 L 285 115 L 395 115" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <text x="115" y="43" fill="#0369a1" font-size="11" font-weight="700">වාතය (Air)</text>
+          <text x="230" y="64" fill="#b45309" font-size="11" font-weight="800" text-anchor="middle">Venturi (පටු කොටස)</text>
+          <text x="345" y="135" fill="#047857" font-size="11" font-weight="700">වාත-ඉන්ධන මිශ්‍රණය</text>
 
-          <circle cx="70" cy="85" r="4" fill="#38bdf8">
+          <circle cx="70" cy="85" r="4" fill="#0284c7">
             <animate attributeName="cx" values="70;380" dur="2s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="70" cy="85" r="4" fill="#f97316">
+          <circle cx="70" cy="85" r="4" fill="#ea580c">
             <animate attributeName="cx" values="230;380" dur="1.4s" repeatCount="indefinite"/>
           </circle>
 
-          <rect x="445" y="45" width="110" height="105" rx="8" fill="#162238" stroke="#f59e0b" stroke-width="2"/>
-          <rect x="447" y="92" width="106" height="56" rx="6" fill="#0284c7" opacity="0.45"/>
-          <circle cx="500" cy="92" r="14" fill="#fbbf24"/>
-          <text x="500" y="166" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">ඉපිලි කුටීරය (Float Chamber)</text>
+          <rect x="445" y="45" width="110" height="105" rx="8" fill="#f1f5f9" stroke="#d97706" stroke-width="2"/>
+          <rect x="447" y="92" width="106" height="56" rx="6" fill="#0284c7" opacity="0.25"/>
+          <circle cx="500" cy="92" r="14" fill="#eab308"/>
+          <text x="500" y="166" fill="#b45309" font-size="11" font-weight="700" text-anchor="middle">ඉපිලි කුටීරය (Float Chamber)</text>
 
-          <line x1="372" y1="74" x2="388" y2="96" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
-          <text x="380" y="43" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle">Throttle</text>
+          <line x1="372" y1="74" x2="388" y2="96" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+          <text x="380" y="43" fill="#be123c" font-size="10.5" font-weight="700" text-anchor="middle">Throttle</text>
         </svg>
         <div class="visual-caption">
           <span>බර්නුලි මූලධර්මය මත ක්‍රියා කරන වෙන්චූරිය සහ ඉපිලි කුටීරය</span>
@@ -1339,7 +1282,7 @@
       </div>
     </section>
 
-    <!-- SECTION 7: NEWLY EXPANDED — FIP, INJECTOR & THERMODYNAMIC CYCLES -->
+    <!-- SECTION 7: FIP, INJECTOR & THERMODYNAMIC CYCLES -->
     <section id="sec-7" class="unit-section">
       <div class="section-header">
         <div>
@@ -1350,51 +1293,45 @@
       </div>
 
       <h3 class="sub-heading">💉 ඩීසල් ඉන්ධන විදුම් පොම්පය (FIP) සහ ඉන්ධන විදිනය (Injector)</h3>
-      <p style="color:#cbd5e1; margin-bottom:12px;">
+      <p style="color:#334155; margin-bottom:12px;">
         ඩීසල් එන්ජිමක සම්පීඩිත වාතය තුළට ඉහළ පීඩනයකින් ඉන්ධන විදීමට <strong>Fuel Injection Pump (FIP)</strong> සහ <strong>Fuel Injector</strong> භාවිත කෙරේ.
       </p>
 
-      <!-- Animated Diesel FIP & Injector SVG -->
       <div class="visual-card">
         <svg viewBox="0 0 800 215" width="100%" height="auto" role="img" aria-label="ඩීසල් FIP නිමජ්ජකය සහ ඉන්ධන විදින ක්‍රියාකාරිත්වය">
-          <rect x="20" y="18" width="760" height="178" rx="12" fill="#101827" stroke="#263554"/>
+          <rect x="20" y="18" width="760" height="178" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
 
-          <!-- FIP Box -->
-          <rect x="45" y="42" width="290" height="132" rx="10" fill="#162238" stroke="#f59e0b" stroke-width="2"/>
-          <text x="190" y="64" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">ඉන්ධන විදුම් පොම්පය (FIP)</text>
+          <rect x="45" y="42" width="290" height="132" rx="10" fill="#f1f5f9" stroke="#d97706" stroke-width="2"/>
+          <text x="190" y="64" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">ඉන්ධන විදුම් පොම්පය (FIP)</text>
 
-          <!-- Barrel & Plunger -->
-          <rect x="155" y="74" width="70" height="68" rx="4" fill="#0b1322" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="163" y="84" width="54" height="36" fill="#38bdf8" opacity="0.35"/>
+          <rect x="155" y="74" width="70" height="68" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <rect x="163" y="84" width="54" height="36" fill="#0284c7" opacity="0.25"/>
           <g>
             <animateTransform attributeName="transform" type="translate" values="0,0; 0,-12; 0,0" dur="1.8s" repeatCount="indefinite"/>
-            <rect x="165" y="114" width="50" height="24" rx="3" fill="#cbd5e1"/>
+            <rect x="165" y="114" width="50" height="24" rx="3" fill="#64748b"/>
           </g>
-          <text x="190" y="160" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Plunger + Barrel + Control Rack</text>
+          <text x="190" y="160" fill="#334155" font-size="10.5" text-anchor="middle">Plunger + Barrel + Control Rack</text>
 
-          <!-- High Pressure Line -->
-          <line x1="335" y1="104" x2="475" y2="104" stroke="#f97316" stroke-width="4"/>
-          <circle cx="350" cy="104" r="4.5" fill="#facc15">
+          <line x1="335" y1="104" x2="475" y2="104" stroke="#ea580c" stroke-width="4"/>
+          <circle cx="350" cy="104" r="4.5" fill="#eab308">
             <animate attributeName="cx" values="340;470" dur="1.8s" repeatCount="indefinite"/>
           </circle>
-          <text x="405" y="92" fill="#fdba74" font-size="10.5" font-weight="700" text-anchor="middle">අධි පීඩන ඩීසල්</text>
+          <text x="405" y="92" fill="#c2410c" font-size="10.5" font-weight="700" text-anchor="middle">අධි පීඩන ඩීසල්</text>
 
-          <!-- Injector Body & Spray -->
-          <rect x="475" y="84" width="120" height="40" rx="6" fill="#162238" stroke="#38bdf8" stroke-width="2"/>
-          <polygon points="595,94 622,104 595,114" fill="#38bdf8"/>
-          <text x="535" y="108" fill="#7dd3fc" font-size="11" font-weight="800" text-anchor="middle">Fuel Injector</text>
+          <rect x="475" y="84" width="120" height="40" rx="6" fill="#f1f5f9" stroke="#0284c7" stroke-width="2"/>
+          <polygon points="595,94 622,104 595,114" fill="#0284c7"/>
+          <text x="535" y="108" fill="#0369a1" font-size="11" font-weight="800" text-anchor="middle">Fuel Injector</text>
 
-          <!-- Atomized Fuel Spray -->
-          <line x1="624" y1="104" x2="735" y2="74" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3">
+          <line x1="624" y1="104" x2="735" y2="74" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3">
             <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
           </line>
-          <line x1="624" y1="104" x2="735" y2="104" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3">
+          <line x1="624" y1="104" x2="735" y2="104" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 3">
             <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
           </line>
-          <line x1="624" y1="104" x2="735" y2="134" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3">
+          <line x1="624" y1="104" x2="735" y2="134" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3">
             <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
           </line>
-          <text x="695" y="162" fill="#34d399" font-size="10.5" font-weight="700" text-anchor="middle">සියුම් ඉන්ධන විසුරුවීම</text>
+          <text x="695" y="162" fill="#047857" font-size="10.5" font-weight="700" text-anchor="middle">සියුම් ඉන්ධන විසුරුවීම</text>
         </svg>
         <div class="visual-caption">
           <span>FIP නිමජ්ජක ක්‍රියාකාරිත්වය සහ Injector මගින් සියුම් ඉන්ධන විදීම</span>
@@ -1478,22 +1415,22 @@
       </div>
     </section>
 
-    <!-- SECTION 8: 15-QUESTION QUIZ -->
+    <!-- SECTION 8: 50-QUESTION QUIZ -->
     <section id="quiz" class="unit-section">
       <div class="section-header">
         <div>
           <span class="section-num">Comprehensive Assessment</span>
-          <h2 class="section-title">පුනරීක්ෂණ ප්‍රශ්න පත්‍රය (15 Questions)</h2>
+          <h2 class="section-title">පුනරීක්ෂණ ප්‍රශ්න පත්‍රය (MCQ ප්‍රශ්න 50)</h2>
         </div>
-        <span class="section-en">Interactive Self-Check Quiz — Full Unit 06</span>
+        <span class="section-en">Interactive Self-Check Quiz — Full Unit 06 (50 Questions)</span>
       </div>
 
       <div id="quizContainer"></div>
 
       <div class="quiz-summary">
         <div>
-          <div style="font-weight:800; font-size:1.05rem;" id="scoreText">ලකුණු: 0 / 15</div>
-          <div style="color:var(--text-muted); font-size:0.88rem;" id="scoreFeedback">පිළිතුරු 15ම තෝරා ඔබේ දැනුම පරීක්ෂා කරන්න.</div>
+          <div style="font-weight:800; font-size:1.05rem;" id="scoreText">ලකුණු: 0 / 50</div>
+          <div style="color:var(--text-muted); font-size:0.88rem;" id="scoreFeedback">සියලුම ප්‍රශ්න 50ට පිළිතුරු සපයා ඔබේ ලකුණු ලබා ගන්න.</div>
         </div>
         <button class="btn btn-secondary" onclick="resetQuiz()">↺ නැවත පුරවන්න</button>
       </div>
@@ -1501,7 +1438,7 @@
   </main>
 
   <footer>
-    ET Unit 06 — මූලික ස්වයංචල තාක්ෂණවේදය (Basic Automobile Technology) • සම්පූර්ණ විශේෂ සංස්කරණය
+    ET Unit 06 — මූලික ස්වයංචල තාක්ෂණවේදය (Basic Automobile Technology) • සම්පූර්ණ විශේෂ සංස්කරණය (ප්‍රශ්න 50)
   </footer>
 
   <script>
@@ -1533,14 +1470,14 @@
         desc: 'පිස්ටනය TDC සිට BDC දක්වා පහළට යන විට දහන කුටීරයේ පරිමාව වැඩි වී පීඩනය පහළ යයි. ඒ අනුව වාතය (හෝ වාත-ඉන්ධන මිශ්‍රණය) චූෂණ කවුළුව හරහා සිලින්ඩරය තුළට ඇද ගැනේ.',
         pistonY: 65,
         gasHeight: 118,
-        gasColor: '#38bdf8',
+        gasColor: '#0284c7',
         intakeY: 10,
         exhaustY: 0,
         sparkOpacity: 0,
         arrowText: '↘',
         arrowX: 172,
         arrowY: 94,
-        arrowColor: '#38bdf8',
+        arrowColor: '#0284c7',
         pinX: 148,
         pinY: 246
       },
@@ -1552,14 +1489,14 @@
         desc: 'කපාට වැසී තිබියදී පිස්ටනය BDC සිට TDC දක්වා ඉහළට ගමන් කරමින් සිලින්ඩරය තුළ ඇති වාතය හෝ වායු මිශ්‍රණය සම්පීඩනය කරයි. පීඩනය සහ උෂ්ණත්වය ඉහළ යයි.',
         pistonY: 0,
         gasHeight: 53,
-        gasColor: '#60a5fa',
+        gasColor: '#38bdf8',
         intakeY: 0,
         exhaustY: 0,
         sparkOpacity: 0.9,
         arrowText: '↑',
         arrowX: 130,
         arrowY: 122,
-        arrowColor: '#facc15',
+        arrowColor: '#d97706',
         pinX: 130,
         pinY: 226
       },
@@ -1571,14 +1508,14 @@
         desc: 'ඉන්ධන දහනයෙන් ඇති වන අධික තාපය හා පීඩනය පිස්ටනය මත තෙරපුම් බලයක් ඇති කර පිස්ටනය BDC දක්වා තල්ලු කරයි. එන්ජිමේ ජවය නිපදවෙන එකම පහර මෙයයි.',
         pistonY: 65,
         gasHeight: 118,
-        gasColor: '#f97316',
+        gasColor: '#ea580c',
         intakeY: 0,
         exhaustY: 0,
         sparkOpacity: 1,
         arrowText: '↓',
         arrowX: 130,
         arrowY: 145,
-        arrowColor: '#fb923c',
+        arrowColor: '#c2410c',
         pinX: 112,
         pinY: 246
       },
@@ -1597,7 +1534,7 @@
         arrowText: '↙',
         arrowX: 82,
         arrowY: 94,
-        arrowColor: '#fbbf24',
+        arrowColor: '#b45309',
         pinX: 130,
         pinY: 294
       }
@@ -1634,7 +1571,7 @@
           <span class="meta-chip">${d.intake}</span>
           <span class="meta-chip">${d.exhaust}</span>
         </div>
-        <p style="color:#cbd5e1; font-size:0.93rem;">${d.desc}</p>
+        <p style="color:#334155; font-size:0.93rem;">${d.desc}</p>
       `;
     }
 
@@ -1728,6 +1665,216 @@
         opts: ['වාත-ඩීසල් මිශ්‍රණයක්', 'පිරිසිදු වාතය පමණි', 'පෙට්‍රල් වාෂ්ප', 'පිටාර වායු'],
         ans: 1,
         exp: 'ඩීසල් එන්ජිමක සම්පීඩන පහරේදී පිරිසිදු වාතය පමණක් සම්පීඩනය කර, අවසානයේ ඩීසල් විදිනු ලැබේ.'
+      },
+      {
+        q: '16. මෝටර් රථයක ප්‍රාථමික චාලකය (Prime mover) ලෙස හැඳින්විය හැක්කේ කුමක්ද?',
+        opts: ['රෝදය', 'එන්ජිම හෝ මෝටරය', 'ගියර පෙට්ටිය', 'තිරිංග පද්ධතිය'],
+        ans: 1,
+        exp: 'වාහනයට අවශ්‍ය මූලික ජවය නිපදවන ප්‍රාථමික චාලකය (Prime mover) වන්නේ එන්ජිම හෝ විදුලි මෝටරයයි.'
+      },
+      {
+        q: '17. ක්ලචයක (Clutch) ප්‍රධාන කාර්යය වන්නේ කුමක්ද?',
+        opts: ['රථය නැවැත්වීම', 'එන්ජිම සහ ගියර පෙට්ටිය අතර ජවය සම්බන්ධ කිරීම හෝ විසන්ධි කිරීම', 'රෝදය හැරවීම', 'බැටරිය ආරෝපණය කිරීම'],
+        ans: 1,
+        exp: 'ගියර මාරු කිරීමේදී සහ රථය නවතා තැබීමේදී ක්ලචය මගින් ජව සම්බන්ධතාව විසන්ධි කරයි.'
+      },
+      {
+        q: '18. ගියර පෙට්ටියක ප්‍රධාන කාර්යය වනුයේ කුමක්ද?',
+        opts: ['වේගය අඩු කිරීම පමණි', 'අවශ්‍ය ව්‍යාවර්ත (Torque) සහ වේග අනුපාත සැපයීම', 'ඉන්ධන ටැංකිය පිරිසිදු කිරීම', 'වාතය පිරිසිදු කිරීම'],
+        ans: 1,
+        exp: 'විවිධ ධාවන තත්ත්වයන් සඳහා අවශ්‍ය ව්‍යාවර්තය සහ වේග අනුපාත ගියර පෙට්ටියෙන් සපයයි.'
+      },
+      {
+        q: '19. අවරපෙති කඳ (Propeller shaft) මගින් ව්‍යාවර්තය ලබා දෙනුයේ කුමන කොටස් අතරද?',
+        opts: ['එන්ජිම සිට ක්ලචයට', 'ගියර පෙට්ටියේ සිට නිමි එළවුම වෙත', 'රෝදයේ සිට සුක්කානමට', 'බැටරියට'],
+        ans: 1,
+        exp: 'අවරපෙති කඳ මගින් ගියර පෙට්ටියේ සිට පසුපස ඇක්සලය මත පිහිටි නිමි එළවුම වෙත ජවය ගෙන යයි.'
+      },
+      {
+        q: '20. මෝටර් රථයක සුක්කානම් පද්ධතියේ ප්‍රධාන කාර්යය වන්නේ:',
+        opts: ['රථයේ වේගය පාලනය කිරීම', 'රථය ගමන් කරන දිශාව වෙනස් කිරීම', 'එන්ජිම සිසිල් කිරීම', 'බර උසුලා ගැනීම'],
+        ans: 1,
+        exp: 'සුක්කානම් පද්ධතිය මගින් රථයේ ගමන් මාර්ගය වමට හෝ දකුණට හරවා පාලනය කරයි.'
+      },
+      {
+        q: '21. එන්ජිමක පිසදමන පරිමාව (Swept Volume) යනු:',
+        opts: ['TDC සහ BDC අතර සිලින්ඩර පරිමාව', 'සහන පරිමාව පමණි', 'සම්පූර්ණ සිලින්ඩර ධාරිතාව', 'ටැංකි පරිමාව'],
+        ans: 0,
+        exp: 'පිස්ටනය TDC සිට BDC දක්වා ගමන් කරන විට පිසදමන සිලින්ඩර පරිමාව Swept volume වේ.'
+      },
+      {
+        q: '22. එන්ජින් බඳ (Engine block) සාමාන්‍යයෙන් සාදා ඇත්තේ කුමන ද්‍රව්‍යයකින්ද?',
+        opts: ['ප්ලාස්ටික්', 'චීනච්චට්ටි (Grey cast iron) හෝ ඇලුමිනියම් මිශ්‍ර ලෝහ', 'පිරිසිදු තඹ', 'ලී'],
+        ans: 1,
+        exp: 'ශක්තිය හා කල්පැවැත්ම සඳහා එන්ජින් බඳ චීනච්චට්ටි හෝ ඇලුමිනියම් මිශ්‍ර ලෝහයෙන් වාත්තු කරයි.'
+      },
+      {
+        q: '23. තෙල් දෙන (Oil sump) හි පහළින්ම ඇති පේනුව හැඳින්වෙන්නේ කුමන නමින්ද?',
+        opts: ['Drain plug', 'Spark plug', 'Valve plug', 'Fuel plug'],
+        ans: 0,
+        exp: 'එන්ජින් තෙල් මාරු කිරීමේදී පරණ තෙල් ඉවත් කිරීමට තෙල් දෙන යට ඇති Drain plug ගලවයි.'
+      },
+      {
+        q: '24. පිස්ටන් වළලු අතරින් ඉහළම වළල්ලේ (Top ring) ප්‍රධාන කාර්යය වන්නේ:',
+        opts: ['තෙල් පාලනය', 'වායු මුද්‍රාව (Compression seal) රැකීම', 'සිසිල් කිරීම', 'ශබ්දය අඩු කිරීම'],
+        ans: 1,
+        exp: 'ඉහළම වළල්ල සම්පීඩන වළල්ල වන අතර එය දහන වායු පහළට කාන්දු වීම වළක්වයි.'
+      },
+      {
+        q: '25. සබැඳුම් දණ්ඩේ (Connecting rod) හරස්කඩ හැඩය සාමාන්‍යයෙන් කුමන ආකාරයක් ගනීද?',
+        opts: ['I හෝ H හැඩය', 'T හැඩය', 'O හැඩය', 'S හැඩය'],
+        ans: 0,
+        exp: 'බර අඩු කර ශක්තිය වැඩි කිරීමට සබැඳුම් දණ්ඩ I හෝ H හැඩැති හරස්කඩකින් තනයි.'
+      },
+      {
+        q: '26. දඟර කඳේ පසුපස කෙළවරට සවි කර ඇති බරැති රෝදය කුමක්ද?',
+        opts: ['ජව රෝදය (Flywheel)', 'කැමි රෝදය', 'ෆෑන් රෝදය', 'ටයරය'],
+        ans: 0,
+        exp: 'ජව රෝදය (Flywheel) මගින් බල පහරින් ලැබෙන ශක්තිය රඳවා ගනිමින් දඟර කඳේ ක්‍රියාකාරිත්වය සුමට කරයි.'
+      },
+      {
+        q: '27. පොපට් කපාට (Poppet valves) සාමාන්‍යයෙන් වසා තබා ගැනීමට උදව් වන උපාංගය කුමක්ද?',
+        opts: ['කපාට දුනුව (Valve spring)', 'ස්කුරුප්පුව', 'පටිය', 'බෝල්ටය'],
+        ans: 0,
+        exp: 'කපාට දුනු මගින් කපාට තදින් වසා තබන අතර කැමිය මගින් ඒවා විවෘත කරයි.'
+      },
+      {
+        q: '28. සුපර්චාජර් (Supercharger) එකක් ක්‍රියාත්මක වනුයේ කුමන ක්‍රමයකින්ද?',
+        opts: ['පටි එළවුමකින් (Belt drive)', 'පිටාර වායුවෙන්', 'විදුලි මෝටරයකින්', 'අතින් ක්‍රියාත්මක කරමිනි'],
+        ans: 0,
+        exp: 'සුපර්චාජර් එක එන්ජින් පටියක් (Belt drive) මගින් යාන්ත්‍රිකව ක්‍රියාත්මක වේ.'
+      },
+      {
+        q: '29. EGR (Exhaust Gas Recirculation) පද්ධතියේ ප්‍රධාන අරමුණ කුමක්ද?',
+        opts: ['NOₓ විමෝචනය අවම කිරීම', 'ඉන්ධන පරිභෝජනය වැඩි කිරීම', 'වේගය වැඩි කිරීම', 'ශබ්දය වැඩි කිරීම'],
+        ans: 0,
+        exp: 'EGR මගින් දහන උෂ්ණත්වය අඩු කර හානිකර NOₓ වායු විමෝචනය මර්දනය කරයි.'
+      },
+      {
+        q: '30. අභ්‍යන්තර දහන එන්ජිමක ඉන්ධන දහනය සිදුවනුයේ කොතැනද?',
+        opts: ['එන්ජිමෙන් පිටතය', 'සිලින්ඩරය ඇතුළත දහන කුටීරයේය', 'කාබියුරේටරය තුළය', 'ටැංකිය තුළය'],
+        ans: 1,
+        exp: 'අභ්‍යන්තර දහන එන්ජinවල ඉන්ධන දහනය සිදුවන්නේ සිලින්ඩරය තුළ පිහිටි දහන කුටීරය ඇතුළතය.'
+      },
+      {
+        q: '31. පුලිඟු ජ්වලන (SI) එන්ජින් සඳහා හොඳම උදාහරණය වන්නේ:',
+        opts: ['පෙට්‍රල් එන්ජිම', 'ඩීසල් එන්ජිම', 'වාෂ්ප එන්ජිම', 'ජල ටර්බයිනය'],
+        ans: 0,
+        exp: 'පෙට්‍රල් එන්ජින්වල පුලිඟු පේනු (Spark plugs) මගින් ජ්වලනය සිදු කරන බැවින් ඒවා SI එන්ජින් වේ.'
+      },
+      {
+        q: '32. සිව්පහර එන්ජිමක බල පහරේදී (Power stroke) සිදුවන ප්‍රධාන ක්‍රියාවලිය කුමක්ද?',
+        opts: ['ඉන්ධන දහනයෙන් ජවය නිපදවීම', 'වාතය ඇතුළු කිරීම', 'පිටාර වායු ඉවත් කිරීම', 'වායුව සම්පීඩනය කිරීම'],
+        ans: 0,
+        exp: 'බල පහරේදී ඉන්ධන දහනය වී ඇති වන අධික පීඩනයෙන් පිස්ටනය පහළට තල්ලු වී ජවය නිපදවයි.'
+      },
+      {
+        q: '33. දෙපහර එන්ජිමක දඟර කඳ එක් වටයක් කැරකෙන විට සිදුවන බල පහර සංඛ්‍යාව කීයද?',
+        opts: ['පහර 1කි', 'පහර 2කි', 'පහර 4කි', 'බල පහරක් නොලැබේ'],
+        ans: 0,
+        exp: 'දෙපහර එන්ජිමක දඟර කඳේ සෑම එක් වටයකටම එක් බල පහරක් බැගින් ලැබේ.'
+      },
+      {
+        q: '34. වාත සිසිලන එන්ජින්වල සිසිලනය වැඩි කිරීමට සිලින්ඩර බඳ මත පිහිටුවා ඇත්තේ කුමක්ද?',
+        opts: ['සිසිලන වරල් (Cooling fins)', 'නළ පද්ධතියක්', 'ජල ජැකට්', 'විදුලි පංචාවක් පමණි'],
+        ans: 0,
+        exp: 'වාතය සමඟ ස්පර්ශ වන පෘෂ්ඨීක ප්‍රදේශය වැඩි කර තාපය ඉවත් කිරීමට සිසිලන වරල් (Fins) යොදයි.'
+      },
+      {
+        q: '35. පෙට්‍රල් ඉන්ධනවල විශිෂ්ට ගුරුත්වය (Specific gravity) පවතින පරාසය කුමක්ද?',
+        opts: ['0.73 – 0.79', '0.81 – 0.86', '1.0 – 1.2', '0.5 – 0.6'],
+        ans: 0,
+        exp: 'වගුව 1.1 ට අනුව පෙට්‍රල්වල විශිෂ්ට ගුරුත්වය 0.73 සිට 0.79 දක්වා වේ.'
+      },
+      {
+        q: '36. ඩීසල් ඉන්ධනවල ස්වයං ජ්වලන උෂ්ණත්වය ආසන්න වශයෙන් කීයද?',
+        opts: ['~210°C', '~400°C', '~100°C', '~500°C'],
+        ans: 0,
+        exp: 'ඩීසල්වල ස්වයං ජ්වලන උෂ්ණත්වය දළ වශයෙන් 210°C (සම්පීඩිත වාත උෂ්ණත්වය ~400°C) වේ.'
+      },
+      {
+        q: '37. ඉන්ධන ටැංකිය තුළ රිය පැදවීමේදී ද්‍රව රැළි ගැසීම පාලනය කිරීමට යොදා ගන්නා තහඩු මොනවාද?',
+        opts: ['වාරක තහඩු (Baffle plates)', 'ප්‍රාචීර', 'පෙරහන්', 'වැඩ කරන කපාට'],
+        ans: 0,
+        exp: 'ඉන්ධන ටැංකියේ ඇති වਾਰක තහඩු (Baffle plates) මගින් ඉන්ධන ඇදී යාම හා රැළි ගැසීම පාලනය කරයි.'
+      },
+      {
+        q: '38. කාබියුරේටරයක ඉපිලි කුටීරයේ ඉන්ධන මට්ටම නියතව තබා ගන්නා ප්‍රධාන උපාංග:',
+        opts: ['ඉපිල්ල (Float) සහ කූරු කපාටය (Needle valve)', 'චෝක් කපාටය', 'ත්‍රොට්ල් කපාටය', 'ප්‍රාචීරය'],
+        ans: 0,
+        exp: 'ඉපිල්ල සහ කූරු කපාටය මගින් ඉපිලි කුටීරයට එන ඉන්ධන මට්ටම නියතව රකී.'
+      },
+      {
+        q: '39. ලැසි දිවුම් (Idling) අවස්ථාවේදී කාබියුරේටරයෙන් සැපයෙන වාත-ඉන්ධන අනුපාතය ආසන්න වශයෙන්:',
+        opts: ['~11:1', '~15:1', '~7:1', '~20:1'],
+        ans: 0,
+        exp: 'ලැසි දිවුම් අවස්ථාව සඳහා 11:1 පමණ පොහොසත් මිශ්‍රණයක් සැපයේ.'
+      },
+      {
+        q: '40. ජ්වලන දඟරයකින් (Ignition coil) 12V බැටරි වෝල්ටීයතාව ඉහළ නංවන ආසන්න අගය:',
+        opts: ['~24,000V', '100V', '500V', '1000V'],
+        ans: 0,
+        exp: 'ජ්වලන දඟරය මගින් බැටරි වෝල්ටීයතාව ආසන්න වශයෙන් 24,000V දක්වා ඉහළ නංවයි.'
+      },
+      {
+        q: '41. ජ්වලන පද්ධතියේ ප්‍රාථමික පරිපථය විසන්ධි කරන ස්විචය ලෙස ක්‍රියා කරන කොටස:',
+        opts: ['විස්පර්ශක තුඩු (Contact breaker points)', 'ස්පාර්ක් ප්ලග්', 'බැටරිය', 'කැමිය'],
+        ans: 0,
+        exp: 'විස්පර්ශක තුඩු මගින් ප්‍රාථමික ධාරාව කඩමින් දඟරයේ අධිවෝල්ටීයතාව ප්‍රේරණය කරයි.'
+      },
+      {
+        q: '42. ඩීසල් FIP පොම්පයකින් ඉන්ධන පීඩනය ඉහළ නංවන ප්‍රධාන කොටස කුමක්ද?',
+        opts: ['නිමජ්ජකය සහ නළකඳ (Plunger & Barrel)', 'කාබියුරේටරය', 'ඉන්ජෙක්ෂන් පයිප්ප', 'ප්‍රාචීරය'],
+        ans: 0,
+        exp: 'FIP පොම්පය තුළ නිමජ්ජකය සහ නළකඳ (Plunger & Barrel) මගින් ඉන්ධන පීඩනය ඉහළ නංවයි.'
+      },
+      {
+        q: '43. ඩීසල් එන්ජින්වල ඉන්ජෙක්ටරයෙන් කාන්දු වන අතිරික්ත ඉන්ධන නැවත ටැංකියට ගෙන යන නළය:',
+        opts: ['Leak-off pipe', 'Main pipe', 'Vacuum pipe', 'Air pipe'],
+        ans: 0,
+        exp: 'ඉන්ජෙක්ටරයෙන් ඉවතට එන අතිරික්ත ඉන්ධන Leak-off pipe හරහා ඉවත් කෙරේ.'
+      },
+      {
+        q: '44. ඔටෝ චක්‍රයක තාප ඉවත් කිරීම (Heat rejection) සිදුවන්නේ කුමන අවස්ථාවකදීද?',
+        opts: ['නියත පරිමාවකදී', 'නියත පීඩනයකදී', 'පීඩනය වැඩි වන විට', 'උෂ්ණත්වය වැඩි වන විට'],
+        ans: 0,
+        exp: 'පරිපූර්ණ ඔටෝ චක්‍රයක තාප ඉවත් කිරීම නියත පරිමාව යටතේ සිදු වේ.'
+      },
+      {
+        q: '45. මෝටර් රථයක සිසිලන පද්ධතියේ ප්‍රධාන කාර්යය වන්නේ:',
+        opts: ['එන්ජිමේ ප්‍රශස්ත ක්‍රියාකාරී උෂ්ණත්වය පවත්වා ගැනීම', 'එන්ජිම රත් කිරීම', 'ඉන්ධන දහනය වැඩි කිරීම', 'ශබ්දය වැඩි කිරීම'],
+        ans: 0,
+        exp: 'අධික තාපයෙන් එන්ජිම ආරක්ෂා කර ප්‍රශස්ත උෂ්ණත්වය රැක ගැනීම සිසිලන පද්ධතියේ කාර්යයයි.'
+      },
+      {
+        q: '46. ජල සිසිලන පද්ධතියක ජලය සංසරණය කිරීමට උපකාරී වන පොම්පය කුමක්ද?',
+        opts: ['ජල පොම්පය (Water pump)', 'තෙල් පොම්පය', 'ප්‍රාචීර පොම්පය', 'වායු පොම්පය'],
+        ans: 0,
+        exp: 'වෝටර් පම්ප් එක මගින් සිසිලන ජලය රේඩියේටරය හා එන්ජිම අතර සංසරණය කරයි.'
+      },
+      {
+        q: '47. එන්ජින් තෙල්වල (Engine oil) ප්‍රධාන කාර්යය වන්නේ:',
+        opts: ['ඝර්ෂණය අවම කිරීම සහ සිසිලනය', 'එන්ජිම පිරිසිදු කිරීම පමණි', 'ඉන්ධන සෑදීම', 'ගිනි ගැනීම වැඩි කිරීම'],
+        ans: 0,
+        exp: 'චලනය වන ලෝහ පෘෂ්ඨ අතර ඝර්ෂණය හා ඇඳී යාම අවම කිරීමට එන්ජින් තෙල් යොදයි.'
+      },
+      {
+        q: '48. මෝටර් රථයක හයිඩ්‍රොලික් තිරිංග (Brake) පද්ධතිය පදනම් වී ඇති මූලධර්මය කුමක්ද?',
+        opts: ['පැස්කල් මූලධර්මය', 'ආකිමිඩීස් මූලධර්මය', 'බර්නුලි මූලධර්මය', 'නිව්ටන්ගේ තුන්වන නියමය'],
+        ans: 0,
+        exp: 'හයිඩ්‍රොලික් තිරිංග පද්ධති ක්‍රියාත්මක වන්නේ පැස්කල් මූලධර්මය මතය.'
+      },
+      {
+        q: '49. සාමාන්‍ය ලීඩ්-ඇසිඩ් බැටරියක එක් කෝෂයක (Cell) විභව වෙනස (වෝල්ටීයතාව) කීයද?',
+        opts: ['2V', '6V', '12V', '24V'],
+        ans: 0,
+        exp: 'සම්මත ලීඩ්-ඇසිඩ් බැටරි කෝෂයක වෝල්ටීයතාව 2V වන අතර මූඩි 6ක් සහිත බැටරියක 12V ලැබේ.'
+      },
+      {
+        q: '50. වාහන විදුලි පද්ධතියේ ධන (+) අග්‍රය හඳුනාගත හැකි ප්‍රධාන භෞතික ලක්ෂණය:',
+        opts: ['විෂ්කම්භයෙන් විශාල වීම', 'කුඩා වීම', 'නිල් පාට වීම', 'තුනී වීම'],
+        ans: 0,
+        exp: 'වැරදි ලෙස බැටරි කේබල් සම්බන්ධ කිරීම වැළැක්වීමට ධන අග්‍රය සෘණ අග්‍රයට වඩා ප්‍රමාණයෙන් විශාලය.'
       }
     ];
 
@@ -1777,11 +1924,11 @@
         }
       });
       document.getElementById('scoreText').textContent = `ලකුණු: ${score} / ${questions.length} (පිළිතුරු සැපයූ ප්‍රශ්න: ${answered}/${questions.length})`;
-      let fb = 'පිළිතුරු 15ම තෝරා ඔබේ දැනුම පරීක්ෂා කරන්න.';
+      let fb = 'සියලුම ප්‍රශ්න 50ට පිළිතුරු සපයා ඔබේ ලකුණු ලබා ගන්න.';
       if (answered === questions.length) {
-        if (score >= 12) fb = 'සුපිරි! ඔබට 6 වැනි ඒකකයේ සියලුම කරුණු ඉතා හොඳින් ග්‍රහණය වී ඇත.';
-        else if (score >= 8) fb = 'හොඳයි! තවදුරටත් සටහන් පිරික්සා ලකුණු 12+ ඉලක්ක කරන්න.';
-        else fb = 'සටහන් සහ රූපසටහන් නැවත කියවා ප්‍රශ්නවලට පිළිතුරු සපයන්න.';
+        if (score >= 40) fb = 'සුපිරි! ඔබට ET 6 වන ඒකකය පිළිබඳ විශිෂ්ට අවබෝධයක් ඇත.';
+        else if (score >= 25) fb = 'හොඳයි! තවදුරටත් සටහන් කියවා ලකුණු වැඩි කරගන්න.';
+        else fb = 'සටහන් නැවත හොඳින් කියවා නැවත උත්සාහ කරන්න.';
       }
       document.getElementById('scoreFeedback').textContent = fb;
     }
