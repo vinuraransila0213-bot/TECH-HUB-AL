@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Logic Gate Simulator | තර්ක ද්වාර සිමියුලේටරය</title>
-  <!-- Google Fonts: Poppins, Plus Jakarta Sans & Noto Sans Sinhala -->
+  <title>ICT Unit 04: තාර්කික ද්වාර හා බූලීය ප්‍රකාශන | TECH HUB AL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,476 +16,979 @@
             sans: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'Poppins', 'sans-serif'],
             display: ['"Plus Jakarta Sans"', 'Poppins', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          },
-          colors: {
-            brand: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-            }
           }
         }
       }
     }
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       background-color: #f8fafc;
       color: #0f172a;
       font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', 'Poppins', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* Custom Toggle Switch Styling */
-    .toggle-track {
-      transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.28s ease;
-    }
-    .toggle-thumb {
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* Animated Wire Flow for Active State */
-    @keyframes dashFlow {
-      to {
-        stroke-dashoffset: -24;
-      }
-    }
+    .toggle-track { transition: background-color 0.28s ease, border-color 0.28s ease; }
+    .toggle-thumb { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
     .wire-active {
-      stroke: #10b981;
+      stroke: indigo;
       stroke-dasharray: 8 4;
       animation: dashFlow 0.8s linear infinite;
       transition: stroke 0.25s ease;
     }
-    .wire-inactive {
-      stroke: #94a3b8;
-      stroke-dasharray: none;
-      transition: stroke 0.25s ease;
-    }
-
-    /* Output Lamp Glow */
+    .wire-inactive { stroke: #94a3b8; stroke-dasharray: none; transition: stroke 0.25s ease; }
     .lamp-on {
       background: radial-gradient(circle at 35% 35%, #fef08a 0%, #facc15 55%, #eab308 100%);
-      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.22), 0 0 36px rgba(234, 179, 8, 0.65);
-      border-color: #eab308;
+      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.25), 0 0 30px rgba(234, 179, 8, 0.5);
+      border-color: #ca8a04;
     }
     .lamp-off {
       background: radial-gradient(circle at 35% 35%, #e2e8f0 0%, #cbd5e1 65%, #94a3b8 100%);
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.15);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
       border-color: #cbd5e1;
     }
-
-    /* Smooth Transition for Input B Disabling */
-    .input-card-transition {
-      transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    .tab-btn.active {
+      background-color: indigo;
+      color: #ffffff;
+      border-color: indigo;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
     }
+    .overline { text-decoration: overline; }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white flex items-center justify-center shadow-md shadow-sky-500/20">
-          <!-- Logic Gate Icon -->
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 8h5" />
-            <path d="M2 16h5" />
-            <path d="M17 12h5" />
-            <path d="M7 5h5a7 7 0 0 1 0 14H7V5z" />
-          </svg>
-        </div>
+        
+<a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 hover:bg-indigo-100 transition">
+                    ←
+                </a>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight font-display">Logic Gate Simulator</h1>
-            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
-              ICT Interactive Lab
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-500 font-medium">තර්ක ද්වාර (Logic Gates) & සත්‍යතා වගු (Truth Tables) ප්‍රායෝගික පරීක්ෂණය</p>
+          <h1 class="text-base sm:text-3xl font-extrabold text-blue-700 tracking-tight font-display">ICT Unit 04 .     <span class="text-3xl text-indigo-800 sm:text-5xl">තාර්කික ද්වාර හා බූලිය ප්‍රකාශන </span>  <span class="text-indigo-900 sm:text-3xl"> - Logic Gates & Boolean Expressions</span></h1>
+          
         </div>
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
-        <span>1 = ON (High)</span>
+      <div class="flex items-center gap-2 text-xs font-semibold bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200">
+        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></span>
+        <span>1 = True (ON)</span>
         <span class="text-slate-300">|</span>
         <span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span>
-        <span>0 = OFF (Low)</span>
+        <span>0 = False (OFF)</span>
       </div>
     </div>
   </header>
 
+  <!-- Navigation Tabs -->
+  <div class="bg-slate-50 border-b border-slate-200 sticky top-[62px] z-20 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex overflow-x-auto gap-2">
+      <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        ⚡ 1. Logic Gates Simulator
+      </button>
+      <button onclick="switchTab('universal')" id="tab-universal" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        🔄 2. සාර්ව ද්වාර (Universal)
+      </button>
+      <button onclick="switchTab('boolean')" id="tab-boolean" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        📐 3. බූලියානු නීති + Simulator
+      </button>
+      <button onclick="switchTab('kmap')" id="tab-kmap" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        🗺️ 4. කානෝ සිතියම් + Simulator
+      </button>
+      <button onclick="switchTab('adders')" id="tab-adders" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        ➕ 5. Half & Full Adder + Sim
+      </button>
+      <button onclick="switchTab('flipflop')" id="tab-flipflop" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        🔁 6. පිළිපොල (Flip-Flop) + Sim
+      </button>
+      <button onclick="switchTab('pastpapers')" id="tab-pastpapers" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
+        📝 7. විභාග ප්‍රශ්න (2020-2026)
+      </button>
+    </div>
+  </div>
+
   <!-- Main Content Container -->
-  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- Step 1: Gate Selector Card -->
-    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 01 • Gate Selection</span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Gate eka thoranna (තර්ක ද්වාරය තෝරන්න)</h2>
-        </div>
-        <span id="gateCategoryBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
-          Basic Gate (මූලික ද්වාරයකි)
-        </span>
-      </div>
-
-      <!-- Interactive Gate Pills -->
-      <div id="gateButtons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" role="group" aria-label="Select Logic Gate">
-        <button type="button" data-gate="AND" class="gate-pill active py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          AND
-        </button>
-        <button type="button" data-gate="OR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          OR
-        </button>
-        <button type="button" data-gate="NOT" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          NOT
-        </button>
-        <button type="button" data-gate="NAND" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          NAND
-        </button>
-        <button type="button" data-gate="NOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          NOR
-        </button>
-        <button type="button" data-gate="XOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          XOR
-        </button>
-        <button type="button" data-gate="XNOR" class="gate-pill col-span-2 sm:col-span-1 py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">
-          XNOR
-        </button>
-      </div>
-    </section>
-
-    <!-- Step 2: Interactive Circuit Workspace (Inputs + SVG Diagram + Output) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-      <!-- Left Column: Input Switches (4 cols on lg) -->
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-5">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 02 • Digital Inputs</span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Input Agayan Wenas Karanna</h2>
-          <p class="text-xs text-slate-500">ස්විචය Click/Tap කර Input අගය 0 හෝ 1 ලෙස වෙනස් කරන්න.</p>
-        </div>
-
-        <div class="space-y-4 my-auto">
-          <!-- Input A Control Card -->
-          <div id="cardA" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70 transition-all">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center">A</span>
-                  <span class="font-bold text-slate-800 text-sm sm:text-base">Input A</span>
-                </div>
-                <p id="statusTextA" class="text-xs font-semibold text-slate-500 mt-1">A = 0 (OFF / අක්‍රියයි)</p>
-              </div>
-
-              <button type="button" id="toggleA" onclick="toggleInput('A')" aria-pressed="false"
-                class="relative inline-flex items-center gap-2 focus:outline-none cursor-pointer group">
-                <span id="badgeA" class="font-display font-extrabold text-base w-6 text-right text-slate-600">0</span>
-                <div id="trackA" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-400/40">
-                  <div id="thumbA" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Input B Control Card -->
-          <div id="cardB" class="input-card-transition p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span id="iconB" class="w-7 h-7 rounded-lg bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center">B</span>
-                  <span class="font-bold text-slate-800 text-sm sm:text-base">Input B</span>
-                </div>
-                <p id="statusTextB" class="text-xs font-semibold text-slate-500 mt-1">B = 0 (OFF / අක්‍රියයි)</p>
-              </div>
-
-              <button type="button" id="toggleB" onclick="toggleInput('B')" aria-pressed="false"
-                class="relative inline-flex items-center gap-2 focus:outline-none cursor-pointer group">
-                <span id="badgeB" class="font-display font-extrabold text-base w-6 text-right text-slate-600">0</span>
-                <div id="trackB" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-400/40">
-                  <div id="thumbB" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
-                </div>
-              </button>
-            </div>
-            <!-- Notice when NOT gate is selected -->
-            <div id="notNotice" class="hidden mt-2.5 pt-2 border-t border-slate-200/80 text-xs font-medium text-amber-700 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>NOT gate ekata thiyenne eka Input ekak (A) witharai!</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Helper Legend -->
-        <div class="bg-sky-50/80 border border-sky-200/80 rounded-xl p-3 text-xs text-sky-900 leading-relaxed">
-          <strong class="font-bold">💡 Mathaka Thiyaganna:</strong><br>
-          <span class="font-display font-bold text-emerald-700">1</span> kiyanne <strong>ON (විදුලිය ඇත / True)</strong> saha
-          <span class="font-display font-bold text-slate-600">0</span> kiyanne <strong>OFF (විදුලිය නැත / False)</strong>.
-        </div>
-      </div>
-
-      <!-- Center Column: Dynamic SVG Circuit Diagram (5 cols on lg) -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex items-center justify-between gap-2 mb-2">
+    <!-- ==================== TAB 1: BASIC & COMBINATIONAL GATES SIMULATOR ==================== -->
+    <div id="section-simulator" class="space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 03 • Live Circuit</span>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">Gate Symbol & Signal Flow</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">මූලික සහ සංයුක්ත තාර්කික ද්වාර</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">තාර්කික ද්වාරය තෝරන්න (AND, OR, NOT, NAND, NOR, XOR, XNOR)</h2>
           </div>
-          <span id="svgGateLabel" class="font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200">
-            AND GATE
+          <span id="gateCategoryBadge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            මූලික ද්වාරය (Basic Gate)
           </span>
         </div>
 
-        <!-- SVG Canvas Area -->
-        <div class="my-auto py-4 px-2 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center">
-          <svg id="circuitSvg" viewBox="0 0 360 200" class="w-full max-w-[360px] h-auto select-none" aria-label="Logic Gate Circuit Diagram">
-            <!-- Subtle Grid Background -->
-            <defs>
-              <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
-              </pattern>
-            </defs>
-            <rect width="360" height="200" rx="10" fill="url(#smallGrid)" />
-
-            <!-- Input A Wire & Node -->
-            <g id="groupWireA">
-              <line id="wireA" x1="36" y1="68" x2="122" y2="68" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
-              <circle id="nodeA" cx="36" cy="68" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
-              <text x="36" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">A</text>
-              <rect x="60" y="42" width="26" height="19" rx="5" id="pillWireA" fill="#e2e8f0" />
-              <text id="valWireA" x="73" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#334155">0</text>
-            </g>
-
-            <!-- Input B Wire & Node (Hidden for NOT gate) -->
-            <g id="groupWireB">
-              <line id="wireB" x1="36" y1="132" x2="122" y2="132" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
-              <circle id="nodeB" cx="36" cy="132" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
-              <text x="36" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">B</text>
-              <rect x="60" y="140" width="26" height="19" rx="5" id="pillWireB" fill="#e2e8f0" />
-              <text id="valWireB" x="73" y="153" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#334155">0</text>
-            </g>
-
-            <!-- Output Wire & Node -->
-            <g id="groupWireOut">
-              <line id="wireOut" x1="234" y1="100" x2="322" y2="100" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
-              <circle id="nodeOut" cx="322" cy="100" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
-              <text x="322" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#0f172a">Q</text>
-              <rect x="266" y="73" width="28" height="20" rx="5" id="pillWireOut" fill="#e2e8f0" />
-              <text id="valWireOut" x="280" y="87" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" fill="#334155">0</text>
-            </g>
-
-            <!-- Dynamic Logic Gate Body Container -->
-            <g id="gateShapeGroup"></g>
-          </svg>
+        <div id="gateButtons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <button type="button" data-gate="AND" class="gate-pill active py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">AND</button>
+          <button type="button" data-gate="OR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">OR</button>
+          <button type="button" data-gate="NOT" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">NOT</button>
+          <button type="button" data-gate="NAND" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">NAND</button>
+          <button type="button" data-gate="NOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">NOR</button>
+          <button type="button" data-gate="XOR" class="gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">XOR</button>
+          <button type="button" data-gate="XNOR" class="gate-pill col-span-2 sm:col-span-1 py-3 px-3 rounded-xl font-display font-bold text-sm border transition-all cursor-pointer">XNOR</button>
         </div>
+      </section>
 
-        <!-- Boolean Formula Box -->
-        <div class="mt-4 bg-sky-50 border border-dashed border-sky-400 rounded-xl p-3.5 text-center">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-700 block mb-0.5">Boolean Expression (බූලීය ප්‍රකාශනය)</span>
-          <div id="formulaDisplay" class="font-mono text-lg sm:text-xl font-extrabold text-sky-900 tracking-wide">
-            Q = A · B
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Inputs -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Inputs</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">ආදාන අගයන් වෙනස් කරන්න</h2>
           </div>
-        </div>
-      </div>
 
-      <!-- Right Column: Output Lamp & Status (3 cols on lg) -->
-      <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 flex flex-col items-center justify-between text-center">
-        <div class="w-full">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 font-display">Step 04 • Result</span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Output (ප්‍රතිදානය)</h2>
+          <div class="space-y-4 my-auto">
+            <div id="cardA" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50 transition-all">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center">A</span>
+                    <span class="font-bold text-slate-900 text-sm">Input A</span>
+                  </div>
+                  <p id="statusTextA" class="text-xs font-semibold text-slate-500 mt-1">A = 0 (OFF)</p>
+                </div>
+                <button type="button" id="toggleA" onclick="toggleInput('A')" class="relative inline-flex items-center gap-2 cursor-pointer">
+                  <span id="badgeA" class="font-display font-extrabold text-base w-6 text-right text-slate-700">0</span>
+                  <div id="trackA" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-300">
+                    <div id="thumbA" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div id="cardB" class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50 transition-all">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center">B</span>
+                    <span class="font-bold text-slate-900 text-sm">Input B</span>
+                  </div>
+                  <p id="statusTextB" class="text-xs font-semibold text-slate-500 mt-1">B = 0 (OFF)</p>
+                </div>
+                <button type="button" id="toggleB" onclick="toggleInput('B')" class="relative inline-flex items-center gap-2 cursor-pointer">
+                  <span id="badgeB" class="font-display font-extrabold text-base w-6 text-right text-slate-700">0</span>
+                  <div id="trackB" class="toggle-track w-14 h-8 rounded-full bg-slate-300 p-1 flex items-center border border-slate-300">
+                    <div id="thumbB" class="toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0"></div>
+                  </div>
+                </button>
+              </div>
+              <div id="notNotice" class="hidden mt-2 pt-2 border-t border-slate-200 text-xs text-amber-600 font-semibold">
+                NOT ද්වාරයට ඇත්තේ එක් ආදානයක් (A) පමණි!
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetInputs()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
+            Reset (0, 0)
+          </button>
         </div>
 
-        <!-- Glowing Lamp Indicator -->
-        <div class="my-5 flex flex-col items-center">
-          <div id="lampVisual" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 lamp-off flex items-center justify-center transition-all duration-300 relative">
-            <!-- Bulb Filament SVG -->
-            <svg id="bulbIcon" class="w-12 h-12 text-slate-600 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-              <path d="M9 18h6" />
-              <path d="M10 22h4" />
+        <!-- SVG Symbol -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-bold text-slate-900">තාර්කික ද්වාර සංකේතය</h2>
+            <span id="svgGateLabel" class="font-display font-extrabold text-xs px-3 py-1 rounded-lg bg-slate-100 text-indigo-700 border border-slate-200">AND GATE</span>
+          </div>
+
+          <div class="my-auto py-4 px-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center">
+            <svg id="circuitSvg" viewBox="0 0 360 200" class="w-full max-w-[360px] h-auto select-none">
+              <defs>
+                <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.8" />
+                </pattern>
+              </defs>
+              <rect width="360" height="200" rx="10" fill="url(#smallGrid)" />
+              <g id="groupWireA">
+                <line id="wireA" x1="36" y1="68" x2="122" y2="68" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+                <circle id="nodeA" cx="36" cy="68" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+                <text x="36" y="73" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">A</text>
+                <rect x="60" y="42" width="26" height="19" rx="5" id="pillWireA" fill="#e2e8f0" />
+                <text id="valWireA" x="73" y="55" text-anchor="middle" font-weight="800" font-size="11" fill="#475569">0</text>
+              </g>
+              <g id="groupWireB">
+                <line id="wireB" x1="36" y1="132" x2="122" y2="132" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+                <circle id="nodeB" cx="36" cy="132" r="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+                <text x="36" y="137" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">B</text>
+                <rect x="60" y="140" width="26" height="19" rx="5" id="pillWireB" fill="#e2e8f0" />
+                <text id="valWireB" x="73" y="153" text-anchor="middle" font-weight="800" font-size="11" fill="#475569">0</text>
+              </g>
+              <g id="groupWireOut">
+                <line id="wireOut" x1="234" y1="100" x2="322" y2="100" stroke-width="4.5" stroke-linecap="round" class="wire-inactive" />
+                <circle id="nodeOut" cx="322" cy="100" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+                <text x="322" y="105" text-anchor="middle" font-weight="800" font-size="13" fill="#0f172a">Q</text>
+                <rect x="266" y="73" width="28" height="20" rx="5" id="pillWireOut" fill="#e2e8f0" />
+                <text id="valWireOut" x="280" y="87" text-anchor="middle" font-weight="800" font-size="12" fill="#475569">0</text>
+              </g>
+              <g id="gateShapeGroup"></g>
             </svg>
           </div>
 
-          <div id="outputValueBadge" class="mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-slate-100 text-slate-800 border border-slate-200 transition-all">
+          <div class="mt-4 bg-indigo-50 border border-dashed border-indigo-300 rounded-xl p-3 text-center">
+            <span class="text-xs font-bold uppercase text-indigo-700 block">බූලීය ප්‍රකාශනය (Boolean Expression)</span>
+            <div id="formulaDisplay" class="font-mono text-lg font-extrabold text-indigo-700">Q = A · B</div>
+          </div>
+        </div>
+
+        <!-- Output Bulb -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col items-center justify-center text-center">
+          <h2 class="text-base font-bold text-slate-900 mb-4">Output (Q)</h2>
+          <div id="lampVisual" class="w-24 h-24 rounded-full border-4 lamp-off flex items-center justify-center transition-all duration-300">
+            <svg id="bulbIcon" class="w-12 h-12 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+              <path d="M9 18h6" /><path d="M10 22h4" />
+            </svg>
+          </div>
+          <div id="outputValueBadge" class="mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl bg-slate-100 text-slate-700 border border-slate-200">
             Output = 0
           </div>
-          <p id="outputStateText" class="text-xs font-bold text-slate-500 mt-1.5">
-            Bulb eka OFF (නිවී ඇත)
+          <p id="outputStateText" class="text-xs font-bold text-slate-500 mt-1.5">බල්බය නිවී ඇත (OFF)</p>
+        </div>
+      </section>
+
+      <!-- Explanation & Live Truth Table -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-indigo-600 shadow-sm p-5 sm:p-6 space-y-3">
+          <h3 id="explainTitle" class="text-lg font-extrabold text-slate-900">AND Gate</h3>
+          <p id="explainSubtitle" class="text-xs font-semibold text-indigo-600">Logical Multiplication</p>
+          <p id="explainSinhala" class="text-sm text-slate-600 leading-relaxed"></p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <span class="text-xs font-bold text-slate-500">නීතිය:</span>
+            <p id="explainRule" class="text-sm font-bold text-indigo-700 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">සත්‍යතා වගුව (Truth Table)</h3>
+          <div class="overflow-hidden rounded-xl border border-slate-200">
+            <table class="w-full text-center border-collapse">
+              <thead><tr id="truthHead" class="bg-slate-100 text-slate-700 text-sm border-b border-slate-200"></tr></thead>
+              <tbody id="truthBody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: UNIVERSAL GATES & ALL SYMBOLS ==================== -->
+    <div id="section-universal" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase text-indigo-600">Universal Gates & Visual Diagrams</span>
+          <h2 class="text-xl font-extrabold text-slate-900">සාර්ව ද්වාර (NAND සහ NOR) සහ සියලුම බූලියානු සංකේත</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            <strong>NAND</strong> සහ <strong>NOR</strong> ද්වාර පමණක් භාවිතයෙන් NOT, AND සහ OR යන මූලික තාර්කික ද්වාර සියල්ලම නිර්මාණය කළ හැකි බැවින් ඒවා සාර්ව ද්වාර ලෙස හැඳින්වේ.
           </p>
         </div>
 
-        <!-- Quick Reset Button -->
-        <button type="button" onclick="resetInputs()"
-          class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>Reset Inputs (0, 0)</span>
-        </button>
+        <!-- NAND Universal Diagrams -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">1. NAND ද්වාර මඟින් මූලික ද්වාර නිර්මාණය (SVG සංකේත සටහන්)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- NAND to NOT -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NAND මඟින් NOT ද්වාරය</span>
+              <svg viewBox="0 0 240 100" class="w-full max-w-[230px] h-auto">
+                <line x1="20" y1="50" x2="60" y2="50" stroke="indigo" stroke-width="3"/>
+                <circle cx="60" cy="50" r="4" fill="indigo"/>
+                <line x1="60" y1="35" x2="60" y2="65" stroke="indigo" stroke-width="3"/>
+                <line x1="60" y1="35" x2="90" y2="35" stroke="indigo" stroke-width="3"/>
+                <line x1="60" y1="65" x2="90" y2="65" stroke="indigo" stroke-width="3"/>
+                <path d="M 90 25 L 125 25 A 25 25 0 0 1 125 75 L 90 75 Z" fill="#ffffff" stroke="indigo" stroke-width="3"/>
+                <circle cx="156" cy="50" r="5" fill="#ffffff" stroke="indigo" stroke-width="3"/>
+                <line x1="161" y1="50" x2="210" y2="50" stroke="indigo" stroke-width="3"/>
+                <text x="12" y="54" fill="#0f172a" font-size="12" font-weight="bold">A</text>
+                <text x="175" y="42" fill="#047857" font-size="11" font-weight="bold">Q = Ā</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = (A · A)' = Ā</p>
+            </div>
+
+            <!-- NAND to AND -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NAND මඟින් AND ද්වාරය</span>
+              <svg viewBox="0 0 300 100" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="35" x2="55" y2="35" stroke="indigo" stroke-width="2.5"/>
+                <line x1="15" y1="65" x2="55" y2="65" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 55 25 L 85 25 A 25 25 0 0 1 85 75 L 55 75 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="115" cy="50" r="4.5" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <line x1="120" y1="50" x2="155" y2="50" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="155" cy="50" r="3.5" fill="indigo"/>
+                <line x1="155" y1="35" x2="155" y2="65" stroke="indigo" stroke-width="2.5"/>
+                <line x1="155" y1="35" x2="180" y2="35" stroke="indigo" stroke-width="2.5"/>
+                <line x1="155" y1="65" x2="180" y2="65" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 180 25 L 210 25 A 25 25 0 0 1 210 75 L 180 75 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="240" cy="50" r="4.5" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <line x1="245" y1="50" x2="285" y2="50" stroke="indigo" stroke-width="2.5"/>
+                <text x="5" y="38" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+                <text x="5" y="68" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+                <text x="252" y="42" fill="#047857" font-size="11" font-weight="bold">A·B</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = ((A · B)')' = A · B</p>
+            </div>
+
+            <!-- NAND to OR -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NAND මඟින් OR ද්වාරය</span>
+              <svg viewBox="0 0 300 130" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="30" x2="40" y2="30" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="20" x2="40" y2="40" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="20" x2="55" y2="20" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="40" x2="55" y2="40" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 55 12 L 80 12 A 18 18 0 0 1 80 48 L 55 48 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="102" cy="30" r="4" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                
+                <line x1="15" y1="100" x2="40" y2="100" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="90" x2="40" y2="110" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="90" x2="55" y2="90" stroke="indigo" stroke-width="2.5"/>
+                <line x1="40" y1="110" x2="55" y2="110" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 55 82 L 80 82 A 18 18 0 0 1 80 118 L 55 118 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="102" cy="100" r="4" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                
+                <polyline points="106,30 140,30 140,52 165,52" fill="none" stroke="indigo" stroke-width="2.5"/>
+                <polyline points="106,100 140,100 140,78 165,78" fill="none" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 165 40 L 195 40 A 25 25 0 0 1 195 90 L 165 90 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="225" cy="65" r="4.5" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <line x1="230" y1="65" x2="280" y2="65" stroke="indigo" stroke-width="2.5"/>
+                <text x="4" y="34" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+                <text x="4" y="104" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+                <text x="235" y="55" fill="#047857" font-size="11" font-weight="bold">A+B</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = (Ā · B̄)' = A + B</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOR Universal Diagrams -->
+        <div class="space-y-4 pt-2">
+          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">2. NOR ද්වාර මඟින් මූලික ද්වාර නිර්මාණය (SVG සංකේත සටහන්)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- NOR to NOT -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NOR මඟින් NOT ද්වාරය</span>
+              <svg viewBox="0 0 240 100" class="w-full max-w-[230px] h-auto">
+                <line x1="20" y1="50" x2="55" y2="50" stroke="#0284c7" stroke-width="3"/>
+                <circle cx="55" cy="50" r="4" fill="#0284c7"/>
+                <line x1="55" y1="35" x2="55" y2="65" stroke="#0284c7" stroke-width="3"/>
+                <line x1="55" y1="35" x2="88" y2="35" stroke="#0284c7" stroke-width="3"/>
+                <line x1="55" y1="65" x2="88" y2="65" stroke="#0284c7" stroke-width="3"/>
+                <path d="M 82 25 Q 100 50 82 75 Q 130 75 155 50 Q 130 25 82 25 Z" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                <circle cx="161" cy="50" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                <line x1="166" y1="50" x2="215" y2="50" stroke="#0284c7" stroke-width="3"/>
+                <text x="10" y="54" fill="#0f172a" font-size="12" font-weight="bold">A</text>
+                <text x="175" y="42" fill="#0284c7" font-size="11" font-weight="bold">Q = Ā</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = (A + A)' = Ā</p>
+            </div>
+
+            <!-- NOR to OR -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NOR මඟින් OR ද්වාරය</span>
+              <svg viewBox="0 0 300 100" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="35" x2="55" y2="35" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="15" y1="65" x2="55" y2="65" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M 48 25 Q 65 50 48 75 Q 92 75 115 50 Q 92 25 48 25 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="120" cy="50" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="125" y1="50" x2="155" y2="50" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="155" cy="50" r="3.5" fill="#0284c7"/>
+                <line x1="155" y1="35" x2="155" y2="65" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="155" y1="35" x2="180" y2="35" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="155" y1="65" x2="180" y2="65" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M 174 25 Q 190 50 174 75 Q 218 75 240 50 Q 218 25 174 25 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="245" cy="50" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="250" y1="50" x2="285" y2="50" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="5" y="38" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+                <text x="5" y="68" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+                <text x="255" y="42" fill="#0284c7" font-size="11" font-weight="bold">A+B</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = ((A + B)')' = A + B</p>
+            </div>
+
+            <!-- NOR to AND -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-bold text-amber-700 mb-2">NOR මඟින් AND ද්වාරය</span>
+              <svg viewBox="0 0 300 130" class="w-full max-w-[280px] h-auto">
+                <line x1="15" y1="30" x2="38" y2="30" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="20" x2="38" y2="40" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="20" x2="55" y2="20" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="40" x2="55" y2="40" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M 50 12 Q 62 30 50 48 Q 85 48 100 30 Q 85 12 50 12 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="105" cy="30" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+
+                <line x1="15" y1="100" x2="38" y2="100" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="90" x2="38" y2="110" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="90" x2="55" y2="90" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="38" y1="110" x2="55" y2="110" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M 50 82 Q 62 100 50 118 Q 85 118 100 100 Q 85 82 50 82 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="105" cy="100" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+
+                <polyline points="109,30 140,30 140,52 165,52" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                <polyline points="109,100 140,100 140,78 165,78" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M 160 40 Q 175 65 160 90 Q 205 90 225 65 Q 205 40 160 40 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <circle cx="230" cy="65" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="235" y1="65" x2="280" y2="65" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="4" y="34" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+                <text x="4" y="104" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+                <text x="240" y="55" fill="#0284c7" font-size="11" font-weight="bold">A·B</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-600 mt-2">Q = (Ā + B̄)' = A · B</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
 
-    </section>
+    <!-- ==================== TAB 3: BOOLEAN LAWS + SIMULATOR ==================== -->
+    <div id="section-boolean" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase text-indigo-600">Boolean Algebra & Laws</span>
+          <h2 class="text-xl font-extrabold text-slate-900">සියලුම බූලියානු නීති හා න්‍යායන් (9 Laws)</h2>
+        </div>
 
-    <!-- Step 3: Educational Explanation & Live Truth Table -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Sinhala / Singlish Gate Explanation Card (6 cols) -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 border-l-4 border-l-sky-600 shadow-sm p-5 sm:p-6 space-y-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
-            📘
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">1. තදේවභාවී න්‍යාය (Idempotent Law)</h4>
+            <p class="font-mono text-slate-700">A · A = A<br>A + A = A</p>
           </div>
-          <div>
-            <h3 id="explainTitle" class="text-base sm:text-lg font-extrabold text-slate-900">AND Gate (AND තර්ක ද්වාරය)</h3>
-            <p id="explainSubtitle" class="text-xs font-semibold text-sky-600">Logical Multiplication • තාර්කික ගුණ කිරීම</p>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">2. සර්වසාම්‍ය න්‍යාය (Identity Law)</h4>
+            <p class="font-mono text-slate-700">1 · A = A &nbsp;|&nbsp; 0 · A = 0<br>0 + A = A &nbsp;|&nbsp; 1 + A = 1</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">3. ප්‍රතිලෝම න්‍යාය (Complement Law)</h4>
+            <p class="font-mono text-slate-700">A · Ā = 0<br>A + Ā = 1</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">4. ද්විත්ව ප්‍රතිලෝම න්‍යාය (Double Comp.)</h4>
+            <p class="font-mono text-slate-700"><span class="overline">Ā</span> = A</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">5. න්‍යාදේශ න්‍යාය (Commutative Law)</h4>
+            <p class="font-mono text-slate-700">A · B = B · A<br>A + B = B + A</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">6. සංඝටක න්‍යාය (Associative Law)</h4>
+            <p class="font-mono text-slate-700">A(BC) = (AB)C<br>A + (B + C) = (A + B) + C</p>
+          </div>
+          <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-300">
+            <h4 class="font-bold text-amber-700 mb-1">7. ඩීමෝර්ගන් න්‍යාය (De Morgan's Law)</h4>
+            <p class="font-mono text-indigo-800 font-bold"><span class="overline">A · B</span> = Ā + B̄<br><span class="overline">A + B</span> = Ā · B̄</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">8. විඝටන / විභේදන න්‍යාය (Distributive)</h4>
+            <p class="font-mono text-slate-700">A(B + C) = AB + AC<br>(A + B)(A + C) = A + BC</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">9. සමරික්තතා න්‍යාය (Redundancy Law)</h4>
+            <p class="font-mono text-slate-700">A + AB = A &nbsp;|&nbsp; A(A + B) = A<br>A + ĀB = A + B</p>
           </div>
         </div>
 
-        <p id="explainSinhala" class="text-sm text-slate-700 leading-relaxed">
-          <strong>AND Gate</strong> ekakadi Output eka <strong>1 (ON)</strong> wenne <strong>Input A saha Input B dekama 1 (ON)</strong> unoth witharai. Eka input ekak hari 0 nam Output eka 0 wenawa.
-        </p>
+        <!-- Boolean Law Interactive Proof Simulator -->
+        <div class="bg-slate-50 border border-indigo-300 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase text-amber-700">Interactive Law Proof Simulator</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">බූලියානු න්‍යායන් සත්‍යතා වගුවකින් සජීවීව පරීක්ෂා කරන්න</h3>
+            </div>
+            <select id="lawSelector" onchange="updateLawSimulator()" class="bg-white text-indigo-700 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-slate-300 outline-none cursor-pointer">
+              <option value="demorgan1">ඩීමෝර්ගන් 1: (A · B)' = Ā + B̄</option>
+              <option value="demorgan2">ඩීමෝර්ගන් 2: (A + B)' = Ā · B̄</option>
+              <option value="redundancy1">සමරික්තතා 1: A + AB = A</option>
+              <option value="redundancy2">සමරික්තතා 2: A + ĀB = A + B</option>
+              <option value="distributive">විඝටන න්‍යාය: A(B + C) = AB + AC (C=1)</option>
+              <option value="idempotent">තදේවභාවී න්‍යාය: A + A = A</option>
+            </select>
+          </div>
 
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Sarala Rule Eka (පහසු නීතිය):</div>
-          <p id="explainRule" class="text-sm font-bold text-slate-800">
-            "Dekama 1 nam witharak Output eka 1" (Both inputs must be 1)
-          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-center border-collapse text-xs sm:text-sm font-mono">
+              <thead id="lawSimHead" class="bg-slate-100 text-indigo-700"></thead>
+              <tbody id="lawSimBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+            </table>
+          </div>
+          <p id="lawSimNote" class="text-xs text-indigo-700 font-semibold text-center"></p>
         </div>
 
-        <!-- Live Current State Reasoning -->
-        <div id="liveReasoningBox" class="rounded-xl p-3.5 bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-medium">
-          Dan A = 0 saha B = 0 nisa Output eka 0 we.
+        <!-- SOP and POS -->
+        <div class="border-t border-slate-200 pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">SOP - ගුණිතයන්ගේ එකතුව (Sum of Products)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">සත්‍යතා වගුවක ප්‍රතිදානය <strong>1</strong> වන සෑම ආදාන සංයෝජනයක්ම (Minterms) ගුණිතයන් ලෙස ලියා ඒවායේ එකතුව ලබා ගැනීමයි. (1 → A, 0 → Ā).<br>උදා: <code class="text-indigo-700 font-bold">F = ĀBC + AB̄C + ABC</code></p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-indigo-700 mb-1">POS - එකතුවන්ගේ ගුණිතය (Product of Sums)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">සත්‍යතා වගුවක ප්‍රතිදානය <strong>0</strong> වන සෑම ආදාන සංයෝජනයක්ම (Maxterms) එකතූන් ලෙස ලියා ඒවායේ ගුණිතය ලබා ගැනීමයි. (0 → A, 1 → Ā).<br>උදා: <code class="text-indigo-700 font-bold">F = (A+B+C)(Ā+B̄+C)</code></p>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Live Truth Table Card (6 cols) -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Truth Table (සත්‍යතා වගුව)</h3>
-            <p class="text-xs text-slate-500">දැනට තෝරා ඇති Input අගයන්ට අදාළ පේළිය Highlight වේ.</p>
+    <!-- ==================== TAB 4: KARNAUGH MAPS + SIMULATOR ==================== -->
+    <div id="section-kmap" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase text-indigo-600">Karnaugh Maps (K-Map) Rules & Interactive Solver</span>
+          <h2 class="text-xl font-extrabold text-slate-900">කානෝ සිතියම් නීති රීති සහ සජීවී K-Map Simulator</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- All 8 K-Map Rules -->
+          <div class="lg:col-span-6 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2.5">
+            <h3 class="font-bold text-indigo-700 text-base">📌 කානෝ සිතියම් කාණ්ඩ කිරීමේ සියලුම නීති රීති:</h3>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+              <li>කානෝ සිතියමක කෝෂ ගණන <strong>2ⁿ</strong> වේ ($n$ යනු විචල්‍ය ගණනයි).</li>
+              <li><strong>1.</strong> SOP සඳහා 1 හි අගයන් සමඟ 0 අගයන් කාණ්ඩ කළ නොහැක.</li>
+              <li><strong>2.</strong> <strong>විකර්ණ (Diagonal)</strong> ආකාරයට කාණ්ඩ කළ නොහැක (තිරස් හෝ සිරස් ලෙස පමණි).</li>
+              <li><strong>3.</strong> <strong>2 හි ගුණාකාර / බලයන්</strong> වශයෙන් පමණක් (1, 2, 4, 8, 16) කොටු කාණ්ඩ කළ යුතුය.</li>
+              <li><strong>4.</strong> හැකිතාක් <strong>විශාලව</strong> කාණ්ඩ කළ යුතුය.</li>
+              <li><strong>5.</strong> “1” හි අගයක් තනිව ඉතිරි වුවහොත් එය වෙනම කාණ්ඩයක් (Group of 1) ලෙස සැලකිය යුතුය.</li>
+              <li><strong>6.</strong> එක් 1 හි කොටුවක් කාණ්ඩ කිහිපයකට වුවද අයත් විය හැක (Overlapping).</li>
+              <li><strong>7.</strong> සිතියමේ දෙකෙළවර (ඉහළ-පහළ හෝ වම-දකුණ) <strong>එතීමට (Map Rolling)</strong> ලක් කර කාණ්ඩ කළ හැක.</li>
+              <li><strong>8.</strong> සාදන මුළු කාණ්ඩ ගණන හැකිතාක් <strong>අවම (සීමා)</strong> කළ යුතුය.</li>
+            </ul>
           </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-            Live Highlight
+
+          <!-- Interactive 3-Variable K-Map Simulator -->
+          <div class="lg:col-span-6 bg-slate-50 p-5 rounded-xl border border-indigo-300 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-amber-700">Interactive 3-Variable K-Map Simulator</span>
+              <h3 class="font-bold text-slate-900 text-base">විචල්‍ය 3 කානෝ සිතියම (කොටු මත ක්ලික් කර 0/1 වෙනස් කරන්න)</h3>
+              <p class="text-xs text-slate-500 mt-1">Gray Code අනුපිළිවෙල (00, 01, 11, 10) අනුව සකසා ඇත. ඔබ වෙනස් කරන අගයන්ට අදාළ සුළු කළ SOP ප්‍රකාශනය ස්වයංක්‍රීයව ලැබේ!</p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl p-2 border border-slate-200">
+              <table class="w-full text-center border-collapse border border-slate-300 font-mono text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-indigo-700">
+                    <th class="border border-slate-300 p-2.5">C \ AB</th>
+                    <th class="border border-slate-300 p-2.5">00 (ĀB̄)</th>
+                    <th class="border border-slate-300 p-2.5">01 (ĀB)</th>
+                    <th class="border border-slate-300 p-2.5">11 (AB)</th>
+                    <th class="border border-slate-300 p-2.5">10 (AB̄)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-300 bg-slate-100 font-bold text-indigo-700 p-2.5">0 (C̄)</td>
+                    <td id="km-0" onclick="toggleKMap3(0)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
+                    <td id="km-1" onclick="toggleKMap3(1)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
+                    <td id="km-3" onclick="toggleKMap3(3)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
+                    <td id="km-2" onclick="toggleKMap3(2)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 bg-slate-100 font-bold text-indigo-700 p-2.5">1 (C)</td>
+                    <td id="km-4" onclick="toggleKMap3(4)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
+                    <td id="km-5" onclick="toggleKMap3(5)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
+                    <td id="km-7" onclick="toggleKMap3(7)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
+                    <td id="km-6" onclick="toggleKMap3(6)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-3.5 text-center space-y-1">
+              <span class="text-xs font-bold text-indigo-700 uppercase block">සුළු කළ SOP ප්‍රකාශනය (Simplified SOP Output):</span>
+              <div id="kmapResultDisplay" class="font-mono text-base sm:text-lg font-extrabold text-indigo-700">Z = AB + BC + AC</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="resetKMap3(0)" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer shadow-sm">Clear All (0)</button>
+              <button onclick="resetKMap3(1)" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer shadow-sm">Fill All (1)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: HALF ADDER & FULL ADDER + SIMULATOR ==================== -->
+    <div id="section-adders" class="hidden space-y-6">
+      <!-- Half Adder -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-indigo-600">Arithmetic Logic Circuits</span>
+            <h2 class="text-xl font-extrabold text-slate-900">1. අර්ධ ආකලකය (Half Adder) — බූලියානු සංකේත සහ Simulator</h2>
+          </div>
+          <span class="font-mono text-xs bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg border border-indigo-200 font-bold">
+            Sum (S) = A ⊕ B &nbsp;|&nbsp; Carry (C) = A · B
           </span>
         </div>
 
-        <div class="overflow-hidden rounded-xl border border-slate-200">
-          <table class="w-full text-center border-collapse">
-            <thead>
-              <tr id="truthHead" class="bg-slate-100 text-slate-800 font-display text-sm border-b border-slate-200">
-                <th class="py-3 px-4 font-extrabold">Input A</th>
-                <th class="py-3 px-4 font-extrabold">Input B</th>
-                <th class="py-3 px-4 font-extrabold text-sky-700">Output (Q)</th>
-                <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
-              </tr>
-            </thead>
-            <tbody id="truthBody" class="divide-y divide-slate-200 text-sm font-medium">
-              <!-- Populated dynamically via JS -->
-            </tbody>
-          </table>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Controls & Truth Table -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <h4 class="text-sm font-bold text-slate-900">ආදාන වෙනස් කරන්න (Interactive Inputs):</h4>
+              <div class="flex gap-3">
+                <button onclick="toggleHalfAdder('A')" id="haBtnA" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">Input A = 0</button>
+                <button onclick="toggleHalfAdder('B')" id="haBtnB" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">Input B = 0</button>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 text-center font-mono">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                  <span class="text-xs text-slate-500 block">SUM (S)</span>
+                  <span id="haSumOut" class="text-xl font-extrabold text-indigo-600">0</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                  <span class="text-xs text-slate-500 block">CARRY (C)</span>
+                  <span id="haCarryOut" class="text-xl font-extrabold text-amber-600">0</span>
+                </div>
+              </div>
+            </div>
 
-        <p class="mt-3 text-xs text-slate-500 text-center">
-          Tip: Table eke onaama row ekak click karalath A saha B agayan maru karanna puluwan!
-        </p>
+            <table class="w-full text-center border-collapse border border-slate-200 text-xs font-mono bg-white">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr><th class="border border-slate-200 py-1.5">A</th><th class="border border-slate-200 py-1.5">B</th><th class="border border-slate-200 py-1.5 text-indigo-700">Sum (S)</th><th class="border border-slate-200 py-1.5 text-amber-700">Carry (C)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-200 py-1">0</td><td class="border border-slate-200">0</td><td class="border border-slate-200">0</td><td class="border border-slate-200">0</td></tr>
+                <tr><td class="border border-slate-200 py-1">0</td><td class="border border-slate-200">1</td><td class="border border-slate-200 text-indigo-600 font-bold">1</td><td class="border border-slate-200">0</td></tr>
+                <tr><td class="border border-slate-200 py-1">1</td><td class="border border-slate-200">0</td><td class="border border-slate-200 text-indigo-600 font-bold">1</td><td class="border border-slate-200">0</td></tr>
+                <tr><td class="border border-slate-200 py-1">1</td><td class="border border-slate-200">1</td><td class="border border-slate-200">0</td><td class="border border-slate-200 text-amber-600 font-bold">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Half Adder SVG Diagram -->
+          <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+            <span class="text-xs font-bold text-slate-500 mb-2">Half Adder තාර්කික පරිපථ සංකේතය (XOR + AND)</span>
+            <svg viewBox="0 0 380 180" class="w-full max-w-[380px] h-auto">
+              <line id="haWireA" x1="30" y1="45" x2="155" y2="45" stroke="#94a3b8" stroke-width="3"/>
+              <line id="haWireB" x1="30" y1="75" x2="155" y2="75" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="80" cy="45" r="4" fill="indigo"/>
+              <polyline id="haWireA2" points="80,45 80,120 155,120" fill="none" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="110" cy="75" r="4" fill="indigo"/>
+              <polyline id="haWireB2" points="110,75 110,150 155,150" fill="none" stroke="#94a3b8" stroke-width="3"/>
+              <path d="M 145 30 Q 165 60 145 90" fill="none" stroke="indigo" stroke-width="3"/>
+              <path d="M 155 30 Q 175 60 155 90 Q 210 90 240 60 Q 210 30 155 30 Z" fill="#ffffff" stroke="indigo" stroke-width="3"/>
+              <text x="190" y="64" fill="indigo" font-size="11" font-weight="bold" text-anchor="middle">XOR</text>
+              <path d="M 155 110 L 195 110 A 25 25 0 0 1 195 160 L 155 160 Z" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+              <text x="185" y="139" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">AND</text>
+              <line id="haWireSum" x1="240" y1="60" x2="310" y2="60" stroke="#94a3b8" stroke-width="3"/>
+              <line id="haWireCarry" x1="220" y1="135" x2="310" y2="135" stroke="#94a3b8" stroke-width="3"/>
+              <text x="12" y="49" fill="#0f172a" font-size="13" font-weight="bold">A</text>
+              <text x="12" y="79" fill="#0f172a" font-size="13" font-weight="bold">B</text>
+              <text x="318" y="64" fill="#047857" font-size="12" font-weight="bold">S = A⊕B</text>
+              <text x="318" y="139" fill="#b45309" font-size="12" font-weight="bold">C = A·B</text>
+            </svg>
+          </div>
+        </div>
       </div>
 
-    </section>
+      <!-- Full Adder -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-indigo-600">Arithmetic Logic Circuits</span>
+            <h2 class="text-xl font-extrabold text-slate-900">2. පූර්ණ ආකලකය (Full Adder) — බූලියානු සංකේත සහ Simulator</h2>
+          </div>
+          <span class="font-mono text-xs bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg border border-indigo-200 font-bold">
+            Sum = (A ⊕ B) ⊕ Cin &nbsp;|&nbsp; Cout = AB + Cin(A ⊕ B)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <h4 class="text-sm font-bold text-slate-900">බිටු 3 ආදානය කරන්න (A, B, Cin):</h4>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="toggleFullAdder('A')" id="faBtnA" class="py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">A = 0</button>
+                <button onclick="toggleFullAdder('B')" id="faBtnB" class="py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">B = 0</button>
+                <button onclick="toggleFullAdder('Cin')" id="faBtnCin" class="py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">Cin = 0</button>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 text-center font-mono">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                  <span class="text-xs text-slate-500 block">SUM OUT</span>
+                  <span id="faSumOut" class="text-xl font-extrabold text-indigo-600">0</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                  <span class="text-xs text-slate-500 block">CARRY OUT</span>
+                  <span id="faCarryOut" class="text-xl font-extrabold text-amber-600">0</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
+              පූර්ණ ආකලකයක් නිර්මාණය වී ඇත්තේ <strong>Half Adder 2ක්</strong> සහ <strong>OR ද්වාරයක්</strong> එකිනෙකට සම්බන්ධ කිරීමෙනි.
+            </p>
+          </div>
+
+          <!-- Full Adder SVG Diagram -->
+          <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+            <span class="text-xs font-bold text-slate-500 mb-2">Full Adder තාර්කික පරිපථ සංකේතය</span>
+            <svg viewBox="0 0 460 190" class="w-full max-w-[460px] h-auto">
+              <line x1="25" y1="35" x2="90" y2="35" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="25" y1="65" x2="90" y2="65" stroke="#94a3b8" stroke-width="2.5"/>
+              <line x1="25" y1="120" x2="210" y2="120" stroke="#94a3b8" stroke-width="2.5"/>
+              <polyline points="50,35 50,145 90,145" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <polyline points="70,65 70,170 90,170" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M 83 22 Q 98 50 83 78" fill="none" stroke="indigo" stroke-width="2.5"/>
+              <path d="M 90 22 Q 105 50 90 78 Q 135 78 155 50 Q 135 22 90 22 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+              <line x1="155" y1="50" x2="215" y2="50" stroke="indigo" stroke-width="2.5"/>
+              <path d="M 208 35 Q 223 65 208 95" fill="none" stroke="indigo" stroke-width="2.5"/>
+              <path d="M 215 35 Q 230 65 215 95 Q 260 95 280 65 Q 260 35 215 35 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+              <polyline points="195,120 195,80 215,80" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="280" y1="65" x2="395" y2="65" stroke="indigo" stroke-width="2.5"/>
+              <path d="M 90 135 L 120 135 A 20 20 0 0 1 120 175 L 90 175 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+              <polyline points="175,50 175,105 215,105" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <polyline points="195,120 195,130 215,130" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M 215 98 L 245 98 A 18 18 0 0 1 245 134 L 215 134 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+              <polyline points="263,116 295,116 295,130 315,130" fill="none" stroke="#d97706" stroke-width="2"/>
+              <polyline points="140,155 315,155" fill="none" stroke="#d97706" stroke-width="2"/>
+              <path d="M 310 120 Q 325 142 310 165 Q 350 165 370 142 Q 350 120 310 120 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+              <line x1="370" y1="142" x2="395" y2="142" stroke="#d97706" stroke-width="2.5"/>
+              <text x="10" y="39" fill="#0f172a" font-size="11" font-weight="bold">A</text>
+              <text x="10" y="69" fill="#0f172a" font-size="11" font-weight="bold">B</text>
+              <text x="4" y="124" fill="#0f172a" font-size="10" font-weight="bold">Cin</text>
+              <text x="402" y="69" fill="#047857" font-size="11" font-weight="bold">SUM</text>
+              <text x="402" y="146" fill="#b45309" font-size="11" font-weight="bold">Cout</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: FLIP-FLOPS + SIMULATOR ==================== -->
+    <div id="section-flipflop" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase text-indigo-600">Sequential Logic Circuits (Memory Elements)</span>
+          <h2 class="text-xl font-extrabold text-slate-900">පිළිපොල පරිපථ (NOR & NAND Flip-Flops) — සංකේත සහ Simulator</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            අංකිත පරිපථ තුළ <strong>1 Bit දත්තයක් ගබඩා කර තබා ගැනීම (Memory)</strong> සඳහා ප්‍රතිපෝෂණ ලූපයක් (Feedback Loop) සහිතව Flip-Flops භාවිතා කරයි.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-indigo-300 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-amber-700">Interactive SR Flip-Flop Simulator</span>
+              <select id="ffType" onchange="updateFlipFlop()" class="bg-white text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-lg border border-slate-300 cursor-pointer shadow-sm">
+                <option value="NOR">NOR Flip-Flop (Active High)</option>
+                <option value="NAND">NAND Flip-Flop (Active Low)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="toggleFF('S')" id="ffBtnS" class="py-3 rounded-xl font-bold text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">Input S = 0</button>
+              <button onclick="toggleFF('R')" id="ffBtnR" class="py-3 rounded-xl font-bold text-sm bg-white text-slate-800 border border-slate-300 shadow-sm cursor-pointer">Input R = 0</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-center font-mono">
+              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <span class="text-xs text-slate-500 block">ප්‍රතිදානය Q</span>
+                <span id="ffOutQ" class="text-2xl font-extrabold text-indigo-600">0</span>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <span class="text-xs text-slate-500 block">ප්‍රතිලෝමය Q̄</span>
+                <span id="ffOutQBar" class="text-2xl font-extrabold text-amber-600">1</span>
+              </div>
+            </div>
+
+            <div id="ffStateBox" class="bg-indigo-50 border border-indigo-300 p-3 rounded-xl text-center text-xs sm:text-sm font-bold text-indigo-800">
+              තත්ත්වය: Hold / Memory State (පෙර දත්තය මතකයේ තබා ගනී)
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- NOR FF SVG -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-between">
+              <span class="text-xs font-bold text-indigo-700 mb-2">NOR Flip-Flop සංකේතය</span>
+              <svg viewBox="0 0 240 160" class="w-full max-w-[230px] h-auto">
+                <line x1="20" y1="30" x2="65" y2="30" stroke="indigo" stroke-width="2.5"/>
+                <line x1="20" y1="130" x2="65" y2="130" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 60 18 Q 75 40 60 62 Q 105 62 125 40 Q 105 18 60 18 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="130" cy="40" r="4.5" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <line x1="135" y1="40" x2="205" y2="40" stroke="indigo" stroke-width="2.5"/>
+                <path d="M 60 98 Q 75 120 60 142 Q 105 142 125 120 Q 105 98 60 98 Z" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <circle cx="130" cy="120" r="4.5" fill="#ffffff" stroke="indigo" stroke-width="2.5"/>
+                <line x1="135" y1="120" x2="205" y2="120" stroke="indigo" stroke-width="2.5"/>
+                <polyline points="170,40 170,65 45,95 45,110 65,110" fill="none" stroke="#0284c7" stroke-width="2"/>
+                <polyline points="170,120 170,95 45,65 45,50 65,50" fill="none" stroke="#d97706" stroke-width="2"/>
+                <text x="6" y="34" fill="#0f172a" font-size="12" font-weight="bold">R</text>
+                <text x="6" y="134" fill="#0f172a" font-size="12" font-weight="bold">S</text>
+                <text x="212" y="44" fill="#047857" font-size="12" font-weight="bold">Q</text>
+                <text x="212" y="124" fill="#b45309" font-size="12" font-weight="bold">Q̄</text>
+              </svg>
+              <p class="text-[11px] text-slate-500 text-center mt-2">S=1, R=0 → Q=1 (Set)<br>S=0, R=1 → Q=0 (Reset)<br>S=1, R=1 → Invalid</p>
+            </div>
+
+            <!-- NAND FF SVG -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-between">
+              <span class="text-xs font-bold text-amber-700 mb-2">NAND Flip-Flop සංකේතය</span>
+              <svg viewBox="0 0 240 160" class="w-full max-w-[230px] h-auto">
+                <line x1="20" y1="30" x2="65" y2="30" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="20" y1="130" x2="65" y2="130" stroke="#d97706" stroke-width="2.5"/>
+                <path d="M 65 18 L 95 18 A 22 22 0 0 1 95 62 L 65 62 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                <circle cx="122" cy="40" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="127" y1="40" x2="205" y2="40" stroke="#d97706" stroke-width="2.5"/>
+                <path d="M 65 98 L 95 98 A 22 22 0 0 1 95 142 L 65 142 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                <circle cx="122" cy="120" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="127" y1="120" x2="205" y2="120" stroke="#d97706" stroke-width="2.5"/>
+                <polyline points="165,40 165,65 45,95 45,110 65,110" fill="none" stroke="#0284c7" stroke-width="2"/>
+                <polyline points="165,120 165,95 45,65 45,50 65,50" fill="none" stroke="indigo" stroke-width="2"/>
+                <text x="6" y="34" fill="#0f172a" font-size="12" font-weight="bold">S</text>
+                <text x="6" y="134" fill="#0f172a" font-size="12" font-weight="bold">R</text>
+                <text x="212" y="44" fill="#047857" font-size="12" font-weight="bold">Q</text>
+                <text x="212" y="124" fill="#b45309" font-size="12" font-weight="bold">Q̄</text>
+              </svg>
+              <p class="text-[11px] text-slate-500 text-center mt-2">S=0, R=1 → Q=1 (Set)<br>S=1, R=0 → Q=0 (Reset)<br>S=0, R=0 → Invalid</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 7: A/L PAST PAPER QUESTIONS & SEPARATE ANSWERS (2020 - 2026) ==================== -->
+    <div id="section-pastpapers" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <span class="text-xs font-extrabold uppercase text-indigo-600">A/L ICT Essay Questions (2020 - 2026)</span>
+          <h2 class="text-xl font-extrabold text-slate-900">උසස් පෙළ විභාග ප්‍රශ්න (2020 – 2026) සහ වෙනම පිළිතුරු</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">2020, 2021, 2022, 2023, 2024, 2025 සහ 2026 රචනා ප්‍රශ්න සහ එක් එක් ප්‍රශ්නයට අදාළ පිළිතුරු ඊට පහළින් වෙනම කොටසක (Answer Key Section) සවිස්තරාත්මකව දක්වා ඇත.</p>
+        </div>
+
+        <!-- PART A: QUESTIONS ONLY -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl">
+            📋 කොටස A: විභාග ප්‍රශ්න පත්‍ර (Questions 2020 – 2026)
+          </h3>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2026 ESSAY – 05 (Q17)</span>
+            <p class="text-slate-800"><strong>(a)</strong> ඩී මෝගන්ගේ න්‍යායන් සඳහන් කර ඒවා සාධනය කරන්න.</p>
+            <p class="text-slate-800"><strong>(b)</strong> සමීකරණයේ වම්පස ප්‍රකාශනය බූලියානු වීජ ගණිතය භාවිතයෙන් විසඳා දකුණුපසට සමාන බව පෙන්වන්න:<br>
+            <code class="font-mono text-indigo-700">ābc + āb̄c̄ + ab̄c̄ + abc = (āb + ab̄)c̄ + <span class="overline">(āb + ab̄)</span>c</code></p>
+            <p class="text-slate-800"><strong>(c)</strong> සමාගමක රහස්‍ය ලේඛන කාමරයක් අගුළු 2කින් (අධීක්ෂක S සහ ලිපිකරු C) සහ ඇඟිලි සලකුණු සුපරීක්ෂකයකින් (F) සමන්විත වේ. S සහ C යතුරු දෙකම ඇතුළු කළ විට හෝ C නොමැති විට S යතුර සමඟ F ඇඟිලි සලකුණ ලබා දුන් විට පමණක් දොර ඇරේ. ආදාන 3ම එකවර ලබා දුන් විට දොර නොඇරේ. NAND ද්වාර පමණක් යොදාගෙන පරිපථය සැලසුම් කරන්න.</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2025 ESSAY – 05 (Q16)</span>
+            <p class="text-slate-800"><strong>(a)</strong> බූලීය වීජ ගණිතය භාවිතයෙන් සාධනය කරන්න: <code class="font-mono text-indigo-700">āb̄cd + ābc̄d + ābcd + ab̄c̄d + abcd̄ + abcd = ācd + abd̄ + bc</code></p>
+            <p class="text-slate-800"><strong>(b)</strong> බැංකු සේප්පුවක ආදාන 4ක් ඇත (T = කාලපාලකය MSB, සහ k₂, k₁, k₀ යතුරු). බිටු 4 ද්විමය අගය 3 හි ගුණාකාරයක් (3, 6, 9, 12, 15) හෝ 7 හි ගුණාකාරයක් (7, 14) වන විට Z=1 වේ. සරලතම තාර්කික පරිපථය නිර්මාණය කරන්න.</p>
+            <p class="text-slate-800"><strong>(c)</strong> k₁ යතුර කාර්යභාර නිලධාරියා සතුව ඇත. ඔහු නොමැති විට (k₁ = 0) සේප්පුව විවෘත කළ හැකිදැයි පිළිතුර සාධාරණීකරණය කරන්න.</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2024 ESSAY – 05 (Q15)</span>
+            <p class="text-slate-800"><strong>(a)</strong> A, B, C ආදාන සහිත දී ඇති තාර්කික පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න.</p>
+            <p class="text-slate-800"><strong>(b)</strong> සරලතම ආකාරයෙන් ලියන්න: <code class="font-mono text-indigo-700">(A + B) · (A + B̄) + AB̄</code></p>
+            <p class="text-slate-800"><strong>(c)</strong> A, B, C ආදාන 3න් 2ක් හෝ 3ම 1 වන විට Z=1 වන පරිපථය සඳහා සත්‍යතා වගුව, K-Map සිතියම, සරල කළ SOP ප්‍රකාශනය සහ AND/OR/NOT පරිපථය අඳින්න.</p>
+            <p class="text-slate-800"><strong>(d)</strong> (i) Half Adder භාවිතය පහදන්න. (ii) Flip-Flop මතක මූලිකාංගයක් ලෙස ක්‍රියා කරන අයුරු විස්තර කරන්න. (iii) Full Adder සත්‍යතා වගුව අඳින්න.</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2023 ESSAY – 05 (Q13)</span>
+            <p class="text-slate-800"><strong>(a)</strong> A, B, C ආදාන 3 ද්විමය අගය 1, 3 හෝ 6 වන විට Z=1 වේ. සත්‍යතා වගුව, K-Map සිතියම, සරල කළ POS ප්‍රකාශනය සහ NOR ද්වාර පමණක් භාවිතා කර පරිපථය අඳින්න.</p>
+            <p class="text-slate-800"><strong>(b)</strong> බූලීය වීජ ගණිතයෙන් පෙන්වන්න: <code class="font-mono text-indigo-700">ĀC̄ + ĀB + AB̄C + BC = C + ĀB</code></p>
+            <p class="text-slate-800"><strong>(c)</strong> දී ඇති NOR Flip-Flop පරිපථයේ: (i) S=1, R=0 විට Q කුමක්ද? (ii) S දැන් 0 කළ විට Q කුමක්ද? (iii) R දැන් 1 කළ විට Q කුමක්ද?</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2022 ESSAY – 05 (Q12)</span>
+            <p class="text-slate-800"><strong>(a)</strong> P, Q, R ආදාන සහිත පරිපථයේ සත්‍යතා වගුව, K-Map සිතියම සහ සුළු කළ SOP ප්‍රකාශනය ලබා ගන්න.</p>
+            <p class="text-slate-800"><strong>(d)</strong> (i) <code class="font-mono text-indigo-700">ĀBC + AB̄C + ABC̄ + ABC = BC + AC + AB</code> බව සාධනය කරන්න. (ii) OR සහ AND ද්වාර පමණක් යොදා පරිපථය අඳින්න. (iii) NAND ද්වාර පමණක් යොදා පරිපථය අඳින්න.</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2021 ESSAY – 05 (Q11)</span>
+            <p class="text-slate-800">A, B, C ආදාන සහිත දී ඇති පරිපථය සඳහා: (a) සත්‍යතා වගුව, (b) K-Map සිතියම, (c) සරලතම SOP ප්‍රකාශනය, (d) සරලතම POS ප්‍රකාශනය ලබාගෙන, (e) වඩාත් උචිත පරිපථය කුමක්දැයි පැහැදිලි කරන්න.</p>
+          </div>
+
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2020 ESSAY – 05 (Q10)</span>
+            <p class="text-slate-800">A, B, C ආදාන සහිත දී ඇති පරිපථය සඳහා (<code class="font-mono text-indigo-700">Z = (A + B) · (B + C)</code>): (a) සත්‍යතා වගුව, (b) K-Map මඟින් SOP ප්‍රකාශනය, (c) K-Map මඟින් POS ප්‍රකාශනය ලබාගෙන, (d) වඩාත් සරල පරිපථය කුමක්දැයි පැහැදිලි කරන්න.</p>
+          </div>
+        </div>
+
+        <!-- PART B: SEPARATE SOLUTIONS / ANSWERS -->
+        <div class="space-y-4 pt-6 border-t-2 border-indigo-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 px-4 py-2.5 rounded-xl">
+            <h3 class="text-lg font-extrabold text-indigo-700">
+              ✅ කොටස B: සියලුම විභාග ප්‍රශ්න සඳහා පිළිතුරු (Separate Answer Key)
+            </h3>
+            <button onclick="toggleAnswers()" id="toggleAnsBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors shadow-sm">
+              පිළිතුරු සඟවන්න / පෙන්වන්න
+            </button>
+          </div>
+
+          <div id="answersContainer" class="space-y-4 text-xs sm:text-sm">
+            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-700 text-base">▶ 2026 ESSAY – 05 පිළිතුරු:</h4>
+              <p class="text-slate-700"><strong>(a) ඩී මෝගන් න්‍යායන්:</strong> (1) <code class="font-mono text-amber-700">(A · B)' = Ā + B̄</code> (2) <code class="font-mono text-amber-700">(A + B)' = Ā · B̄</code></p>
+              <p class="text-slate-700"><strong>(b) වම්පස සාධනය:</strong> <code class="font-mono text-indigo-700">LHS = (āb + ab̄)c̄ + <span class="overline">(āb + ab̄)</span>c = RHS</code> (සාධනය විය).</p>
+              <p class="text-slate-700"><strong>(c) ප්‍රවේශ පාලන පරිපථය:</strong> <code class="font-mono text-indigo-700">Z = S(C ⊕ F)</code>. NAND ද්වාර පමණක් භාවිතයෙන් ක්‍රියාත්මක කළ හැක.</p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-700 text-base">▶ 2025 ESSAY – 05 පිළිතුරු:</h4>
+              <p class="text-slate-700"><strong>(a) සාධනය:</strong> <code class="font-mono text-indigo-700">LHS = ācd + bc + abd̄</code> (සාධනය විය).</p>
+              <p class="text-slate-700"><strong>(b) බැංකු සේප්පු පරිපථය:</strong> Minterms = Σ(3, 6, 7, 9, 12, 14, 15). K-Map මඟින් සරල කළ හැක.</p>
+              <p class="text-slate-700"><strong>(c)</strong> k₁ = 0 වන අවස්ථා 3 හි ගුණාකාර වන බැවින් කාලපාලකය (T=1) සමඟ k₂ හෝ k₀ මඟින් සේප්පුව විවෘත කළ හැක.</p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-700 text-base">▶ 2024 ESSAY – 05 පිළිතුරු:</h4>
+              <p class="text-slate-700"><strong>(b) බූලීය සුළු කිරීම:</strong> <code class="font-mono text-indigo-700">A</code></p>
+              <p class="text-slate-700"><strong>(c) Majority Circuit:</strong> <code class="font-mono text-indigo-700">Z = AB + BC + AC</code>.</p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-700 text-base">▶ 2023 ESSAY – 05 පිළිතුරු:</h4>
+              <p class="text-slate-700"><strong>(a) POS:</strong> <code class="font-mono text-indigo-700">Z = (A + C)(Ā + B)(Ā + C̄)</code>.</p>
+              <p class="text-slate-700"><strong>(b) සාධනය:</strong> <code class="font-mono text-indigo-700">C + Ā</code>.</p>
+              <p class="text-slate-700"><strong>(c) NOR Flip-Flop:</strong> (i) Q = 1 (ii) Q = 1 (iii) Q = 0.</p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-bold text-indigo-700 text-base">▶ 2022, 2021 & 2020 ESSAY – 05 පිළිතුරු:</h4>
+              <p class="text-slate-700"><strong>• 2022 (d)(i):</strong> <code class="font-mono text-indigo-700">BC + AC + AB</code>.</p>
+              <p class="text-slate-700"><strong>• 2021 & 2020:</strong> අවම තාර්කික ද්වාර ගණනක් (Minimum Gate Count) වැය වන ප්‍රකාශනය වඩාත් උචිත වේ (<code class="font-mono text-indigo-700">Z = B + AC</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
-    <p class="font-semibold text-slate-700">ICT Interactive Learning Tool • Logic Gates Simulator</p>
-    <p class="mt-1">A = 1 kiyanne ON (High) | A = 0 kiyanne OFF (Low)</p>
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs sm:text-sm text-slate-500 mt-auto shadow-inner">
+        <p class="mt-1"> Created by <span class="text-indigo-600 font-bold">Vinura Ransila</span> | All Rights Reserved</p>
   </footer>
 
   <script>
-    // Application State
-    let state = {
-      gate: 'AND',
-      A: 0,
-      B: 0
-    };
+    function switchTab(tabId) {
+      const sections = ['simulator', 'universal', 'boolean', 'kmap', 'adders', 'flipflop', 'pastpapers'];
+      sections.forEach(sec => {
+        document.getElementById('section-' + sec).classList.add('hidden');
+        document.getElementById('tab-' + sec).classList.remove('active');
+      });
+      document.getElementById('section-' + tabId).classList.remove('hidden');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
 
-    // Comprehensive Gate Metadata (Formulas, Categories, Sinhala/Singlish Explanations)
+    let state = { gate: 'AND', A: 0, B: 0 };
     const gateData = {
-      AND: {
-        name: 'AND Gate',
-        category: 'Basic Gate (මූලික ද්වාරයකි)',
-        formula: 'Q = A · B',
-        title: 'AND Gate (AND තර්ක ද්වාරය)',
-        subtitle: 'Logical Multiplication • තාර්කික ගුණ කිරීම',
-        explanation: '<strong>AND Gate</strong> ekakadi Output eka <strong>1 (ON)</strong> wenne <strong>Input A saha Input B dekama 1 (ON)</strong> unoth witharai. Eka input ekak hari 0 nam Output eka 0 wenawa.',
-        rule: '"Dekama 1 nam witharak Output eka 1" (Both A and B must be 1)'
-      },
-      OR: {
-        name: 'OR Gate',
-        category: 'Basic Gate (මූලික ද්වාරයකි)',
-        formula: 'Q = A + B',
-        title: 'OR Gate (OR තර්ක ද්වාරය)',
-        subtitle: 'Logical Addition • තාර්කික එකතු කිරීම',
-        explanation: '<strong>OR Gate</strong> ekakadi Input A ho Input B dekama ho <strong>eka input ekak hari 1 (ON)</strong> nam Output eka <strong>1 (ON)</strong> wenawa. Dekama 0 unoth witharai Output eka 0 wenne.',
-        rule: '"Eka input ekak hari 1 nam Output eka 1" (At least one input is 1)'
-      },
-      NOT: {
-        name: 'NOT Gate (Inverter)',
-        category: 'Basic Gate (මූලික ද්වාරයකි)',
-        formula: 'Q = Ā  (NOT A)',
-        title: 'NOT Gate / Inverter (NOT තර්ක ද්වාරය)',
-        subtitle: 'Logical Negation / Inversion • ප්‍රතිලෝම කිරීම',
-        explanation: '<strong>NOT Gate</strong> ekata thiyenne <strong>eka Input ekak (A) witharai</strong>. Meken karanne input eke anith paththa (Opposite) output eka widihata dena eka. A = 1 nam Output eka 0; A = 0 nam Output eka 1.',
-        rule: '"Input eke anith paththa Output eka we" (0 → 1, 1 → 0)'
-      },
-      NAND: {
-        name: 'NAND Gate',
-        category: 'Combinational / Universal Gate',
-        formula: 'Q = (A · B)̅  [NOT (A · B)]',
-        title: 'NAND Gate (NOT + AND ද්වාරය)',
-        subtitle: 'Inverted AND • AND හි ප්‍රතිලෝමය',
-        explanation: '<strong>NAND Gate</strong> eka hadila thiyenne AND gate ekakata passe NOT gate ekak sambandha karala. AND gate eke labena output eke <strong>anith paththa</strong> thamai NAND gate eken labenne.',
-        rule: '"Dekama 1 unoth witharak Output eka 0" (Opposite of AND)'
-      },
-      NOR: {
-        name: 'NOR Gate',
-        category: 'Combinational / Universal Gate',
-        formula: 'Q = (A + B)̅  [NOT (A + B)]',
-        title: 'NOR Gate (NOT + OR ද්වාරය)',
-        subtitle: 'Inverted OR • OR හි ප්‍රතිලෝමය',
-        explanation: '<strong>NOR Gate</strong> eka hadila thiyenne OR gate ekakata passe NOT gate ekak sambandha karala. Input dekama <strong>0 (OFF)</strong> unoth witharai Output eka <strong>1 (ON)</strong> wenne.',
-        rule: '"Dekama 0 unoth witharak Output eka 1" (Opposite of OR)'
-      },
-      XOR: {
-        name: 'XOR Gate (Exclusive OR)',
-        category: 'Special Combinational Gate',
-        formula: 'Q = A ⊕ B',
-        title: 'XOR Gate (Exclusive OR ද්වාරය)',
-        subtitle: 'Inequality Detector • අසමානතා පරීක්ෂකය',
-        explanation: '<strong>XOR Gate</strong> ekakadi Input A saha Input B <strong>ekinekata wenas (Different)</strong> nam witharai Output eka <strong>1 (ON)</strong> wenne. Input deka samana nam (0,0 ho 1,1) Output eka 0 wenawa.',
-        rule: '"Input deka wenas nam (0,1 ho 1,0) Output eka 1" (Inputs must differ)'
-      },
-      XNOR: {
-        name: 'XNOR Gate (Exclusive NOR)',
-        category: 'Special Combinational Gate',
-        formula: 'Q = (A ⊕ B)̅  [A ⊙ B]',
-        title: 'XNOR Gate (Exclusive NOR ද්වාරය)',
-        subtitle: 'Equality Detector • සමානතා පරීක්ෂකය',
-        explanation: '<strong>XNOR Gate</strong> eka XOR gate eke anith paththai. Input A saha Input B <strong>dekama samana (Equal)</strong> nam (0,0 ho 1,1) Output eka <strong>1 (ON)</strong> wenawa.',
-        rule: '"Input deka samana nam (0,0 ho 1,1) Output eka 1" (Inputs must match)'
-      }
+      AND: { category: 'මූලික තාර්කික ද්වාරය', formula: 'Q = A · B', title: 'AND Gate', subtitle: 'Logical Multiplication', explanation: 'ආදාන දෙකම 1 නම් පමණක් ප්‍රතිදානය 1 වේ.', rule: '"දෙකම 1 නම් Q = 1 වේ"' },
+      OR: { category: 'මූලික තාර්කික ද්වාරය', formula: 'Q = A + B', title: 'OR Gate', subtitle: 'Logical Addition', explanation: 'එක ආදානයක් හෝ 1 නම් ප්‍රතිදානය 1 වේ.', rule: '"එකක් හෝ 1 නම් Q = 1 වේ"' },
+      NOT: { category: 'මූලික තාර්කික ද්වාරය', formula: 'Q = Ā', title: 'NOT Gate', subtitle: 'Logical Negation', explanation: 'ආදානයේ ප්‍රතිවිරුද්ධ අගය ලබා දෙයි.', rule: '"0 නම් 1 වේ, 1 නම් 0 වේ"' },
+      NAND: { category: 'සාර්ව / සංයුක්ත ද්වාරය', formula: 'Q = (A · B)̅', title: 'NAND Gate', subtitle: 'Inverted AND (Universal Gate)', explanation: 'AND ප්‍රතිදානයේ ප්‍රතිලෝමය වේ.', rule: '"දෙකම 1 වුනොත් පමණක් 0 වේ"' },
+      NOR: { category: 'සාර්ව / සංයුක්ත ද්වාරය', formula: 'Q = (A + B)̅', title: 'NOR Gate', subtitle: 'Inverted OR (Universal Gate)', explanation: 'OR ප්‍රතිදානයේ ප්‍රතිලෝමය වේ.', rule: '"දෙකම 0 නම් පමණක් 1 වේ"' },
+      XOR: { category: 'සංයුක්ත ද්වාරය', formula: 'Q = A ⊕ B', title: 'XOR Gate', subtitle: 'Exclusive OR', explanation: 'ආදාන වෙනස් නම් පමණක් 1 වේ.', rule: '"ආදාන අසමාන නම් 1 වේ"' },
+      XNOR: { category: 'සංයුක්ත ද්වාරය', formula: 'Q = (A ⊕ B)̅', title: 'XNOR Gate', subtitle: 'Exclusive NOR', explanation: 'ආදාන සමාන නම් පමණක් 1 වේ.', rule: '"ආදාන සමාන නම් 1 වේ"' }
     };
 
-    // Pure Logic Function
     function computeGateOutput(gate, a, b) {
       switch (gate) {
         case 'AND':  return (a && b) ? 1 : 0;
@@ -501,129 +1002,49 @@
       }
     }
 
-    // Generate Clean SVG Symbol Paths for Each Gate
     function renderGateSVG(gate, outVal) {
-      const strokeColor = outVal ? '#0284c7' : '#334155';
-      const fillColor = outVal ? '#f0f9ff' : '#ffffff';
-      const bubbleFill = '#ffffff';
+      const strokeColor = outVal ? 'indigo' : '#94a3b8';
+      const fillColor = outVal ? '#ecfdf5' : '#ffffff';
       let svgMarkup = '';
-
       switch (gate) {
-        case 'AND':
-          svgMarkup = `
-            <path d="M 122 50 L 172 50 A 50 50 0 0 1 172 150 L 122 150 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <text x="163" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="${strokeColor}">AND</text>
-          `;
-          break;
-
-        case 'NAND':
-          svgMarkup = `
-            <path d="M 122 50 L 166 50 A 50 50 0 0 1 166 150 L 122 150 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <circle cx="225" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
-            <text x="160" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NAND</text>
-          `;
-          break;
-
-        case 'OR':
-          svgMarkup = `
-            <path d="M 118 50 Q 145 100 118 150 Q 185 150 232 100 Q 185 50 118 50 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <text x="168" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="${strokeColor}">OR</text>
-          `;
-          break;
-
-        case 'NOR':
-          svgMarkup = `
-            <path d="M 118 50 Q 145 100 118 150 Q 178 150 218 100 Q 178 50 118 50 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <circle cx="226" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
-            <text x="163" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NOR</text>
-          `;
-          break;
-
-        case 'XOR':
-          svgMarkup = `
-            <path d="M 108 50 Q 135 100 108 150"
-                  fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
-            <path d="M 122 50 Q 149 100 122 150 Q 186 150 232 100 Q 186 50 122 50 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <text x="171" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">XOR</text>
-          `;
-          break;
-
-        case 'XNOR':
-          svgMarkup = `
-            <path d="M 108 50 Q 135 100 108 150"
-                  fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
-            <path d="M 122 50 Q 149 100 122 150 Q 179 150 218 100 Q 179 50 122 50 Z"
-                  fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <circle cx="226" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
-            <text x="165" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" fill="${strokeColor}">XNOR</text>
-          `;
-          break;
-
-        case 'NOT':
-          svgMarkup = `
-            <polygon points="126,56 126,144 214,100"
-                     fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
-            <circle cx="223" cy="100" r="8" fill="${bubbleFill}" stroke="${strokeColor}" stroke-width="4" />
-            <text x="158" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="${strokeColor}">NOT</text>
-          `;
-          break;
+        case 'AND': svgMarkup = `<path d="M 122 50 L 172 50 A 50 50 0 0 1 172 150 L 122 150 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><text x="163" y="105" text-anchor="middle" font-weight="800" font-size="14" fill="${strokeColor}">AND</text>`; break;
+        case 'NAND': svgMarkup = `<path d="M 122 50 L 166 50 A 50 50 0 0 1 166 150 L 122 150 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><circle cx="225" cy="100" r="8" fill="#ffffff" stroke="${strokeColor}" stroke-width="4" /><text x="160" y="105" text-anchor="middle" font-weight="800" font-size="13" fill="${strokeColor}">NAND</text>`; break;
+        case 'OR': svgMarkup = `<path d="M 118 50 Q 145 100 118 150 Q 185 150 232 100 Q 185 50 118 50 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><text x="168" y="105" text-anchor="middle" font-weight="800" font-size="14" fill="${strokeColor}">OR</text>`; break;
+        case 'NOR': svgMarkup = `<path d="M 118 50 Q 145 100 118 150 Q 178 150 218 100 Q 178 50 118 50 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><circle cx="226" cy="100" r="8" fill="#ffffff" stroke="${strokeColor}" stroke-width="4" /><text x="163" y="105" text-anchor="middle" font-weight="800" font-size="13" fill="${strokeColor}">NOR</text>`; break;
+        case 'XOR': svgMarkup = `<path d="M 108 50 Q 135 100 108 150" fill="none" stroke="${strokeColor}" stroke-width="4" /><path d="M 122 50 Q 149 100 122 150 Q 186 150 232 100 Q 186 50 122 50 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><text x="171" y="105" text-anchor="middle" font-weight="800" font-size="13" fill="${strokeColor}">XOR</text>`; break;
+        case 'XNOR': svgMarkup = `<path d="M 108 50 Q 135 100 108 150" fill="none" stroke="${strokeColor}" stroke-width="4" /><path d="M 122 50 Q 149 100 122 150 Q 179 150 218 100 Q 179 50 122 50 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><circle cx="226" cy="100" r="8" fill="#ffffff" stroke="${strokeColor}" stroke-width="4" /><text x="165" y="105" text-anchor="middle" font-weight="800" font-size="12" fill="${strokeColor}">XNOR</text>`; break;
+        case 'NOT': svgMarkup = `<polygon points="126,56 126,144 214,100" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" /><circle cx="223" cy="100" r="8" fill="#ffffff" stroke="${strokeColor}" stroke-width="4" /><text x="158" y="105" text-anchor="middle" font-weight="800" font-size="13" fill="${strokeColor}">NOT</text>`; break;
       }
-
       document.getElementById('gateShapeGroup').innerHTML = svgMarkup;
     }
 
-    // Update Wire Styles in SVG
     function updateWireVisual(wireId, nodeId, pillId, textId, value) {
-      const wire = document.getElementById(wireId);
-      const node = document.getElementById(nodeId);
-      const pill = document.getElementById(pillId);
-      const text = document.getElementById(textId);
-
+      const wire = document.getElementById(wireId), node = document.getElementById(nodeId), pill = document.getElementById(pillId), text = document.getElementById(textId);
       if (value === 1) {
         wire.setAttribute('class', 'wire-active');
-        node.setAttribute('stroke', '#10b981');
-        node.setAttribute('fill', '#ecfdf5');
-        pill.setAttribute('fill', '#d1fae5');
-        text.setAttribute('fill', '#065f46');
+        node.setAttribute('stroke', 'indigo'); node.setAttribute('fill', '#ecfdf5');
+        pill.setAttribute('fill', 'indigo'); text.setAttribute('fill', '#ffffff');
       } else {
         wire.setAttribute('class', 'wire-inactive');
-        node.setAttribute('stroke', '#94a3b8');
-        node.setAttribute('fill', '#ffffff');
-        pill.setAttribute('fill', '#e2e8f0');
-        text.setAttribute('fill', '#334155');
+        node.setAttribute('stroke', '#94a3b8'); node.setAttribute('fill', '#ffffff');
+        pill.setAttribute('fill', '#e2e8f0'); text.setAttribute('fill', '#475569');
       }
       text.textContent = value;
     }
 
-    // Toggle Input A or B
     function toggleInput(inputKey) {
       if (inputKey === 'B' && state.gate === 'NOT') return;
       state[inputKey] = state[inputKey] ? 0 : 1;
       updateSimulator();
     }
 
-    // Set specific inputs (used when clicking a Truth Table row)
     function setInputs(a, b) {
-      state.A = a;
-      if (state.gate !== 'NOT') {
-        state.B = b;
-      }
+      state.A = a; if (state.gate !== 'NOT') state.B = b;
       updateSimulator();
     }
 
-    // Reset Inputs to 0
-    function resetInputs() {
-      state.A = 0;
-      state.B = 0;
-      updateSimulator();
-    }
+    function resetInputs() { state.A = 0; state.B = 0; updateSimulator(); }
 
-    // Handle Gate Pill Click
     document.getElementById('gateButtons').addEventListener('click', (e) => {
       const btn = e.target.closest('.gate-pill');
       if (!btn) return;
@@ -631,250 +1052,293 @@
       updateSimulator();
     });
 
-    // Main UI Render & Synchronization Function
     function updateSimulator() {
-      const { gate, A, B } = state;
-      const isNot = gate === 'NOT';
-      const out = computeGateOutput(gate, A, B);
-      const info = gateData[gate];
+      const { gate, A, B } = state, isNot = (gate === 'NOT'), out = computeGateOutput(gate, A, B), info = gateData[gate];
 
-      // 1. Update Gate Pills Active Styling
       document.querySelectorAll('.gate-pill').forEach(btn => {
-        const active = btn.dataset.gate === gate;
-        if (active) {
-          btn.className = 'gate-pill active py-3 px-3 rounded-xl font-display font-bold text-sm border-2 border-sky-600 bg-sky-600 text-white shadow-md shadow-sky-600/20 transition-all cursor-pointer';
-        } else {
-          btn.className = 'gate-pill py-3 px-3 rounded-xl font-display font-bold text-sm border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 text-slate-700 transition-all cursor-pointer';
-        }
+        const active = (btn.dataset.gate === gate);
+        btn.className = active ? 'gate-pill active py-3 px-3 rounded-xl font-bold text-sm border-2 border-indigo-600 bg-indigo-600 text-white shadow-md cursor-pointer' : 'gate-pill py-3 px-3 rounded-xl font-bold text-sm border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer';
       });
 
-      // 2. Update Gate Category & Labels
       document.getElementById('gateCategoryBadge').textContent = info.category;
       document.getElementById('svgGateLabel').textContent = `${gate} GATE`;
       document.getElementById('formulaDisplay').textContent = info.formula;
 
-      // 3. Update Input A Card
-      const toggleA = document.getElementById('toggleA');
-      const trackA = document.getElementById('trackA');
-      const thumbA = document.getElementById('thumbA');
-      const badgeA = document.getElementById('badgeA');
-      const cardA = document.getElementById('cardA');
-      const statusTextA = document.getElementById('statusTextA');
+      document.getElementById('badgeA').textContent = A;
+      document.getElementById('statusTextA').textContent = `A = ${A} (${A ? 'ON' : 'OFF'})`;
+      document.getElementById('trackA').className = `toggle-track w-14 h-8 rounded-full p-1 flex items-center border ${A ? 'bg-indigo-600 border-indigo-500' : 'bg-slate-300 border-slate-300'}`;
+      document.getElementById('thumbA').className = `toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform ${A ? 'translate-x-6' : 'translate-x-0'}`;
+      document.getElementById('cardA').className = `p-4 rounded-xl border-2 transition-all ${A ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 bg-slate-50'}`;
 
-      toggleA.setAttribute('aria-pressed', A === 1);
-      badgeA.textContent = A;
-      if (A === 1) {
-        trackA.classList.remove('bg-slate-300');
-        trackA.classList.add('bg-emerald-500');
-        thumbA.classList.remove('translate-x-0');
-        thumbA.classList.add('translate-x-6');
-        badgeA.classList.replace('text-slate-600', 'text-emerald-600');
-        cardA.classList.replace('border-slate-200', 'border-emerald-400');
-        cardA.classList.replace('bg-slate-50/70', 'bg-emerald-50/40');
-        statusTextA.textContent = 'A = 1 (ON / සක්‍රියයි)';
-        statusTextA.classList.replace('text-slate-500', 'text-emerald-700');
-      } else {
-        trackA.classList.remove('bg-emerald-500');
-        trackA.classList.add('bg-slate-300');
-        thumbA.classList.remove('translate-x-6');
-        thumbA.classList.add('translate-x-0');
-        badgeA.classList.replace('text-emerald-600', 'text-slate-600');
-        cardA.classList.replace('border-emerald-400', 'border-slate-200');
-        cardA.classList.replace('bg-emerald-50/40', 'bg-slate-50/70');
-        statusTextA.textContent = 'A = 0 (OFF / අක්‍රියයි)';
-        statusTextA.classList.replace('text-emerald-700', 'text-slate-500');
-      }
-
-      // 4. Update Input B Card & Handle NOT Gate Graceful Disable
-      const cardB = document.getElementById('cardB');
-      const toggleB = document.getElementById('toggleB');
-      const trackB = document.getElementById('trackB');
-      const thumbB = document.getElementById('thumbB');
-      const badgeB = document.getElementById('badgeB');
-      const statusTextB = document.getElementById('statusTextB');
-      const notNotice = document.getElementById('notNotice');
-      const iconB = document.getElementById('iconB');
-
+      const cardB = document.getElementById('cardB'), toggleB = document.getElementById('toggleB'), notNotice = document.getElementById('notNotice');
       if (isNot) {
-        cardB.classList.add('opacity-55', 'bg-slate-100', 'border-slate-200');
-        cardB.classList.remove('border-emerald-400', 'bg-emerald-50/40');
+        cardB.className = 'p-4 rounded-xl border-2 border-slate-200 bg-slate-100 opacity-60';
         toggleB.disabled = true;
-        toggleB.classList.remove('cursor-pointer');
-        toggleB.classList.add('cursor-not-allowed');
-        iconB.classList.replace('bg-sky-600', 'bg-slate-400');
-        statusTextB.textContent = 'Disabled (NOT gate ekata adala natha)';
-        statusTextB.className = 'text-xs font-semibold text-slate-400 mt-1';
+        document.getElementById('statusTextB').textContent = 'අදාළ නොවේ';
         notNotice.classList.remove('hidden');
       } else {
-        cardB.classList.remove('opacity-55', 'bg-slate-100');
         toggleB.disabled = false;
-        toggleB.classList.add('cursor-pointer');
-        toggleB.classList.remove('cursor-not-allowed');
-        iconB.classList.replace('bg-slate-400', 'bg-sky-600');
         notNotice.classList.add('hidden');
-
-        toggleB.setAttribute('aria-pressed', B === 1);
-        badgeB.textContent = B;
-        if (B === 1) {
-          trackB.classList.remove('bg-slate-300');
-          trackB.classList.add('bg-emerald-500');
-          thumbB.classList.remove('translate-x-0');
-          thumbB.classList.add('translate-x-6');
-          badgeB.classList.replace('text-slate-600', 'text-emerald-600');
-          cardB.classList.replace('border-slate-200', 'border-emerald-400');
-          cardB.classList.replace('bg-slate-50/70', 'bg-emerald-50/40');
-          statusTextB.textContent = 'B = 1 (ON / සක්‍රියයි)';
-          statusTextB.className = 'text-xs font-semibold text-emerald-700 mt-1';
-        } else {
-          trackB.classList.remove('bg-emerald-500');
-          trackB.classList.add('bg-slate-300');
-          thumbB.classList.remove('translate-x-6');
-          thumbB.classList.add('translate-x-0');
-          badgeB.classList.replace('text-emerald-600', 'text-slate-600');
-          cardB.classList.replace('border-emerald-400', 'border-slate-200');
-          cardB.classList.replace('bg-emerald-50/40', 'bg-slate-50/70');
-          statusTextB.textContent = 'B = 0 (OFF / අක්‍රියයි)';
-          statusTextB.className = 'text-xs font-semibold text-slate-500 mt-1';
-        }
+        document.getElementById('badgeB').textContent = B;
+        document.getElementById('statusTextB').textContent = `B = ${B} (${B ? 'ON' : 'OFF'})`;
+        document.getElementById('trackB').className = `toggle-track w-14 h-8 rounded-full p-1 flex items-center border ${B ? 'bg-indigo-600 border-indigo-500' : 'bg-slate-300 border-slate-300'}`;
+        document.getElementById('thumbB').className = `toggle-thumb w-6 h-6 rounded-full bg-white shadow-md transform ${B ? 'translate-x-6' : 'translate-x-0'}`;
+        cardB.className = `p-4 rounded-xl border-2 transition-all ${B ? 'border-indigo-600 bg-indigo-50/50' : 'border-slate-200 bg-slate-50'}`;
       }
 
-      // 5. Update SVG Circuit Wires & Gate Symbol
-      const wireA = document.getElementById('wireA');
-      const nodeA = document.getElementById('nodeA');
-      const groupWireB = document.getElementById('groupWireB');
-
+      const wireA = document.getElementById('wireA'), nodeA = document.getElementById('nodeA'), groupWireB = document.getElementById('groupWireB');
       if (isNot) {
-        // Center Wire A vertically for single-input NOT gate
-        wireA.setAttribute('y1', '100');
-        wireA.setAttribute('y2', '100');
-        wireA.setAttribute('x2', '126');
-        nodeA.setAttribute('cy', '100');
-        nodeA.nextElementSibling.setAttribute('y', '105');
-        document.getElementById('pillWireA').setAttribute('y', '74');
-        document.getElementById('valWireA').setAttribute('y', '87');
+        wireA.setAttribute('y1', '100'); wireA.setAttribute('y2', '100'); wireA.setAttribute('x2', '126');
+        nodeA.setAttribute('cy', '100'); nodeA.nextElementSibling.setAttribute('y', '105');
+        document.getElementById('pillWireA').setAttribute('y', '74'); document.getElementById('valWireA').setAttribute('y', '87');
         groupWireB.style.display = 'none';
       } else {
-        // Two-input alignment
-        wireA.setAttribute('y1', '68');
-        wireA.setAttribute('y2', '68');
-        wireA.setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
-        nodeA.setAttribute('cy', '68');
-        nodeA.nextElementSibling.setAttribute('y', '73');
-        document.getElementById('pillWireA').setAttribute('y', '42');
-        document.getElementById('valWireA').setAttribute('y', '55');
-
+        wireA.setAttribute('y1', '68'); wireA.setAttribute('y2', '68'); wireA.setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
+        nodeA.setAttribute('cy', '68'); nodeA.nextElementSibling.setAttribute('y', '73');
+        document.getElementById('pillWireA').setAttribute('y', '42'); document.getElementById('valWireA').setAttribute('y', '55');
         groupWireB.style.display = 'inline';
-        const wireB = document.getElementById('wireB');
-        wireB.setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
+        document.getElementById('wireB').setAttribute('x2', gate === 'XOR' || gate === 'XNOR' ? '116' : '124');
       }
 
       updateWireVisual('wireA', 'nodeA', 'pillWireA', 'valWireA', A);
-      if (!isNot) {
-        updateWireVisual('wireB', 'nodeB', 'pillWireB', 'valWireB', B);
-      }
+      if (!isNot) updateWireVisual('wireB', 'nodeB', 'pillWireB', 'valWireB', B);
       updateWireVisual('wireOut', 'nodeOut', 'pillWireOut', 'valWireOut', out);
       renderGateSVG(gate, out);
 
-      // 6. Update Glowing Lamp & Output Badge
-      const lampVisual = document.getElementById('lampVisual');
-      const bulbIcon = document.getElementById('bulbIcon');
-      const outputValueBadge = document.getElementById('outputValueBadge');
-      const outputStateText = document.getElementById('outputStateText');
-
+      const lampVisual = document.getElementById('lampVisual'), bulbIcon = document.getElementById('bulbIcon'), outputValueBadge = document.getElementById('outputValueBadge');
       outputValueBadge.textContent = `Output = ${out}`;
-      if (out === 1) {
-        lampVisual.classList.remove('lamp-off');
-        lampVisual.classList.add('lamp-on');
-        bulbIcon.classList.replace('text-slate-600', 'text-amber-900');
-        outputValueBadge.className = 'mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-emerald-100 text-emerald-800 border border-emerald-300 transition-all';
-        outputStateText.textContent = 'Bulb eka ON (දැල්වී ඇත) ✨';
-        outputStateText.className = 'text-xs font-bold text-emerald-700 mt-1.5';
-      } else {
-        lampVisual.classList.remove('lamp-on');
-        lampVisual.classList.add('lamp-off');
-        bulbIcon.classList.replace('text-amber-900', 'text-slate-600');
-        outputValueBadge.className = 'mt-4 px-4 py-1.5 rounded-full font-display font-extrabold text-xl sm:text-2xl bg-slate-100 text-slate-800 border border-slate-200 transition-all';
-        outputStateText.textContent = 'Bulb eka OFF (නිවී ඇත)';
-        outputStateText.className = 'text-xs font-bold text-slate-500 mt-1.5';
-      }
+      lampVisual.className = `w-24 h-24 rounded-full border-4 flex items-center justify-center transition-all duration-300 ${out ? 'lamp-on' : 'lamp-off'}`;
+      bulbIcon.className = `w-12 h-12 ${out ? 'text-amber-700' : 'text-slate-400'}`;
+      outputValueBadge.className = `mt-4 px-4 py-1.5 rounded-full font-bold text-xl border ${out ? 'bg-indigo-50 text-indigo-700 border-indigo-300' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
+      document.getElementById('outputStateText').textContent = out ? 'බල්බය දැල්වී ඇත (ON) ✨' : 'බල්බය නිවී ඇත (OFF)';
 
-      // 7. Update Sinhala / Singlish Explanation Card
       document.getElementById('explainTitle').textContent = info.title;
       document.getElementById('explainSubtitle').textContent = info.subtitle;
       document.getElementById('explainSinhala').innerHTML = info.explanation;
       document.getElementById('explainRule').textContent = info.rule;
 
-      const reasoningBox = document.getElementById('liveReasoningBox');
+      const truthHead = document.getElementById('truthHead'), truthBody = document.getElementById('truthBody');
       if (isNot) {
-        reasoningBox.innerHTML = `⚡ <strong>Dan Thathwaya:</strong> Input <strong>A = ${A}</strong> nisa NOT gate eken eya invert wii Output eka <strong>${out} (${out ? 'ON' : 'OFF'})</strong> labade.`;
+        truthHead.innerHTML = `<th class="py-3 px-4">Input A</th><th class="py-3 px-4 text-indigo-700">Output (Ā)</th><th class="py-3 px-4 text-xs">Status</th>`;
+        truthBody.innerHTML = [0, 1].map(a => {
+          const o = computeGateOutput('NOT', a, 0), isCur = (a === A);
+          return `<tr onclick="setInputs(${a}, 0)" class="cursor-pointer ${isCur ? 'bg-amber-100/70 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}"><td class="py-2.5">${a}</td><td class="py-2.5 font-extrabold ${o ? 'text-indigo-700' : 'text-slate-400'}">${o}</td><td class="py-2.5 text-xs">${isCur ? 'Active' : (o ? 'ON' : 'OFF')}</td></tr>`;
+        }).join('');
       } else {
-        reasoningBox.innerHTML = `⚡ <strong>Dan Thathwaya:</strong> Input <strong>A = ${A}</strong> saha Input <strong>B = ${B}</strong> nisa ${gate} gate eke Output eka <strong>${out} (${out ? 'ON' : 'OFF'})</strong> we.`;
-      }
-      reasoningBox.className = out === 1
-        ? 'rounded-xl p-3.5 bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-medium'
-        : 'rounded-xl p-3.5 bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900 font-medium';
-
-      // 8. Build & Highlight Truth Table
-      const truthHead = document.getElementById('truthHead');
-      const truthBody = document.getElementById('truthBody');
-
-      if (isNot) {
-        truthHead.innerHTML = `
-          <th class="py-3 px-4 font-extrabold">Input A</th>
-          <th class="py-3 px-4 font-extrabold text-sky-700">Output (Ā)</th>
-          <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
-        `;
-        let rowsHtml = '';
-        for (let a = 0; a <= 1; a++) {
-          const o = computeGateOutput('NOT', a, 0);
-          const isCurrent = (a === A);
-          rowsHtml += `
-            <tr onclick="setInputs(${a}, 0)" title="Click to test A=${a}"
-                class="cursor-pointer transition-colors ${isCurrent ? 'bg-amber-100/90 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}">
-              <td class="py-3 px-4 font-display">${a}</td>
-              <td class="py-3 px-4 font-display font-extrabold ${o ? 'text-emerald-600' : 'text-slate-600'}">${o}</td>
-              <td class="py-3 px-4 text-xs">
-                ${isCurrent
-                  ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-300/70 text-amber-950 font-bold">◀ Active</span>'
-                  : (o ? '<span class="text-emerald-600 font-semibold">ON</span>' : '<span class="text-slate-400">OFF</span>')}
-              </td>
-            </tr>
-          `;
-        }
-        truthBody.innerHTML = rowsHtml;
-      } else {
-        truthHead.innerHTML = `
-          <th class="py-3 px-4 font-extrabold">Input A</th>
-          <th class="py-3 px-4 font-extrabold">Input B</th>
-          <th class="py-3 px-4 font-extrabold text-sky-700">Output (Q)</th>
-          <th class="py-3 px-4 font-extrabold text-xs text-slate-500">Status</th>
-        `;
-        let rowsHtml = '';
+        truthHead.innerHTML = `<th class="py-3 px-4">Input A</th><th class="py-3 px-4">Input B</th><th class="py-3 px-4 text-indigo-700">Output (Q)</th><th class="py-3 px-4 text-xs">Status</th>`;
+        let rows = '';
         for (let a = 0; a <= 1; a++) {
           for (let b = 0; b <= 1; b++) {
-            const o = computeGateOutput(gate, a, b);
-            const isCurrent = (a === A && b === B);
-            rowsHtml += `
-              <tr onclick="setInputs(${a}, ${b})" title="Click to test A=${a}, B=${b}"
-                  class="cursor-pointer transition-colors ${isCurrent ? 'bg-amber-100/90 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}">
-                <td class="py-3 px-4 font-display">${a}</td>
-                <td class="py-3 px-4 font-display">${b}</td>
-                <td class="py-3 px-4 font-display font-extrabold ${o ? 'text-emerald-600' : 'text-slate-600'}">${o}</td>
-                <td class="py-3 px-4 text-xs">
-                  ${isCurrent
-                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-300/70 text-amber-950 font-bold">◀ Active</span>'
-                    : (o ? '<span class="text-emerald-600 font-semibold">ON</span>' : '<span class="text-slate-400">OFF</span>')}
-                </td>
-              </tr>
-            `;
+            const o = computeGateOutput(gate, a, b), isCur = (a === A && b === B);
+            rows += `<tr onclick="setInputs(${a}, ${b})" class="cursor-pointer ${isCur ? 'bg-amber-100/70 font-bold text-slate-900' : 'hover:bg-slate-50 text-slate-700'}"><td class="py-2.5">${a}</td><td class="py-2.5">${b}</td><td class="py-2.5 font-extrabold ${o ? 'text-indigo-700' : 'text-slate-400'}">${o}</td><td class="py-2.5 text-xs">${isCur ? 'Active' : (o ? 'ON' : 'OFF')}</td></tr>`;
           }
         }
-        truthBody.innerHTML = rowsHtml;
+        truthBody.innerHTML = rows;
       }
     }
 
-    // Initialize Simulator on Page Load
-    window.addEventListener('DOMContentLoaded', updateSimulator);
+    function updateLawSimulator() {
+      const law = document.getElementById('lawSelector').value;
+      const head = document.getElementById('lawSimHead'), body = document.getElementById('lawSimBody'), note = document.getElementById('lawSimNote');
+      let rows = '';
+      if (law === 'demorgan1') {
+        head.innerHTML = `<tr><th class="p-2">A</th><th class="p-2">B</th><th class="p-2">A·B</th><th class="p-2 text-amber-700">(A·B)' [LHS]</th><th class="p-2 text-indigo-700">Ā + B̄ [RHS]</th></tr>`;
+        for (let a=0; a<=1; a++) for (let b=0; b<=1; b++) {
+          const lhs = (a && b) ? 0 : 1, rhs = (!a || !b) ? 1 : 0;
+          rows += `<tr><td class="p-2">${a}</td><td class="p-2">${b}</td><td class="p-2">${a&b}</td><td class="p-2 font-bold text-amber-700">${lhs}</td><td class="p-2 font-bold text-indigo-700">${rhs}</td></tr>`;
+        }
+        note.textContent = "LHS සහ RHS තීරු දෙක සෑම අවස්ථාවකදීම සමාන බැවින් (A · B)' = Ā + B̄ සාධනය වේ!";
+      } else if (law === 'demorgan2') {
+        head.innerHTML = `<tr><th class="p-2">A</th><th class="p-2">B</th><th class="p-2">A+B</th><th class="p-2 text-amber-700">(A+B)' [LHS]</th><th class="p-2 text-indigo-700">Ā · B̄ [RHS]</th></tr>`;
+        for (let a=0; a<=1; a++) for (let b=0; b<=1; b++) {
+          const lhs = (a || b) ? 0 : 1, rhs = (!a && !b) ? 1 : 0;
+          rows += `<tr><td class="p-2">${a}</td><td class="p-2">${b}</td><td class="p-2">${a|b}</td><td class="p-2 font-bold text-amber-700">${lhs}</td><td class="p-2 font-bold text-indigo-700">${rhs}</td></tr>`;
+        }
+        note.textContent = "LHS සහ RHS තීරු දෙක සමාන බැවින් (A + B)' = Ā · B̄ සාධනය වේ!";
+      } else if (law === 'redundancy1') {
+        head.innerHTML = `<tr><th class="p-2">A</th><th class="p-2">B</th><th class="p-2">A·B</th><th class="p-2 text-amber-700">A + AB [LHS]</th><th class="p-2 text-indigo-700">A [RHS]</th></tr>`;
+        for (let a=0; a<=1; a++) for (let b=0; b<=1; b++) {
+          const lhs = (a || (a && b)) ? 1 : 0;
+          rows += `<tr><td class="p-2">${a}</td><td class="p-2">${b}</td><td class="p-2">${a&b}</td><td class="p-2 font-bold text-amber-700">${lhs}</td><td class="p-2 font-bold text-indigo-700">${a}</td></tr>`;
+        }
+        note.textContent = "A + AB යනු සැමවිටම A ට සමාන වේ (සමරික්තතා න්‍යාය).";
+      } else if (law === 'redundancy2') {
+        head.innerHTML = `<tr><th class="p-2">A</th><th class="p-2">B</th><th class="p-2">Ā·B</th><th class="p-2 text-amber-700">A + ĀB [LHS]</th><th class="p-2 text-indigo-700">A + B [RHS]</th></tr>`;
+        for (let a=0; a<=1; a++) for (let b=0; b<=1; b++) {
+          const lhs = (a || (!a && b)) ? 1 : 0, rhs = (a || b) ? 1 : 0;
+          rows += `<tr><td class="p-2">${a}</td><td class="p-2">${b}</td><td class="p-2">${(!a&b)}</td><td class="p-2 font-bold text-amber-700">${lhs}</td><td class="p-2 font-bold text-indigo-700">${rhs}</td></tr>`;
+        }
+        note.textContent = "A + ĀB = A + B බව සත්‍යතා වගුවෙන් තහවුරු වේ!";
+      } else {
+        head.innerHTML = `<tr><th class="p-2">A</th><th class="p-2">B</th><th class="p-2 text-amber-700">LHS</th><th class="p-2 text-indigo-700">RHS</th></tr>`;
+        for (let a=0; a<=1; a++) for (let b=0; b<=1; b++) {
+          rows += `<tr><td class="p-2">${a}</td><td class="p-2">${b}</td><td class="p-2 font-bold text-amber-700">${a}</td><td class="p-2 font-bold text-indigo-700">${a}</td></tr>`;
+        }
+        note.textContent = "වම්පස සහ දකුණුපස සෑම අවස්ථාවකම සමාන වේ.";
+      }
+      body.innerHTML = rows;
+    }
+
+    let kmapCells = [0, 0, 0, 1, 0, 1, 1, 1];
+    function toggleKMap3(idx) {
+      kmapCells[idx] = kmapCells[idx] ? 0 : 1;
+      renderKMap3();
+    }
+    function resetKMap3(val) {
+      kmapCells = Array(8).fill(val);
+      renderKMap3();
+    }
+    function renderKMap3() {
+      for (let i = 0; i < 8; i++) {
+        const el = document.getElementById('km-' + i);
+        el.textContent = kmapCells[i];
+        el.className = kmapCells[i]
+          ? 'border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg'
+          : 'border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800';
+      }
+      const ones = kmapCells.map((v, i) => v === 1 ? i : -1).filter(i => i !== -1);
+      const resEl = document.getElementById('kmapResultDisplay');
+      if (ones.length === 0) { resEl.textContent = 'Z = 0'; return; }
+      if (ones.length === 8) { resEl.textContent = 'Z = 1'; return; }
+
+      const quads = [
+        { cells: [0,1,2,3], term: 'C̄' }, { cells: [4,5,6,7], term: 'C' },
+        { cells: [0,1,4,5], term: 'Ā' }, { cells: [2,3,6,7], term: 'A' },
+        { cells: [1,3,5,7], term: 'B' }, { cells: [0,2,4,6], term: 'B̄' }
+      ];
+      const pairs = [
+        { cells: [0,1], term: 'ĀC̄' }, { cells: [1,3], term: 'BC̄' }, { cells: [3,2], term: 'AC̄' }, { cells: [0,2], term: 'B̄C̄' },
+        { cells: [4,5], term: 'ĀC' }, { cells: [5,7], term: 'BC' }, { cells: [7,6], term: 'AC' }, { cells: [4,6], term: 'B̄C' },
+        { cells: [0,4], term: 'ĀB̄' }, { cells: [1,5], term: 'ĀB' }, { cells: [3,7], term: 'AB' }, { cells: [2,6], term: 'AB̄' }
+      ];
+      const singles = ['ĀB̄C̄', 'ĀB̄C', 'AB̄C̄', 'AB̄C', 'ĀBC̄', 'ĀBC', 'ABC̄', 'ABC'];
+
+      let covered = new Set();
+      let terms = [];
+
+      quads.forEach(q => {
+        if (q.cells.every(c => kmapCells[c] === 1) && q.cells.some(c => !covered.has(c))) {
+          terms.push(q.term);
+          q.cells.forEach(c => covered.add(c));
+        }
+      });
+      pairs.forEach(p => {
+        if (p.cells.every(c => kmapCells[c] === 1) && p.cells.some(c => !covered.has(c))) {
+          terms.push(p.term);
+          p.cells.forEach(c => covered.add(c));
+        }
+      });
+      ones.forEach(c => {
+        if (!covered.has(c)) {
+          terms.push(singles[c]);
+          covered.add(c);
+        }
+      });
+      resEl.textContent = 'Z = ' + terms.join(' + ');
+    }
+
+    let haState = { A: 0, B: 0 };
+    function toggleHalfAdder(key) {
+      haState[key] = haState[key] ? 0 : 1;
+      const sum = haState.A ^ haState.B;
+      const carry = haState.A & haState.B;
+      document.getElementById('haBtnA').textContent = `Input A = ${haState.A}`;
+      document.getElementById('haBtnB').textContent = `Input B = ${haState.B}`;
+      document.getElementById('haBtnA').className = `flex-1 py-2.5 rounded-xl font-bold text-sm border shadow-sm cursor-pointer ${haState.A ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-white border-slate-300 text-slate-800'}`;
+      document.getElementById('haBtnB').className = `flex-1 py-2.5 rounded-xl font-bold text-sm border shadow-sm cursor-pointer ${haState.B ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-white border-slate-300 text-slate-800'}`;
+      document.getElementById('haSumOut').textContent = sum;
+      document.getElementById('haCarryOut').textContent = carry;
+      document.getElementById('haWireA').setAttribute('stroke', haState.A ? 'indigo' : '#94a3b8');
+      document.getElementById('haWireA2').setAttribute('stroke', haState.A ? 'indigo' : '#94a3b8');
+      document.getElementById('haWireB').setAttribute('stroke', haState.B ? 'indigo' : '#94a3b8');
+      document.getElementById('haWireB2').setAttribute('stroke', haState.B ? 'indigo' : '#94a3b8');
+      document.getElementById('haWireSum').setAttribute('stroke', sum ? 'indigo' : '#94a3b8');
+      document.getElementById('haWireCarry').setAttribute('stroke', carry ? '#d97706' : '#94a3b8');
+    }
+
+    let faState = { A: 0, B: 0, Cin: 0 };
+    function toggleFullAdder(key) {
+      faState[key] = faState[key] ? 0 : 1;
+      const total = faState.A + faState.B + faState.Cin;
+      const sum = total % 2;
+      const cout = total >= 2 ? 1 : 0;
+      ['A', 'B', 'Cin'].forEach(k => {
+        const btn = document.getElementById('faBtn' + k);
+        btn.textContent = `${k} = ${faState[k]}`;
+        btn.className = `py-2.5 rounded-xl font-bold text-xs sm:text-sm border shadow-sm cursor-pointer ${faState[k] ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-white border-slate-300 text-slate-800'}`;
+      });
+      document.getElementById('faSumOut').textContent = sum;
+      document.getElementById('faCarryOut').textContent = cout;
+    }
+
+    let ffState = { S: 0, R: 0, Q: 0 };
+    function toggleFF(key) {
+      ffState[key] = ffState[key] ? 0 : 1;
+      updateFlipFlop();
+    }
+    function updateFlipFlop() {
+      const type = document.getElementById('ffType').value;
+      const { S, R } = ffState;
+      document.getElementById('ffBtnS').textContent = `Input S = ${S}`;
+      document.getElementById('ffBtnR').textContent = `Input R = ${R}`;
+      document.getElementById('ffBtnS').className = `py-3 rounded-xl font-bold text-sm border shadow-sm cursor-pointer ${S ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-white border-slate-300 text-slate-800'}`;
+      document.getElementById('ffBtnR').className = `py-3 rounded-xl font-bold text-sm border shadow-sm cursor-pointer ${R ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-white border-slate-300 text-slate-800'}`;
+
+      const stateBox = document.getElementById('ffStateBox');
+      if (type === 'NOR') {
+        if (S === 1 && R === 0) {
+          ffState.Q = 1;
+          document.getElementById('ffOutQ').textContent = '1';
+          document.getElementById('ffOutQBar').textContent = '0';
+          stateBox.textContent = 'තත්ත්වය: SET State (Q = 1 ලෙස දත්තය ගබඩා විය)';
+        } else if (S === 0 && R === 1) {
+          ffState.Q = 0;
+          document.getElementById('ffOutQ').textContent = '0';
+          document.getElementById('ffOutQBar').textContent = '1';
+          stateBox.textContent = 'තත්ත්වය: RESET State (Q = 0 ලෙස මකා දැමුණි)';
+        } else if (S === 0 && R === 0) {
+          document.getElementById('ffOutQ').textContent = ffState.Q;
+          document.getElementById('ffOutQBar').textContent = ffState.Q ? 0 : 1;
+          stateBox.textContent = `තත්ත්වය: HOLD / MEMORY State (පෙර අගය වූ Q = ${ffState.Q} මතකයේ රඳවා ගනී)`;
+        } else {
+          document.getElementById('ffOutQ').textContent = 'Invalid';
+          document.getElementById('ffOutQBar').textContent = 'Invalid';
+          stateBox.textContent = 'අවවාදයයි: NOR Flip-Flop හි S=1, R=1 යනු වලංගු නොවන (Invalid) අවස්ථාවකි!';
+        }
+      } else {
+        if (S === 0 && R === 1) {
+          ffState.Q = 1;
+          document.getElementById('ffOutQ').textContent = '1';
+          document.getElementById('ffOutQBar').textContent = '0';
+          stateBox.textContent = 'තත්ත්වය: SET State (Active-Low S=0 නිසා Q = 1 විය)';
+        } else if (S === 1 && R === 0) {
+          ffState.Q = 0;
+          document.getElementById('ffOutQ').textContent = '0';
+          document.getElementById('ffOutQBar').textContent = '1';
+          stateBox.textContent = 'තත්ත්වය: RESET State (Active-Low R=0 නිසා Q = 0 විය)';
+        } else if (S === 1 && R === 1) {
+          document.getElementById('ffOutQ').textContent = ffState.Q;
+          document.getElementById('ffOutQBar').textContent = ffState.Q ? 0 : 1;
+          stateBox.textContent = `තත්ත්වය: HOLD / MEMORY State (පෙර අගය වූ Q = ${ffState.Q} මතකයේ රඳවා ගනී)`;
+        } else {
+          document.getElementById('ffOutQ').textContent = 'Invalid';
+          document.getElementById('ffOutQBar').textContent = 'Invalid';
+          stateBox.textContent = 'අවවාදයයි: NAND Flip-Flop හි S=0, R=0 යනු වලංගු නොවන (Invalid) අවස්ථාවකි!';
+        }
+      }
+    }
+
+    function toggleAnswers() {
+      const box = document.getElementById('answersContainer');
+      box.classList.toggle('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSimulator();
+      updateLawSimulator();
+      renderKMap3();
+      updateFlipFlop();
+    });
   </script>
 </body>
 </html>
