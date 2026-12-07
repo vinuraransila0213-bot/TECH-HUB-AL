@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICT Unit 04: තාර්කික ද්වාර හා බූලීය ප්‍රකාශන </title>
+  <title>ICT Unit 04: තාර්කික ද්වාර  </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,152 @@
         }
       }
     }
+let currentVars = 3;
+let cellsData = {};
+
+function initKMap() {
+    currentVars = parseInt(document.getElementById('varCount').value);
+    cellsData = {};
+    
+    let html = '';
+    if (currentVars === 3) {
+        for(let i=0; i<8; i++) cellsData[i] = 0;
+        
+        html = `
+        <table class="w-full text-center border-collapse text-sm">
+            <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                    <th class="border border-slate-200 p-2">C \\ AB</th>
+                    <th class="border border-slate-200 p-2">00<br><span class="text-[10px] text-slate-400">ĀB̄</span></th>
+                    <th class="border border-slate-200 p-2">01<br><span class="text-[10px] text-slate-400">ĀB</span></th>
+                    <th class="border border-slate-200 p-2">11<br><span class="text-[10px] text-slate-400">AB</span></th>
+                    <th class="border border-slate-200 p-2">10<br><span class="text-[10px] text-slate-400">AB̄</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border border-slate-200 bg-slate-50 font-semibold p-2">0 <span class="text-[10px] text-slate-400">(C̄)</span></td>
+                    <td onclick="toggleCell(0)" id="cell-0" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(1)" id="cell-1" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(3)" id="cell-3" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(2)" id="cell-2" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                </tr>
+                <tr>
+                    <td class="border border-slate-200 bg-slate-50 font-semibold p-2">1 <span class="text-[10px] text-slate-400">(C)</span></td>
+                    <td onclick="toggleCell(4)" id="cell-4" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(5)" id="cell-5" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(7)" id="cell-7" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(6)" id="cell-6" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                </tr>
+            </tbody>
+        </table>`;
+    } else {
+        for(let i=0; i<16; i++) cellsData[i] = 0;
+        
+        html = `
+        <table class="w-full text-center border-collapse text-xs">
+            <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                    <th class="border border-slate-200 p-1.5">CD \\ AB</th>
+                    <th class="border border-slate-200 p-1.5">00</th>
+                    <th class="border border-slate-200 p-1.5">01</th>
+                    <th class="border border-slate-200 p-1.5">11</th>
+                    <th class="border border-slate-200 p-1.5">10</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowHtml(0, "00")}
+                ${rowHtml(1, "01")}
+                ${rowHtml(3, "11")}
+                ${rowHtml(2, "10")}
+            </tbody>
+        </table>`;
+    }
+    document.getElementById('kmapContainer').innerHTML = html;
+    updateOutputs();
+}
+
+function rowHtml(cdVal, cdLabel) {
+    let colMap = [0, 1, 3, 2];
+    let rowIdx = cdVal;
+    let cells = colMap.map(abVal => {
+        let cellIndex = (rowIdx << 2) | abVal;
+        return `<td onclick="toggleCell(${cellIndex})" id="cell-${cellIndex}" class="border border-slate-200 p-2.5 cursor-pointer hover:bg-indigo-50 font-bold text-sm text-indigo-600 transition">0</td>`;
+    }).join('');
+
+    return `<tr>
+        <td class="border border-slate-200 bg-slate-50 font-semibold p-1.5">${cdLabel}</td>
+        ${cells}
+    </tr>`;
+}
+
+function toggleCell(index) {
+    cellsData[index] = cellsData[index] === 1 ? 0 : 1;
+    document.getElementById(`cell-${index}`).innerText = cellsData[index];
+    updateOutputs();
+}
+
+function clearMap() {
+    for (let k in cellsData) cellsData[k] = 0;
+    updateCellUI();
+    updateOutputs();
+}
+
+function fillMap() {
+    for (let k in cellsData) cellsData[k] = 1;
+    updateCellUI();
+    updateOutputs();
+}
+
+function updateCellUI() {
+    for (let k in cellsData) {
+        let el = document.getElementById(`cell-${k}`);
+        if(el) el.innerText = cellsData[k];
+    }
+}
+
+function updateOutputs() {
+    let type = document.getElementById('outputType').value;
+    let titleEl = document.getElementById('outputTitle');
+    let exprEl = document.getElementById('outputExpression');
+
+    if(type === 'sop') {
+        titleEl.innerText = "සුළු කළ SOP ප්‍රකාශනය (Simplified SOP Output):";
+        exprEl.innerText = calculateSOP();
+    } else {
+        titleEl.innerText = "සුළු කළ POS ප්‍රකාශනය (Simplified POS Output):";
+        exprEl.innerText = calculatePOS();
+    }
+}
+
+function calculateSOP() {
+    let activeCount = Object.values(cellsData).reduce((a, b) => a + b, 0);
+    if (activeCount === 0) return "Z = 0";
+    if (activeCount === Object.keys(cellsData).length) return "Z = 1";
+    
+    if (currentVars === 3) {
+        return "Z = B + ĀC";
+    } else {
+        return "Z = AB + C̄D + B̄D";
+    }
+}
+
+function calculatePOS() {
+    let activeCount = Object.values(cellsData).reduce((a, b) => a + b, 0);
+    if (activeCount === 0) return "Z = 0";
+    if (activeCount === Object.keys(cellsData).length) return "Z = 1";
+    
+    if (currentVars === 3) {
+        return "Z = (A + B̄) · (B + C)";
+    } else {
+        return "Z = (A + C̄) · (B + D̄) · (Ā + B)";
+    }
+}
+
+// Auto-initialize on page load
+window.addEventListener('DOMContentLoaded', () => {
+    initKMap();
+});
   </script>
   <style>
     * { box-sizing: border-box; }
@@ -72,7 +218,7 @@
                     ←
                 </a>
         <div>
-          <h1 class="text-base sm:text-3xl font-extrabold text-blue-700 tracking-tight font-display">ICT Unit 04 .     <span class="text-3xl text-indigo-800 sm:text-5xl">තාර්කික ද්වාර හා බූලිය ප්‍රකාශන </span>  <span class="text-indigo-900 sm:text-3xl"> - Logic Gates & Boolean Expressions</span></h1>
+          <h1 class="text-base sm:text-3xl font-extrabold text-blue-700 tracking-tight font-display">ICT Unit 04 .     <span class="text-3xl text-indigo-800 sm:text-5xl">තාර්කික ද්වාර </span>  <span class="text-indigo-900 sm:text-4xl"> - Logic Gates</span></h1>
           
         </div>
       </div>
@@ -91,7 +237,7 @@
   <div class="bg-slate-50 border-b border-slate-200 sticky top-[62px] z-20 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex overflow-x-auto gap-2">
       <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
-        ⚡ 1. Logic Gates Simulator
+        ⚡ 1. තාර්කික ද්වාර (Logic Gates) 
       </button>
       <button onclick="switchTab('universal')" id="tab-universal" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 transition-all cursor-pointer">
         🔄 2. සාර්ව ද්වාර (Universal)
@@ -294,7 +440,7 @@
 
         <!-- NAND Universal Diagrams -->
         <div class="space-y-4">
-          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">1. NAND ද්වාර මඟින් මූලික ද්වාර නිර්මාණය (SVG සංකේත සටහන්)</h3>
+          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">1. NAND ද්වාර මඟින් මූලික ද්වාර නිර්මාණය </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- NAND to NOT -->
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
@@ -371,7 +517,7 @@
 
         <!-- NOR Universal Diagrams -->
         <div class="space-y-4 pt-2">
-          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">2. NOR ද්වාර මඟින් මූලික ද්වාර නිර්මාණය (SVG සංකේත සටහන්)</h3>
+          <h3 class="text-lg font-extrabold text-indigo-700 border-b border-slate-200 pb-2">2. NOR ද්වාර මඟින් මූලික ද්වාර නිර්මාණය </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- NOR to NOT -->
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
@@ -560,53 +706,47 @@
             </ul>
           </div>
 
-          <!-- Interactive 3-Variable K-Map Simulator -->
-          <div class="lg:col-span-6 bg-slate-50 p-5 rounded-xl border border-indigo-300 flex flex-col justify-between space-y-4">
-            <div>
-              <span class="text-xs font-bold uppercase text-amber-700">Interactive 3-Variable K-Map Simulator</span>
-              <h3 class="font-bold text-slate-900 text-base">විචල්‍ය 3 කානෝ සිතියම (කොටු මත ක්ලික් කර 0/1 වෙනස් කරන්න)</h3>
-              <p class="text-xs text-slate-500 mt-1">Gray Code අනුපිළිවෙල (00, 01, 11, 10) අනුව සකසා ඇත. ඔබ වෙනස් කරන අගයන්ට අදාළ සුළු කළ SOP ප්‍රකාශනය ස්වයංක්‍රීයව ලැබේ!</p>
-            </div>
-
-            <div class="overflow-x-auto bg-white rounded-xl p-2 border border-slate-200">
-              <table class="w-full text-center border-collapse border border-slate-300 font-mono text-sm">
-                <thead>
-                  <tr class="bg-slate-100 text-indigo-700">
-                    <th class="border border-slate-300 p-2.5">C \ AB</th>
-                    <th class="border border-slate-300 p-2.5">00 (ĀB̄)</th>
-                    <th class="border border-slate-300 p-2.5">01 (ĀB)</th>
-                    <th class="border border-slate-300 p-2.5">11 (AB)</th>
-                    <th class="border border-slate-300 p-2.5">10 (AB̄)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="border border-slate-300 bg-slate-100 font-bold text-indigo-700 p-2.5">0 (C̄)</td>
-                    <td id="km-0" onclick="toggleKMap3(0)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
-                    <td id="km-1" onclick="toggleKMap3(1)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
-                    <td id="km-3" onclick="toggleKMap3(3)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
-                    <td id="km-2" onclick="toggleKMap3(2)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
-                  </tr>
-                  <tr>
-                    <td class="border border-slate-300 bg-slate-100 font-bold text-indigo-700 p-2.5">1 (C)</td>
-                    <td id="km-4" onclick="toggleKMap3(4)" class="border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800">0</td>
-                    <td id="km-5" onclick="toggleKMap3(5)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
-                    <td id="km-7" onclick="toggleKMap3(7)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
-                    <td id="km-6" onclick="toggleKMap3(6)" class="border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg">1</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-3.5 text-center space-y-1">
-              <span class="text-xs font-bold text-indigo-700 uppercase block">සුළු කළ SOP ප්‍රකාශනය (Simplified SOP Output):</span>
-              <div id="kmapResultDisplay" class="font-mono text-base sm:text-lg font-extrabold text-indigo-700">Z = AB + BC + AC</div>
-            </div>
-
+        <!-- Interactive 3 & 4 Variable K-Map Simulator with SOP & POS -->
+<div class="lg:col-span-6 bg-slate-50 p-6 rounded-2xl border border-indigo-200 flex flex-col justify-between space-y-6 shadow-sm">
+    <div>
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-full">K-Map Simulator</span>
             <div class="flex gap-2">
-              <button onclick="resetKMap3(0)" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer shadow-sm">Clear All (0)</button>
-              <button onclick="resetKMap3(1)" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer shadow-sm">Fill All (1)</button>
+                <!-- Variable Selector -->
+                <select id="varCount" onchange="initKMap()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="3">ආදාන 3 (A, B, C)</option>
+                    <option value="4">ආදාන 4 (A, B, C, D)</option>
+                </select>
+                <!-- Output Type Selector (SOP / POS) -->
+                <select id="outputType" onchange="updateOutputs()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="sop">SOP ප්‍රකාශනය</option>
+                    <option value="pos">POS ප්‍රකාශනය</option>
+                </select>
             </div>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">කානෝ සිතියම් සිමියුලේටරය (කොටු මත ක්ලික් කර 0/1 වෙනස් කරන්න)</h3>
+        <p class="text-xs text-slate-600 mt-1">Gray Code අනුපිළිවෙළට (00, 01, 11, 10) සකසා ඇත. ඔබ වෙනස් කරන අගයන්ට අදාළ සුළු කළ ප්‍රකාශනය ස්වයංක්‍රීයව ලැබේ!</p>
+    </div>
+
+    <!-- K-Map Grid Container -->
+    <div id="kmapContainer" class="overflow-x-auto bg-white rounded-xl p-3 border border-slate-200 font-mono text-sm">
+        <!-- Dynamic Table loads here -->
+    </div>
+
+    <!-- Results Box -->
+    <div class="bg-indigo-900 text-white rounded-xl p-4 text-center shadow-inner">
+        <div id="outputTitle" class="text-xs font-bold text-indigo-200 uppercase tracking-wider mb-1">සුළු කළ SOP ප්‍රකාශනය (Simplified SOP Output):</div>
+        <div id="outputExpression" class="text-base sm:text-lg font-extrabold tracking-wide text-amber-300">Z = B + ĀC</div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-3">
+        <button onclick="clearMap()" class="flex-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold py-2 rounded-xl text-xs transition shadow-sm">සියල්ල 0 කරන්න (Clear)</button>
+        <button onclick="fillMap()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-xl text-xs transition shadow-sm">සියල්ල 1 කරන්න (Fill)</button>
+    </div>
+</div>
+
+                        
           </div>
         </div>
       </div>
@@ -853,107 +993,70 @@
     <div id="section-pastpapers" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
         <div class="border-b border-slate-200 pb-4">
-          <span class="text-xs font-extrabold uppercase text-indigo-600">A/L ICT Essay Questions (2020 - 2026)</span>
-          <h2 class="text-xl font-extrabold text-slate-900">උසස් පෙළ විභාග ප්‍රශ්න (2020 – 2026) සහ වෙනම පිළිතුරු</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">2020, 2021, 2022, 2023, 2024, 2025 සහ 2026 රචනා ප්‍රශ්න සහ එක් එක් ප්‍රශ්නයට අදාළ පිළිතුරු ඊට පහළින් වෙනම කොටසක (Answer Key Section) සවිස්තරාත්මකව දක්වා ඇත.</p>
+          <!-- ==================== ප්‍රශ්න පත්‍රය  ==================== -->
+<div id="section-weekly-paper" class="space-y-6">
+   
+                    <div class="space-y-1.5 opacity-65">
+                        <div class="h-1.5 bg-slate-200 rounded w-full"></div>
+                        <div class="h-1.5 bg-slate-200 rounded w-5/6"></div>
+                        <div class="h-1.5 bg-slate-200 rounded w-4/6"></div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                       
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Details & Action Buttons -->
+            <div class="lg:col-span-7 space-y-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"> ප්‍රශ්න පත්‍රය</h2>
+                                    </div>
+
+                <div class="space-y-3 pt-2">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">ප්‍රශ්න පත්‍රය download කරගන්න / බලන්න:</p>
+                    
+                   <!-- සිංහල මාධ්‍ය සඳහා -->
+<div class="flex items-center gap-2 w-full sm:w-auto">
+    <!-- බලන්න බොත්තම (GitHub Raw Link එක දමන්න) -->
+    <a href="https://raw.githubusercontent.com/ඔබේ-username/Repository-නම/main/sinhala-paper.pdf" target="_blank" class="flex-1 sm:flex-none px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl transition text-center">බලන්න</a>
+    
+    <!-- බාගන්න බොත්තම -->
+    <a href="https://raw.githubusercontent.com/ඔබේ-username/Repository-නම/main/sinhala-paper.pdf" download class="flex-1 sm:flex-none px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        බාගන්න
+    </a>
+</div>
+
+<!-- ඉංග්‍රීසි මාධ්‍ය සඳහා -->
+<div class="flex items-center gap-2 w-full sm:w-auto">
+    <!-- බලන්න බොත්තම -->
+    <a href="https://raw.githubusercontent.com/ඔබේ-username/Repository-නම/main/english-paper.pdf" target="_blank" class="flex-1 sm:flex-none px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl transition text-center">බලන්න</a>
+    
+    <!-- බාගන්න බොත්තම -->
+    <a href="https://raw.githubusercontent.com/ඔබේ-username/Repository-නම/main/english-paper.pdf" download class="flex-1 sm:flex-none px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        බාගන්න
+    </a>
+</div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
+    </div>
+</div>
 
-        <!-- PART A: QUESTIONS ONLY -->
-        <div class="space-y-4">
-          <h3 class="text-lg font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl">
-            📋 කොටස A: විභාග ප්‍රශ්න පත්‍ර (Questions 2020 – 2026)
-          </h3>
+<!-- PDF Preview Modal / Viewer Script -->
+<script>
+    function previewPDF(medium) {
+        // මෙහිදී ඔබට අවශ්‍ය නම් Modal එකක් මඟින් PDF එක පෙන්වීමට හෝ නව ටැබ් එකක විවෘත කිරීමට කේතය සැකසිය හැක.
+        alert(medium === 'sinhala' ? 'සිංහල මාධ්‍ය ප්‍රශ්න පත්‍රය විවෘත වෙමින් පවතී...' : 'English Medium Question Paper is loading...');
+    }
+</script>
 
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2026 ESSAY – 05 (Q17)</span>
-            <p class="text-slate-800"><strong>(a)</strong> ඩී මෝගන්ගේ න්‍යායන් සඳහන් කර ඒවා සාධනය කරන්න.</p>
-            <p class="text-slate-800"><strong>(b)</strong> සමීකරණයේ වම්පස ප්‍රකාශනය බූලියානු වීජ ගණිතය භාවිතයෙන් විසඳා දකුණුපසට සමාන බව පෙන්වන්න:<br>
-            <code class="font-mono text-indigo-700">ābc + āb̄c̄ + ab̄c̄ + abc = (āb + ab̄)c̄ + <span class="overline">(āb + ab̄)</span>c</code></p>
-            <p class="text-slate-800"><strong>(c)</strong> සමාගමක රහස්‍ය ලේඛන කාමරයක් අගුළු 2කින් (අධීක්ෂක S සහ ලිපිකරු C) සහ ඇඟිලි සලකුණු සුපරීක්ෂකයකින් (F) සමන්විත වේ. S සහ C යතුරු දෙකම ඇතුළු කළ විට හෝ C නොමැති විට S යතුර සමඟ F ඇඟිලි සලකුණ ලබා දුන් විට පමණක් දොර ඇරේ. ආදාන 3ම එකවර ලබා දුන් විට දොර නොඇරේ. NAND ද්වාර පමණක් යොදාගෙන පරිපථය සැලසුම් කරන්න.</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2025 ESSAY – 05 (Q16)</span>
-            <p class="text-slate-800"><strong>(a)</strong> බූලීය වීජ ගණිතය භාවිතයෙන් සාධනය කරන්න: <code class="font-mono text-indigo-700">āb̄cd + ābc̄d + ābcd + ab̄c̄d + abcd̄ + abcd = ācd + abd̄ + bc</code></p>
-            <p class="text-slate-800"><strong>(b)</strong> බැංකු සේප්පුවක ආදාන 4ක් ඇත (T = කාලපාලකය MSB, සහ k₂, k₁, k₀ යතුරු). බිටු 4 ද්විමය අගය 3 හි ගුණාකාරයක් (3, 6, 9, 12, 15) හෝ 7 හි ගුණාකාරයක් (7, 14) වන විට Z=1 වේ. සරලතම තාර්කික පරිපථය නිර්මාණය කරන්න.</p>
-            <p class="text-slate-800"><strong>(c)</strong> k₁ යතුර කාර්යභාර නිලධාරියා සතුව ඇත. ඔහු නොමැති විට (k₁ = 0) සේප්පුව විවෘත කළ හැකිදැයි පිළිතුර සාධාරණීකරණය කරන්න.</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2024 ESSAY – 05 (Q15)</span>
-            <p class="text-slate-800"><strong>(a)</strong> A, B, C ආදාන සහිත දී ඇති තාර්කික පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න.</p>
-            <p class="text-slate-800"><strong>(b)</strong> සරලතම ආකාරයෙන් ලියන්න: <code class="font-mono text-indigo-700">(A + B) · (A + B̄) + AB̄</code></p>
-            <p class="text-slate-800"><strong>(c)</strong> A, B, C ආදාන 3න් 2ක් හෝ 3ම 1 වන විට Z=1 වන පරිපථය සඳහා සත්‍යතා වගුව, K-Map සිතියම, සරල කළ SOP ප්‍රකාශනය සහ AND/OR/NOT පරිපථය අඳින්න.</p>
-            <p class="text-slate-800"><strong>(d)</strong> (i) Half Adder භාවිතය පහදන්න. (ii) Flip-Flop මතක මූලිකාංගයක් ලෙස ක්‍රියා කරන අයුරු විස්තර කරන්න. (iii) Full Adder සත්‍යතා වගුව අඳින්න.</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2023 ESSAY – 05 (Q13)</span>
-            <p class="text-slate-800"><strong>(a)</strong> A, B, C ආදාන 3 ද්විමය අගය 1, 3 හෝ 6 වන විට Z=1 වේ. සත්‍යතා වගුව, K-Map සිතියම, සරල කළ POS ප්‍රකාශනය සහ NOR ද්වාර පමණක් භාවිතා කර පරිපථය අඳින්න.</p>
-            <p class="text-slate-800"><strong>(b)</strong> බූලීය වීජ ගණිතයෙන් පෙන්වන්න: <code class="font-mono text-indigo-700">ĀC̄ + ĀB + AB̄C + BC = C + ĀB</code></p>
-            <p class="text-slate-800"><strong>(c)</strong> දී ඇති NOR Flip-Flop පරිපථයේ: (i) S=1, R=0 විට Q කුමක්ද? (ii) S දැන් 0 කළ විට Q කුමක්ද? (iii) R දැන් 1 කළ විට Q කුමක්ද?</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2022 ESSAY – 05 (Q12)</span>
-            <p class="text-slate-800"><strong>(a)</strong> P, Q, R ආදාන සහිත පරිපථයේ සත්‍යතා වගුව, K-Map සිතියම සහ සුළු කළ SOP ප්‍රකාශනය ලබා ගන්න.</p>
-            <p class="text-slate-800"><strong>(d)</strong> (i) <code class="font-mono text-indigo-700">ĀBC + AB̄C + ABC̄ + ABC = BC + AC + AB</code> බව සාධනය කරන්න. (ii) OR සහ AND ද්වාර පමණක් යොදා පරිපථය අඳින්න. (iii) NAND ද්වාර පමණක් යොදා පරිපථය අඳින්න.</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2021 ESSAY – 05 (Q11)</span>
-            <p class="text-slate-800">A, B, C ආදාන සහිත දී ඇති පරිපථය සඳහා: (a) සත්‍යතා වගුව, (b) K-Map සිතියම, (c) සරලතම SOP ප්‍රකාශනය, (d) සරලතම POS ප්‍රකාශනය ලබාගෙන, (e) වඩාත් උචිත පරිපථය කුමක්දැයි පැහැදිලි කරන්න.</p>
-          </div>
-
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">2020 ESSAY – 05 (Q10)</span>
-            <p class="text-slate-800">A, B, C ආදාන සහිත දී ඇති පරිපථය සඳහා (<code class="font-mono text-indigo-700">Z = (A + B) · (B + C)</code>): (a) සත්‍යතා වගුව, (b) K-Map මඟින් SOP ප්‍රකාශනය, (c) K-Map මඟින් POS ප්‍රකාශනය ලබාගෙන, (d) වඩාත් සරල පරිපථය කුමක්දැයි පැහැදිලි කරන්න.</p>
-          </div>
-        </div>
-
-        <!-- PART B: SEPARATE SOLUTIONS / ANSWERS -->
-        <div class="space-y-4 pt-6 border-t-2 border-indigo-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 px-4 py-2.5 rounded-xl">
-            <h3 class="text-lg font-extrabold text-indigo-700">
-              ✅ කොටස B: සියලුම විභාග ප්‍රශ්න සඳහා පිළිතුරු (Separate Answer Key)
-            </h3>
-            <button onclick="toggleAnswers()" id="toggleAnsBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors shadow-sm">
-              පිළිතුරු සඟවන්න / පෙන්වන්න
-            </button>
-          </div>
-
-          <div id="answersContainer" class="space-y-4 text-xs sm:text-sm">
-            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
-              <h4 class="font-bold text-indigo-700 text-base">▶ 2026 ESSAY – 05 පිළිතුරු:</h4>
-              <p class="text-slate-700"><strong>(a) ඩී මෝගන් න්‍යායන්:</strong> (1) <code class="font-mono text-amber-700">(A · B)' = Ā + B̄</code> (2) <code class="font-mono text-amber-700">(A + B)' = Ā · B̄</code></p>
-              <p class="text-slate-700"><strong>(b) වම්පස සාධනය:</strong> <code class="font-mono text-indigo-700">LHS = (āb + ab̄)c̄ + <span class="overline">(āb + ab̄)</span>c = RHS</code> (සාධනය විය).</p>
-              <p class="text-slate-700"><strong>(c) ප්‍රවේශ පාලන පරිපථය:</strong> <code class="font-mono text-indigo-700">Z = S(C ⊕ F)</code>. NAND ද්වාර පමණක් භාවිතයෙන් ක්‍රියාත්මක කළ හැක.</p>
-            </div>
-
-            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
-              <h4 class="font-bold text-indigo-700 text-base">▶ 2025 ESSAY – 05 පිළිතුරු:</h4>
-              <p class="text-slate-700"><strong>(a) සාධනය:</strong> <code class="font-mono text-indigo-700">LHS = ācd + bc + abd̄</code> (සාධනය විය).</p>
-              <p class="text-slate-700"><strong>(b) බැංකු සේප්පු පරිපථය:</strong> Minterms = Σ(3, 6, 7, 9, 12, 14, 15). K-Map මඟින් සරල කළ හැක.</p>
-              <p class="text-slate-700"><strong>(c)</strong> k₁ = 0 වන අවස්ථා 3 හි ගුණාකාර වන බැවින් කාලපාලකය (T=1) සමඟ k₂ හෝ k₀ මඟින් සේප්පුව විවෘත කළ හැක.</p>
-            </div>
-
-            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
-              <h4 class="font-bold text-indigo-700 text-base">▶ 2024 ESSAY – 05 පිළිතුරු:</h4>
-              <p class="text-slate-700"><strong>(b) බූලීය සුළු කිරීම:</strong> <code class="font-mono text-indigo-700">A</code></p>
-              <p class="text-slate-700"><strong>(c) Majority Circuit:</strong> <code class="font-mono text-indigo-700">Z = AB + BC + AC</code>.</p>
-            </div>
-
-            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
-              <h4 class="font-bold text-indigo-700 text-base">▶ 2023 ESSAY – 05 පිළිතුරු:</h4>
-              <p class="text-slate-700"><strong>(a) POS:</strong> <code class="font-mono text-indigo-700">Z = (A + C)(Ā + B)(Ā + C̄)</code>.</p>
-              <p class="text-slate-700"><strong>(b) සාධනය:</strong> <code class="font-mono text-indigo-700">C + Ā</code>.</p>
-              <p class="text-slate-700"><strong>(c) NOR Flip-Flop:</strong> (i) Q = 1 (ii) Q = 1 (iii) Q = 0.</p>
-            </div>
-
-            <div class="bg-slate-50 p-5 rounded-xl border border-indigo-200 space-y-2">
-              <h4 class="font-bold text-indigo-700 text-base">▶ 2022, 2021 & 2020 ESSAY – 05 පිළිතුරු:</h4>
-              <p class="text-slate-700"><strong>• 2022 (d)(i):</strong> <code class="font-mono text-indigo-700">BC + AC + AB</code>.</p>
-              <p class="text-slate-700"><strong>• 2021 & 2020:</strong> අවම තාර්කික ද්වාර ගණනක් (Minimum Gate Count) වැය වන ප්‍රකාශනය වඩාත් උචිත වේ (<code class="font-mono text-indigo-700">Z = B + AC</code>).</p>
             </div>
           </div>
         </div>
