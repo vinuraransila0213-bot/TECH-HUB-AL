@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>MCQ පිළිතුරු</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f8fc;
+      --card: #ffffff;
+      --soft: #f1f4f9;
+      --text: #202638;
+      --muted: #7b8497;
+      --accent: #2563eb;
+      --accent-soft: #eaf1ff;
+      --border: #e5e9f1;
+      --shadow: 0 8px 24px rgba(31, 45, 75, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Sinhala",
+                   "Iskoola Pota", "Segoe UI", sans-serif;
+    }
+
+    .container {
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(16px, 4vw, 28px);
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .item {
+      min-height: 104px;
+      padding: 15px 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: #b9ccfb;
+      box-shadow: 0 7px 16px rgba(37, 99, 235, .09);
+    }
+
+    .question {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .answer {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 15px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1d4ed8; }
+    button:focus-visible { outline: 3px solid #a9c2ff; outline-offset: 3px; }
+
+    @media (max-width: 420px) {
+      body { padding: 24px 12px; }
+      .grid { gap: 8px; }
+      .item { min-height: 90px; border-radius: 12px; padding: 12px 6px; }
+      .answer { width: 34px; height: 34px; font-size: 18px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; }
+      .item { break-inside: avoid; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">LOGIC GATES • MCQ 01–33</div>
+      <h1>MCQ පිළිතුරු</h1>
+      <p class="subtitle">ප්‍රශ්න 1 සිට 33 දක්වා පිළිතුරු</p>
+    </header>
+
+    <section class="sheet" aria-label="MCQ පිළිතුරු ලැයිස්තුව">
+      <div class="grid">
+        <div class="item">
+          <div class="question">Q1</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q2</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q3</div>
+          <div class="answer">1</div>
+        </div>
+        <div class="item">
+          <div class="question">Q4</div>
+          <div class="answer">1</div>
+        </div>
+        <div class="item">
+          <div class="question">Q5</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q6</div>
+          <div class="answer">1</div>
+        </div>
+        <div class="item">
+          <div class="question">Q7</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q8</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q9</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q10</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q11</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q12</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q13</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q14</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q15</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q16</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q17</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q18</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q19</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q20</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q21</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q22</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q23</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q24</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q25</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q26</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q27</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q28</div>
+          <div class="answer">4</div>
+        </div>
+        <div class="item">
+          <div class="question">Q29</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q30</div>
+          <div class="answer">3</div>
+        </div>
+        <div class="item">
+          <div class="question">Q31</div>
+          <div class="answer">2</div>
+        </div>
+        <div class="item">
+          <div class="question">Q32</div>
+          <div class="answer">5</div>
+        </div>
+        <div class="item">
+          <div class="question">Q33</div>
+          <div class="answer">1</div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>මුළු ප්‍රශ්න ගණන: 33</span>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
