@@ -31,6 +31,8 @@ function initKMap() {
     if (currentVars === 3) {
         for(let i=0; i<8; i++) cellsData[i] = 0;
         
+        // C \ AB layout: row 0 -> C=0, row 1 -> C=1 | cols -> AB = 00, 01, 11, 10
+        // Minterm index = (A << 2) | (B << 1) | C
         html = `
         <table class="w-full text-center border-collapse text-sm">
             <thead>
@@ -45,17 +47,17 @@ function initKMap() {
             <tbody>
                 <tr>
                     <td class="border border-slate-200 bg-slate-50 font-semibold p-2">0 <span class="text-[10px] text-slate-400">(C̄)</span></td>
-                    <td onclick="toggleCell(0)" id="cell-0" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(1)" id="cell-1" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(3)" id="cell-3" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(2)" id="cell-2" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(0)" id="cell-0" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(2)" id="cell-2" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(6)" id="cell-6" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(4)" id="cell-4" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
                 </tr>
                 <tr>
                     <td class="border border-slate-200 bg-slate-50 font-semibold p-2">1 <span class="text-[10px] text-slate-400">(C)</span></td>
-                    <td onclick="toggleCell(4)" id="cell-4" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(5)" id="cell-5" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(7)" id="cell-7" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
-                    <td onclick="toggleCell(6)" id="cell-6" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-indigo-600 transition">0</td>
+                    <td onclick="toggleCell(1)" id="cell-1" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(3)" id="cell-3" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(7)" id="cell-7" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
+                    <td onclick="toggleCell(5)" id="cell-5" class="border border-slate-200 p-3 cursor-pointer hover:bg-indigo-50 font-bold text-base text-slate-400 transition">0</td>
                 </tr>
             </tbody>
         </table>`;
@@ -67,10 +69,10 @@ function initKMap() {
             <thead>
                 <tr class="bg-slate-100 text-slate-700">
                     <th class="border border-slate-200 p-1.5">CD \\ AB</th>
-                    <th class="border border-slate-200 p-1.5">00</th>
-                    <th class="border border-slate-200 p-1.5">01</th>
-                    <th class="border border-slate-200 p-1.5">11</th>
-                    <th class="border border-slate-200 p-1.5">10</th>
+                    <th class="border border-slate-200 p-1.5">00<br><span class="text-[9px] text-slate-400">ĀB̄</span></th>
+                    <th class="border border-slate-200 p-1.5">01<br><span class="text-[9px] text-slate-400">ĀB</span></th>
+                    <th class="border border-slate-200 p-1.5">11<br><span class="text-[9px] text-slate-400">AB</span></th>
+                    <th class="border border-slate-200 p-1.5">10<br><span class="text-[9px] text-slate-400">AB̄</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -87,10 +89,10 @@ function initKMap() {
 
 function rowHtml(cdVal, cdLabel) {
     let colMap = [0, 1, 3, 2];
-    let rowIdx = cdVal;
+    // Minterm index = (A << 3) | (B << 2) | (C << 1) | D
     let cells = colMap.map(abVal => {
-        let cellIndex = (rowIdx << 2) | abVal;
-        return `<td onclick="toggleCell(${cellIndex})" id="cell-${cellIndex}" class="border border-slate-200 p-2.5 cursor-pointer hover:bg-indigo-50 font-bold text-sm text-indigo-600 transition">0</td>`;
+        let cellIndex = (abVal << 2) | cdVal;
+        return `<td onclick="toggleCell(${cellIndex})" id="cell-${cellIndex}" class="border border-slate-200 p-2.5 cursor-pointer hover:bg-indigo-50 font-bold text-sm text-slate-400 transition">0</td>`;
     }).join('');
 
     return `<tr>
@@ -101,7 +103,7 @@ function rowHtml(cdVal, cdLabel) {
 
 function toggleCell(index) {
     cellsData[index] = cellsData[index] === 1 ? 0 : 1;
-    document.getElementById(`cell-${index}`).innerText = cellsData[index];
+    updateCellUI();
     updateOutputs();
 }
 
@@ -118,9 +120,17 @@ function fillMap() {
 }
 
 function updateCellUI() {
+    let is4Var = currentVars === 4;
     for (let k in cellsData) {
         let el = document.getElementById(`cell-${k}`);
-        if(el) el.innerText = cellsData[k];
+        if (el) {
+            el.innerText = cellsData[k];
+            if (cellsData[k] === 1) {
+                el.className = `border border-slate-200 ${is4Var ? 'p-2.5 text-sm' : 'p-3 text-base'} cursor-pointer bg-indigo-100 text-indigo-700 font-extrabold transition`;
+            } else {
+                el.className = `border border-slate-200 ${is4Var ? 'p-2.5 text-sm' : 'p-3 text-base'} cursor-pointer hover:bg-indigo-50 text-slate-400 font-bold transition`;
+            }
+        }
     }
 }
 
@@ -129,7 +139,7 @@ function updateOutputs() {
     let titleEl = document.getElementById('outputTitle');
     let exprEl = document.getElementById('outputExpression');
 
-    if(type === 'sop') {
+    if (type === 'sop') {
         titleEl.innerText = "සුළු කළ SOP ප්‍රකාශනය (Simplified SOP Output):";
         exprEl.innerText = calculateSOP();
     } else {
@@ -138,28 +148,139 @@ function updateOutputs() {
     }
 }
 
-function calculateSOP() {
-    let activeCount = Object.values(cellsData).reduce((a, b) => a + b, 0);
-    if (activeCount === 0) return "Z = 0";
-    if (activeCount === Object.keys(cellsData).length) return "Z = 1";
-    
-    if (currentVars === 3) {
-        return "Z = B + ĀC";
-    } else {
-        return "Z = AB + C̄D + B̄D";
+// Quine-McCluskey Exact Boolean Minimizer
+function solveQuineMcCluskey(terms, numVars) {
+    if (terms.length === 0) return [];
+    let groups = {};
+    terms.forEach(t => {
+        let bin = t.toString(2).padStart(numVars, '0');
+        let ones = (bin.match(/1/g) || []).length;
+        if (!groups[ones]) groups[ones] = [];
+        groups[ones].push({ pattern: bin, minterms: [t], used: false });
+    });
+
+    let primeImplicants = [];
+    while (Object.keys(groups).length > 0) {
+        let nextGroups = {};
+        let keys = Object.keys(groups).map(Number).sort((a, b) => a - b);
+
+        for (let i = 0; i < keys.length - 1; i++) {
+            let g1 = groups[keys[i]];
+            let g2 = groups[keys[i + 1]];
+            if (!g1 || !g2) continue;
+
+            for (let a of g1) {
+                for (let b of g2) {
+                    let diff = 0, diffIdx = -1;
+                    for (let k = 0; k < numVars; k++) {
+                        if (a.pattern[k] !== b.pattern[k]) {
+                            diff++;
+                            diffIdx = k;
+                        }
+                    }
+                    if (diff === 1) {
+                        a.used = true;
+                        b.used = true;
+                        let newPat = a.pattern.substring(0, diffIdx) + '-' + a.pattern.substring(diffIdx + 1);
+                        let mergedMinterms = Array.from(new Set([...a.minterms, ...b.minterms])).sort((x, y) => x - y);
+                        let ones = (newPat.match(/1/g) || []).length;
+                        if (!nextGroups[ones]) nextGroups[ones] = [];
+                        if (!nextGroups[ones].some(item => item.pattern === newPat)) {
+                            nextGroups[ones].push({ pattern: newPat, minterms: mergedMinterms, used: false });
+                        }
+                    }
+                }
+            }
+        }
+
+        for (let k of keys) {
+            for (let item of groups[k]) {
+                if (!item.used && !primeImplicants.some(pi => pi.pattern === item.pattern)) {
+                    primeImplicants.push(item);
+                }
+            }
+        }
+        groups = nextGroups;
     }
+
+    // Essential Prime Implicants & Minimal Cover
+    let uncovered = new Set(terms);
+    let selectedPIs = [];
+
+    while (uncovered.size > 0) {
+        let essentialFound = false;
+        for (let m of Array.from(uncovered)) {
+            let covering = primeImplicants.filter(pi => pi.minterms.includes(m));
+            if (covering.length === 1) {
+                let epi = covering[0];
+                if (!selectedPIs.includes(epi)) selectedPIs.push(epi);
+                epi.minterms.forEach(x => uncovered.delete(x));
+                essentialFound = true;
+            }
+        }
+        if (!essentialFound) {
+            let bestPI = null, maxCover = -1;
+            for (let pi of primeImplicants) {
+                if (selectedPIs.includes(pi)) continue;
+                let coverCount = pi.minterms.filter(x => uncovered.has(x)).length;
+                if (coverCount > maxCover) {
+                    maxCover = coverCount;
+                    bestPI = pi;
+                }
+            }
+            if (bestPI) {
+                selectedPIs.push(bestPI);
+                bestPI.minterms.forEach(x => uncovered.delete(x));
+            } else break;
+        }
+    }
+    return selectedPIs.map(pi => pi.pattern);
+}
+
+function calculateSOP() {
+    let total = Object.keys(cellsData).length;
+    let ones = [];
+    for (let i = 0; i < total; i++) {
+        if (cellsData[i] === 1) ones.push(i);
+    }
+    if (ones.length === 0) return "Z = 0";
+    if (ones.length === total) return "Z = 1";
+
+    let vars = currentVars === 3 ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D'];
+    let patterns = solveQuineMcCluskey(ones, currentVars);
+
+    let terms = patterns.map(pat => {
+        let term = '';
+        for (let i = 0; i < pat.length; i++) {
+            if (pat[i] === '1') term += vars[i];
+            else if (pat[i] === '0') term += vars[i] + '\u0304';
+        }
+        return term;
+    });
+    return "Z = " + terms.join(" + ");
 }
 
 function calculatePOS() {
-    let activeCount = Object.values(cellsData).reduce((a, b) => a + b, 0);
-    if (activeCount === 0) return "Z = 0";
-    if (activeCount === Object.keys(cellsData).length) return "Z = 1";
-    
-    if (currentVars === 3) {
-        return "Z = (A + B̄) · (B + C)";
-    } else {
-        return "Z = (A + C̄) · (B + D̄) · (Ā + B)";
+    let total = Object.keys(cellsData).length;
+    let zeros = [];
+    for (let i = 0; i < total; i++) {
+        if (cellsData[i] === 0) zeros.push(i);
     }
+    if (zeros.length === 0) return "Z = 1";
+    if (zeros.length === total) return "Z = 0";
+
+    let vars = currentVars === 3 ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D'];
+    let patterns = solveQuineMcCluskey(zeros, currentVars);
+
+    let terms = patterns.map(pat => {
+        let literals = [];
+        for (let i = 0; i < pat.length; i++) {
+            if (pat[i] === '0') literals.push(vars[i]);
+            else if (pat[i] === '1') literals.push(vars[i] + '\u0304');
+        }
+        return "(" + literals.join(" + ") + ")";
+    });
+    return "Z = " + terms.join(" · ");
 }
 
 // Auto-initialize on page load
@@ -1286,63 +1407,7 @@ window.addEventListener('DOMContentLoaded', () => {
       body.innerHTML = rows;
     }
 
-    let kmapCells = [0, 0, 0, 1, 0, 1, 1, 1];
-    function toggleKMap3(idx) {
-      kmapCells[idx] = kmapCells[idx] ? 0 : 1;
-      renderKMap3();
-    }
-    function resetKMap3(val) {
-      kmapCells = Array(8).fill(val);
-      renderKMap3();
-    }
-    function renderKMap3() {
-      for (let i = 0; i < 8; i++) {
-        const el = document.getElementById('km-' + i);
-        el.textContent = kmapCells[i];
-        el.className = kmapCells[i]
-          ? 'border border-slate-300 p-3.5 cursor-pointer bg-indigo-100 text-indigo-800 font-bold text-lg'
-          : 'border border-slate-300 p-3.5 cursor-pointer bg-white hover:bg-slate-100 font-bold text-lg text-slate-800';
-      }
-      const ones = kmapCells.map((v, i) => v === 1 ? i : -1).filter(i => i !== -1);
-      const resEl = document.getElementById('kmapResultDisplay');
-      if (ones.length === 0) { resEl.textContent = 'Z = 0'; return; }
-      if (ones.length === 8) { resEl.textContent = 'Z = 1'; return; }
 
-      const quads = [
-        { cells: [0,1,2,3], term: 'C̄' }, { cells: [4,5,6,7], term: 'C' },
-        { cells: [0,1,4,5], term: 'Ā' }, { cells: [2,3,6,7], term: 'A' },
-        { cells: [1,3,5,7], term: 'B' }, { cells: [0,2,4,6], term: 'B̄' }
-      ];
-      const pairs = [
-        { cells: [0,1], term: 'ĀC̄' }, { cells: [1,3], term: 'BC̄' }, { cells: [3,2], term: 'AC̄' }, { cells: [0,2], term: 'B̄C̄' },
-        { cells: [4,5], term: 'ĀC' }, { cells: [5,7], term: 'BC' }, { cells: [7,6], term: 'AC' }, { cells: [4,6], term: 'B̄C' },
-        { cells: [0,4], term: 'ĀB̄' }, { cells: [1,5], term: 'ĀB' }, { cells: [3,7], term: 'AB' }, { cells: [2,6], term: 'AB̄' }
-      ];
-      const singles = ['ĀB̄C̄', 'ĀB̄C', 'AB̄C̄', 'AB̄C', 'ĀBC̄', 'ĀBC', 'ABC̄', 'ABC'];
-
-      let covered = new Set();
-      let terms = [];
-
-      quads.forEach(q => {
-        if (q.cells.every(c => kmapCells[c] === 1) && q.cells.some(c => !covered.has(c))) {
-          terms.push(q.term);
-          q.cells.forEach(c => covered.add(c));
-        }
-      });
-      pairs.forEach(p => {
-        if (p.cells.every(c => kmapCells[c] === 1) && p.cells.some(c => !covered.has(c))) {
-          terms.push(p.term);
-          p.cells.forEach(c => covered.add(c));
-        }
-      });
-      ones.forEach(c => {
-        if (!covered.has(c)) {
-          terms.push(singles[c]);
-          covered.add(c);
-        }
-      });
-      resEl.textContent = 'Z = ' + terms.join(' + ');
-    }
 
     let haState = { A: 0, B: 0 };
     function toggleHalfAdder(key) {
@@ -1443,7 +1508,7 @@ window.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('DOMContentLoaded', () => {
       updateSimulator();
       updateLawSimulator();
-      renderKMap3();
+    
       updateFlipFlop();
     });
   </script>
