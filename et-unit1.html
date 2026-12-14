@@ -3,162 +3,690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ET Unit 01: තාක්ෂණවේදයේ හැඳින්වීම</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<title>ET-Unit 01-තාක්ෂණවේදයේ හැඳින්වීම</title>
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:'Noto Sans Sinhala',system-ui,sans-serif;background:#f3f0ff;color:#1e1b3a;min-height:100vh;display:flex;flex-direction:column;line-height:1.85}
-header{padding:18px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #ddd}
-.back{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #bbb;display:grid;place-items:center;text-decoration:none;font-size:1.2rem}
-header h1{font-size:clamp(1.05rem,4.4vw,1.6rem);font-weight:800;line-height:1.4}
-header p{font-size:.85rem}
-.sticky{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px;border-bottom:1px solid #ddd;background:#fff}
-.tab-btn{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;padding:8px 16px;border:1px solid #bbb;background:#fff;color:#333}
-main{width:100%;max-width:860px;margin:0 auto;padding:22px 16px 40px;flex:1}
-.sec{display:none}.sec.on{display:block}
-.rounded-2xl{border-radius:18px;padding:24px 22px;margin-bottom:18px}
-.bg-white{background:#fff;color:#1e1b3a}
-h2{font-size:1.25rem;font-weight:800;color:var(--ink,#0b7a55);margin-bottom:10px;line-height:1.5}
-h3{font-size:1.05rem;font-weight:700;margin:14px 0 4px}
-p{margin-bottom:8px}
-ul{padding-left:22px}li{margin-bottom:6px}
-.note{background:var(--tint,#e3fbf2);border-left:5px solid var(--btn,#0f9d6e);border-radius:10px;padding:12px 14px;margin:12px 0}
-.tw{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
-th,td{border:1px solid #d7d3ee;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--tint,#e3fbf2)}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
-.flow b{background:var(--tint,#e3fbf2);border:1px solid var(--line,#a6efd3);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
-.flow span{font-size:1.3rem;color:var(--btn,#0f9d6e)}
-.era{border-left:4px solid var(--btn,#0f9d6e);padding:2px 0 2px 14px;margin:14px 0}
-.era strong{display:block;color:var(--ink,#0b7a55)}
-.q{border:1px solid #d7d3ee;border-radius:14px;padding:14px;margin-bottom:12px}
-.q p{font-weight:700}
-.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;cursor:pointer;background:#faf9ff;border:1px solid #d7d3ee;border-radius:10px;padding:9px 12px;margin-top:8px;color:#1e1b3a;transition:transform .15s}
-.opt:hover:not(:disabled){transform:translateX(4px)}
-.opt.ok{background:#d9f7e8;border-color:#19a974}
-.opt.no{background:#ffe1e1;border-color:#e45858}
-.ex{display:none;font-size:.9rem;margin-top:8px;color:#444}
-.q.done .ex{display:block}
-#score{font-weight:800;font-size:1.1rem;margin-bottom:12px}
-footer{text-align:center;padding:16px;font-size:.85rem;border-top:1px solid #ddd}
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#e2e8f0; --muted:#94a3b8;
+    --accent:#f59e0b; --accent2:#38bdf8; --good:#22c55e; --bad:#ef4444; --line:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Sinhala","Iskoola Pota","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  header{position:sticky;top:0;z-index:10;background:#0b1220;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:12px}
+  header a{color:var(--text);text-decoration:none;font-size:22px;padding:2px 10px;border-radius:8px;background:var(--card)}
+  .title small{display:block;color:var(--accent);font-weight:700;letter-spacing:1px;font-size:12px}
+  .title b{font-size:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .tab{flex:1;min-width:130px;background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit;font-size:14px}
+  .tab.active{background:var(--accent);color:#1a1200;font-weight:700;border-color:var(--accent)}
+  .panel{display:none}.panel.active{display:block}
+  h2{font-size:18px;color:var(--accent);margin:22px 0 8px;border-left:4px solid var(--accent);padding-left:10px}
+  h3{font-size:16px;color:var(--accent2);margin:16px 0 6px}
+  p{margin:8px 0}
+  ul{margin:6px 0 10px;padding-left:22px} li{margin:3px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}
+  .def{border-left:4px solid var(--accent2);background:var(--card2)}
+  .note{border-left:4px solid var(--good)}
+  .warn{border-left:4px solid var(--bad)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 14px}
+  summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--accent)}
+  details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#7c4a03;color:#fff}
+  tr:nth-child(even) td{background:var(--card2)}
+  .tl{overflow-x:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .tag{display:inline-block;background:#0b1220;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;color:var(--muted);margin-right:4px}
+  /* Animated flows */
+  .evo{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:stretch;margin:12px 0 8px}
+  .evo .st{flex:1 1 105px;min-width:95px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;transition:all .3s;position:relative;cursor:pointer}
+  .evo .st:active{transform:scale(.96)}
+  .evo .st .ic{font-size:30px;display:block;line-height:1.3}
+  .evo .st.on{opacity:1;border-color:var(--accent);box-shadow:0 0 16px rgba(245,158,11,.55);transform:translateY(-4px) scale(1.05)}
+  .evo .st.on .ic{animation:pop .9s ease-in-out infinite alternate}
+  .evo .st:not(:last-child)::after{content:"➜";position:absolute;right:-15px;top:32%;color:var(--accent);font-size:14px}
+  .evo-desc{min-height:46px;background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+  .evo-label{font-size:13px;color:var(--accent2);margin:14px 0 0;font-weight:700}
+  @keyframes pop{from{transform:scale(1)}to{transform:scale(1.25)}}
+  .spin{display:inline-block;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .flick{display:inline-block;animation:fl 1s ease-in-out infinite alternate}
+  @keyframes fl{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.25) rotate(5deg)}}
+  /* MCQ */
+  .score{position:sticky;top:58px;z-index:5;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+  .q p{margin:0 0 8px;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font:inherit;font-size:14px}
+  .opt:hover{border-color:var(--accent2)}
+  .opt.good{background:#14532d;border-color:var(--good)}
+  .opt.bad{background:#7f1d1d;border-color:var(--bad)}
+  .exp{display:none;margin-top:8px;font-size:13px;color:var(--muted)}
+  .btn{background:var(--accent);color:#1a1200;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 10px 40px}
 </style>
-<script src="theme.js"></script>
 </head>
-<body class="theme-et">
+<body>
 <header>
-  <a class="back" href="index.html" aria-label="ආපසු">←</a>
-  <div><h1>Unit 01 : තාක්ෂණවේදයේ හැඳින්වීම</h1><p>පාඩම 1 : තාක්ෂණය යනු කුමක්ද?</p></div>
+  <a href="index.html" title="ආපසු">←</a>
+  <div class="title"><small>ET • UNIT 01</small><b>Unit 01 . තාක්ෂණවේදයේ හැඳින්වීම</b></div>
 </header>
-<div class="sticky" id="tabs">
-  <button class="tab-btn active" data-t="0">1. තාක්ෂණය යනු?</button>
-  <button class="tab-btn" data-t="1">2. වර්ධනයට හේතු</button>
-  <button class="tab-btn" data-t="2">3. ප්‍රාග් ඉතිහාසික</button>
-  <button class="tab-btn" data-t="3">4. පුරාණ යුගය</button>
-  <button class="tab-btn" data-t="4">📝 MCQ</button>
-</div>
-<main>
 
-<section class="sec on" id="s0">
-  <div class="rounded-2xl bg-white">
-    <h2>1.1 තාක්ෂණය (Technology) යනු කුමක්ද?</h2>
-    <p>මිනිසාගේ අවශ්‍යතා සපුරා ගැනීමට සහ ගැටලු විසඳා ගැනීමට දැනුම, කුසලතා, මෙවලම්, ද්‍රව්‍ය සහ ක්‍රමවේද භාවිතා කිරීම තාක්ෂණය ලෙස හැඳින්විය හැක.</p>
-    <div class="note"><b>වචනයේ මූලය:</b> Technology යනු ග්‍රීක වචන දෙකකින් බිහි වූවකි. <b>techne</b> (කුසලතාව / ශිල්පය) සහ <b>logia</b> (අධ්‍යයනය).</div>
-    <h3>තාක්ෂණික පද්ධතියක මූලික රටාව</h3>
-    <div class="flow"><b>ආදානය (Input)</b><span>→</span><b>ක්‍රියාවලිය (Process)</b><span>→</span><b>ප්‍රතිදානය (Output)</b></div>
-    <p>උදාහරණය: පිටි, ජලය, තාපය (ආදානය) → අනා පිළිස්සීම (ක්‍රියාවලිය) → පාන් (ප්‍රතිදානය).</p>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-t="notes">📖 කෙටි සටහන් (Notes)</button>
+    <button class="tab" data-t="timeline">🕰️ යුග හා සොයාගැනීම්</button>
+    <button class="tab" data-t="mcq">📝 MCQ ප්‍රශ්න (30)</button>
   </div>
-  <div class="rounded-2xl bg-white">
-    <h2>විද්‍යාව, තාක්ෂණය සහ ඉංජිනේරු විද්‍යාව</h2>
-    <div class="tw"><table>
-      <tr><th></th><th>විද්‍යාව</th><th>තාක්ෂණය</th><th>ඉංජිනේරු විද්‍යාව</th></tr>
-      <tr><td>අරමුණ</td><td>ස්වභාවධර්මය තේරුම් ගැනීම</td><td>දැනුම යොදා ප්‍රයෝජනවත් දේ සෑදීම</td><td>සැලසුම් කර ගොඩනැඟීම</td></tr>
-      <tr><td>ප්‍රධාන ප්‍රශ්නය</td><td>ඇයි? (Why)</td><td>කොහොමද? (How)</td><td>හොඳම විදිහට කොහොමද?</td></tr>
-      <tr><td>උදාහරණය</td><td>ඝර්ෂණය පිළිබඳ නීති සොයා ගැනීම</td><td>වාහනයක බ්‍රේක් භාවිතය</td><td>බ්‍රේක් පද්ධතිය සැලසුම් කිරීම</td></tr>
-    </table></div>
-  </div>
-</section>
 
-<section class="sec" id="s1">
-  <div class="rounded-2xl bg-white">
-    <h2>1.1.1 තාක්ෂණයේ වර්ධනයට හේතු වූ සාධක</h2>
+  <!-- ================= NOTES ================= -->
+  <div id="notes" class="panel active">
+
+    <h2>1.1 ඉංජිනේරු තාක්ෂණවේදය</h2>
+    <div class="box">
+      <p>මිනිසාගේ <b>අවශ්‍යතා (Needs)</b> සහ <b>වුවමනා (Wants)</b> ඉටු කරගැනීමේදී මුහුණ දෙන බාධක <b>ගැටලු</b> ලෙස හැඳින්විය හැක. ගැටලුව නිවැරදිව හඳුනාගෙන, සුදුසු විසඳුමක් තෝරා, දැනුම, ශිල්පීය ක්‍රම, උපකරණ හා ශක්තිය යොදා ද්‍රව්‍ය හැසිරවීමෙන් විසඳුම නිර්මාණය කිරීම <b>තාක්ෂණවේදයයි</b>.</p>
+      <p><span class="tag">උදාහරණය</span> ගසක ඇති ගෙඩි කඩාගැනීමට නොහැකි වීම = ගැටලුව; කෙක්කක් තනාගෙන කඩාගැනීම = විසඳුම.</p>
+    </div>
+
+    <div class="box def">
+      <b>Encyclopedia Britannica (Ready Reference 2006) අනුව තාක්ෂණවේදය:</b>
+      <p>මානව ජීවිතයේ ප්‍රායෝගික අරමුණු සඳහා හෝ මානව පරිසරය වෙනස් කරගැනීමට හා හැසිරවීමට දැනුම යෙදවීමයි. ජීවිතය පහසු හා ප්‍රසන්න කිරීමට සහ කාර්යයන්හි ඉහළ ඵලදායිතාවක් ලබාගැනීමට අමුද්‍රව්‍ය, ආයුධ, ශිල්පීය ක්‍රම හා බලශක්ති යොදාගැනීම තාක්ෂණයට අයත්ය.</p>
+      <p><b>විද්‍යාව</b> = දේවල් සිදුවන ආකාරය හා හේතුව පැහැදිලි කරයි. &nbsp; <b>තාක්ෂණවේදය</b> = දේවල් සිදු කිරීම කෙරෙහි යොමු වේ.</p>
+    </div>
+
+    <div class="box def">
+      <b>ඉංජිනේරු තාක්ෂණවේදය:</b>
+      <p>“පවත්නා හෝ මතු විය හැකි තාත්වික ගැටලුවලට මානව යහපත සැලසෙන ලෙස විසඳුම් ලබා දීමේ ඉංජිනේරු ශිල්පය ඇතුළත් ක්‍රියාවලිය.”</p>
+    </div>
+
+    <h2>1.1.1 තාක්ෂණවේදයේ විකාශය</h2>
+    <details open>
+      <summary>තාක්ෂණික යුග 5</summary>
+      <ul>
+        <li><b>ගල් යුගය (Stone age)</b></li>
+        <li><b>එඬේර යුගය (Pastoral age)</b></li>
+        <li><b>කෘෂි කාර්මික යුගය (Agricultural age)</b></li>
+        <li><b>කාර්මික යුගය (Industrial age)</b></li>
+        <li><b>තොරතුරු තාක්ෂණ යුගය (Information technology age)</b></li>
+      </ul>
+      <p class="box warn">සැම තැනකම එකම කාලයක දී යුග වෙනස් නොවන නිසා මෙම යුග නිශ්චිත කාල පරාසයකට ඇතුළත් කළ නොහැක; <b>ආසන්න වශයෙන්</b> පමණක් කාල පරාසයන් දැක්විය හැක.</p>
+    </details>
+
+    <details>
+      <summary>ගල් යුගය</summary>
+      <ul>
+        <li>ගල් කැබලි, සත්ව ඇට කැබලි හා දැව කොටස් යොදා සතුන් දඩයම් කිරීම; ගල් ගුහා වාසස්ථාන කරගැනීම (වනචාරී යුගය).</li>
+        <li>ක්‍රි.පූ. 6000 ට පමණ ඔබ්බෙන් වූ අතීතය. ගින්දර සොයාගැනීම, දඩයමින් ලබාගත් සතුන්ගේ මාංශ පුළුස්සා ආහාරයට ගැනීම.</li>
+        <li>සත්ව සම් භාවිතය; ක්‍රි.පූ. 15000 පමණ නොපිළිස්සූ මැටි භාජන භාවිතය ආරම්භ විය.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>එඬේර යුගය</summary>
+      <ul>
+        <li>සතුන් හීලෑ කරගෙන ආහාර, පිසීම හා ප්‍රවාහන අවශ්‍යතා සඳහා යොදා ගැනීම; සතුන් ඇති කිරීමේ ආරම්භය.</li>
+        <li>ක්‍රි.පූ. 9000 පමණ සිට; තාවකාලික ජනාවාස බිහි විය; ක්‍රමයෙන් කෘෂිකර්මාන්තයට අවතීර්ණ විය.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>කෘෂිකාර්මික යුගය</summary>
+      <ul>
+        <li>ක්‍රි.පූ. 6000–4000 අතර ආරම්භය. ස්ථිර වාසස්ථාන හා ජනාවාස; සරු බිම් තෝරා ධාන්‍ය වගා කිරීම; එළුවන්, බැටළුවන්, ඌරන්, හරකුන් ඇති කිරීම.</li>
+        <li>දැවයෙන් තනාගත් කෘෂි උපකරණ; සත්ව අපද්‍රව්‍ය පොහොර ලෙස; නව වාරි තාක්ෂණික ක්‍රම.</li>
+        <li><b>මානව ශිෂ්ටාචාරයේ ආරම්භය</b> ලෙස සැලකේ — මෙසපොටේමියානු, ඉන්දු නිම්න සහ සුමේරියානු ශිෂ්ටාචාර.</li>
+        <li>ක්‍රි.පූ. 4000 පමණ <b>ලෝකඩ</b> සොයාගැනීම (තඹ හා ටින් මිශ්‍ර ලෝහය); අඩු උෂ්ණත්වයක දී ද්‍රව වීම නිසා භාණ්ඩ තැනීම පහසු විය.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>කාර්මික යුගය</summary>
+      <ul>
+        <li>ක්‍රි.ව. 1500 පමණ සිට කර්මාන්ත සඳහා වන තාක්ෂණය හඳුන්වා දීම. යකඩ සොයාගැනීම මගින් ලෝහ භාණ්ඩ නිෂ්පාදනය.</li>
+        <li>රෝද යෙදූ කරත්ත සඳහා ලෝහ උපාංග; යන්ත්‍ර සූත්‍ර බිහිවීම. ක්‍රි.ව. 1900 න් පසු සන්නිවේදනයට වැදගත් නව තාක්ෂණයන් සොයාගැනීම.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>තොරතුරු තාක්ෂණ යුගය</summary>
+      <ul>
+        <li>අද අප ජීවත් වන යුගය. ගුවන්විදුලිය, රූපවාහිනිය, ජංගම දුරකථන, පරිගණක ආදිය සහිත සන්නිවේදන ක්ෂේත්‍රයේ ශීඝ්‍ර සංවර්ධනය.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>කාර්මික විප්ලවය (ක්‍රි.ව. 1700–1900)</summary>
+      <ul>
+        <li>18 වන සියවස වන විට නිෂ්පාදනය ශිල්පීන්ගේ නිවාස කේන්ද්‍ර කරගත් කුඩා ඒකකවල සිදු විය. එංගලන්තය ප්‍රමුඛ බ්‍රිතාන්‍ය යටත් විජිත නිසා වෙළඳපොල විශාල විය → කර්මාන්ත පුළුල් කිරීමට යාන්ත්‍රික තාක්ෂණය අවශ්‍ය විය.</li>
+        <li><b>ප්‍රධාන සිදුවීම්:</b>
+          <ul>
+            <li>අතින් කළ කර්මාන්තවලට යන්ත්‍ර හඳුන්වාදීම</li>
+            <li>ජලයේ හා හුමාලයේ ශක්තිය යොදා ගැනීම</li>
+            <li>ඉන්ධන ලෙස <b>ගල් අඟුරු</b> භාවිතය ඇරඹීම</li>
+            <li>හුමාලයෙන් ධාවනය වන නැව් හා <b>දුම්රිය</b> නිෂ්පාදනය</li>
+            <li>මහා පරිමාණ නිෂ්පාදන හා ඒවාට උචිත යන්ත්‍ර නිෂ්පාදනය</li>
+          </ul>
+        </li>
+        <li>හුමාල එන්ජම → රුවල් හා හබල්වලට ආදේශකයක් (නැව්); බලාගාර හා න්‍යෂ්ටික ශක්තිය විදුලිය නිපදවීමට පවා හුමාලය යොදයි.</li>
+        <li>ගල් අඟුරු දහනයට ඉඩ ලැබුණු නිසා <b>ලෝහ කර්මාන්තය</b> ශීඝ්‍රයෙන් වර්ධනය විය → යන්ත්‍ර හා අවි ආයුධ නිෂ්පාදනය.</li>
+        <li>20 වන සියවසේ මුල (1900 දශකය) <b>හෙන්රි ෆෝඩ්</b> අමෙරිකාවේ මිචිගන් නුවර <b>රේඛීය නිෂ්පාදන කර්මාන්තශාලාව</b> පිහිටුවීම — රේඛීය නිෂ්පාදන ක්‍රියාවලියේ පළමු පියවර.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>දෙවන ලෝක යුද්ධය (1939–1945)</summary>
+      <ul>
+        <li>තාක්ෂණය හා යුද්ධය අතර සමීප අන්‍යෝන්‍ය සම්බන්ධයක් ඇත. යුද පාර්ශවකරුවන් තාක්ෂණය උපරිමයෙන් භාවිත කරයි; යුද්ධයෙන් පසු ඉතිරි තාක්ෂණය මිනිසාගේ පැවැත්ම තහවුරු කිරීමට යෙදේ.</li>
+        <li>මෙම යුගයේ සංවර්ධනය වූ තාක්ෂණ: <b>මෝටර් රථ, නාවික, ගුවන් යානා, පරමාණු බලශක්ති තාක්ෂණය, යුද තාක්ෂණය</b>.</li>
+        <li><b>ජෙරි බඳුන:</b> වැඩි ඉන්ධන ප්‍රමාණයක් ගෙන යාමට නිපදවූ ලෝහ බඳුන. ribbing නිසා හැඩය නොවෙනස්ව පවතී; හැඩල තුනක් ඇති නිසා එක් අයකුට හෝ දෙදෙනෙකුට පහසුවෙන් රැගෙන යා හැක.</li>
+        <li><b>ජෙට් එන්ජම:</b> පිස්ටන් එන්ජින්වලට වඩා බලවත් නවීන එන්ජමක්; යම් ජවයක් නිපදවා ගැනීමේ දී අනෙක් එන්ජම් හා සැසඳූ කල බරෙන් හා විශාලත්වයෙන් අඩුය. දහන ක්‍රියාවලිය වෙනස්.</li>
+        <li><b>රේඩාර් තාක්ෂණය:</b> සතුරු ගුවන්යානා හා නැව් හඳුනාගැනීමට; විද්‍යුත් චුම්භක තරංග සම්ප්‍රේෂණය කර <u>ආපසු ප්‍රතිග්‍රහණය</u> කිරීමෙන් ආගන්තුක වස්තු හඳුනාගැනීම. අද ගුවන් යානා හැසිරවීමට ද යොදයි.</li>
+        <li><b>න්‍යෂ්ටික බලය:</b> ජපානයේ <b>හිරෝෂිමා හා නාගසාකි</b> නගරවලට න්‍යෂ්ටික බෝම්බ හෙලීම; යුරේනියම්, ප්ලූටෝනියම් වැනි විකිරණශීලී මූලද්‍රව්‍ය බිඳවැටීමෙන් ලැබෙන ශක්තිය. අද විදුලිය නිපදවීමට (න්‍යෂ්ටික බලාගාර).</li>
+        <li><b>වායුවෙන් සිසිල් වන මෝටර් රථ එන්ජම:</b> කාන්තාර වැනි ප්‍රදේශවල ජල සැපයුම අපහසු, ශීත රටවල ජලය හිම වීම ගැටලුවක් නිසා.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>සීතල යුද්ධය, අභ්‍යවකාශ තරගය හා වෙළඳ තරගය</summary>
+      <ul>
+        <li>දෙවන ලෝක යුද්ධයෙන් පසු ඇමරිකාව (ධනවාදී) හා රුසියාව (කොමියුනිස්ට්) අතර <b>සීතල යුද්ධය</b>. සන්නිවේදන තාක්ෂණය, <b>චන්ද්‍රිකා තාක්ෂණය හා අභ්‍යවකාශ තාක්ෂණය</b> සංවර්ධනය විය.</li>
+        <li>සීතල යුද්ධය 1990 දශකයේ සෝවියට් සමූහාණ්ඩුවේ බිඳවැටීමත් සමග අවසන් විය. දැන් පවතින්නේ රටවල් අතර <b>වෙළඳ තරගයකි</b> — අඩු වැටුපකට ශ්‍රමය ලැබෙන රටවල පාරිභෝගික නිෂ්පාදන කර්මාන්තශාලා පිහිටුවීමේ ප්‍රවණතාවක්.</li>
+      </ul>
+    </details>
+
+    <h2>1.1.2 තාක්ෂණවේදයේ හැරවුම් ලක්ෂ්‍ය</h2>
+    <p>නව සොයාගැනීම් මගින් තාක්ෂණය නව මගකට යොමු කෙරේ. ඒවා <b>හැරවුම් ලක්ෂ්‍ය</b> ලෙස හැඳින්වේ. විස්තර <b>“🕰️ යුග හා සොයාගැනීම්”</b> ටැබයේ ඇත; සාරාංශය:</p>
+    <div class="grid">
+      <div class="box"><b><span class="flick">🔥</span> ගින්දර</b><br>ප්‍රාග් ඓතිහාසික යුගයේ සිට. ආහාර පිසීම; අද විවිධ ඉන්ධන දහනයෙන් ලබන තාපය.</div>
+      <div class="box"><b><span class="spin">⚙️</span> රෝදය</b><br>ක්‍රි.පූ. 3500 පමණ සිට මෙසපොටේමියානුවන්. ඇදගෙන යාමට වඩා පෙරළා ගෙන යෑම පහසුය (ඝර්ෂණය අඩුය). අක්ෂ දණ්ඩකට සවි කළ රෝද.</div>
+      <div class="box"><b>💧 ජල රෝදය</b><br>ග්‍රීක/රෝම යුගය (ක්‍රි.පූ. 600 – ක්‍රි.ව. 600). ධාන්‍ය පොඟු හැරීම, කෙටීම. අද <b>ජල තල බමන (Turbine)</b> - ජල විදුලිය.</div>
+      <div class="box"><b>🏭 චීනචට්ටි (Cast iron)</b><br>ක්‍රි.පූ. 500 පමණ චීනයේ. කාබන් ප්‍රතිශතය <b>1.7% – 2.5%</b>. අඩු උෂ්ණත්වයකදී ද්‍රව වේ; වාත්තු කිරීමට පහසුයි. එන්ජම් බඳ නිෂ්පාදනය.</div>
+      <div class="box"><b>🖨️ මුද්‍රණ කලාව</b><br>ක්‍රි.ව. 1000 පමණ චීනයේ ආරම්භ. ජර්මන් <b>ජොහැන්නස් ගුටන්බර්ග්</b> විසින් ක්‍රි.ව. 1440 දී අකුරු ඇමිණිය හැකි මුද්‍රණ යන්ත්‍රය.</div>
+      <div class="box"><b>⚡ ස්ථිති විදුලිය</b><br>ක්‍රි.ව. 1600 පමණ එංගලන්ත <b>විලියම් ගිල්බට්</b> විසින් අනාවරණය. ඡායා පිටපත් යන්ත්‍රය වැනි උපකරණ.</div>
+      <div class="box"><b>🔌 විදුලිය සන්නයනය</b><br>ක්‍රි.ව. 1733 <b>ස්ටෙෆන් ග්‍රේ</b>. ලෝහ, මිනිරන් = සන්නායක.</div>
+      <div class="box"><b>💡 විදුලි බුබුළ</b><br><b>තෝමස් අල්වා එඩිසන්</b> (1847–1931), 1880 දී.</div>
+      <div class="box"><b>☎️ දුරකථනය</b><br>ක්‍රි.ව. 1876 <b>ඇලෙක්සැන්ඩර් ග්‍රැහැම් බෙල්</b> (රැහැන් සහිත).</div>
+      <div class="box"><b>📡 රැහැන් රහිත සන්නිවේදනය</b><br>1879 ඩේවිඩ් හියුස්; ග්‍රැහැම් බෙල් 1880 දී රැහැන් රහිතව ගුවන් විදුලි තරංග විකාශනය. → අභ්‍යවකාශ තරණය, චන්ද්‍රිකා.</div>
+      <div class="box"><b>🔆 ඉලෙක්ට්‍රොනික කපාටය</b><br>1904 <b>ජෝන් ඇම්බ්‍රෝස් ෆ්ලෙමින්</b>. විදුලි සංඥා වර්ධනය; වැල්ව් ගුවන්විදුලි යන්ත්‍ර.</div>
+      <div class="box"><b>🔬 ට්‍රාන්සිස්ටරය</b><br>1947 <b>විලියම් ෂොක්ලි, ජෝන් බාර්ඩීන්, වෝල්ටර් බැටෙන්</b>. කුඩා, අඩු ශක්ති වැය.</div>
+      <div class="box"><b>🧩 සංගෘහිත පරිපථය (IC)</b><br>1949 ජර්මන් <b>වර්නර් ජැබ්කෝ</b>. ට්‍රාන්සිස්ටර + අනෙක් සංරචක විශාල සංඛ්‍යාවක් එක් කළ තනි පරිපථයක්; පරිගණක ක්ෂුද්‍ර මට්ටමට.</div>
+      <div class="box"><b>🏗️ සිමෙන්ති</b><br>පෝට්ලන්ඩ් සිමෙන්ති — පෙළපොත අනුව ජෝන් ස්මිටන්, ක්‍රි.ව. 1756. කොන්ක්‍රීට් භාවිතය; උස් ගොඩනැගිලි, පාලම්, ගුවන් පාලම්.</div>
+      <div class="box"><b>🪟 වීදුරු</b><br>ක්‍රි.පූ. 3500 පමණ. පාරදෘශ්‍ය, රසායනිකව ප්‍රතික්‍රියා නොකරයි; කැමරා, දුරේක්ෂ, අන්වීක්ෂ, ඇස් කන්නාඩි.</div>
+    </div>
+
+    <h3>නවීකරණය වූ ආකාරය</h3>
+    <p class="evo-label">💡 ආලෝක පහන් වල විකාශය</p>
+    <div class="evo">
+      <div class="st"><span class="ic">🪔</span>නිරාවරණ පහන් සිල</div>
+      <div class="st"><span class="ic">🕯️</span>වීදුරු ආවරණ සහිත වැටි පහන</div>
+      <div class="st"><span class="ic">🏮</span>ගෙන යා හැකි පහන</div>
+      <div class="st"><span class="ic">🔆</span>පීඩන ටැංකි / මැන්ටල පහන</div>
+      <div class="st"><span class="ic">💡</span>සූත්‍රිකා පහන</div>
+      <div class="st"><span class="ic">📏</span>ප්‍රතිදීපන බට පහන</div>
+      <div class="st"><span class="ic">🌀</span>CFL සංයුක්ත ප්‍රතිදීපන</div>
+      <div class="st"><span class="ic">✨</span>LED අධි කාර්යක්ෂම පහන</div>
+    </div>
+    <p class="evo-label">✈️ ගුවන් යානා වල විකාශය</p>
+    <div class="evo">
+      <div class="st"><span class="ic">🛩️</span>මුල් යුගයේ ගුවන් යානය</div>
+      <div class="st"><span class="ic">✈️</span>ජෙට් එන්ජම් ගුවන් යානය</div>
+      <div class="st"><span class="ic">🚀</span>රොකට්ටුව</div>
+      <div class="st"><span class="ic">🛰️</span>අභ්‍යවකාශ ෂටලය</div>
+    </div>
+    <p class="evo-label">🎵 ප්‍රතිවාදන යන්ත්‍රවල විකාශය</p>
+    <div class="evo">
+      <div class="st"><span class="ic">📯</span>ආරම්භක ගබ්ද සටහන් යන්ත්‍රය</div>
+      <div class="st"><span class="ic">🎶</span>තැටි ධාවන යන්ත්‍රය</div>
+      <div class="st"><span class="ic">📼</span>පටි ධාවන යන්ත්‍රය</div>
+      <div class="st"><span class="ic">📀</span>සංයුක්ත තැටි (CD/DVD)</div>
+    </div>
+    <p class="evo-label">✍️ අකුරු ලිවීම</p>
+    <div class="evo">
+      <div class="st"><span class="ic">🖋️</span>පන්හිඳෙන් ලිවීම</div>
+      <div class="st"><span class="ic">🖊️</span>පෑනෙන් ලිවීම</div>
+    </div>
     <ul>
-      <li><b>මිනිසාගේ අවශ්‍යතා:</b> ආහාර, නිවාස, ඇඳුම්, ආරක්ෂාව.</li>
-      <li><b>පරිසරය සහ ද්‍රව්‍ය:</b> ගල්, ලී, ලෝහ වැනි අමුද්‍රව්‍ය ලබා ගත හැකි වීම.</li>
-      <li><b>කුතුහලය සහ සොයාගැනීම්:</b> නව දේ සොයා බැලීමට ඇති උනන්දුව.</li>
-      <li><b>විද්‍යාත්මක දැනුමේ දියුණුව:</b> අලුත් දැනුම අලුත් උපකරණ බවට පත් වීම.</li>
-      <li><b>ආර්ථික සාධක:</b> වෙළඳාම, ඉල්ලුම සහ ලාභය.</li>
-      <li><b>සමාජ හා සංස්කෘතික සාධක:</b> ජීවන රටා, විශ්වාස සහ සම්ප්‍රදායන්.</li>
-      <li><b>යුද්ධ සහ ආරක්ෂාව:</b> ආයුධ හා ආරක්ෂක ක්‍රම දියුණු කිරීමේ අවශ්‍යතාව.</li>
+      <li><b>භූමිතෙල් පහන:</b> නිරාවරණ පහන් සිල → වීදුරු ආවරණ සහිත වැටි → ගෙන යා හැකි පහන → පීඩන ටැංකි/මැන්ටල පහන.</li>
+      <li><b>විදුලි පහන:</b> සූත්‍රිකා පහන → ප්‍රතිදීපන බට → CFL (සංයුක්ත ප්‍රතිදීපන) → <b>LED</b> (අධි කාර්යක්ෂම).</li>
+      <li><b>ගුවන් යානා:</b> මුල් යුගයේ ගුවන් යානා → ජෙට් එන්ජම් ගුවන් යානා → රොකට්ටුව → අභ්‍යවකාශ ෂටලය.</li>
+      <li><b>ප්‍රතිවාදන යන්ත්‍ර:</b> ආරම්භක ගබ්ද සටහන් යන්ත්‍රය → තැටි ධාවන යන්ත්‍රය → පටි ධාවන යන්ත්‍රය → සංයුක්ත තැටි (CD/DVD) ධාවන යන්ත්‍රය.</li>
+      <li><b>අකුරු ලිවීම:</b> පන්හිඳෙන් ලිවීම → පෑනෙන් ලිවීම. (නව තාක්ෂණයක් භාවිතයේදී පැරණි තාක්ෂණය බැහැර වීම.)</li>
     </ul>
-    <div class="note">තාක්ෂණය කිසිවිටක අහම්බෙන් නොව, ඉහත සාධක කිහිපයක එකතුවකින් වර්ධනය වේ.</div>
-  </div>
-</section>
+    <p class="box note">ජීවීන්ගේ පරිණාමය මෙන් තාක්ෂණවේදයේ ද <b>ජීව චක්‍රයක්</b> ඇත (බිහිවීම → වර්ධනය → නැතිවීම). ඇතැම් උපකරණ <b>බහු කාර්ය</b> බවට පත්වේ (උදා: දුරකථනය, පරිගණකය).</p>
 
-<section class="sec" id="s2">
-  <div class="rounded-2xl bg-white">
-    <h2>1.1.2 ප්‍රාග් ඉතිහාසික තාක්ෂණය</h2>
-    <p>ලිඛිත ඉතිහාසයට පෙර කාලය ප්‍රාග් ඉතිහාසයයි. මෙහි ප්‍රධාන යුගය ශිලා යුගයයි (ගල් මෙවලම් භාවිතය).</p>
-    <div class="era"><strong>පැරණි ශිලා යුගය</strong>ගල් පොරෝ, ගල් පිහි වැනි සරල මෙවලම්. දඩයම සහ ගොවිතැන් පෙර ආහාර එකතු කිරීම. <b>ගින්න සොයා ගැනීම සහ පාලනය කිරීම</b> විශාලතම දියුණුවකි.</div>
-    <div class="era"><strong>මධ්‍ය ශිලා යුගය</strong>කුඩා, තියුණු ගල් කැබලි (ක්ෂුද්‍ර ශිලා) කුඩා මෙවලම් ලෙස භාවිතය.</div>
-    <div class="era"><strong>නව ශිලා යුගය</strong><b>කෘෂිකර්මය</b> ආරම්භ වීම, සතුන් ඇති කිරීම, මැටි භාණ්ඩ සෑදීම සහ ස්ථිර ජනාවාස ගොඩනැගීම.</div>
-    <div class="note"><b>ශ්‍රී ලංකාවේ:</b> බලංගොඩ මානවයා ගැන සාක්ෂි වසර දහස් ගණනකට පෙර ගුහා වල ජීවත් වෙමින් ක්ෂුද්‍ර ශිලා මෙවලම් භාවිතා කළ බව පෙන්වයි.</div>
-  </div>
-</section>
+    <h2>1.1.3 තාක්ෂණවේදයේ බලපෑම</h2>
+    <details open>
+      <summary>මිනිසා හා සමාජය කෙරෙහි බලපෑම්</summary>
+      <ul>
+        <li><b>ප්‍රජා ව්‍යාප්තිය වෙනස් වීම:</b> ප්‍රාග් ඓතිහාසිකව ජල මූලාශ්‍ර අනුව; දැන් තාක්ෂණය බහුලව යෙදෙන ප්‍රදේශවලට සංක්‍රමණය.</li>
+        <li><b>ප්‍රාග්ධන හිමිකාරිත්ව ව්‍යුහය වෙනස් වීම:</b> ඉඩකඩම්, සතුන් → පාරිභෝගික භාණ්ඩ, සම්පත්, <b>තාක්ෂණය, කර්මාන්ත හා බුද්ධිමය දේපළ</b>.</li>
+        <li><b>නිෂ්පාදන ධාරිතාව හා ඵලදායිතාව වැඩිවීම:</b> අශ්වබල 0.1 → යන්ත්‍ර අශ්වබල 100, 200, 1000; ඉහළ ආර්ථික වර්ධනය; නව දැනුම හා කුසලතා අවශ්‍යතාව.</li>
+        <li><b>සෞඛ්‍යය:</b> රෝග හඳුනාගැනීම, නවීන උපකරණ → මරණ අනුපාතිකය අඩු. නමුත් හානි: න්‍යෂ්ටික විකිරණ (හිරෝෂිමා/නාගසාකි, <b>චර්නොබිල්</b>); ශබ්දය <b>90 dB</b> ට වැඩි වූ විට ශ්‍රවණ ආබාධ.</li>
+        <li><b>පවුල් සබඳතා:</b> දුරකථන, අන්තර්ජාලයෙන් දුරස්ථ අය සමීප; එහෙත් පරිගණක, රූපවාහිනි, ක්‍රීඩා ඇබ්බැහි වීමෙන් සබඳතා දුර්වල.</li>
+        <li><b>තොරතුරු හා දැනුම:</b> සන්නිවේදන ශීඝ්‍ර සංවර්ධනය; දුරස්ථ අධ්‍යාපනය, ස්වයං අධ්‍යයනය.</li>
+        <li><b>ආරක්ෂාව:</b> ස්වාභාවික විපත් අනාවැකි (භූචලන, සුනාමි, සුළි සුළං); විශාල ඉදිකිරීම් අනතුරු; යුද අවි.</li>
+        <li><b>සංස්කෘතිය:</b> දෘශ්‍ය මාධ්‍ය → ඇඳුම් ආයිත්තම් වෙනස් (උදා: ජපානයේ සාම්ප්‍රදායික ලක්ෂණ අඩු වීම; ශ්‍රී ලංකාවේ ගොවිතැන, බැඳුණු ගැමි සංස්කෘතිය වෙනස් වීම).</li>
+      </ul>
+    </details>
 
-<section class="sec" id="s3">
-  <div class="rounded-2xl bg-white">
-    <h2>1.1.3 පුරාණ තාක්ෂණික වර්ධනය</h2>
-    <div class="era"><strong>ලෝහ යුගය</strong>තඹ, ඉන්පසු <b>ලෝකඩ</b> (තඹ + ටින්) සහ <b>යකඩ</b> භාවිතය. ලෝහ මෙවලම් ගල් වලට වඩා ශක්තිමත් සහ ප්‍රයෝජනවත් විය.</div>
-    <div class="era"><strong>රෝදය සහ ලිවීම</strong>රෝදය මුලින්ම භාවිතා වූයේ මෙසපොතේමියාවේ ය. ලිවීම ද ඒ ප්‍රදේශයේ දියුණු විය.</div>
-    <div class="era"><strong>ඊජිප්තුව, රෝමය, චීනය</strong>පිරමීඩ ඉදිකිරීම, රෝම මාර්ග සහ ජල සම්පාදන, චීනයේ කඩදාසි, මාලිමාව සහ වෙඩි බෙහෙත්.</div>
-    <div class="era"><strong>පුරාණ ශ්‍රී ලංකාව</strong>වැව්, අමුණු සහ ඇළ වේලි ඇති දියුණු වාරි තාක්ෂණය (බිසෝකොටුව වැනි ජල පාලන ක්‍රම). සුළං ආධාරයෙන් ක්‍රියා කළ යකඩ උණු කිරීමේ උදුන් ද භාවිතා විය.</div>
-  </div>
-</section>
+    <details>
+      <summary>පාරිසරික බලපෑම්</summary>
+      <ul>
+        <li><b>පරිසර දූෂණය:</b> අහිතකර රසායනික ද්‍රව්‍ය හා කසල → භූගත ජලය, ජලාශ, ගංගා දූෂණය. <b>ප්ලාස්ටික්</b> — දිරා නොයන අපද්‍රව්‍ය (විසඳුම: බැක්ටීරියා මගින් දිරාපත් වන නව ප්ලාස්ටික්).</li>
+        <li><b>ශබ්ද දූෂණය:</b> 90 dB ට වැඩි ශබ්ද; ශ්‍රවණ හානි හා මානසික ආතතිය.</li>
+        <li><b>ඕසෝන් ස්ථරය හානි වීම:</b> පොළොවේ සිට කි.මී. 15 ක් පමණ ඉහළ පරාවර්තීය ගෝලයේ. ශීතකරණවල <b>CFC</b> (ක්ලෝරෝ ෆ්ලුවොරෝ කාබන්) වායුව → පාරජම්බුල කිරණ පොළොවට → සමේ පිළිකා. දැන් CFC වෙනුවට හානිකර නොවන ශීතකාරක.</li>
+        <li><b>අම්ල වැසි:</b> ගල් අඟුරු දහනයේ <b>සල්ෆර් ඩයොක්සයිඩ් (SO₂)</b> + ජල වාෂ්ප → සල්ෆියුරික් අම්ලය (H₂SO₄) → අම්ල වැසි; ජල පෝෂකවල ආම්ලිකතාව; ශාක හා සතුන්ට හානි.</li>
+        <li><b>කාබන් මොනොක්සයිඩ් (CO):</b> අසම්පූර්ණ දහනය; <b>දෙපහර එන්ජම්</b> සිව්පහර එන්ජම්වලට වඩා දහනය නොවූ ඉන්ධන වැඩි ප්‍රමාණයක් වාතයට එකතු කරයි.</li>
+        <li><b>ගෝලීය උණුසුම ඉහළ යාම හා හරිතාගාර ආචරණය:</b> CO₂, මීතේන් වායු ප්‍රමාණය වැඩි වීම; කාර්මික විප්ලවයේ සිට CO₂ <b>30%</b> කින් ද මීතේන් <b>දෙගුණයකින්</b> ද වැඩි විය. → ධ්‍රැව ග්ලැසියර දියවීම, මුහුදු මට්ටම ඉහළ යාම, දේශගුණික විපර්යාස.</li>
+        <li><b>ස්වාභාවික සම්පත් ක්ෂය වීම:</b> පොසිල ඉන්ධන, තඹ, ටින් වැනි ඛනිජ; දුර්ලභ සත්ත්ව විශේෂ වඳ වීම (උදා: දුනු ඊතල වෙනුවට තුවක්කු නිසා සත්ව ගහනය අඩු වීම); රසායනික පොහොර, වල් නාශක. විසඳුම: පුනර්ජනනීය ශක්ති (සූර්ය, සුළං).</li>
+        <li><b>නව පරිසර ඉදිවීම:</b> කාන්තාර/වනාන්තර ඉවත්කර නගර ඉදිකිරීම; ජානමය තාක්ෂණයෙන් නව ශාක වර්ග.</li>
+      </ul>
+    </details>
 
-<section class="sec" id="s4">
-  <div class="rounded-2xl bg-white">
-    <h2>📝 MCQ පුහුණුව</h2>
-    <div id="score">ලකුණු: 0 / 0</div>
-    <div id="quiz"></div>
-  </div>
-</section>
+    <h2>1.1.4 තාක්ෂණවේදයේ අනාගත ප්‍රවණතා</h2>
+    <ul>
+      <li>පුනර්ජනනීය නොවන බල ශක්ති (පොසිල ඉන්ධන) අසීමිත භාවිතය නිසා හිඟ වීම → <b>පුනර්ජනනීය ශක්ති</b>: සූර්යාලෝකය, ජෛව ඉන්ධන, සුළඟ.</li>
+      <li>ඉලෙක්ට්‍රොනික තාක්ෂණයේ දියුණුව → විදුලි භාවිතයේ කාර්යක්ෂමතාව ඉහළ; රැහැන් රහිත බල සම්ප්‍රේෂණය; <b>LCD</b> රූපවාහිනි (CRT වලට වඩා අඩු ජව භාවිතය).</li>
+      <li>පරිසර හිතකාමී නිෂ්පාදන; මෝටර් රථ සඳහා සූර්ය බලය; ඕසෝන් හිතකාමී ශීතකාරක.</li>
+      <li><b>නැනෝ තාක්ෂණය</b> — නැනෝ ප්‍රමාණයේ ද්‍රව්‍ය; දූවිලි නොඅදින ඇඳුම්, රෝගාබාධ ඇති ශාරීරික ස්ථානවලට සෘජුව ප්‍රතිකාර.</li>
+      <li>අභ්‍යවකාශ පර්යේෂණ → අනාගතයේ අභ්‍යවකාශ මධ්‍යස්ථානවල ජීවත් වීම.</li>
+    </ul>
 
-</main>
-<footer>© 2026 TECH HUB AL. Powered by <span>Vinura Ransila</span></footer>
+    <!-- ===== 1.2 ===== -->
+    <h2>1.2 නිෂ්පාදන වැඩි දියුණු වීම, වාණිජකරණය හා තාක්ෂණවේදී කළමනාකරණය</h2>
+
+    <h3>1.2.1 නිෂ්පාදන වැඩි දියුණු වීම</h3>
+    <p>වර්තමාන නිෂ්පාදන අතීත නිෂ්පාදනවලට වඩා බොහෝ සේ නවීකරණය වී ඇත (දුරකථන, රූපවාහිනි, පරිගණක; ප්‍රවාහන, සෞඛ්‍ය සේවා).</p>
+    <div class="box"><b>වැඩි දියුණු වීම තක්සේරු කිරීමේ නිර්ණායක:</b>
+      <ul>
+        <li>නිවැරදි ක්‍රියාකාරිත්වය</li>
+        <li>ඉහළ කාර්යක්ෂමතාව</li>
+        <li>මානව සාධක නියාමන හා ගැලපීම</li>
+        <li>බහුකාර්ය අංග</li>
+        <li>සෞඛ්‍යාරක්ෂිත බව</li>
+        <li>අතුරු මාරු හැකියාව (විවිධ ස්ථානීය තත්ත්ව තුළ භාවිතයේ හැකියාව)</li>
+        <li>පරිසර හිතකාමී බව</li>
+        <li>තත්ත්ව හා ප්‍රමිතීන්ට අනුකූල බව</li>
+        <li>උසස් නිමාව</li>
+      </ul>
+    </div>
+    <details>
+      <summary>ක්ෂේත්‍ර අනුව වැඩි දියුණු වීම්</summary>
+      <ul>
+        <li><b>කර්මාන්ත:</b> ලේයත (Lathe), මෙහෙලුම් යන්ත්‍රය (Milling machine); <b>CAM</b> (Computer Aided Manufacturing), <b>CNC</b> (Computer Numerically Controlled) යන්ත්‍ර. මෝටර් රථ එකලස් කිරීමට රොබෝ යන්ත්‍ර. ආහාර ඇසුරුම් කිරීමට ස්වයංක්‍රීය යන්ත්‍ර. ධීවර කර්මාන්තයේ <b>GPS</b>. කෘෂිකර්මාන්තයේ නූතන යන්ත්‍ර; ජාන තාක්ෂණය (වැඩි අස්වැන්න, රෝග ඔරොත්තු දෙන බීජ).</li>
+        <li><b>ඉදිකිරීම්:</b> කොන්ක්‍රීට් ටැඹ පොළවට ගිල්වීමේ යන්ත්‍ර, දොඹකර; ඇලුමිනියම් පරිශ්‍ර; හරිත ගොඩනැගිලි තාක්ෂණය; පාරජම්බුල (UV) කිරණවලට ඔරොත්තු දෙන ප්ලාස්ටික්.</li>
+        <li><b>අධ්‍යාපනය:</b> ඉලෙක්ට්‍රොනික පොත් (e-Books); <b>e-Learning</b>; අතථ්‍ය ඉගෙනුම් පරිසරය (<b>VLE</b> — Virtual Learning Environment).</li>
+        <li><b>සෞඛ්‍ය:</b> “X” කිරණ භාවිතය අඩු; <b>CT ස්කෑනරය</b> (Computerized Tomographic Scanner), <b>එන්ඩොස්කොපි</b> (Endoscopy).</li>
+        <li><b>ප්‍රවාහනය:</b> <b>ABS</b> (Antilocking Brake System), වායු මලු (Air bag), <b>GPS</b>; අධිවේගී දුම්රිය; දෙමුහුන් මෝටර් රථ (ඉන්ධන භාවිතය හා දූෂණය අඩු).</li>
+        <li><b>ජන සන්නිවේදනය:</b> පුවත්පත්, ගුවන් විදුලිය, රූපවාහිනිය, අන්තර්ජාලය; චන්ද්‍රිකා.</li>
+        <li><b>බැංකු හා මූල්‍ය:</b> <b>ATM</b> (Automatic Teller Machine), ණයපත් (Credit card), <b>e-Banking</b>.</li>
+        <li><b>ක්‍රීඩා හා විනෝද:</b> ක්‍රිකට් — දුරස්ථ අධෝරක්ත කැමරා, තීන්දු ගැනීමට විනිසුරුවන්ට සහාය; ත්‍රිමාණ (3D) රූපවාහිනි.</li>
+      </ul>
+    </details>
+
+    <h3>නිෂ්පාදන වැඩි දියුණු වීම කෙරෙහි බලපාන සාධක</h3>
+    <p>ප්‍රධාන හේතු: <b>වෙළඳපොළ තරගකාරිත්වය තුළ සාර්ථකත්වය ලැබීමේ අවශ්‍යතාව</b>, <b>පෞද්ගලික අවශ්‍යතා</b>, <b>රාජ්‍ය අරමුණු</b> (උදා: දෙවන ලෝක යුද්ධයේ දී රාජ්‍ය බලය තහවුරු කිරීම).</p>
+    <div class="grid">
+      <div class="box"><b>🔹 නිෂ්පාදන ක්‍රියාවලියේ ව්‍යුහයට බාහිර සාධක</b>
+        <ul>
+          <li><b>සමාජ සාධක</b> (සංස්කෘතික හා ජන සංඛ්‍යා): සංස්කෘතික ලක්ෂණ, ගෝත්‍රික සමාජ (ස්ථාවර); ජනගහනය විශාල සමාජවල වෙළඳපොල විශාල නිසා නිෂ්පාදකයාට නව බලපෑමක් අඩු.</li>
+          <li><b>ආර්ථික සාධක:</b> ආර්ථික මට්ටම, ක්‍රය ශක්තිය.</li>
+          <li><b>භූගෝලීය සාධක:</b> භූමිකම්පා ඇති ජපානයේ නවීන ඉදිකිරීම්; සුනාමි අනතුරු හඳුනාගැනීමේ තාක්ෂණය.</li>
+          <li><b>නීති හා රෙගුලාසි:</b> ශීතකරණවල ඕසෝන් හිතකාමී වායුව; ප්‍රමිති.</li>
+        </ul>
+      </div>
+      <div class="box"><b>🔸 අභ්‍යන්තර සාධක</b>
+        <ul>
+          <li><b>සම්පත්</b> (අමුද්‍රව්‍ය, මානව, යන්ත්‍ර සූත්‍ර): ගුණාත්මක බව, සුලභතාව, මිල.</li>
+          <li><b>ශිල්පීය ඥානය</b></li>
+          <li><b>පර්යේෂණ:</b> භෞතික, රසායන, ජීව විද්‍යා පර්යේෂණ (උදා: මෝටර් රථ ලෝහ තෝරාගැනීම, නැනෝ තාක්ෂණය).</li>
+          <li><b>කළමනාකරණය:</b> නිෂ්පාදනයේ දෝෂ හඳුනා විසඳුම් යෙදීම; කාර්යක්ෂමතාව.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>1.2.2 වාණිජකරණය හා එහි පසුබිම</h3>
+    <p>අතීත මිනිසා කණ්ඩායම් වශයෙන් නිෂ්පාදන කර ජීවත් විය; ගෝත්‍රික නායකත්වයේ සිට රාජ්‍ය පාලනය දක්වා සංවර්ධනය; ශ්‍රී ලංකාවේ <b>වෘත්තීන් (කුල ක්‍රමය)</b> — වලං තැනීම, ලෝහ භාණ්ඩ තැනීම, ආභරණ, ගොඩනැගිලි, බෙර තැනීම. පසුව <b>භාණ්ඩ හුවමාරුව</b> → <b>මුදල් භාවිතය</b> → <b>ජාත්‍යන්තර වෙළඳාම</b> (උදා: පොළොන්නරුවේ මාලිගා භූමියේ ඇති දොරටුවේ අබියස වෙළඳ පොළ සාක්ෂි; චීනය-අරාබිය අතර සේද මාවත).</p>
+    <div class="box def">
+      <b>වාණිජකරණය</b> යනු: “වෙළඳපොළ තුළ ඉල්ලුම් සැපයුම් බලවේග මත <u>ලාභය අරමුණු කර ගනිමින්</u> මිනිස් අවශ්‍යතා හා උවමනා සපුරාලීම”.
+    </div>
+    <p><b>අධිරාජ්‍ය බිහිවීම හා යටත් විජිත ඇතිවීම</b> සහ <b>කාර්මික විප්ලවය</b> නිසා වාණිජකරණය ශීඝ්‍රව වර්ධනය විය.</p>
+
+    <h3>ඉල්ලුම කෙරෙහි බලපාන සාධක</h3>
+    <ul>
+      <li><b>ක්‍රය ශක්තිය</b> (මිල දී ගැනීමේ හැකියාව) — අඩු ආදායම්ලාභීන් අඩු මිල භාණ්ඩ තෝරයි.</li>
+      <li><b>පාරිභෝගික සංඛ්‍යාව</b> — උත්සව කාලවල ඇඳුම් පැළඳුම්වලට ඉල්ලුම වැඩි.</li>
+      <li><b>නිෂ්පාදනයේ ගුණාත්මක බව, කල් පැවැත්ම, පෙනුම හා යුගයට ගැළපීම</b> — ප්‍රමිති සහතික (උදා: SLS); DVD vs වීඩියෝ පටි යන්ත්‍ර.</li>
+      <li><b>මිනිස් ආකල්ප</b> — අනුන් පරයා යෑමේ අවශ්‍යතාව; මත තුළ එල්බ ගැනීම; ශුභ/අශුභ අංක, බලි තොවිල් (ඇඳුම් පැළඳුම්වලට ඉල්ලුම).</li>
+      <li><b>සංස්කෘතික ලක්ෂණ</b> — ජපන් ජාතිකයන්ගේ උසස් වැඩ කළමනාකරණ සංස්කෘතිය → ජපන් භාණ්ඩවලට ඉහළ ඉල්ලුම; ඉන්දියාවේ සංගීතය → සංගීත භාණ්ඩ/සිනමා.</li>
+      <li><b>පරිසර ස්වභාවය</b> — ශීත/උෂ්ණ රටවල ඇඳුම්; කඳු ප්‍රදේශවල වාහන; කාන්තාරවල වායුවෙන් සිසිල් වන එන්ජින්; දේශීයව ලැබෙන දුලබ දෙයට වැඩි ඉල්ලුම.</li>
+      <li><b>රාජ්‍ය ප්‍රතිපත්ති හා නීති රීති</b> — ආනයන බදු/සීමා, යටිතල පහසුකම්; සමාජවාදී රාජ්‍යයක ඒකාධිකාරය vs විවෘත ආර්ථිකය (විවිධත්වය).</li>
+    </ul>
+
+    <div class="grid">
+      <div class="box note"><b>✅ ධනාත්මක බලපෑම්</b>
+        <ul>
+          <li>ශීඝ්‍ර භාණ්ඩ හා සේවා සංවර්ධනය</li>
+          <li>රුචිය අනුව භාණ්ඩ තෝරාගැනීමේ හැකියාව</li>
+          <li>සෞඛ්‍ය සම්පන්න ජනතාවක්; පුළුල් දැනුමක් සහිත පුද්ගලයින්</li>
+          <li>තරගකාරිත්වය නිසා මිල පහත වැටීම</li>
+          <li>නව වෘත්තීන් බිහි වීම</li>
+          <li>ස්වාභාවික විපත් මුලින් හඳුනාගෙන ආරක්ෂාව</li>
+        </ul>
+      </div>
+      <div class="box warn"><b>⚠️ ඍණාත්මක බලපෑම්</b>
+        <ul>
+          <li>සම්පත් අධික ලෙස භාවිත වීම හා ක්ෂය වීම</li>
+          <li>ඇබ්බැහි වීම නිසා පවුල් සබඳතා බිඳ වැටීම, මනස විකෘති වීම</li>
+          <li>අවශ්‍යතාවට වඩා වුවමනාවට මුල්තැනක් → අනවශ්‍ය භාණ්ඩ</li>
+          <li>අතිරික්ත නිෂ්පාදන හා යල් පැනගිය අපද්‍රව්‍ය පරිසරයට</li>
+          <li>ගෝලීයකරණය; සංස්කෘතීන් විනාශ වීම</li>
+          <li>යන්ත්‍ර භාවිතයෙන් ශ්‍රමික විරැකියාව</li>
+          <li>කර්මාන්තශාලා අපද්‍රව්‍ය → වායුගෝලය/පරිසර හානි</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>1.2.3 තාක්ෂණවේදී කළමනාකරණය</h3>
+    <div class="box def">
+      <b>තාක්ෂණවේදී කළමනාකරණය</b> යනු සංවිධානයක උපාය මාර්ගික හා මෙහෙයුම් අරමුණු සාක්ෂාත් කරගැනීම සඳහා විද්‍යාව, තාක්ෂණය සහ කළමනාකරණය යන විෂයයන් උපයෝගී කරගෙන තාක්ෂණික හැකියාවන් සැලසුම් කර ක්‍රියාත්මක කිරීමයි.
+    </div>
+    <p>අරමුණ: මානව යහපත උදෙසා නිෂ්පාදන සහ සේවාවන් බිහි කිරීම. (නවෝත්පාදනය සිදු කෙරේ.)</p>
+    <p class="evo-label">🔄 තාක්ෂණවේදී කළමනාකරණ ක්‍රියාවලිය — අංග 5 (චක්‍රයක් ලෙස ක්‍රියාත්මක වේ; පියවරක් ඔබන්න)</p>
+    <div class="evo">
+      <div class="st" data-d="නිර්මාණකරණය (Designing) — නිෂ්පාදන අරමුණු ප්‍රදර්ශනය කිරීමට සැලසුම් චිත්‍ර හා ආකෘති ගොඩනැගීම"><span class="ic">📐</span>නිර්මාණකරණය<br>(Designing)</div>
+      <div class="st" data-d="සැලසුම්කරණය (Planning) — අරමුණු තීරණය කිරීම හා ඒවා ඉටු කරගැනීමේ ක්‍රියා මාර්ග තීරණය කිරීම"><span class="ic">🗺️</span>සැලසුම්කරණය<br>(Planning)</div>
+      <div class="st" data-d="සංවිධානය (Organizing) — සම්පත්, ශිල්පීය ක්‍රම තෝරා ගැනීම හා හැසිරවීම"><span class="ic">🧰</span>සංවිධානය<br>(Organizing)</div>
+      <div class="st" data-d="මෙහෙයවීම (Operation) — අරමුණු ළඟා කරගැනීමට තාක්ෂණවේදී ක්‍රියාවලිය තුළ පුද්ගලයන් නිරත කිරීම"><span class="ic">👷</span>මෙහෙයවීම<br>(Operation)</div>
+      <div class="st" data-d="පාලනය (Controlling) — සැලසුම් නිසි පරිදි ක්‍රියාත්මක වේද යන්න පරීක්ෂා කිරීම; වෙනස් වීම් නිවැරදි කිරීමට පියවර ගැනීම → නැවත නිර්මාණකරණයට (චක්‍රය)"><span class="ic">🎛️</span>පාලනය<br>(Controlling)</div>
+    </div>
+    <div class="evo-desc"></div>
+    <h3>තාක්ෂණවේදී කළමනාකරණයේදී සැලකිය යුතු කරුණු</h3>
+    <ul>
+      <li><b>සංවිධානය තුළ තාක්ෂණවේදයේ භූමිකාව (The role of technology)</b> — ගැටලු නිවැරදිව හඳුනා, අවශ්‍යතා ඉටු කිරීමට සමත් වඩාත් උචිත විසඳුම් සම්පාදනය.</li>
+      <li><b>තාක්ෂණවේදය සම්බන්ධ අනාවැකි (Technology forecasting)</b> — උදා: CFC භාවිත ශීතකරණවලට විකල්ප; අභ්‍යවකාශ චන්ද්‍රිකා පිළිබඳ <b>ආතර් සී. ක්ලාක්</b> අනාවැකිය.</li>
+      <li><b>තාක්ෂණවේදයේ ගමන් මග හඳුනා ගැනීම (Technology roadmapping)</b> — නිෂ්පාදන වැඩි දියුණු කිරීමේ ක්‍රියාවලියේ තාක්ෂණික ක්‍රියාවලි පියවරෙන් පියවර පෙළගැස්වීම.</li>
+      <li><b>ව්‍යාපෘතියේ පරිමාණය (Scale of the project)</b> — යන්ත්‍ර සූත්‍ර, තාක්ෂණය හා දැනුම, ශිල්පීන්, ප්‍රාග්ධන ආයෝජනය මත තීරණය වේ.</li>
+    </ul>
+
+    <!-- ===== 1.3 ===== -->
+    <h2>1.3 දේශීය කර්මාන්ත පරිසරය</h2>
+    <p>දේශීය කර්මාන්තවල ආරම්භය — විජය රජු හා පිරිස ශ්‍රී ලංකාවට පැමිණි අවස්ථාවේ කුවේණි කපු කටමින් සිටීම (ඉතිහාසයේ සඳහන්); පසුව ඉන්දියාවෙන් වෘත්තීන්ට පදනම් වූ කුලයන් පැමිණීම.</p>
+
+    <h3>1.3.1 දේශීය කර්මාන්ත වර්ගීකරණය</h3>
+    <div class="box"><b>1) නිෂ්පාදන ස්වරූපය අනුව</b>
+      <ul>
+        <li>පතල් හා කැනීම් (මිනිරන්, මැණික්)</li>
+        <li>ද්‍රව්‍ය සැකසීම (තේ, පොල්, රබර්)</li>
+        <li>නිමි භාණ්ඩ තැනීම (පිගන්, සපත්තු, දැව ගෘහ භාණ්ඩ, ජෑම්)</li>
+        <li>අලුත්වැඩියා, නඩත්තු හා සේවා (වාහන, ගොඩනැගිලි, ප්‍රවාහන)</li>
+      </ul>
+    </div>
+    <div class="box"><b>2) කර්මාන්ත ව්‍යුහයේ පරිමාණය අනුව</b>
+      <ul>
+        <li><b>සුළු හා මධ්‍යම පරිමාණ</b> කර්මාන්ත</li>
+        <li><b>මහා පරිමාණ</b> කර්මාන්ත</li>
+        <li>කාර්මික සංවර්ධන මණ්ඩලය (IDB) — යොදවා ඇති <b>ප්‍රාග්ධන ප්‍රමාණය</b> මත; ශ්‍රී ලංකා මහ බැංකුව — <b>විදුලි පරිභෝජන ප්‍රමාණය</b> මත වර්ග කරයි.</li>
+      </ul>
+    </div>
+    <div class="box"><b>3) ස්ථානීය ස්වභාවය අනුව</b>
+      <ul>
+        <li><b>ගෘහ කර්මාන්ත:</b> බොහෝ විට <u>ශ්‍රම ශක්තිය</u> යොදවා ගෘහස්ථව; සරල තාක්ෂණික ශිල්පීය ක්‍රම, යන්ත්‍ර භාවිතය අඩු. (ගඩොල්, වළං, කලා කෘති; පැදුරු, පෙට්ටි, මලු; බුරුසු, පාපිසි; කැටයම්, දඬුමුගුරු, වේවැල්; රබර් භාණ්ඩ; මී කිරි, දොදොල්, හකුරු; බීරළු, බතික්; පිත්තල භාණ්ඩ; කුරුඳු පොතු සැකසීම)</li>
+        <li><b>කර්මාන්තශාලා:</b> උසස් ශිල්පීය ක්‍රම හා නවීන යන්ත්‍ර. (ඇඟලුම්; ටයර්, මෙට්ට; ලෝහ හා ප්ලාස්ටික් භාණ්ඩ; වීදුරු බෝතල්; පිටි, කිරි, වීස්, යෝගට්; උළු)</li>
+      </ul>
+    </div>
+    <h3>නිෂ්පාදනය සිදු කෙරෙන ආකාරය</h3>
+    <ul>
+      <li><b>අතින් (Manual)</b> / අර්ධ ස්වයංක්‍රීය — ගෘහ කර්මාන්ත, ඇඟලුම්/හස්ත කර්මාන්ත.</li>
+      <li><b>අර්ධ ස්වයංක්‍රීය (Semi automated)</b> — ලෝහ හා ප්ලාස්ටික් භාණ්ඩ.</li>
+      <li><b>පූර්ණ ස්වයංක්‍රීය (Fully automated)</b> — වීදුරු බෝතල්, සිමෙන්ති.</li>
+      <li>ස්වයංක්‍රීය කර්මාන්තවල ඉහළ නිෂ්පාදන වේගය, ඒකක පිරිවැය අඩු → විකුණුම් මිල අඩු, ප්‍රමිතිය ඉහළ. නමුත් ශ්‍රමික විරැකියාව; අතිරික්ත නිෂ්පාදන; විකල්ප බලශක්ති අවශ්‍යතාව.</li>
+    </ul>
+
+    <h3>1.3.2 දේශීය කර්මාන්ත සංවර්ධනය</h3>
+    <p>කර්මාන්ත සඳහා සම්පත්: <b>ශ්‍රමය, ශිල්පීය දැනුම, උපකරණ, යන්ත්‍ර සූත්‍ර, ද්‍රව්‍ය, දේශගුණය, යටිතල පහසුකම්</b>.</p>
+    <details>
+      <summary>වානේ භාණ්ඩ නිෂ්පාදන කර්මාන්තය</summary>
+      <ul>
+        <li>සමනල වැව ආශ්‍රිත පුරාවිද්‍යාත්මක සාක්ෂි; සීගිරිය, අලකොලවැව, බලංගොඩ. ස්වාභාවික වායු ප්‍රවාහය යොදා උෂ්ණත්වය ඇති කළා.</li>
+        <li><b>කම්මල:</b> ලෝහ භාණ්ඩ නිපදවන ආයතනය; <b>“මයින හම”</b> නම් අතින් ක්‍රියා කරවන වායු පොම්පය → දැන් විදුලියෙන් ක්‍රියා කරන <b>පුඹුව (Blower)</b>.</li>
+        <li>1960 දශකයේ <b>ඔරුවල</b> ලෝහ භාණ්ඩ නිෂ්පාදන කර්මාන්තශාලාවක් පිහිටුවීම → ග්‍රාමීය කම්මල් තුළ යන්ත්‍ර සූත්‍ර භාවිතයෙන් මහා පරිමාණ නිෂ්පාදනය.</li>
+        <li>යකඩ, වානේ භාණ්ඩ — දේශීය යපස් → පසුව විදේශවලින් වානේ; අද ප්‍රතිචක්‍රීකරණය කළ වානේ.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>ගොඩනැගිලි ඉදිකිරීම් කර්මාන්තය</summary>
+      <ul>
+        <li>අතීතයේ බිත්ති — මැටි; ගඩොල්; ගල්. මැටි ගඩොල්වලට <b>සිමෙන්ති</b>; බදාම; ලැලි → <b>කොන්ක්‍රීට්</b>; යකඩ කාප්ප; ගෙබිම — ගොම → සිමෙන්ති/පිඟන් මැටි බිම් ගඩොල්/<b>කළුගල් (Granite)</b>.</li>
+        <li>ප්‍රාසාද (ලෝවාමහාපාය) — ගල් ස්තර, විශාල ගඩොල්; අද <b>පයිලින් යන්ත්‍ර</b>, කොන්ක්‍රීට් ටැඹ; <b>පැස්සුම (Welding)</b>.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>බෝග නිෂ්පාදන කර්මාන්තය</summary>
+      <ul>
+        <li>ජල ප්‍රභවය: ඇල, දොළ, ළිං → ජල නළ; <b>බිංදු ජල (Drip irrigation)</b>; විසිර ජල සම්පාදනය; විදුලි ජල පොම්ප.</li>
+        <li>බීජ: ශාබව බීජ → <b>දෙමුහුන්කරණය</b> (ජාන තාක්ෂණය) → වැඩි අස්වැන්න, රෝග ඔරොත්තු දීම.</li>
+        <li>සත්ව ශක්තිය → <b>ට්‍රැක්ටර්</b>, බහු කාර්මික යන්ත්‍ර (කැපීම, පැගීම, හුළං කිරීම).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>ධීවර කර්මාන්තය</summary>
+      <ul>
+        <li>අතීතය: කෙමන, ඉරටු, අතංගුව; <b>ඔරු</b> (දැව) → දැන් <b>Fiber glass</b> ඔරු; එන්ජින් සවි කළ <b>බෝට්ටු</b>; ශීතකරණ → බහු දින ධීවර කටයුතු; <b>GPS</b> ආධාරයෙන් මාළු ඉසව් හඳුනාගැනීම. නයිලෝන් නූල්, බිලී පිති, දැල්.</li>
+        <li>ධීවර කර්මාන්ත සංවර්ධනයට බලපාන සාධක: <b>අමුද්‍රව්‍ය උචිත ලෙස තෝරා හැසිරවීම; උචිත යන්ත්‍ර සූත්‍ර හා උපකරණ; උචිත ශිල්පීය ක්‍රම; ශිල්පීන්ගේ නිපුණතාව හා ක්‍රියාකාරිත්වය</b>.</li>
+      </ul>
+    </details>
+
+    <div class="box note">
+      <b>📝 අභ්‍යාස (පෙළපොතෙන්):</b>
+      <ol>
+        <li>ඔබ ප්‍රදේශයේ නිෂ්පාදනය වන භාණ්ඩයක් තෝරා, එහි ස්වභාවය හා භාවිත වන තාක්ෂණික ක්‍රියාවලිය සැකවින් විස්තර කරන්න.</li>
+        <li>එම භාණ්ඩයේ ගුණාත්මක බව වැඩි දියුණු කිරීම සඳහා යෝජනා ඉදිරිපත් කරන්න.</li>
+        <li>එම නිෂ්පාදන ක්‍රියාවලිය වැඩි දියුණු කිරීම සඳහා යෝජනා ඉදිරිපත් කරන්න.</li>
+        <li>එම නිෂ්පාදන ආයතනයේ ක්‍රියාකාරිත්වය මගින් ඇති වන පාරිසරික බලපෑම් පැහැදිලි කරන්න; එම බලපෑම් පාලනය සඳහා අවශ්‍ය ක්‍රියාමාර්ග විස්තර කරන්න.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ================= TIMELINE ================= -->
+  <div id="timeline" class="panel">
+    <h2>තාක්ෂණික යුග — ඇනිමේෂන් (ඕනෑම යුගයක් ඔබන්න)</h2>
+    <div class="evo">
+      <div class="st" data-d="ගල් යුගය (ක්‍රි.පූ. 6000 හෝ 4000 දක්වා) — ගින්දර, ගල් ආයුධ, සම් මලු"><span class="ic">🔥</span>ගල් යුගය</div>
+      <div class="st" data-d="ලෝකඩ යුගය (ක්‍රි.පූ. 4000 – 1200) — රෝදය, කෘෂි උපකරණ, කරත්ත, ලෝහ තුඩු ඊතල"><span class="ic">🛞</span>ලෝකඩ යුගය</div>
+      <div class="st" data-d="යකඩ යුගය (ක්‍රි.පූ. 1200 – ක්‍රි.ව. 500) — සැදලය, ආරුක්කු ගොඩනැගිලි, වානේ ආයුධ"><span class="ic">⚔️</span>යකඩ යුගය</div>
+      <div class="st" data-d="මධ්‍යකාලීන යුගය (ක්‍රි.ව. 500 – 1450) — කාලතුවක්කු, රුවල් සහ හබල් නැව්"><span class="ic">⛵</span>මධ්‍යකාලීන</div>
+      <div class="st" data-d="පුනරුදය / යටත් විජිත යුගය (1450 – 1700) — සුබෝපභෝගී නැව්, තුවක්කු, වායු බැලූන"><span class="ic">🎈</span>පුනරුදය</div>
+      <div class="st" data-d="කාර්මික විප්ලවය (1700 – 1900) — හුමාල එන්ජම, දුම්රිය, සරල විදුලි ධාරාව"><span class="ic">🚂</span>කාර්මික විප්ලවය</div>
+      <div class="st" data-d="ලෝක යුද්ධ (1900 – 1950) — මෝටර් රථ, ගුවන් යාන, සබ්මැරීනය, න්‍යෂ්ටික බෝම්බ, ගුවන් විදුලි යන්ත්‍රය"><span class="ic">🚗</span>ලෝක යුද්ධ</div>
+      <div class="st" data-d="නූතන යුගය (1950 – 2000) — පරිගණකය, රොකට්ටුව, අභ්‍යවකාශ යාන, Scanning technology, සූර්ය පැනල"><span class="ic">💻</span>නූතන යුගය</div>
+      <div class="st" data-d="අභ්‍යවකාශ තරණ යුගය (2000 සිට) — ක්ලෝන, නැනෝ නිෂ්පාදන"><span class="ic">🧬</span>අභ්‍යවකාශ තරණ</div>
+    </div>
+    <div class="evo-desc"></div>
+
+    <h2>තාක්ෂණික යුග තුළ නිර්මාණ සහ භාවිත</h2>
+    <div class="tl">
+    <table>
+      <tr><th>යුගය</th><th>කාල පරාසය</th><th>යුග පාදක තාක්ෂණික නිර්මාණ සහ භාවිත</th></tr>
+      <tr><td>ගල් යුගය</td><td>ක්‍රි.පූ. 6000 හෝ 4000 දක්වා</td><td>ගින්දර, ගල් ආයුධ, භාණ්ඩ ප්‍රවාහනයට සම් මලු භාවිතය</td></tr>
+      <tr><td>ලෝකඩ යුගය</td><td>ක්‍රි.පූ. 4000 සිට ~ක්‍රි.පූ. 1200</td><td>රෝදය, කෘෂි උපකරණ, සතුන් මගින් ප්‍රවාහනය, කරත්ත, දුනු හා ලෝහ තුඩු යෙදූ ඊතල</td></tr>
+      <tr><td>යකඩ යුගය</td><td>ක්‍රි.පූ. 1200 සිට ක්‍රි.ව. 500 පමණ</td><td>සැදලය, ආරුක්කු සහිත ගොඩනැගිලි, වානේ ආයුධ</td></tr>
+      <tr><td>මධ්‍යකාලීන යුගය</td><td>ක්‍රි.ව. 500 – 1450</td><td>ලෝහ ආයුධ, යකඩ පාවළු යෙදූ සැදල, කාලතුවක්කු, රුවල් සහ හබල් නැව්</td></tr>
+      <tr><td>පුනරුදය / යටත් විජිත යුගය</td><td>ක්‍රි.ව. 1450 – 1700</td><td>සුබෝපභෝගී නැව්, තුවක්කු, වායු බැලූන, යුද නැව්</td></tr>
+      <tr><td>කාර්මික විප්ලවය</td><td>ක්‍රි.ව. 1700 – 1900</td><td>හුමාල එන්ජම, දුම්රිය, සරල විදුලි ධාරාව</td></tr>
+      <tr><td>ලෝක යුද්ධ (1 වන හා 2 වන)</td><td>ක්‍රි.ව. 1900 – 1950</td><td>මෝටර් රථ, ගුවන් යාන, සබ්මැරීනය, න්‍යෂ්ටික බෝම්බ, යුද ගුවන් යාන, ගුවන් විදුලි යන්ත්‍රය</td></tr>
+      <tr><td>නූතන යුගය</td><td>ක්‍රි.ව. 1950 – 2000</td><td>පරිගණකය, රොකට්ටුව, අභ්‍යවකාශ යාන, පරිලෝකන තාක්ෂණ (Scanning technology), සූර්ය පැනල, අභ්‍යවකාශ ෂටල</td></tr>
+      <tr><td>අභ්‍යවකාශ තරණ යුගය</td><td>ක්‍රි.ව. 2000 සිට</td><td>ක්ලෝන, නැනෝ නිෂ්පාදන</td></tr>
+    </table>
+    </div>
+
+    <h2>වාසස්ථාන ඉදිකිරීම්වල විකාශය</h2>
+    <div class="evo">
+      <div class="st" data-d="ගල් යුගය — ගල් ගුහා සහ ස්වාභාවික ඉදිකිරීම්"><span class="ic">🪨</span>ගල් ගුහා</div>
+      <div class="st" data-d="ලෝකඩ යුගය — මැටි හා දැව භාවිතය; මැටි ගඩොල් නිවාස"><span class="ic">🛖</span>මැටි හා දැව නිවාස</div>
+      <div class="st" data-d="ලෝකඩ යුගය — ලිහා කළ විශාල ගල් ඉදිකිරීම් (පිරමිඩ)"><span class="ic">🔺</span>පිරමිඩ</div>
+      <div class="st" data-d="යකඩ යුගය — ගල් භාවිතය; ආරුක්කු සහිත ගොඩනැගිලි, කුලුනු"><span class="ic">🏛️</span>ආරුක්කු හා කුලුනු</div>
+      <div class="st" data-d="මධ්‍යකාලීන යුගය — ගඩොල් හා ලෝහ භාවිතය; පීසා කුළුණ වැනි ඉදිකිරීම්"><span class="ic">🗼</span>පීසා කුළුණ වැනි</div>
+      <div class="st" data-d="කාර්මික විප්ලවය → ලෝක යුද්ධ — යකඩ හා වානේ; ඒකීය නිවාස"><span class="ic">🏠</span>ඒකීය නිවාස</div>
+      <div class="st" data-d="නූතන / අභ්‍යවකාශ යුගය — වීදුරු, ඇලුමිනියම්, කොන්ක්‍රීට් සහිත උස් ගොඩනැගිලි"><span class="ic">🏙️</span>උස් ගොඩනැගිලි</div>
+    </div>
+    <div class="evo-desc"></div>
+    <div class="tl">
+    <table>
+      <tr><th>යුගය</th><th>වාසස්ථාන / ඉදිකිරීම් ලක්ෂණ</th></tr>
+      <tr><td>ගල් යුගය</td><td>ගල් ගුහා සහ ස්වාභාවික ඉදිකිරීම්</td></tr>
+      <tr><td>ලෝකඩ යුගය</td><td>මැටි හා දැව භාවිතය; මැටි ගඩොල් භාවිතය; ලිහා කළ විශාල ඉදිකිරීම් (පිරමිඩ)</td></tr>
+      <tr><td>යකඩ යුගය</td><td>ගල් භාවිතය; ආරුක්කු සහිත දොර කවුළු; කුලුනු සහිත ඉදිකිරීම්</td></tr>
+      <tr><td>මධ්‍යකාලීන යුගය</td><td>ගඩොල් හා ලෝහ භාවිතය; පීසා කුළුණ වැනි ඉදිකිරීම්</td></tr>
+      <tr><td>කාර්මික විප්ලවය → ලෝක යුද්ධ</td><td>යකඩ හා වානේ භාවිතය; ඒකීය නිවාස</td></tr>
+      <tr><td>නූතන / අභ්‍යවකාශ යුගය</td><td>නවීන ද්‍රව්‍ය (වීදුරු, ඇලුමිනියම්, කොන්ක්‍රීට්) සහිත උස් ගොඩනැගිලි (උදා: බුර්ජ් ඛලීෆා වැනි)</td></tr>
+    </table>
+    </div>
+
+    <h2>සොයාගැනීම් — ඉක්මන් සටහන</h2>
+    <div class="tl">
+    <table>
+      <tr><th>සොයාගැනීම</th><th>කාලය</th><th>පුද්ගලයා / ස්ථානය</th></tr>
+      <tr><td>රෝදය</td><td>ක්‍රි.පූ. 3500 පමණ</td><td>මෙසපොටේමියානුවන්</td></tr>
+      <tr><td>වීදුරු</td><td>ක්‍රි.පූ. 3500 පමණ</td><td>අහම්බෙන් සොයාගත්</td></tr>
+      <tr><td>චීනචට්ටි වාත්තු කිරීම</td><td>ක්‍රි.පූ. 500 පමණ</td><td>චීනය</td></tr>
+      <tr><td>ජල රෝදය</td><td>ක්‍රි.පූ. 600 – ක්‍රි.ව. 600</td><td>ග්‍රීක / රෝම යුගය</td></tr>
+      <tr><td>මුද්‍රණ කලාව</td><td>ක්‍රි.ව. 1000 (චීනය); 1440 අකුරු ඇමිණිය හැකි යන්ත්‍රය</td><td>ජොහැන්නස් ගුටන්බර්ග් (ජර්මන්)</td></tr>
+      <tr><td>ස්ථිති විදුලිය</td><td>ක්‍රි.ව. 1600 පමණ</td><td>විලියම් ගිල්බට් (එංගලන්ත)</td></tr>
+      <tr><td>විදුලිය සන්නයනය</td><td>1733</td><td>ස්ටෙෆන් ග්‍රේ (එංගලන්ත)</td></tr>
+      <tr><td>සිමෙන්ති (පෝට්ලන්ඩ්)</td><td>1756 (පෙළපොත අනුව)</td><td>ජෝන් ස්මිටන්</td></tr>
+      <tr><td>දුරකථනය</td><td>1876</td><td>ඇලෙක්සැන්ඩර් ග්‍රැහැම් බෙල්</td></tr>
+      <tr><td>රැහැන් රහිත සන්නිවේදනය</td><td>1879 / 1880</td><td>ඩේවිඩ් හියුස්; ග්‍රැහැම් බෙල්</td></tr>
+      <tr><td>විදුලි බුබුළ</td><td>1880</td><td>තෝමස් අල්වා එඩිසන්</td></tr>
+      <tr><td>ඉලෙක්ට්‍රොනික කපාටය</td><td>1904</td><td>ජෝන් ඇම්බ්‍රෝස් ෆ්ලෙමින්</td></tr>
+      <tr><td>ට්‍රාන්සිස්ටරය</td><td>1947</td><td>ෂොක්ලි, බාර්ඩීන්, බැටෙන් (ඇමෙරිකානු)</td></tr>
+      <tr><td>සංගෘහිත පරිපථය</td><td>1949</td><td>වර්නර් ජැබ්කෝ (ජර්මන්)</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <!-- ================= MCQ ================= -->
+  <div id="mcq" class="panel">
+    <h2>බහුවරණ ප්‍රශ්න 30 (MCQ Simulator)</h2>
+    <div class="score"><span>ලකුණු: <b id="sc">0</b> / <b id="tot">30</b></span><button class="btn" id="reset">නැවත අරඹන්න</button></div>
+    <div id="qs"></div>
+  </div>
+</div>
+
+<footer>© Created by Vinura Ransila.</footer>
+
 <script>
-var Q=[
-["Technology යන වචනයේ ග්‍රීක මූලය කුමක්ද?",["techne + logia","tekhno + graph","techne + metron","logos + nomos"],0,"techne (කුසලතාව) සහ logia (අධ්‍යයනය)."],
-["'ඇයි?' යන ප්‍රශ්නයට පිළිතුරු සොයන්නේ කුමක්ද?",["තාක්ෂණය","විද්‍යාව","වෙළඳාම","ගණකාධිකරණය"],1,"ස්වභාවධර්මය තේරුම් ගැනීම විද්‍යාවේ අරමුණයි."],
-["තාක්ෂණික පද්ධතියක මූලික රටාව කුමක්ද?",["ප්‍රතිදානය → ආදානය","ආදානය → ක්‍රියාවලිය → ප්‍රතිදානය","ක්‍රියාවලිය → ආදානය","ප්‍රතිදානය → ක්‍රියාවලිය"],1,"ආදානය ක්‍රියාවලියෙන් ප්‍රතිදානය බවට පත් වේ."],
-["ගින්න සොයා ගැනීම සහ පාලනය සම්බන්ධ යුගය කුමක්ද?",["නව ශිලා යුගය","ලෝකඩ යුගය","පැරණි ශිලා යුගය","යකඩ යුගය"],2,"පැරණි ශිලා යුගයේ දී ගින්න පාලනය කිරීම ආරම්භ විය."],
-["කෘෂිකර්මය ආරම්භ වූ යුගය කුමක්ද?",["පැරණි ශිලා යුගය","නව ශිලා යුගය","මධ්‍ය ශිලා යුගය","කඩදාසි යුගය"],1,"නව ශිලා යුගයේ කෘෂිකර්මය සහ ස්ථිර ජනාවාස ආරම්භ විය."],
-["ලෝකඩ සෑදෙන්නේ කුමන ලෝහ වලින්ද?",["යකඩ + කාබන්","තඹ + ටින්","රන් + රිදී","ඇලුමිනියම් + සින්ක්"],1,"ලෝකඩ යනු තඹ සහ ටින් මිශ්‍රණයකි."],
-["රෝදය මුලින්ම භාවිතා වූ ප්‍රදේශය කුමක්ද?",["මෙසපොතේමියාව","ඇමරිකාව","ඕස්ට්‍රේලියාව","ග්‍රීන්ලන්තය"],0,"රෝදය මුලින්ම මෙසපොතේමියාවේ භාවිතා විය."],
-["තාක්ෂණයේ වර්ධනයට බලපාන සාධකයක් නොවන්නේ කුමක්ද?",["මිනිසාගේ අවශ්‍යතා","ආර්ථික සාධක","විද්‍යාත්මක දැනුම","කිසිදු ආයෝජනයක් නොමැති වීම"],3,"අවශ්‍යතා, ආර්ථිකය සහ දැනුම තාක්ෂණය වර්ධනය කරයි."]
-];
-var right=0,done=0,qz=document.getElementById('quiz');
-Q.forEach(function(x,i){
-  var d=document.createElement('div');d.className='q';
-  d.innerHTML='<p>'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="ex">'+x[3]+'</div>';
-  d.onclick=function(e){
-    var b=e.target.closest('.opt');if(!b||d.classList.contains('done'))return;
-    d.classList.add('done');done++;
-    var j=+b.dataset.j;
-    if(j==x[2]){right++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('.opt')[x[2]].classList.add('ok')}
-    d.querySelectorAll('.opt').forEach(function(o){o.disabled=true});
-    document.getElementById('score').textContent='ලකුණු: '+right+' / '+done+' (මුළු ප්‍රශ්න '+Q.length+')';
-  };
-  qz.appendChild(d);
+/* ---- Tabs ---- */
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 });
-document.getElementById('tabs').onclick=function(e){
-  var b=e.target.closest('.tab-btn');if(!b)return;
-  document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.toggle('active',x==b)});
-  document.querySelectorAll('.sec').forEach(function(s,i){s.classList.toggle('on',i==+b.dataset.t)});
-  window.scrollTo({top:0,behavior:'smooth'});
-};
+
+/* ---- Animated flows: tap a step to highlight it (no auto-switching) ---- */
+document.querySelectorAll('.evo').forEach(function(g){
+  var s=g.querySelectorAll('.st'), d=g.nextElementSibling;
+  if(!(d&&d.classList.contains('evo-desc'))) d=null;
+  if(d) d.textContent='👆 පියවරක් ඔබා විස්තරය බලන්න';
+  s.forEach(function(x){x.addEventListener('click',function(){
+    var was=x.classList.contains('on');
+    s.forEach(function(y){y.classList.remove('on')});
+    if(!was){x.classList.add('on'); if(d&&x.dataset.d) d.textContent=x.dataset.d;}
+    else if(d) d.textContent='👆 පියවරක් ඔබා විස්තරය බලන්න';
+  });});
+});
+
+/* ---- MCQ data: [question, [options], correctIndex, explanation] ---- */
+var Q = [
+ ["ඉංජිනේරු තාක්ෂණවේදය යන්නට වඩාත් නිවැරදි අර්ථ දැක්වීම කුමක්ද?",
+  ["යන්ත්‍ර සූත්‍ර පමණක් නිෂ්පාදනය කිරීම","පවත්නා හෝ මතු විය හැකි තාත්වික ගැටලුවලට මානව යහපත සැලසෙන ලෙස විසඳුම් ලබා දීමේ ඉංජිනේරු ශිල්පය ඇතුළත් ක්‍රියාවලිය","ලාභය උපයා ගැනීම පමණක් අරමුණු කරගත් ක්‍රියාවලිය","විද්‍යාත්මක න්‍යාය ඉගෙනීම"],1,"පෙළපොතේ දක්වා ඇති අර්ථ දැක්වීම මෙයයි."],
+ ["Britannica අර්ථ දැක්වීම අනුව විද්‍යාව හා තාක්ෂණය අතර වෙනස කුමක්ද?",
+  ["විද්‍යාව දේවල් සිදු කිරීමට යොමු වේ; තාක්ෂණය හේතුව පැහැදිලි කරයි","විද්‍යාව දේවල් සිදුවන ආකාරය හා හේතුව පැහැදිලි කරයි; තාක්ෂණය දේවල් සිදු කිරීමට යොමු වේ","දෙකම එකකි","තාක්ෂණය නිතරම විද්‍යාවට පෙර බිහි වේ"],1,"Science = how & why; Technology = making things happen."],
+ ["පහත සඳහන් ඒවා අතරින් තාක්ෂණික යුග නිවැරදි පිළිවෙළට දක්වා ඇත්තේ කුමක්ද?",
+  ["ගල් → කෘෂිකාර්මික → එඬේර → කාර්මික → තොරතුරු","ගල් → එඬේර → කෘෂිකාර්මික → කාර්මික → තොරතුරු","එඬේර → ගල් → කාර්මික → කෘෂිකාර්මික → තොරතුරු","ගල් → එඬේර → කාර්මික → කෘෂිකාර්මික → තොරතුරු"],1,"ගල්, එඬේර, කෘෂිකාර්මික, කාර්මික, තොරතුරු තාක්ෂණ යුගය."],
+ ["ගල් යුගයේ තාක්ෂණික සොයාගැනීමක් නොවන්නේ කුමක්ද?",
+  ["ගින්දර","ගල් ආයුධ","සම් මලු","හුමාල එන්ජම"],3,"හුමාල එන්ජම කාර්මික විප්ලවයට අයත්ය."],
+ ["එඬේර යුගය ආරම්භ වූයේ ආසන්න වශයෙන් කවදාද?",
+  ["ක්‍රි.පූ. 15000","ක්‍රි.පූ. 9000","ක්‍රි.පූ. 1200","ක්‍රි.ව. 1500"],1,"සතුන් හීලෑ කිරීම ක්‍රි.පූ. 9000 පමණ සිට."],
+ ["ලෝකඩ (Bronze) යනු කුමන ලෝහවල මිශ්‍රණයද?",
+  ["යකඩ හා කාබන්","තඹ හා ටින්","රත්‍රන් හා රිදී","ඇලුමිනියම් හා තඹ"],1,"තඹ හා ටින් මිශ්‍ර ලෝහය."],
+ ["මානව ශිෂ්ටාචාරයේ ආරම්භය ලෙස සැලකෙන්නේ කුමන යුගයද?",
+  ["ගල් යුගය","කෘෂිකාර්මික යුගය","කාර්මික යුගය","නූතන යුගය"],1,"මෙසපොටේමියානු, ඉන්දු නිම්න, සුමේරියානු ශිෂ්ටාචාර කෘෂිකාර්මික යුගයේදී බිහි විය."],
+ ["කාර්මික විප්ලවයේ ආරම්භයට මුල් වූ ප්‍රධාන රට කුමක්ද?",
+  ["ජර්මනිය","එංගලන්තය","ජපානය","රුසියාව"],1,"එංගලන්තය ප්‍රමුඛ බ්‍රිතාන්‍ය යටත් විජිත වෙළඳපොල."],
+ ["කාර්මික විප්ලවයේදී හුමාල එන්ජම්වලට අවශ්‍ය ඉන්ධන ලෙස ආරම්භයේ දී භාවිත වූයේ?",
+  ["පෙට්‍රල්","ගල් අඟුරු","ඩීසල්","න්‍යෂ්ටික ඉන්ධන"],1,"ගල් අඟුරු දහනය ඇරඹීම."],
+ ["රේඛීය නිෂ්පාදන කර්මාන්ත ශාලාව (මිචිගන් නුවර) පිහිටුවා ඇත්තේ කවුරුන් විසින්ද?",
+  ["තෝමස් එඩිසන්","හෙන්රි ෆෝඩ්","ග්‍රැහැම් බෙල්","ජෝන් ෆ්ලෙමින්"],1,"20 වන සියවස මුල දී හෙන්රි ෆෝඩ්."],
+ ["ජෙරි බඳුනේ (Jerry can) ලක්ෂණයක් නොවන්නේ?",
+  ["ribbing මගින් හැඩය නොවෙනස්ව පැවතීම","හැඩල තුනක් ඇති බව","වැඩි ඉන්ධන ප්‍රමාණයක් රැගෙන යාමට හැකි වීම","වීදුරුවලින් නිපදවීම"],3,"ජෙරි බඳුන ලෝහ බඳුනකි."],
+ ["රේඩාර් තාක්ෂණයේ මූලික ක්‍රියාකාරිත්වය කුමක්ද?",
+  ["ශබ්ද තරංග උරා ගැනීම","විද්‍යුත් චුම්භක තරංග සම්ප්‍රේෂණය කර ආපසු ප්‍රතිග්‍රහණය කිරීම","ආලෝකය විවර්තනය","විකිරණශීලී බිඳවැටීම"],1,"ආපසු ප්‍රතිග්‍රහණයෙන් ආගන්තුක වස්තු හඳුනාගැනේ."],
+ ["හිරෝෂිමා හා නාගසාකි නගරවලට හානි වූයේ කුමන තාක්ෂණය නිසාද?",
+  ["රේඩාර්","න්‍යෂ්ටික බෝම්බ","සබ්මැරීන","ජෙට් එන්ජම"],1,"දෙවන ලෝක යුද්ධයේදී ඇමරිකාව ජපානයට න්‍යෂ්ටික බෝම්බ හෙලීය."],
+ ["වායුවෙන් සිසිල් වන මෝටර් රථ එන්ජම් විශේෂයෙන් වැදගත් වූයේ?",
+  ["ජලය බහුල ප්‍රදේශවල","ජලය සපයා ගැනීම අපහසු කාන්තාර සහ ජලය හිම වන ශීත රටවල","පමණක් සාගරයේ","ගුවන් යානා වලට පමණි"],1,"ජල සිසිලනය අපහසු තැන් සඳහා."],
+ ["සීතල යුද්ධය අවසන් වූයේ මෙහි බිඳවැටීමත් සමගය:",
+  ["සෝවියට් සමූහාණ්ඩුව","බ්‍රිතාන්‍ය අධිරාජ්‍යය","රෝම අධිරාජ්‍යය","ජර්මන් අධිරාජ්‍යය"],0,"1990 දශකයේදී."],
+ ["රෝදය ඉතිහාසයේ භාවිත කළ ප්‍රථම පිරිස ලෙස සැලකෙන්නේ?",
+  ["චීන ජාතිකයින්","මෙසපොටේමියානුවන්","ග්‍රීකයින්","ඉංග්‍රීසින්"],1,"ක්‍රි.පූ. 3500 පමණ සිට."],
+ ["ජල රෝදය (Water wheel) භාවිතය ප්‍රථමයෙන් වාර්තා වන්නේ?",
+  ["ග්‍රීක/රෝම යුගයේදී","ගල් යුගයේදී","20 වන සියවසේදී","කාර්මික විප්ලවයෙන් පසුව"],0,"ක්‍රි.පූ. 600 – ක්‍රි.ව. 600."],
+ ["චීනචට්ටි (Cast iron) වල කාබන් ප්‍රතිශතය අයත් වන්නේ?",
+  ["0.1% – 0.5%","1.7% – 2.5%","10% – 15%","20% – 30%"],1,"වානේවලට වඩා ඉහළ කාබන් ප්‍රතිශතයක්."],
+ ["අකුරු ඇමිණිය හැකි මුද්‍රණ යන්ත්‍රය නිපදවූයේ?",
+  ["වර්නර් ජැබ්කෝ","ජොහැන්නස් ගුටන්බර්ග්","තෝමස් එඩිසන්","විලියම් ගිල්බට්"],1,"ක්‍රි.ව. 1440 වන විට."],
+ ["ස්ථිති විදුලිය අනාවරණය කළ එංගලන්ත ජාතික විද්‍යාඥයා?",
+  ["විලියම් ගිල්බට්","ස්ටෙෆන් ග්‍රේ","ඇලෙක්සැන්ඩර් බෙල්","ෂොක්ලි"],0,"ක්‍රි.ව. 1600 පමණ."],
+ ["විදුලිය සන්නායක තුළින් ගලා යන බව සොයාගත්තේ?",
+  ["ස්ටෙෆන් ග්‍රේ (1733)","එඩිසන් (1880)","බෙල් (1876)","ෆ්ලෙමින් (1904)"],0,"1733 දී."],
+ ["විදුලි බුබුළ (සූත්‍රිකා පහන) සම්බන්ධ සොයාගැනීම කළේ?",
+  ["තෝමස් අල්වා එඩිසන්","ග්‍රැහැම් බෙල්","ෂොක්ලි","ගුටන්බර්ග්"],0,"1880 දී."],
+ ["1876 දී රැහැන් සහිත දුරකථනය හඳුන්වා දුන්නේ?",
+  ["ඇලෙක්සැන්ඩර් ග්‍රැහැම් බෙල්","තෝමස් එඩිසන්","ඩේවිඩ් හියුස්","වර්නර් ජැබ්කෝ"],0,"රැහැන් සහිත දුරකථනය."],
+ ["ඉලෙක්ට්‍රොනික කපාටය (valve) 1904 දී නිපදවූයේ?",
+  ["ජෝන් ඇම්බ්‍රෝස් ෆ්ලෙමින්","ජෝන් බාර්ඩීන්","වෝල්ටර් බැටෙන්","විලියම් ෂොක්ලි"],0,"ගුවන් විදුලි යන්ත්‍ර නිෂ්පාදනයට හේතු විය."],
+ ["ට්‍රාන්සිස්ටරය 1947 දී සොයාගත් පිරිස වන්නේ?",
+  ["ෂොක්ලි, බාර්ඩීන්, බැටෙන්","එඩිසන්, බෙල්, ෆෝඩ්","ෆ්ලෙමින්, ගුටන්බර්ග්, ග්‍රේ","ජැබ්කෝ, හියුස්, ගිල්බට්"],0,"ඇමෙරිකානු විද්‍යාඥයන්."],
+ ["සංගෘහිත පරිපථය (IC) යනු?",
+  ["ට්‍රාන්සිස්ටර සහ අනෙකුත් විදුලි සංරචක විශාල සංඛ්‍යාවක් එක් කළ තනි පරිපථයක්","එක් ට්‍රාන්සිස්ටරයක් පමණක්","විදුලි බුබුළක්","වැල්වයක්"],0,"උපකරණ ඉතා කුඩාවට නිපදවීමට හැකිවිය."],
+ ["ශීතකරණවල යෙදූ ඕසෝන් ස්ථරයට හානි කරන වායුව කුමක්ද?",
+  ["CFC (ක්ලෝරෝ ෆ්ලුවොරෝ කාබන්)","CO₂","SO₂","ඔක්සිජන්"],0,"පරාවර්තීය ගෝලයේ ඕසෝන් ස්ථරය හානි කරයි."],
+ ["අම්ල වැසි ඇතිවීමට ප්‍රධාන හේතුව වන වායුව?",
+  ["සල්ෆර් ඩයොක්සයිඩ් (SO₂)","නයිට්‍රජන්","හයිඩ්‍රජන්","ඔක්සිජන්"],0,"ජල වාෂ්ප සමග H₂SO₄ බවට පත් වේ."],
+ ["තාක්ෂණවේදී කළමනාකරණ ක්‍රියාවලියේ අංගයක් නොවන්නේ?",
+  ["නිර්මාණකරණය","සැලසුම්කරණය","පාලනය","අලෙවිකරණය"],3,"අංග 5: නිර්මාණකරණය, සැලසුම්කරණය, සංවිධානය, මෙහෙයවීම, පාලනය."]
+];
+
+var score=0, answered=0, host=document.getElementById('qs');
+document.getElementById('tot').textContent=Q.length;
+function render(){
+  score=0;answered=0;host.innerHTML='';document.getElementById('sc').textContent=0;
+  Q.forEach(function(item,i){
+    var d=document.createElement('div');d.className='q';
+    var p=document.createElement('p');p.textContent=(i+1)+'. '+item[0];d.appendChild(p);
+    var ex=document.createElement('div');ex.className='exp';ex.textContent='💡 '+item[3];
+    item[1].forEach(function(t,j){
+      var b=document.createElement('button');b.className='opt';b.textContent=['අ','ආ','ඇ','ඈ'][j]+') '+t;
+      b.addEventListener('click',function(){
+        if(d.dataset.done)return; d.dataset.done=1; answered++;
+        var all=d.querySelectorAll('.opt');
+        all[item[2]].classList.add('good');
+        if(j===item[2]){score++;} else {b.classList.add('bad');}
+        document.getElementById('sc').textContent=score;
+        ex.style.display='block';
+      });
+      d.appendChild(b);
+    });
+    d.appendChild(ex);host.appendChild(d);
+  });
+}
+document.getElementById('reset').addEventListener('click',function(){render();window.scrollTo({top:0,behavior:'smooth'});});
+render();
 </script>
 </body>
 </html>
