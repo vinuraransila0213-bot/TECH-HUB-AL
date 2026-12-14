@@ -16,9 +16,10 @@ body>header{position:static!important;background:var(--hd)!important;border-colo
 body>header a{color:var(--hdtx)!important;background:var(--chip)!important;border-color:var(--chipbd)!important;transition:transform .2s,background .2s}
 body>header a:hover{background:var(--ac)!important;color:#120a3a!important;transform:translateX(-3px)}
 html[data-mode=light] body>header a:hover{background:var(--btn)!important;color:#fff!important}
-body>header h1{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:thUp .8s both}
-html[data-mode=light] body>header h1{background-image:linear-gradient(90deg,var(--ink),var(--btn),var(--g3))}
-body>header h1 *{-webkit-text-fill-color:transparent}
+/* page titles: always readable, whatever colours the page set itself */
+header h1,.header h1,header h1 *,.header h1 *{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--hdtx)!important;color:var(--hdtx)!important;text-shadow:none!important}
+header h1,.header h1{animation:thUp .8s both}
+header p,.header p{color:var(--mu)!important;-webkit-text-fill-color:var(--mu)!important}
 body>header .bg-slate-100{background:var(--chip)!important;border-color:var(--ln)!important;color:var(--hdtx)!important}
 body>header .text-slate-700{color:var(--hdtx)!important}
 body>header .text-slate-300{color:var(--mu)!important}
