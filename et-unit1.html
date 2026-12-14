@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ET Unit 01: තාක්ෂණවේදයේ හැඳින්වීම</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Noto Sans Sinhala',system-ui,sans-serif;background:#f3f0ff;color:#1e1b3a;min-height:100vh;display:flex;flex-direction:column;line-height:1.85}
+header{padding:18px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #ddd}
+.back{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #bbb;display:grid;place-items:center;text-decoration:none;font-size:1.2rem}
+header h1{font-size:clamp(1.05rem,4.4vw,1.6rem);font-weight:800;line-height:1.4}
+header p{font-size:.85rem}
+.sticky{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px;border-bottom:1px solid #ddd;background:#fff}
+.tab-btn{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;padding:8px 16px;border:1px solid #bbb;background:#fff;color:#333}
+main{width:100%;max-width:860px;margin:0 auto;padding:22px 16px 40px;flex:1}
+.sec{display:none}.sec.on{display:block}
+.rounded-2xl{border-radius:18px;padding:24px 22px;margin-bottom:18px}
+.bg-white{background:#fff;color:#1e1b3a}
+h2{font-size:1.25rem;font-weight:800;color:var(--ink,#0b7a55);margin-bottom:10px;line-height:1.5}
+h3{font-size:1.05rem;font-weight:700;margin:14px 0 4px}
+p{margin-bottom:8px}
+ul{padding-left:22px}li{margin-bottom:6px}
+.note{background:var(--tint,#e3fbf2);border-left:5px solid var(--btn,#0f9d6e);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+th,td{border:1px solid #d7d3ee;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint,#e3fbf2)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.flow b{background:var(--tint,#e3fbf2);border:1px solid var(--line,#a6efd3);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
+.flow span{font-size:1.3rem;color:var(--btn,#0f9d6e)}
+.era{border-left:4px solid var(--btn,#0f9d6e);padding:2px 0 2px 14px;margin:14px 0}
+.era strong{display:block;color:var(--ink,#0b7a55)}
+.q{border:1px solid #d7d3ee;border-radius:14px;padding:14px;margin-bottom:12px}
+.q p{font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;cursor:pointer;background:#faf9ff;border:1px solid #d7d3ee;border-radius:10px;padding:9px 12px;margin-top:8px;color:#1e1b3a;transition:transform .15s}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.opt.ok{background:#d9f7e8;border-color:#19a974}
+.opt.no{background:#ffe1e1;border-color:#e45858}
+.ex{display:none;font-size:.9rem;margin-top:8px;color:#444}
+.q.done .ex{display:block}
+#score{font-weight:800;font-size:1.1rem;margin-bottom:12px}
+footer{text-align:center;padding:16px;font-size:.85rem;border-top:1px solid #ddd}
+</style>
+<script src="theme.js"></script>
+</head>
+<body class="theme-et">
+<header>
+  <a class="back" href="index.html" aria-label="ආපසු">←</a>
+  <div><h1>Unit 01 : තාක්ෂණවේදයේ හැඳින්වීම</h1><p>පාඩම 1 : තාක්ෂණය යනු කුමක්ද?</p></div>
+</header>
+<div class="sticky" id="tabs">
+  <button class="tab-btn active" data-t="0">1. තාක්ෂණය යනු?</button>
+  <button class="tab-btn" data-t="1">2. වර්ධනයට හේතු</button>
+  <button class="tab-btn" data-t="2">3. ප්‍රාග් ඉතිහාසික</button>
+  <button class="tab-btn" data-t="3">4. පුරාණ යුගය</button>
+  <button class="tab-btn" data-t="4">📝 MCQ</button>
+</div>
+<main>
+
+<section class="sec on" id="s0">
+  <div class="rounded-2xl bg-white">
+    <h2>1.1 තාක්ෂණය (Technology) යනු කුමක්ද?</h2>
+    <p>මිනිසාගේ අවශ්‍යතා සපුරා ගැනීමට සහ ගැටලු විසඳා ගැනීමට දැනුම, කුසලතා, මෙවලම්, ද්‍රව්‍ය සහ ක්‍රමවේද භාවිතා කිරීම තාක්ෂණය ලෙස හැඳින්විය හැක.</p>
+    <div class="note"><b>වචනයේ මූලය:</b> Technology යනු ග්‍රීක වචන දෙකකින් බිහි වූවකි. <b>techne</b> (කුසලතාව / ශිල්පය) සහ <b>logia</b> (අධ්‍යයනය).</div>
+    <h3>තාක්ෂණික පද්ධතියක මූලික රටාව</h3>
+    <div class="flow"><b>ආදානය (Input)</b><span>→</span><b>ක්‍රියාවලිය (Process)</b><span>→</span><b>ප්‍රතිදානය (Output)</b></div>
+    <p>උදාහරණය: පිටි, ජලය, තාපය (ආදානය) → අනා පිළිස්සීම (ක්‍රියාවලිය) → පාන් (ප්‍රතිදානය).</p>
+  </div>
+  <div class="rounded-2xl bg-white">
+    <h2>විද්‍යාව, තාක්ෂණය සහ ඉංජිනේරු විද්‍යාව</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>විද්‍යාව</th><th>තාක්ෂණය</th><th>ඉංජිනේරු විද්‍යාව</th></tr>
+      <tr><td>අරමුණ</td><td>ස්වභාවධර්මය තේරුම් ගැනීම</td><td>දැනුම යොදා ප්‍රයෝජනවත් දේ සෑදීම</td><td>සැලසුම් කර ගොඩනැඟීම</td></tr>
+      <tr><td>ප්‍රධාන ප්‍රශ්නය</td><td>ඇයි? (Why)</td><td>කොහොමද? (How)</td><td>හොඳම විදිහට කොහොමද?</td></tr>
+      <tr><td>උදාහරණය</td><td>ඝර්ෂණය පිළිබඳ නීති සොයා ගැනීම</td><td>වාහනයක බ්‍රේක් භාවිතය</td><td>බ්‍රේක් පද්ධතිය සැලසුම් කිරීම</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="s1">
+  <div class="rounded-2xl bg-white">
+    <h2>1.1.1 තාක්ෂණයේ වර්ධනයට හේතු වූ සාධක</h2>
+    <ul>
+      <li><b>මිනිසාගේ අවශ්‍යතා:</b> ආහාර, නිවාස, ඇඳුම්, ආරක්ෂාව.</li>
+      <li><b>පරිසරය සහ ද්‍රව්‍ය:</b> ගල්, ලී, ලෝහ වැනි අමුද්‍රව්‍ය ලබා ගත හැකි වීම.</li>
+      <li><b>කුතුහලය සහ සොයාගැනීම්:</b> නව දේ සොයා බැලීමට ඇති උනන්දුව.</li>
+      <li><b>විද්‍යාත්මක දැනුමේ දියුණුව:</b> අලුත් දැනුම අලුත් උපකරණ බවට පත් වීම.</li>
+      <li><b>ආර්ථික සාධක:</b> වෙළඳාම, ඉල්ලුම සහ ලාභය.</li>
+      <li><b>සමාජ හා සංස්කෘතික සාධක:</b> ජීවන රටා, විශ්වාස සහ සම්ප්‍රදායන්.</li>
+      <li><b>යුද්ධ සහ ආරක්ෂාව:</b> ආයුධ හා ආරක්ෂක ක්‍රම දියුණු කිරීමේ අවශ්‍යතාව.</li>
+    </ul>
+    <div class="note">තාක්ෂණය කිසිවිටක අහම්බෙන් නොව, ඉහත සාධක කිහිපයක එකතුවකින් වර්ධනය වේ.</div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="rounded-2xl bg-white">
+    <h2>1.1.2 ප්‍රාග් ඉතිහාසික තාක්ෂණය</h2>
+    <p>ලිඛිත ඉතිහාසයට පෙර කාලය ප්‍රාග් ඉතිහාසයයි. මෙහි ප්‍රධාන යුගය ශිලා යුගයයි (ගල් මෙවලම් භාවිතය).</p>
+    <div class="era"><strong>පැරණි ශිලා යුගය</strong>ගල් පොරෝ, ගල් පිහි වැනි සරල මෙවලම්. දඩයම සහ ගොවිතැන් පෙර ආහාර එකතු කිරීම. <b>ගින්න සොයා ගැනීම සහ පාලනය කිරීම</b> විශාලතම දියුණුවකි.</div>
+    <div class="era"><strong>මධ්‍ය ශිලා යුගය</strong>කුඩා, තියුණු ගල් කැබලි (ක්ෂුද්‍ර ශිලා) කුඩා මෙවලම් ලෙස භාවිතය.</div>
+    <div class="era"><strong>නව ශිලා යුගය</strong><b>කෘෂිකර්මය</b> ආරම්භ වීම, සතුන් ඇති කිරීම, මැටි භාණ්ඩ සෑදීම සහ ස්ථිර ජනාවාස ගොඩනැගීම.</div>
+    <div class="note"><b>ශ්‍රී ලංකාවේ:</b> බලංගොඩ මානවයා ගැන සාක්ෂි වසර දහස් ගණනකට පෙර ගුහා වල ජීවත් වෙමින් ක්ෂුද්‍ර ශිලා මෙවලම් භාවිතා කළ බව පෙන්වයි.</div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="rounded-2xl bg-white">
+    <h2>1.1.3 පුරාණ තාක්ෂණික වර්ධනය</h2>
+    <div class="era"><strong>ලෝහ යුගය</strong>තඹ, ඉන්පසු <b>ලෝකඩ</b> (තඹ + ටින්) සහ <b>යකඩ</b> භාවිතය. ලෝහ මෙවලම් ගල් වලට වඩා ශක්තිමත් සහ ප්‍රයෝජනවත් විය.</div>
+    <div class="era"><strong>රෝදය සහ ලිවීම</strong>රෝදය මුලින්ම භාවිතා වූයේ මෙසපොතේමියාවේ ය. ලිවීම ද ඒ ප්‍රදේශයේ දියුණු විය.</div>
+    <div class="era"><strong>ඊජිප්තුව, රෝමය, චීනය</strong>පිරමීඩ ඉදිකිරීම, රෝම මාර්ග සහ ජල සම්පාදන, චීනයේ කඩදාසි, මාලිමාව සහ වෙඩි බෙහෙත්.</div>
+    <div class="era"><strong>පුරාණ ශ්‍රී ලංකාව</strong>වැව්, අමුණු සහ ඇළ වේලි ඇති දියුණු වාරි තාක්ෂණය (බිසෝකොටුව වැනි ජල පාලන ක්‍රම). සුළං ආධාරයෙන් ක්‍රියා කළ යකඩ උණු කිරීමේ උදුන් ද භාවිතා විය.</div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="rounded-2xl bg-white">
+    <h2>📝 MCQ පුහුණුව</h2>
+    <div id="score">ලකුණු: 0 / 0</div>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+</main>
+<footer>© 2026 TECH HUB AL. Powered by <span>Vinura Ransila</span></footer>
+<script>
+var Q=[
+["Technology යන වචනයේ ග්‍රීක මූලය කුමක්ද?",["techne + logia","tekhno + graph","techne + metron","logos + nomos"],0,"techne (කුසලතාව) සහ logia (අධ්‍යයනය)."],
+["'ඇයි?' යන ප්‍රශ්නයට පිළිතුරු සොයන්නේ කුමක්ද?",["තාක්ෂණය","විද්‍යාව","වෙළඳාම","ගණකාධිකරණය"],1,"ස්වභාවධර්මය තේරුම් ගැනීම විද්‍යාවේ අරමුණයි."],
+["තාක්ෂණික පද්ධතියක මූලික රටාව කුමක්ද?",["ප්‍රතිදානය → ආදානය","ආදානය → ක්‍රියාවලිය → ප්‍රතිදානය","ක්‍රියාවලිය → ආදානය","ප්‍රතිදානය → ක්‍රියාවලිය"],1,"ආදානය ක්‍රියාවලියෙන් ප්‍රතිදානය බවට පත් වේ."],
+["ගින්න සොයා ගැනීම සහ පාලනය සම්බන්ධ යුගය කුමක්ද?",["නව ශිලා යුගය","ලෝකඩ යුගය","පැරණි ශිලා යුගය","යකඩ යුගය"],2,"පැරණි ශිලා යුගයේ දී ගින්න පාලනය කිරීම ආරම්භ විය."],
+["කෘෂිකර්මය ආරම්භ වූ යුගය කුමක්ද?",["පැරණි ශිලා යුගය","නව ශිලා යුගය","මධ්‍ය ශිලා යුගය","කඩදාසි යුගය"],1,"නව ශිලා යුගයේ කෘෂිකර්මය සහ ස්ථිර ජනාවාස ආරම්භ විය."],
+["ලෝකඩ සෑදෙන්නේ කුමන ලෝහ වලින්ද?",["යකඩ + කාබන්","තඹ + ටින්","රන් + රිදී","ඇලුමිනියම් + සින්ක්"],1,"ලෝකඩ යනු තඹ සහ ටින් මිශ්‍රණයකි."],
+["රෝදය මුලින්ම භාවිතා වූ ප්‍රදේශය කුමක්ද?",["මෙසපොතේමියාව","ඇමරිකාව","ඕස්ට්‍රේලියාව","ග්‍රීන්ලන්තය"],0,"රෝදය මුලින්ම මෙසපොතේමියාවේ භාවිතා විය."],
+["තාක්ෂණයේ වර්ධනයට බලපාන සාධකයක් නොවන්නේ කුමක්ද?",["මිනිසාගේ අවශ්‍යතා","ආර්ථික සාධක","විද්‍යාත්මක දැනුම","කිසිදු ආයෝජනයක් නොමැති වීම"],3,"අවශ්‍යතා, ආර්ථිකය සහ දැනුම තාක්ෂණය වර්ධනය කරයි."]
+];
+var right=0,done=0,qz=document.getElementById('quiz');
+Q.forEach(function(x,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<p>'+(i+1)+'. '+x[0]+'</p>'+x[1].map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="ex">'+x[3]+'</div>';
+  d.onclick=function(e){
+    var b=e.target.closest('.opt');if(!b||d.classList.contains('done'))return;
+    d.classList.add('done');done++;
+    var j=+b.dataset.j;
+    if(j==x[2]){right++;b.classList.add('ok')}else{b.classList.add('no');d.querySelectorAll('.opt')[x[2]].classList.add('ok')}
+    d.querySelectorAll('.opt').forEach(function(o){o.disabled=true});
+    document.getElementById('score').textContent='ලකුණු: '+right+' / '+done+' (මුළු ප්‍රශ්න '+Q.length+')';
+  };
+  qz.appendChild(d);
+});
+document.getElementById('tabs').onclick=function(e){
+  var b=e.target.closest('.tab-btn');if(!b)return;
+  document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.toggle('active',x==b)});
+  document.querySelectorAll('.sec').forEach(function(s,i){s.classList.toggle('on',i==+b.dataset.t)});
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+</script>
+</body>
+</html>
