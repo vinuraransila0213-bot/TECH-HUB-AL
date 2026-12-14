@@ -1,283 +1,175 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECH HUB AL - A/L Technology Stream</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* පාඩම් ඒකක පෙන්වන කොටස සඳහා අමතර CSS */
-        .units-section {
-            display: none;
-            margin-top: 40px;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            text-align: left;
-            animation: fadeIn 0.4s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .units-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-        }
-        .units-header h2 {
-            margin: 0;
-            color: #1e3c72;
-            font-size: 1.6rem;
-        }
-        .close-btn {
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-        .grade-title {
-            background: #eef2f7;
-            color: #2a5298;
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin: 20px 0 15px 0;
-            font-size: 1.2rem;
-            border-left: 5px solid #2a5298;
-        }
-        .unit-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 12px;
-        }
-        .unit-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 18px;
-            background: #f9fbfd;
-            border: 1px solid #e1e8ed;
-            border-radius: 10px;
-            text-decoration: none;
-            color: #2c3e50;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-        .unit-item:hover {
-            background: #2a5298;
-            color: white;
-            border-color: #2a5298;
-            transform: translateX(4px);
-        }
-        .unit-item.active-unit {
-            background: #e8f8f5;
-            border: 1.5px solid #1abc9c;
-            color: #0e6251;
-            font-weight: 600;
-        }
-        .unit-item.active-unit:hover {
-            background: #1abc9c;
-            color: white;
-        }
-        .badge {
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 12px;
-            background: #1abc9c;
-            color: white;
-            margin-left: 8px;
-            white-space: nowrap;
-        }
-        .badge-soon {
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 12px;
-            background: #bdc3c7;
-            color: #2c3e50;
-            margin-left: 8px;
-            white-space: nowrap;
-        }
-        .btn { cursor: pointer; border: none; font-size: 0.95rem; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECH HUB AL - A/L Technology Stream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a3a;--sf:#1c1463;--ln:rgba(255,255,255,.17);--tx:#f4f1ff;--mu:#c3bdf0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Sinhala',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;
+background-image:linear-gradient(rgba(170,150,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(170,150,255,.09) 1px,transparent 1px);background-size:44px 44px;animation:drift 70s linear infinite}
+@keyframes drift{to{background-position:440px 440px}}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(255,94,168,.38),transparent 42%),radial-gradient(circle at 92% 18%,rgba(0,220,255,.28),transparent 40%),radial-gradient(circle at 50% 100%,rgba(25,230,161,.22),transparent 45%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55;transform:scale(1.08)}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding:56px 0 28px}
+h1{background:linear-gradient(90deg,#19e6a1,#ffd23f,#ff9f1c,#ff5ea8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,10vw,4.6rem);letter-spacing:-.02em;line-height:1;opacity:0;animation:up .8s 1.9s forwards}
+.sub{max-width:34rem;margin:16px auto 0;color:var(--mu);line-height:1.8;font-size:1rem;opacity:0;animation:up .8s 2.1s forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scene{width:min(520px,92%);height:auto;margin:0 auto 26px;display:block;overflow:visible}
+.ln{fill:none;stroke:#a595ff;stroke-width:2;stroke-dasharray:6 6;stroke-dashoffset:200;animation:draw 1.6s .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.halo{fill:rgba(255,255,255,.04);stroke:var(--ln);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.3,1.5,.5,1) forwards}
+.nd{animation-delay:.1s}.nd2{animation-delay:.9s}.nd3{animation-delay:1.5s}
+@keyframes pop{to{transform:scale(1)}}
+.ic{overflow:visible;transform-box:fill-box;transform-origin:center}
+.spin{animation:rot 14s linear infinite}
+.spin.fast{animation-duration:3s}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pulse{animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{50%{opacity:.45}}
+h2{font-size:1.5rem;text-align:center;margin:30px 0 22px;font-weight:700}
+.grid{display:grid;gap:18px;padding-bottom:40px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{--c:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--sf);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 26%,#1c1463),#1c1463 65%);border:1px solid var(--ln);border-top:4px solid var(--c);border-radius:18px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:6px;opacity:0;animation:up .7s forwards;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:nth-child(1){animation-delay:2.3s}.card:nth-child(2){animation-delay:2.45s}.card:nth-child(3){animation-delay:2.6s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--c);box-shadow:0 14px 34px -14px var(--c);outline:none}
+.card .ic{width:64px;height:64px;color:var(--c);margin-bottom:10px}
+.card:hover .ic.spin,.card:focus-visible .ic.spin{animation-duration:2.5s}
+.card b{font-family:'Space Grotesk',sans-serif;font-size:1.9rem}
+.card em{font-style:normal;color:var(--mu);font-size:.92rem}
+.card .d{font-size:.95rem;line-height:1.7;margin-top:6px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);width:0;border-radius:9px;transition:width 1.4s 2.9s cubic-bezier(.2,.8,.2,1)}
+.cnt{font-size:.85rem;color:var(--mu);margin-top:6px}
+.go{margin-top:14px;align-self:flex-start;background:var(--c);color:#1a0f4d;font-weight:700;padding:9px 20px;border-radius:999px;font-size:.95rem}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 0 34px;border-top:1px solid var(--ln)}
+.modal{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,4,34,.78);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;z-index:10}
+.modal[hidden]{display:none}
+.modal.show{opacity:1}
+.sheet{width:100%;max-width:580px;max-height:86vh;overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:22px 20px 26px;transform:translateY(60px);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.modal.show .sheet{transform:none}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mh h3{font-size:1.3rem;color:var(--c)}
+.mh p{color:var(--mu);font-size:.9rem;margin-top:2px}
+#x{font:inherit;cursor:pointer;color:var(--tx);background:rgba(255,255,255,.1);border:0;border-radius:50%;width:38px;height:38px;flex:none}
+#x:hover{background:rgba(255,255,255,.2)}
+.tabs{display:flex;gap:8px;margin:18px 0 12px}
+.tabs button{font:inherit;cursor:pointer;flex:1;padding:10px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--mu);font-weight:600}
+.tabs button.on{background:var(--c);color:#1a0f4d;border-color:var(--c)}
+ul{list-style:none;padding:0;display:grid;gap:8px}
+.u{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);text-decoration:none;color:var(--tx);font-size:.95rem;line-height:1.5;opacity:0;animation:up .35s forwards}
+.u b{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:.8rem}
+.u span{flex:1}
+.u em{font-style:normal;font-size:.78rem;padding:3px 10px;border-radius:999px;flex:none}
+a.u{background:rgba(255,255,255,.05);transition:transform .2s,border-color .2s}
+a.u:hover{transform:translateX(4px);border-color:var(--c)}
+a.u em{background:var(--c);color:#1a0f4d;font-weight:700}
+div.u{color:var(--mu)}
+div.u em{border:1px dashed var(--ln)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--c,#fff);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}svg animateMotion{display:none}}
+</style>
 </head>
 <body>
+<div class="wrap">
+<header>
+<svg class="scene" id="scene" viewBox="0 0 340 110" role="img" aria-label="SFT, ET, ICT"></svg>
+<h1>TECH HUB AL</h1>
+<p class="sub">අපේ උසස් පෙළ තාක්ෂණවේද (Technology) සහ ICT සිසුන් වෙනුවෙන්ම වෙන් වූ අධ්‍යාපන මධ්‍යස්ථානය</p>
+</header>
+<main>
+<h2>ඔබගේ විෂය තෝරන්න</h2>
+<div class="grid" id="grid"></div>
+</main>
+<footer>© 2026 TECH HUB AL. Powered by Vinura Ransila.</footer>
+</div>
 
-    <header class="hero">
-        <h1>TECH HUB AL</h1>
-        <p>අපේ උසස් පෙළ තාක්ෂණවේද (Technology) සහ ICT සිසුන් වෙනුවෙන්ම වෙන් වූ අධ්‍යාපන මධ්‍යස්ථානය</p>
-    </header>
+<div class="modal" id="m" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="mh"><div><h3 id="mt"></h3><p id="ms"></p></div><button id="x" aria-label="වසන්න">✕</button></div>
+<div class="tabs"><button data-g="12" class="on">12 ශ්‍රේණිය</button><button data-g="13">13 ශ්‍රේණිය</button></div>
+<ul id="ul"></ul>
+</div>
+</div>
 
-    <main class="container">
-        <h2>ඔබගේ විෂය තෝරන්න</h2>
-        
-        <div class="card-grid">
-            <!-- SFT Card -->
-            <div class="card sft">
-                <div class="icon">🔬</div>
-                <h3>SFT</h3>
-                <p>Science for Technology</p>
-                <p class="desc">තාක්ෂණය සඳහා විද්‍යාව - 12 සහ 13 ශ්‍රේණි ඒකක</p>
-                <button onclick="showUnits('sft')" class="btn">පාඩම් බලන්න</button>
-            </div>
+<script>
+var B='https://vinuraransila0213-bot.github.io/TECH-HUB-AL/';
+var S={
+sft:{n:'SFT',en:'Science for Technology',d:'තාක්ෂණය සඳහා විද්‍යාව - 12 සහ 13 ශ්‍රේණි ඒකක',c:'#19e6a1',i:'atom',cut:13,
+u:['මූලික ගණිතය,වර්ගඵලය හා පරිමාව','මිනුම් උපකරණ','පයිතගරස් සම්බන්ධය','සෛල සංවිධානයක් සහිත ජීවීන්','බලය','යාන්ත්‍රික ශක්තිය','ත්‍රිකෝණමිතිය','චලිතය','විද්‍යුතය','තාපය','තාප රසායනය','චාලක රසායනය','ජෛවානු','බහු අවයවික','පදාර්ථයේ යාන්ත්‍රික ගුණ','තරල','රසායනික කර්මාන්ත','ස්වභාවික නිෂ්පාදන','ඛණ්ඩාංක ජාමිතිය','සංඛ්‍යානය','පරිගණකය හැඳින්වීම','පරිගණක මෙහෙයුම් පද්ධති','යෙදුම් මෘදුකාංග','අන්තර්ජාලය හා ඊ තැපෑල','පරිසර රසායන'],
+o:{1:'sft-unit1',2:'sft-unit2',3:'sft-unit3',4:'sft-unit4'}},
+et:{n:'ET',en:'Engineering Technology',d:'ඉංජිනේරු තාක්ෂණවේදය - 12 සහ 13 ශ්‍රේණි ඒකක',c:'#ff9f1c',i:'gear',cut:9,
+u:['තාක්ෂණවේදයේ හැඳින්වීම','සැලසුම් චිත්‍ර','සෞඛ්‍ය හා ආරක්ෂාව','ගොඩනැගිලි තාක්ෂණවේදය','චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති','ස්වයංචල තාක්ෂණවේදය','මූලික විදුලි තාක්ෂණවේදය','නිෂ්පාදන තාක්ෂණවේදය','සම්මත මිනුම් හා මිනුම් උපකරණ','ඉංජිනේරු ප්‍රමිති හා පිරිවිතර','විදුලි යන්ත්‍ර හා බල පද්ධති','ඉලෙක්ට්‍රොනික තාක්ෂණවේදය','තරල යන්ත්‍ර','බිම් මැනුම','ගෘහස්ථ ජල සම්පාදනය හා කසල අපවාහනය','ඇස්තමේන්තුකරණය','ව්‍යවසායකත්වය'],
+o:{1:'et-unit1',5:'et-unit5',6:'et-unit6'}},
+ict:{n:'ICT',en:'Information & Communication Tech',d:'තොරතුරු හා සන්නිවේදන තාක්ෂණය - 12 සහ 13 ශ්‍රේණි ඒකක',c:'#3d9bff',i:'chip',cut:6,
+u:['තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප','පරිගණකය හැඳින්වීම','පරිගණකය තුළ දත්ත නිරූපණය','තාර්කික ද්වාර','පරිගණක මෙහෙයුම් පද්ධති','දත්ත සන්නිවේදනය හා ජාලකරණය','පද්ධති විශ්ලේෂණය හා පිරිසැලසුම','දත්ත සමුදාය කළමනාකරණය','ක්‍රමලේඛකරණය','වෙබ් අඩවි සංවර්ධනය','අන්තර්ජාලය හා අන්තර්ජාල සබැඳි','ව්‍යාපාර තුළ තොරතුරු සන්නිවේදන තාක්ෂණය','තොරතුරු සන්නිවේදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානතිය'],
+o:{1:'ict-unit1',4:'ict-unit4'}}};
 
-            <!-- ET Card -->
-            <div class="card et">
-                <div class="icon">⚙️</div>
-                <h3>ET</h3>
-                <p>Engineering Technology</p>
-                <p class="desc">ඉංජිනේරු තාක්ෂණවේදය - 12 සහ 13 ශ්‍රේණි ඒකක</p>
-                <button onclick="showUnits('et')" class="btn">පාඩම් බලන්න</button>
-            </div>
+function glyph(k){
+ if(k=='atom')return '<g fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="32" cy="32" rx="27" ry="10"/><ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(120 32 32)"/></g><circle cx="32" cy="32" r="4.5" fill="currentColor"/>';
+ if(k=='gear'){var t='';for(var a=0;a<360;a+=45)t+='<rect x="28.5" y="4" width="7" height="12" rx="2" transform="rotate('+a+' 32 32)"/>';return '<g fill="currentColor">'+t+'</g><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="32" r="5" fill="none" stroke="currentColor" stroke-width="3"/>';}
+ var p='';[24,32,40].forEach(function(v){p+='M'+v+' 18V8M'+v+' 46V56M18 '+v+'H8M46 '+v+'H56'});
+ return '<rect x="18" y="18" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="26" y="26" width="12" height="12" rx="2" fill="currentColor"/><path d="'+p+'" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>';
+}
+function cls(k){return k=='chip'?'pulse':'spin'}
+function icon(k){return '<svg class="ic '+cls(k)+'" viewBox="0 0 64 64" aria-hidden="true">'+glyph(k)+'</svg>'}
 
-            <!-- ICT Card -->
-            <div class="card ict">
-                <div class="icon">💻</div>
-                <h3>ICT</h3>
-                <p>Information & Communication Tech</p>
-                <p class="desc">තොරතුරු හා සන්නිවේදන තාක්ෂණය - 12 සහ 13 ශ්‍රේණි ඒකක</p>
-                <button onclick="showUnits('ict')" class="btn">පාඩම් බලන්න</button>
-            </div>
-        </div>
+// hero scene
+var sc='<path class="ln" d="M84 55H136"/><path class="ln" d="M204 55H256" style="animation-delay:1.1s"/>';
+['sft','et','ict'].forEach(function(k,j){
+ var x=50+j*120,s=S[k];
+ sc+='<circle class="halo nd'+(j?j+1:'')+'" cx="'+x+'" cy="55" r="34"/>';
+ sc+='<svg class="ic '+cls(s.i)+'" style="color:'+s.c+'" x="'+(x-22)+'" y="33" width="44" height="44" viewBox="0 0 64 64">'+glyph(s.i)+'</svg>';
+});
+sc+='<circle r="3.5" fill="#fff"><animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M84 55H136"/></circle><circle r="3.5" fill="#fff"><animateMotion dur="2.4s" begin="3.4s" repeatCount="indefinite" path="M204 55H256"/></circle>';
+document.getElementById('scene').innerHTML=sc;
 
-        <!-- SFT Units Section -->
-        <div id="sft-units" class="units-section">
-            <div class="units-header">
-                <h2>🔬 SFT - විෂය ඒකක (Units)</h2>
-                <button class="close-btn" onclick="hideUnits()">වසන්න ✕</button>
-            </div>
-            
-            <h3 class="grade-title">12 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="sft-unit1.html" class="unit-item active-unit"><span>1. මූලික ගණිතය,වර්ගඵලය හා පරිමාව</span><span class="badge">Open</span></a>
-                <a href="sft-unit2.html" class="unit-item active-unit"><span>2. මිනුම් උපකරණ</span></span><span class="badge">Open</span></a>
-                <a href="sft-unit3.html" class="unit-item active-unit"><span>3. පයිතගරස් සම්බන්ධය</span><span class="badge">Open</span></a>
-                <a href="sft-unit4.html" class="unit-item active-unit"><span>4. සෛල සංවිධානයක් සහිත ජීවීන්</span><span class="badge">Open</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>5. බලය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>6. යාන්ත්‍රික ශක්තිය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>7. ත්‍රිකෝණමිතිය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>8. චලිතය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>9. විද්‍යුතය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>10. තාපය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>11. තාප රසායනය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>12. චාලක රසායනය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>13. ජෛවානු</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
+// cards
+var g=document.getElementById('grid'),h='';
+Object.keys(S).forEach(function(k){
+ var s=S[k],tot=s.u.length,op=Object.keys(s.o).length;
+ h+='<button class="card" data-k="'+k+'" style="--c:'+s.c+'">'+icon(s.i)+'<b>'+s.n+'</b><em>'+s.en+'</em><span class="d">'+s.d+'</span><span class="go">පාඩම් බලන්න</span></button>';
+});
+g.innerHTML=h;
 
-            <h3 class="grade-title">13 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>14. බහු අවයවික</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>15. පදාර්ථයේ යාන්ත්‍රික ගුණ</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>16. තරල</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>17. රසායනික කර්මාන්ත</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>18. ස්වභාවික නිෂ්පාදන</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>19. ඛණ්ඩාංක ජාමිතිය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>20. සංඛ්‍යානය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>21. පරිගණකය හැඳින්වීම</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>22. පරිගණක මෙහෙයුම් පද්ධති</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>23. යෙදුම් මෘදුකාංග</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>24. අන්තර්ජාලය හා ඊ තැපෑල</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>25. පරිසර රසායනය</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
-        </div>
-
-        <!-- ET Units Section -->
-        <div id="et-units" class="units-section">
-            <div class="units-header">
-                <h2>⚙️ ET - විෂය ඒකක (Units)</h2>
-                <button class="close-btn" onclick="hideUnits()">වසන්න ✕</button>
-            </div>
-            
-            <h3 class="grade-title">12 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="et-unit1.html" class="unit-item active-unit"><span>1. තාක්ෂණවේදයේ හැඳින්වීම</span><span class="badge">Open</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>2. සැලසුම් චිත්‍ර</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>3. සෞඛ්‍ය හා ආරක්ෂාව</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>4. ගොඩනැගිලි තාක්ෂණවේදය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="et-unit5.html" class="unit-item active-unit"><span>5. චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති</span><span class="badge">Open</span></a>
-                <a href="et-unit6.html" class="unit-item active-unit"><span>6. ස්වයංචල තාක්ෂණවේදය</span><span class="badge">Open</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>7. මූලික විදුලි තාක්ෂණවේදය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>8. නිෂ්පාදන තාක්ෂණවේදය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>9. සම්මත මිනුම් හා මිනුම් උපකරණ</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
-
-            <h3 class="grade-title">13 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>10. ඉංජිනේරු ප්‍රමිති හා පිරිවිතර</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>11. විදුලි යන්ත්‍ර හා බල පද්ධති</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>12. ඉලෙක්ට්‍රොනික තාක්ෂණවේදය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>13. තරල යන්ත්‍ර</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>14. බිම් මැනුම</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>15. ගෘහස්ථ ජල සම්පාදනය හා කසල අපවාහනය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>16. ඇස්තමේන්තුකරණය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>17. ව්‍යවසායකත්වය</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
-        </div>
-
-        <!-- ICT Units Section -->
-        <div id="ict-units" class="units-section">
-            <div class="units-header">
-                <h2>💻 ICT - විෂය ඒකක (Units)</h2>
-                <button class="close-btn" onclick="hideUnits()">වසන්න ✕</button>
-            </div>
-            
-            <h3 class="grade-title">12 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="ict-unit1.html" class="unit-item active-unit"><span>1. තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප</span><span class="badge">Open</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>2. පරිගණකය හැඳින්වීම</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>3. පරිගණකය තුළ දත්ත නිරූපණය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="ict-unit4.html" class="unit-item active-unit"><span>4. තාර්කික ද්වාර</span><span class="badge">Open</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>5. පරිගණක මෙහෙයුම් පද්ධති</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>6. දත්ත සන්නිවේදනය හා ජාලකරණය</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
-
-            <h3 class="grade-title">13 ශ්‍රේණියේ ඒකක</h3>
-            <div class="unit-grid">
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>7. පද්ධති විශ්ලේෂණය හා පිරිසැලසුම</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>8. දත්ත සමුදාය කළමනාකරණය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>9. ක්‍රමලේඛකරණය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>10. වෙබ් අඩවි සංවර්ධනය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>11. අන්තර්ජාලය හා අන්තර්ජාල සබැඳි</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>12. ව්‍යාපාර තුළ තොරතුරු සන්නිවේදන තාක්ෂණය</span><span class="badge-soon">ළඟදී</span></a>
-                <a href="#" onclick="comingSoon(event)" class="unit-item"><span>13. තොරතුරු සන්නිවේදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානති</span><span class="badge-soon">ළඟදී</span></a>
-            </div>
-        </div>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 TECH HUB AL. Powered by Vinura Ransila.</p>
-    </footer>
-
-    <script>
-        function showUnits(subject) {
-            hideUnits();
-            const section = document.getElementById(subject + '-units');
-            if (section) {
-                section.style.display = 'block';
-                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function hideUnits() {
-            document.querySelectorAll('.units-section').forEach(el => {
-                el.style.display = 'none';
-            });
-        }
-
-        function comingSoon(event) {
-            event.preventDefault();
-            alert("මෙම පාඩමට අදාළ සටහන් සහ MCQ ප්‍රශ්න ඉතා ඉක්මනින්ම යාවත්කාලීන වේ!");
-        }
-    </script>
-
+// modal
+var m=document.getElementById('m'),sheet=m.firstElementChild,cur,gr='12',last;
+function render(){
+ var s=S[cur],ul=document.getElementById('ul'),o='';
+ s.u.forEach(function(n,i){
+  var num=i+1,is12=num<=s.cut;
+  if((gr=='12')!=is12)return;
+  var d=(o.split('<li>').length-1)*35;
+  var st='style="animation-delay:'+d+'ms"';
+  o+='<li>'+(s.o[num]?'<a class="u" '+st+' href="'+B+s.o[num]+'.html"><b>'+num+'</b><span>'+n+'</span><em>විවෘත</em></a>':'<div class="u" '+st+'><b>'+num+'</b><span>'+n+'</span><em>ළඟදී</em></div>')+'</li>';
+ });
+ ul.innerHTML=o;
+}
+function open(k,btn){
+ cur=k;gr='12';last=btn;var s=S[k];
+ sheet.style.setProperty('--c',s.c);
+ document.getElementById('mt').textContent=s.n+' - විෂය ඒකක';
+ document.getElementById('ms').textContent=s.en;
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.g==gr)});
+ render();m.hidden=false;
+ requestAnimationFrame(function(){m.classList.add('show');document.getElementById('x').focus()});
+}
+function close(){m.classList.remove('show');setTimeout(function(){m.hidden=true;if(last)last.focus()},250)}
+g.addEventListener('click',function(e){var c=e.target.closest('.card');if(c)open(c.dataset.k,c)});
+document.querySelector('.tabs').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;gr=b.dataset.g;
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});render();
+});
+document.getElementById('x').onclick=close;
+m.addEventListener('click',function(e){if(e.target==m)close()});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!m.hidden)close()});
+</script>
 </body>
 </html>
