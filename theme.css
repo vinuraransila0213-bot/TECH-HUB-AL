@@ -1,0 +1,63 @@
+/* TECH HUB AL - shared theme (dark + light) for unit pages. Loaded by theme.js */
+:root,.theme-ict{--ac:#3d9bff;--ink:#1759b8;--btn:#2563eb;--tint:#e8f2ff;--line:#b7d6ff;--g1:#3d9bff;--g2:#7fe3ff;--g3:#c08bff}
+.theme-sft{--ac:#19e6a1;--ink:#0b7a55;--btn:#0f9d6e;--tint:#e3fbf2;--line:#a6efd3;--g1:#19e6a1;--g2:#d5ff6a;--g3:#19c3e6}
+.theme-et{--ac:#ff9f1c;--ink:#b45f00;--btn:#d97706;--tint:#fff1de;--line:#ffd49a;--g1:#ff9f1c;--g2:#ffd23f;--g3:#ff5ea8}
+:root{--bg:#120a3a;--sf:#1c1463;--ln:rgba(255,255,255,.16);--mu:#c3bdf0;--hd:rgba(18,10,58,.9);--hdtx:#fff;--chip:rgba(255,255,255,.1);--chipbd:rgba(255,255,255,.28);--grid:rgba(170,150,255,.09);--tabtx:#e4dfff;--tabbg:rgba(255,255,255,.07)}
+html[data-mode=light]{--bg:#f3f0ff;--sf:#fff;--ln:rgba(40,25,130,.16);--mu:#5b54a0;--hd:rgba(255,255,255,.92);--hdtx:#1d1550;--chip:rgba(40,25,130,.07);--chipbd:rgba(40,25,130,.2);--grid:rgba(90,70,200,.08);--tabtx:#3a3190;--tabbg:rgba(255,255,255,.85)}
+
+html,body{background-color:var(--bg)!important;transition:background-color .35s}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:44px 44px!important;animation:thDrift 70s linear infinite}
+@keyframes thDrift{to{background-position:440px 440px}}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(255,94,168,.34),transparent 42%),radial-gradient(circle at 92% 18%,rgba(0,220,255,.24),transparent 40%),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 45%);animation:thGlow 9s ease-in-out infinite alternate}
+html[data-mode=light] body::before{background:radial-gradient(circle at 12% 0%,rgba(255,94,168,.2),transparent 42%),radial-gradient(circle at 92% 18%,rgba(0,170,255,.16),transparent 40%),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 45%)}
+@keyframes thGlow{to{opacity:.55;transform:scale(1.08)}}
+
+body>header{position:static!important;background:var(--hd)!important;border-color:var(--ln)!important;box-shadow:none!important;backdrop-filter:blur(8px)}
+body>header a{color:var(--hdtx)!important;background:var(--chip)!important;border-color:var(--chipbd)!important;transition:transform .2s,background .2s}
+body>header a:hover{background:var(--ac)!important;color:#120a3a!important;transform:translateX(-3px)}
+html[data-mode=light] body>header a:hover{background:var(--btn)!important;color:#fff!important}
+body>header h1{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:thUp .8s both}
+html[data-mode=light] body>header h1{background-image:linear-gradient(90deg,var(--ink),var(--btn),var(--g3))}
+body>header h1 *{-webkit-text-fill-color:transparent}
+body>header .bg-slate-100{background:var(--chip)!important;border-color:var(--ln)!important;color:var(--hdtx)!important}
+body>header .text-slate-700{color:var(--hdtx)!important}
+body>header .text-slate-300{color:var(--mu)!important}
+
+body>div.sticky{top:0!important;background:var(--hd)!important;border-color:var(--ln)!important}
+.tab-btn{background:var(--tabbg)!important;border-color:var(--chipbd)!important;color:var(--tabtx)!important;border-radius:999px!important}
+.tab-btn:hover{background:var(--chip)!important}
+.tab-btn.active{background:var(--ac)!important;border-color:var(--ac)!important;color:#120a3a!important;box-shadow:0 6px 20px -6px var(--ac)!important}
+html[data-mode=light] .tab-btn.active{background:var(--btn)!important;border-color:var(--btn)!important;color:#fff!important}
+
+main .rounded-2xl.bg-white{border:1px solid var(--ln)!important;border-top:4px solid var(--ac)!important;box-shadow:0 20px 44px -24px rgba(0,0,0,.6)!important}
+html[data-mode=light] main .rounded-2xl.bg-white{border-top-color:var(--btn)!important;box-shadow:0 16px 36px -22px rgba(40,25,130,.45)!important}
+main>div[id^=section-],main>section{animation:thUp .5s both}
+@keyframes thUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.text-indigo-600,.text-indigo-700,.text-indigo-800,.text-indigo-900,.text-blue-700{color:var(--ink)!important}
+.bg-indigo-50,.bg-blue-50,.hover\:bg-indigo-50:hover,.hover\:bg-blue-100:hover,.hover\:bg-indigo-100:hover,.bg-indigo-100{background-color:var(--tint)!important}
+.bg-indigo-50\/70{background-color:var(--tint)!important}
+.border-indigo-200,.border-indigo-300{border-color:var(--line)!important}
+.bg-indigo-600,.bg-indigo-500,.bg-blue-700,.hover\:bg-indigo-700:hover,.hover\:bg-blue-800:hover{background-color:var(--btn)!important}
+.bg-indigo-900{background-color:var(--sf)!important}
+.border-l-indigo-600{border-left-color:var(--btn)!important}
+.wire-active{stroke:var(--ac)!important}
+svg [stroke="indigo"]{stroke:var(--btn)}
+svg [fill="indigo"]{fill:var(--btn)}
+
+footer{background:var(--hd)!important;border-color:var(--ln)!important;color:var(--mu)!important;box-shadow:none!important}
+footer span{color:var(--ac)!important}
+html[data-mode=light] footer span{color:var(--ink)!important}
+::-webkit-scrollbar-track{background:var(--sf)!important}
+::-webkit-scrollbar-thumb{background:var(--ac)!important}
+html[data-mode=light] ::-webkit-scrollbar-thumb{background:var(--btn)!important}
+::selection{background:var(--ac);color:#120a3a}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.th-toggle{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--chipbd);background:var(--hd);color:var(--hdtx);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.th-toggle svg{width:22px;height:22px;animation:thIn .5s}
+.th-toggle .moon{display:none}
+html[data-mode=light] .th-toggle .sun{display:none}
+html[data-mode=light] .th-toggle .moon{display:block}
+@keyframes thIn{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){body,body::before,body>header h1,main>div[id^=section-],main>section,.th-toggle svg{animation:none!important}}
