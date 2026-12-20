@@ -1,5 +1,7 @@
 name: Build Android APK
 on: [workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,30 +14,16 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Accept SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
       - name: Build APK with Cordova
         run: |
           npm install -g cordova
-          cordova create TechHubApp com.vinura.techhub "TECH HUB AL"
+          cordova create TechHubApp com.vinura.techhubal "TECH HUB AL"
           cd TechHubApp
           cat << 'EOF' > config.xml
           <?xml version='1.0' encoding='utf-8'?>
-          <widget id="com.vinura.techhub" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-            <name>TECH HUB AL</name>
-            <description>TECH HUB AL App</description>
-            <author email="dev@example.com" href="https://vinuraransila0213-bot.github.io/TECH-HUB-AL/">
-              TECH HUB AL
-            </author>
-            <content src="index.html" />
-            <allow-intent href="http://*/*" />
-            <allow-intent href="https://*/*" />
-            <allow-navigation href="*" />
-            <preference name="MixedContentMode" value="0" />
-            <preference name="AllowInlineMediaPlayback" value="true" />
-            <preference name="AutoHideSplashScreen" value="true" />
-            <preference name="SplashScreenDelay" value="0" />
-            <preference name="FadeSplashScreen" value="false" />
-            <preference name="ShowSplashScreenSpinner" value="false" />
-          </widget>
+          
           EOF
           cat << 'EOF' > www/index.html
           <!DOCTYPE html>
@@ -89,6 +77,7 @@ jobs:
           </html>
           EOF
           cordova platform add android
+          cordova plugin add cordova-plugin-splashscreen
           if [ -f "../icon.png" ]; then
             node -e '
               const fs = require("fs");
@@ -108,8 +97,9 @@ jobs:
               replaceImages(resDir);
             '
           fi
-          cordova build android
-      - uses: actions/upload-artifact@v4
+          cordova build android --debug
+      - uses: softprops/action-gh-release@v2
         with:
-          name: TECH-HUB-AL-APK
-          path: TechHubApp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.${{ github.run_number }}
+          name: TECH HUB AL v1.${{ github.run_number }}
+          files: TechHubApp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
