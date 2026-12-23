@@ -87,10 +87,15 @@ html[data-mode=light] .th-toggle .moon{display:block}
 @keyframes tgIn{from{transform:rotate(-90deg) scale(.4);opacity:0}}
 html[data-mode=light] h1{background-image:linear-gradient(90deg,#0f9d6e,#d97706,#db2777)}
 
-/* Snowfall layer */
+/* Snowfall / 2027 New Year layer */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .flake{position:fixed;top:-16px;border-radius:50%;background:var(--snow);box-shadow:0 0 8px var(--snow-glow);will-change:transform;animation:snowfall var(--d,10s) linear var(--dl,0s) infinite}
-@keyframes snowfall{0%{transform:translate3d(0,-16px,0)}50%{transform:translate3d(var(--sw,24px),50vh,0)}100%{transform:translate3d(calc(var(--sw,24px) * -0.5),105vh,0)}}
+.flake.ny27{border-radius:2px;background:#ffd23f;box-shadow:0 0 10px rgba(255,210,63,.7)}
+.flake.ny27:nth-child(4n+1){background:#19e6a1;box-shadow:0 0 10px rgba(25,230,161,.7)}
+.flake.ny27:nth-child(4n+2){background:#ff9f1c;box-shadow:0 0 10px rgba(255,159,28,.7)}
+.flake.ny27:nth-child(4n+3){background:#ff5ea8;box-shadow:0 0 10px rgba(255,94,168,.7)}
+.flake.ny27:nth-child(3n){border-radius:50%}
+@keyframes snowfall{0%{transform:translate3d(0,-16px,0) rotate(0deg)}50%{transform:translate3d(var(--sw,24px),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--sw,24px) * -0.5),105vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
@@ -128,7 +133,7 @@ et:{n:'ET',en:'Engineering Technology',d:'ඉංජිනේරු තාක්�
 u:['තාක්ෂණවේදයේ හැඳින්වීම','සැලසුම් චිත්‍ර','සෞඛ්‍ය හා ආරක්ෂාව','ගොඩනැගිලි තාක්ෂණවේදය','චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති','ස්වයංචල තාක්ෂණවේදය','මූලික විදුලි තාක්ෂණවේදය','නිෂ්පාදන තාක්ෂණවේදය','සම්මත මිනුම් හා මිනුම් උපකරණ','ඉංජිනේරු ප්‍රමිති හා පිරිවිතර','විදුලි යන්ත්‍ර හා බල පද්ධති','ඉලෙක්ට්‍රොනික තාක්ෂණවේදය','තරල යන්ත්‍ර','බිම් මැනුම','ගෘහස්ථ ජල සම්පාදනය හා කසල අපවාහනය','ඇස්තමේන්තුකරණය','ව්‍යවසායකත්වය'],
 o:{1:'et-unit1',5:'et-unit5',6:'et-unit6',2:'et-unit2'}},
 ict:{n:'ICT',en:'Information & Communication Tech',d:'තොරතුරු හා සන්නිවේදන තාක්ෂණය - 12 සහ 13 ශ්‍රේණි ඒකක',c:'var(--ict)',i:'chip',cut:6,
-u:['තොරතුරු හා සන්නිවදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප','පරිගණකය හැඳින්වීම','පරිගණකය තුළ දත්ත නිරූපණය','තාර්කික ද්වාර','පරිගණක මෙහෙයුම් පද්ධති','දත්ත සන්නිවේදනය හා ජාලකරණය','පද්ධති විශ්ලේෂණය හා පිරිසැලසුම','දත්ත සමුදාය කළමනාකරණය','ක්‍රමලේඛකරණය','වෙබ් අඩවි සංවර්ධනය','අන්තර්ජාලය හා අන්තර්ජාල සබැඳි','ව්‍යාපාර තුළ තොරතුරු සන්නිවේදන තාක්ෂණය','තොරතුරු සන්නිවේදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානතිය'],
+u:['තොරතුරු හා සන්නිවදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප','පරිගණකය හැඳින්වීම','පරිගණකය තුළ දත්ත නිරූපණය','තාර්කික ද්වාර','පරිගණක මෙහෙයුම් පද්ධති','දත්ත සන්නිවදනය හා ජාලකරණය','පද්ධති විශ්ලේෂණය හා පිරිසැලසුම','දත්ත සමුදාය කළමනාකරණය','ක්‍රමලේඛකරණය','වෙබ් අඩවි සංවර්ධනය','අන්තර්ජාලය හා අන්තර්ජාල සබැඳි','ව්‍යාපාර තුළ තොරතුරු සන්නිවදන තාක්ෂණය','තොරතුරු සන්නිවදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානතිය'],
 o:{1:'ict-unit1',4:'ict-unit4'}}};
 
 function glyph(k){
@@ -195,14 +200,16 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 m.addEventListener('click',function(e){if(e.target==m)close()});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!m.hidden)close()});
 
-// snowfall generator
+var FX = 'snow'; // 'snow', 'ny27', 'sparkle', හෝ 'none' ලෙස මේ එක පේළිය පමණක් වෙනස් කරන්න
 (function(){
  var box=document.getElementById('snow');
  if(!box)return;
+ box.innerHTML='';
+ if(FX==='none')return;
  var count=36,frag=document.createDocumentFragment();
  for(var i=0;i<count;i++){
   var el=document.createElement('span');
-  el.className='flake';
+  el.className='flake '+FX;
   var sz=(2.5+Math.random()*5).toFixed(1)+'px';
   el.style.width=sz;
   el.style.height=sz;
