@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120a3a;--sf:#1c1463;--ln:rgba(255,255,255,.17);--tx:#f4f1ff;--mu:#c3bdf0;--sft:#19e6a1;--et:#ff9f1c;--ict:#3d9bff;--on:#1a0f4d;--ov:rgba(255,255,255,.06);--ov2:rgba(255,255,255,.12);--grid:rgba(170,150,255,.09);--lnk:#a595ff;--shade:rgba(10,4,34,.78)}
-html[data-mode=light]{--bg:#f3f0ff;--sf:#fff;--ln:rgba(40,25,130,.16);--tx:#1d1550;--mu:#5b54a0;--sft:#0f9d6e;--et:#d97706;--ict:#1d6fe0;--on:#fff;--ov:rgba(35,20,120,.05);--ov2:rgba(35,20,120,.1);--grid:rgba(90,70,200,.08);--lnk:#7a6be0;--shade:rgba(30,20,90,.5)}
+:root{--bg:#120a3a;--sf:#1c1463;--ln:rgba(255,255,255,.17);--tx:#f4f1ff;--mu:#c3bdf0;--sft:#19e6a1;--et:#ff9f1c;--ict:#3d9bff;--on:#1a0f4d;--ov:rgba(255,255,255,.06);--ov2:rgba(255,255,255,.12);--grid:rgba(170,150,255,.09);--lnk:#a595ff;--shade:rgba(10,4,34,.78);--snow:rgba(255,255,255,.85);--snow-glow:rgba(200,210,255,.65)}
+html[data-mode=light]{--bg:#f3f0ff;--sf:#fff;--ln:rgba(40,25,130,.16);--tx:#1d1550;--mu:#5b54a0;--sft:#0f9d6e;--et:#d97706;--ict:#1d6fe0;--on:#fff;--ov:rgba(35,20,120,.05);--ov2:rgba(35,20,120,.1);--grid:rgba(90,70,200,.08);--lnk:#7a6be0;--shade:rgba(30,20,90,.5);--snow:rgba(120,105,220,.45);--snow-glow:rgba(120,105,220,.25)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{transition:background-color .35s,color .35s;font-family:'Noto Sans Sinhala',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;
@@ -86,9 +86,16 @@ html[data-mode=light] .th-toggle .sun{display:none}
 html[data-mode=light] .th-toggle .moon{display:block}
 @keyframes tgIn{from{transform:rotate(-90deg) scale(.4);opacity:0}}
 html[data-mode=light] h1{background-image:linear-gradient(90deg,#0f9d6e,#d97706,#db2777)}
+
+/* Snowfall layer */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.flake{position:fixed;top:-16px;border-radius:50%;background:var(--snow);box-shadow:0 0 8px var(--snow-glow);will-change:transform;animation:snowfall var(--d,10s) linear var(--dl,0s) infinite}
+@keyframes snowfall{0%{transform:translate3d(0,-16px,0)}50%{transform:translate3d(var(--sw,24px),50vh,0)}100%{transform:translate3d(calc(var(--sw,24px) * -0.5),105vh,0)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <button class="th-toggle" id="tg" aria-label="Dark / Light මාරු කරන්න"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 <div class="wrap">
 <header>
@@ -119,9 +126,9 @@ u:['මූලික ගණිතය,වර්ගඵලය හා පරිමා
 o:{1:'sft-unit1',2:'sft-unit2',3:'sft-unit3',4:'sft-unit4'}},
 et:{n:'ET',en:'Engineering Technology',d:'ඉංජිනේරු තාක්ෂණවේදය - 12 සහ 13 ශ්‍රේණි ඒකක',c:'var(--et)',i:'gear',cut:9,
 u:['තාක්ෂණවේදයේ හැඳින්වීම','සැලසුම් චිත්‍ර','සෞඛ්‍ය හා ආරක්ෂාව','ගොඩනැගිලි තාක්ෂණවේදය','චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති','ස්වයංචල තාක්ෂණවේදය','මූලික විදුලි තාක්ෂණවේදය','නිෂ්පාදන තාක්ෂණවේදය','සම්මත මිනුම් හා මිනුම් උපකරණ','ඉංජිනේරු ප්‍රමිති හා පිරිවිතර','විදුලි යන්ත්‍ර හා බල පද්ධති','ඉලෙක්ට්‍රොනික තාක්ෂණවේදය','තරල යන්ත්‍ර','බිම් මැනුම','ගෘහස්ථ ජල සම්පාදනය හා කසල අපවාහනය','ඇස්තමේන්තුකරණය','ව්‍යවසායකත්වය'],
-o:{1:'et-unit1',5:'et-unit5',6:'et-unit6'}},
+o:{1:'et-unit1',5:'et-unit5',6:'et-unit6',2:'et-unit2'}},
 ict:{n:'ICT',en:'Information & Communication Tech',d:'තොරතුරු හා සන්නිවේදන තාක්ෂණය - 12 සහ 13 ශ්‍රේණි ඒකක',c:'var(--ict)',i:'chip',cut:6,
-u:['තොරතුරු හා සන්නිවේදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප','පරිගණකය හැඳින්වීම','පරිගණකය තුළ දත්ත නිරූපණය','තාර්කික ද්වාර','පරිගණක මෙහෙයුම් පද්ධති','දත්ත සන්නිවේදනය හා ජාලකරණය','පද්ධති විශ්ලේෂණය හා පිරිසැලසුම','දත්ත සමුදාය කළමනාකරණය','ක්‍රමලේඛකරණය','වෙබ් අඩවි සංවර්ධනය','අන්තර්ජාලය හා අන්තර්ජාල සබැඳි','ව්‍යාපාර තුළ තොරතුරු සන්නිවේදන තාක්ෂණය','තොරතුරු සන්නිවේදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානතිය'],
+u:['තොරතුරු හා සන්නිවදන තාක්ෂණය පිළිබඳව මූලික සංකල්ප','පරිගණකය හැඳින්වීම','පරිගණකය තුළ දත්ත නිරූපණය','තාර්කික ද්වාර','පරිගණක මෙහෙයුම් පද්ධති','දත්ත සන්නිවේදනය හා ජාලකරණය','පද්ධති විශ්ලේෂණය හා පිරිසැලසුම','දත්ත සමුදාය කළමනාකරණය','ක්‍රමලේඛකරණය','වෙබ් අඩවි සංවර්ධනය','අන්තර්ජාලය හා අන්තර්ජාල සබැඳි','ව්‍යාපාර තුළ තොරතුරු සන්නිවේදන තාක්ෂණය','තොරතුරු සන්නිවේදන තාක්ෂණයේ නව නැඹුරු හා අනාගත දිශානතිය'],
 o:{1:'ict-unit1',4:'ict-unit4'}}};
 
 function glyph(k){
@@ -187,6 +194,27 @@ window.addEventListener('pageshow',syncMode);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 m.addEventListener('click',function(e){if(e.target==m)close()});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!m.hidden)close()});
+
+// snowfall generator
+(function(){
+ var box=document.getElementById('snow');
+ if(!box)return;
+ var count=36,frag=document.createDocumentFragment();
+ for(var i=0;i<count;i++){
+  var el=document.createElement('span');
+  el.className='flake';
+  var sz=(2.5+Math.random()*5).toFixed(1)+'px';
+  el.style.width=sz;
+  el.style.height=sz;
+  el.style.left=(Math.random()*100).toFixed(2)+'%';
+  el.style.opacity=(0.35+Math.random()*0.55).toFixed(2);
+  el.style.setProperty('--d',(8+Math.random()*10).toFixed(1)+'s');
+  el.style.setProperty('--dl',(-Math.random()*12).toFixed(1)+'s');
+  el.style.setProperty('--sw',((Math.random()>0.5?1:-1)*(14+Math.random()*28)).toFixed(0)+'px');
+  frag.appendChild(el);
+ }
+ box.appendChild(frag);
+})();
 </script>
 </body>
 </html>
