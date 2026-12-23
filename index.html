@@ -87,16 +87,68 @@ html[data-mode=light] .th-toggle .moon{display:block}
 @keyframes tgIn{from{transform:rotate(-90deg) scale(.4);opacity:0}}
 html[data-mode=light] h1{background-image:linear-gradient(90deg,#0f9d6e,#d97706,#db2777)}
 
-/* Snowfall / 2027 New Year layer */
+/* Snowfall & 12 Monthly Effects */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .flake{position:fixed;top:-16px;border-radius:50%;background:var(--snow);box-shadow:0 0 8px var(--snow-glow);will-change:transform;animation:snowfall var(--d,10s) linear var(--dl,0s) infinite}
-.flake.ny27{border-radius:2px;background:#ffd23f;box-shadow:0 0 10px rgba(255,210,63,.7)}
-.flake.ny27:nth-child(4n+1){background:#19e6a1;box-shadow:0 0 10px rgba(25,230,161,.7)}
-.flake.ny27:nth-child(4n+2){background:#ff9f1c;box-shadow:0 0 10px rgba(255,159,28,.7)}
-.flake.ny27:nth-child(4n+3){background:#ff5ea8;box-shadow:0 0 10px rgba(255,94,168,.7)}
-.flake.ny27:nth-child(3n){border-radius:50%}
-@keyframes snowfall{0%{transform:translate3d(0,-16px,0) rotate(0deg)}50%{transform:translate3d(var(--sw,24px),50vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--sw,24px) * -0.5),105vh,0) rotate(360deg)}}
+@keyframes snowfall{
+  0%{transform:translate3d(0,-16px,0) rotate(0deg)}
+  50%{transform:translate3d(var(--sw,24px),50vh,0) rotate(180deg)}
+  100%{transform:translate3d(calc(var(--sw,24px) * -0.5),105vh,0) rotate(360deg)}
+}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
+
+/* 1. January - ny27 */
+.flake.ny27{border-radius:2px;background:#ffd23f;box-shadow:0 0 10px rgba(255,210,63,.75)}
+.flake.ny27:nth-child(4n+1){background:#19e6a1;box-shadow:0 0 10px rgba(25,230,161,.75)}
+.flake.ny27:nth-child(4n+2){background:#ff9f1c;box-shadow:0 0 10px rgba(255,159,28,.75)}
+.flake.ny27:nth-child(4n+3){background:#ff5ea8;box-shadow:0 0 10px rgba(255,94,168,.75)}
+.flake.ny27:nth-child(3n){border-radius:50%}
+
+/* 2. February - hearts */
+.flake.hearts{border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff5d8f;box-shadow:0 0 8px rgba(255,93,143,.6)}
+.flake.hearts:nth-child(even){background:#ff8fab}
+
+/* 3. March - petals */
+.flake.petals{border-radius:14px 2px 14px 2px;background:#ff8fb1;box-shadow:0 0 8px rgba(255,143,177,.55)}
+.flake.petals:nth-child(3n+1){background:#ffb3c6}
+.flake.petals:nth-child(3n+2){background:#ffc2d1}
+
+/* 4. April - festive */
+.flake.festive{border-radius:2px;background:#ffbe0b;box-shadow:0 0 8px rgba(255,190,11,.7)}
+.flake.festive:nth-child(4n+1){background:#fb5607}
+.flake.festive:nth-child(4n+2){background:#ff006e}
+.flake.festive:nth-child(4n+3){background:#06d6a0}
+
+/* 5. May - lanterns */
+.flake.lanterns{border-radius:6px;background:#ffbe0b;box-shadow:0 0 14px rgba(255,190,11,.9)}
+.flake.lanterns:nth-child(odd){background:#ffd166}
+
+/* 6. June - rain */
+.flake.rain{border-radius:999px;background:#4ea8de;box-shadow:0 0 6px rgba(78,168,222,.55);opacity:.75}
+.flake.rain:nth-child(even){background:#90e0ef}
+
+/* 7. July - breeze */
+.flake.breeze{border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 6px rgba(165,149,255,.4)}
+
+/* 8. August - stars */
+.flake.stars{border-radius:50%;background:#fff3b0;box-shadow:0 0 12px #ffd166,0 0 4px #ffffff}
+.flake.stars:nth-child(3n){background:#ffffff}
+
+/* 9. September - leaves */
+.flake.leaves{border-radius:2px 14px 2px 14px;background:#e09f3e;box-shadow:0 0 7px rgba(224,159,62,.55)}
+.flake.leaves:nth-child(3n+1){background:#9e2a2b}
+.flake.leaves:nth-child(3n+2){background:#52b788}
+
+/* 10. October - neon */
+.flake.neon{border-radius:50%;background:#00f5d4;box-shadow:0 0 12px #00f5d4}
+.flake.neon:nth-child(3n+1){background:#f15bb5;box-shadow:0 0 12px #f15bb5}
+.flake.neon:nth-child(3n+2){background:#9b5de5;box-shadow:0 0 12px #9b5de5}
+
+/* 11. November - mist */
+.flake.mist{border-radius:50%;background:rgba(220,225,255,.32);box-shadow:0 0 12px rgba(220,225,255,.25)}
+
+/* 12. December - snow */
+.flake.snow{border-radius:50%;background:var(--snow);box-shadow:0 0 8px var(--snow-glow)}
 </style>
 </head>
 <body>
@@ -222,6 +274,7 @@ var FX = 'petals'; // 'snow', 'ny27', 'sparkle', හෝ 'none' ලෙස මේ 
  }
  box.appendChild(frag);
 })();
+ 
 </script>
 </body>
 </html>
