@@ -1,928 +1,838 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ET-Unit 05-චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති </title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: #f8fafc; color: #0f172a; line-height: 1.6; }
-        
-        /* Header */
-        .header {
-            font-size: 1.4rem;
-            background: #FFF;
-            color: #000;
-            padding: 12px 20px;
-            text-align: center;
-            position: relative;
-        }
-       
-        .back-btn {
-            position: absolute;
-            left: 40px;
-            top: 32px;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .back-btn:hover { background: rgba(255,255,255,0.4); }
-        .header h1 { font-size: 2.4rem; margin-top: 0px; }
-        .header p { opacity: 0.9; font-size: 0.95rem; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ET-Unit 05 . චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Abhaya Libre & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-        /* Navigation Tabs */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            background: #ffffff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            padding: 15px 25px;
-            border: none;
-            background: none;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #64748b;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: 0.3s;
-        }
-        .tab-btn.active {
-            color: #0284c7;
-            border-bottom: 3px solid #0284c7;
-            background: #f1f5f9;
-        }
-
-        /* Container */
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
-        .tab-content { display: none; animation: fadeIn 0.4s; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* Note Cards */
-        .card {
-            background: #ffffff;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-            border-left: 5px solid #0284c7;
-            border-top: 1px solid rgba(100, 116, 139, 0.15);
-            border-right: 1px solid rgba(100, 116, 139, 0.15);
-            border-bottom: 1px solid rgba(100, 116, 139, 0.15);
-        }
-        .card h2 { color: #0f172a; margin-bottom: 15px; font-size: 1.4rem; }
-        .card h3 { color: #0284c7; margin: 15px 0 8px 0; font-size: 1.15rem; }
-        ul { margin-left: 20px; margin-bottom: 10px; }
-        li { margin-bottom: 6px; color: #334155; }
-        p { color: #334155; }
-        
-        /* Formula Box */
-        .formula-box {
-            background: #f0f9ff;
-            border: 1px dashed #0284c7;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            font-weight: 600;
-            color: #0369a1;
-            text-align: center;
-            font-size: 1.05rem;
-        }
-
-        /* Calculator */
-        .calc-box { background: #ffffff; padding: 20px; border-radius: 10px; border: 1px solid rgba(100, 116, 139, 0.2); margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .calc-box h3 { color: #0284c7; margin-bottom: 10px; }
-        .calc-box label { font-weight: 600; font-size: 0.9rem; display: block; margin-top: 10px; color: #0f172a; }
-        .calc-box input, .calc-box select {
-            width: 100%;
-            padding: 10px;
-            margin: 5px 0 10px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            background: #f8fafc;
-            color: #0f172a;
-        }
-        .input-group { display: flex; gap: 10px; }
-        .input-group input { flex: 2; }
-        .input-group select { flex: 1; }
-        
-        .calc-btn {
-            background: #0284c7;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            font-weight: 600;
-            margin-top: 10px;
-            font-size: 1rem;
-            transition: 0.2s;
-        }
-        .calc-btn:hover { background: #0369a1; }
-        .calc-result {
-            margin-top: 15px;
-            padding: 15px;
-            background: #dcfce7;
-            color: #166534;
-            border-radius: 6px;
-            font-weight: 600;
-            display: none;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            border: 1px solid #bbf7d0;
-        }
-
-        /* Quiz Styles */
-        .quiz-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #0369a1;
-            color: white;
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        .question-card {
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            border: 1px solid rgba(100, 116, 139, 0.15);
-        }
-        .q-text { font-weight: 600; margin-bottom: 12px; font-size: 1.05rem; color: #0f172a; }
-        .options { display: grid; gap: 8px; }
-        .opt-btn {
-            text-align: left;
-            padding: 10px 15px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.95rem;
-            color: #334155;
-        }
-        .opt-btn:hover:not(:disabled) { background: #e2e8f0; }
-        .opt-btn.correct { background: #16a34a !important; color: white !important; border-color: #15803d; }
-        .opt-btn.wrong { background: #dc2626 !important; color: white !important; border-color: #b91c1c; }
-        .opt-btn:disabled { cursor: not-allowed; }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #64748b;
-            font-size: 0.9rem;
-            margin-top: 30px;
-        }
-
+  <style>
     :root {
-      --bg-dark: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-card-elevated: #f1f5f9;
-      --accent-primary: #0284c7;
-      --accent-secondary: #ea580c;
-      --accent-emerald: #059669;
-      --accent-amber: #d97706;
-      --accent-purple: #9333ea;
-      --accent-rose: #e11d48;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-subtle: rgba(100, 116, 139, 0.2);
-      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.08);
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 10px;
+      --bg-main: #120e2e;
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --header-bg: #18123b;
+      --card-bg: #1d2b3a;
+      --card-border: rgba(255, 255, 255, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-dark: #120e2e;
+      --blue-highlight: #38bdf8;
+      --tab-inactive-bg: #1c2638;
+      --tab-inactive-border: rgba(255, 255, 255, 0.28);
     }
 
-    html {
-      scroll-behavior: smooth;
+    body.light-mode {
+      --bg-main: #f1f5f9;
+      --grid-line: rgba(15, 23, 42, 0.05);
+      --header-bg: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent: #d97706;
+      --accent-dark: #ffffff;
+      --blue-highlight: #0284c7;
+      --tab-inactive-bg: #e2e8f0;
+      --tab-inactive-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg-dark);
+      margin: 0;
+      background-color: var(--bg-main);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text-main);
-      line-height: 1.88;
+      font-family: 'Noto Sans Sinhala', 'Abhaya Libre', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
 
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 4px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-emerald));
-      z-index: 2000;
-      transition: width 0.12s ease-out;
-    }
-
-    header.topbar {
+    /* Top Header */
+    .top-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
       top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 40;
     }
 
-    .nav-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
+    .back-btn {
+      background-color: #2b2749;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    body.light-mode .back-btn {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    .back-btn:hover {
+      transform: translateX(-2px);
+      background-color: #3b3564;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 0.98rem;
+    /* Navigation Tabs */
+    .nav-tab {
+      background-color: var(--tab-inactive-bg);
+      border: 1.5px solid var(--tab-inactive-border);
       color: var(--text-main);
-      text-decoration: none;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent-primary), #0369a1);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    nav.quick-nav {
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.35;
+    }
+    .nav-tab:hover {
+      border-color: var(--accent);
+    }
+    .nav-tab.active {
+      background-color: #f59e0b;
+      border-color: #f59e0b;
+      color: #120e2e;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
     }
 
-    nav.quick-nav a {
-      color: var(--text-muted);
-      text-decoration: none;
+    /* Section Heading */
+    .section-heading {
+      border-left: 4px solid #f59e0b;
+      padding-left: 12px;
+      color: #f59e0b;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 28px 0 14px 0;
+    }
+    body.light-mode .section-heading {
+      color: #b45309;
+      border-left-color: #d97706;
+    }
+
+    /* Content Cards */
+    .note-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      line-height: 1.85;
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+    .note-card.highlight-blue {
+      border-left: 4px solid var(--blue-highlight);
+    }
+
+    /* Example Pill Badge */
+    .example-badge {
+      display: inline-block;
+      border: 1px solid #f59e0b;
+      color: #f59e0b;
+      border-radius: 999px;
+      padding: 1px 10px;
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 10px;
+      margin-right: 6px;
+      line-height: 1.4;
+    }
+    body.light-mode .example-badge {
+      color: #b45309;
+      border-color: #d97706;
+    }
+
+    /* Floating Theme Toggle */
+    .theme-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
       border-radius: 999px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    nav.quick-nav a:hover,
-    nav.quick-nav a.active {
-      color: var(--accent-primary);
-      background: rgba(2, 132, 199, 0.1);
-      border-color: rgba(2, 132, 199, 0.3);
-    }
-
-    .hero {
-      max-width: 1320px;
-      margin: 26px auto 12px;
-      padding: 36px 28px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #ffffff, #f8fafc);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-lg);
-      display: grid;
-      grid-template-columns: 1.22fr 0.78fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-primary);
-      background: rgba(2, 132, 199, 0.08);
-      border: 1px solid rgba(2, 132, 199, 0.2);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--accent-secondary);
-      margin-bottom: 14px;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
-    }
-
-    .hero p.lead {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
-    }
-
-    .hero-actions {
+      background-color: #18123b;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 17px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.88rem;
+      justify-content: center;
       cursor: pointer;
-      border: none;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      font-family: inherit;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    body.light-mode .theme-fab {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    .theme-fab:hover {
+      transform: scale(1.08);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-primary), #0284c7);
-      color: #ffffff;
+    /* SVG Animations */
+    .paused * {
+      animation-play-state: paused !important;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
+    @keyframes moveLinear {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(120px); }
+    }
+    .anim-linear { animation: moveLinear 2.2s linear infinite; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-spin {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinSlow 3.5s linear infinite;
     }
 
-    .btn-secondary {
-      background: #f1f5f9;
+    @keyframes oscillate {
+      0%, 100% { transform: rotate(-36deg); }
+      50% { transform: rotate(36deg); }
+    }
+    .anim-oscillate {
+      transform-origin: 100px 104px;
+      animation: oscillate 2s ease-in-out infinite;
+    }
+
+    @keyframes reciprocate {
+      0%, 100% { transform: translateX(-36px); }
+      50% { transform: translateX(36px); }
+    }
+    .anim-reciprocate { animation: reciprocate 1.8s ease-in-out infinite; }
+
+    @keyframes pistonY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+    .anim-piston-y { animation: pistonY 2.2s ease-in-out infinite; }
+
+    @keyframes followerBob {
+      0%, 100% { transform: translateY(0px); }
+      45%, 55% { transform: translateY(-20px); }
+    }
+    .anim-follower { animation: followerBob 3.5s ease-in-out infinite; }
+
+    @keyframes rackMove {
+      0%, 100% { transform: translateX(-26px); }
+      50% { transform: translateX(26px); }
+    }
+    .anim-rack { animation: rackMove 3s ease-in-out infinite; }
+
+    @keyframes pinionRock {
+      0%, 100% { transform: rotate(-42deg); }
+      50% { transform: rotate(42deg); }
+    }
+    .anim-pinion {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pinionRock 3s ease-in-out infinite;
+    }
+
+    /* Quiz option styles */
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background-color: rgba(15, 23, 42, 0.35);
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-secondary:hover {
-      background: #e2e8f0;
-      transform: translateY(-2px);
-    }
-
-    .hero-visual {
-      background: #e0f2fe;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 16px 20px 90px;
-    }
-
-    section.unit-section {
-      margin-top: 32px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .section-header {
+      cursor: pointer;
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.94rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .section-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent-primary);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 4px;
+    body.light-mode .mcq-opt {
+      background-color: #f8fafc;
     }
-
-    .section-title {
-      font-size: clamp(1.28rem, 2.2vw, 1.72rem);
-      font-weight: 800;
-      color: var(--text-main);
+    .mcq-opt:hover:not(:disabled) {
+      border-color: #f59e0b;
     }
-
-    .section-en {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    h3.sub-heading {
-      font-size: 1.14rem;
+    .mcq-opt.correct {
+      background-color: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #a7f3d0;
       font-weight: 700;
-      color: var(--accent-primary);
-      margin: 24px 0 12px;
-      display: flex;
+    }
+    body.light-mode .mcq-opt.correct {
+      color: #065f46;
+    }
+    .mcq-opt.wrong {
+      background-color: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    body.light-mode .mcq-opt.wrong {
+      color: #991b1b;
+    }
+    .mcq-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-      margin: 14px 0;
+    body.light-mode .mcq-num {
+      background-color: #e2e8f0;
     }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 14px 0;
-    }
-
-    @media (max-width: 600px) {
-        .back-btn { position: static; display: inline-block; margin-bottom: 10px; }
-        .header h1 { font-size: 1.8rem; }
-    }
-</style>
-    
+  </style>
 </head>
-    
 <body>
-  <!-- Top Header & Laptop Style Tabs -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-3 w-full xl:w-auto">
-                <a href="index.html" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 hover:bg-indigo-100 transition">
-                    ←
-                </a>
-    <header class="header">
-        <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-badge">ET • UNIT 05</span>
-        <span><h1>Unit 05 . චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති </h1></span>
-      </a>
 
+  <!-- Top Header Bar -->
+  <header class="top-header">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center gap-3.5">
+      <a href="#" class="back-btn" title="ආපසු" aria-label="ආපසු">←</a>
+      <h1 class="text-lg sm:text-2xl font-extrabold tracking-wide leading-snug">
+        ET-Unit 05 . චලිතය හා ජව සම්ප්‍රේෂණ පද්ධති
+      </h1>
+    </div>
+  </header>
 
-    </header>
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 pt-6 pb-20">
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('notes', this)">📖 කෙටි සටහන් (Notes)</button>
-        <button class="tab-btn" onclick="openTab('equations', this)">📐 සමීකරණ හා ගණනය කිරීම්</button>
-        <button class="tab-btn" onclick="openTab('quiz', this)">📝 MCQ ප්‍රශ්න (50)</button>
+    <!-- 3 Horizontal Navigation Tabs -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+      <button id="btn-tab-notes" class="nav-tab active" onclick="openTab('notes')">
+        <span>📖 කෙටි සටහන් (Notes)</span>
+      </button>
+      <button id="btn-tab-anims" class="nav-tab" onclick="openTab('anims')">
+        <span>⚙️ යන්ත්‍රණ හා ඇනිමේෂන්</span>
+      </button>
+      <button id="btn-tab-quiz" class="nav-tab" onclick="openTab('quiz')">
+        <span>📝 MCQ ප්‍රශ්න (50)</span>
+      </button>
     </div>
 
-    <div class="container">
-        
-        <!-- TAB 1: NOTES -->
-        <div id="notes" class="tab-content active">
-            <div class="card">
-                <h2>1. ජව සම්ප්‍රේෂණය (Power Transmission) යනු කුමක්ද?</h2>
-                <p>යන්ත්‍රයක් හෝ ඇටවුමක් මගින් උත්පාදනය කරනු ලබන ජවය (ශක්තිය) වෙනත් ස්ථානයකට ගෙනයාම හෙවත් සැපයීම <strong>ජව සම්ප්‍රේෂණය</strong> ලෙස හඳුන්වයි.</p>
-                <h3>ප්‍රධාන ජව සම්ප්‍රේෂණ ක්‍රම 8:</h3>
-                <ul>
-                    <li><strong>පටි එළවුම් ක්‍රමය (Belt Drive System)</strong></li>
-                    <li><strong>දම්වැල් හා දැතිරෝද එළවුම් ක්‍රමය (Chain and Sprocket Drive System)</strong></li>
-                    <li><strong>ගියර රෝද එළවුම් ක්‍රමය (Gear Wheel Drive System)</strong></li>
-                    <li><strong>ලීවර / රැහැන් මගින් ජව සම්ප්‍රේෂණය (Lever / Cable Drive System)</strong></li>
-                    <li><strong>දඬු මගින් ජව සම්ප්‍රේෂණය (Rod Drive System)</strong></li>
-                    <li><strong>ද්‍රව පීඩන ජව සම්ප්‍රේෂණය (Hydraulic Drive System)</strong></li>
-                    <li><strong>සම්පීඩිත වායු ජව සම්ප්‍රේෂණය (Pneumatic Drive System)</strong></li>
-                    <li><strong>රික්තය මගින් බල සම්ප්‍රේෂණය (Vacuum Drive System)</strong></li>
-                </ul>
-            </div>
+    <!-- ==========================================
+         TAB 1: 📖 කෙටි සටහන් (Notes)
+         ========================================== -->
+    <section id="tab-notes">
 
-            <div class="card">
-                <h2>2. පටි එළවුම් ක්‍රමය (Belt Drive System)</h2>
-                <p>එළවන කප්පිය (Drive Pulley) සහ එළවෙන කප්පිය (Driven Pulley) අතර පටියක් ආධාරයෙන් භ්‍රමණ චලිතය සම්ප්‍රේෂණය කරයි.</p>
-                <ul>
-                    <li><strong>"V" පටි එළවුම්:</strong> මෝටර් රථ එන්ජින් (Alternator, Fan), අත් ට්‍රැක්ටර් වල භාවිතා වේ.</li>
-                    <li><strong>පැතලි පටි එළවුම් (Flat Belt):</strong> වී මෝල්, මිරිස් මෝල්, කොහු කර්මාන්තශාලා වල භාවිතා වේ (ලිස්සා යාම නිසා ජවය අපතේ යා හැක).</li>
-                    <li><strong>දත් සහිත පටි (Toothed / Timing Belt):</strong> මෝටර් රථ එන්ජින්වල දඟර කඳේ සිට කැමි දණ්ඩට (Camshaft) නිවැරදි වේලාවට චලිතය දීමට යොදාගනී.</li>
-                    <li><strong>රවුම් පටි (Round Belt):</strong> රෙදි මහන යන්ත්‍ර වැනි අඩු ජවයක් අවශ්‍ය තැන්වල යොදාගනී. (කතිර හැඩයට දැමීමෙන් භ්‍රමණ දිශාව ප්‍රතිවිරුද්ධ කළ හැක).</li>
-                </ul>
-            </div>
+      <!-- 5.1 මූලික චලිත ආකාර -->
+      <h2 class="section-heading">5.1 මූලික චලිත ආකාර</h2>
 
-            <div class="card">
-                <h2>3. දම්වැල් හා දැති රෝද එළවුම් (Chain & Sprocket)</h2>
-                <p>පාපැදි, යතුරුපැදි සහ සමහර එන්ජින් වල කැමි දණ්ඩ කරකැවීමට භාවිතා වේ. පටි එළවුම් මෙන් <strong>ලිස්සා යාමක් සිදු නොවන නිසා ජවය අපතේ නොයයි.</strong></p>
-            </div>
+      <div class="note-card">
+        <p class="mb-3">
+          යන්ත්‍ර ක්‍රියාකරවීමේ දී ඒවායේ කොටස් විවිධ ආකාර චලිතයන්ගෙන් යුක්තව ක්‍රියාකරයි. එවැනි <strong>මූලික චලිත ආකාර 4ක්</strong> හඳුනාගත හැක.
+        </p>
 
-            <div class="card">
-                <h2>4. ගියර රෝද එළවුම් ක්‍රමය (Gear Wheel Drive)</h2>
-                <p>ගියර රෝද දෙකක් එකිනෙකට සෘජුවම සම්බන්ධ වූ විට <strong>ප්‍රතිවිරුද්ධ දිශාවට</strong> භ්‍රමණය වේ. එකම දිශාවට කරකැවීමට <strong>අකම් ගියරයක් (Idler Gear)</strong> අතරමැදට යොදයි.</p>
-                <ul>
-                    <li><strong>කෙළින් දැති ගියර (Spur Gear):</strong> සරල යන්ත්‍ර, කොන්ක්‍රීට් මිශ්‍රණ යන්ත්‍ර (ශබ්දය වැඩිය).</li>
-                    <li><strong>ඇල හැඩ දැති ගියර (Helical Gear):</strong> මෝටර් රථ ගියර පෙට්ටි (ශබ්දය අඩුය, වැඩි ජවයක් දරයි).</li>
-                    <li><strong>ද්විත්ව හෙලික්සීය ගියර (Double Helical):</strong> නාවික යාත්‍රා, බර වාහන.</li>
-                    <li><strong>පට්ටම් ගියර (Bevel Gear):</strong> භ්‍රමණ අක්ෂය <strong>90° කින්</strong> වෙනස් කිරීමට (අත් විදුම් යන්ත්‍ර, වාහන ආන්තර/Differential).</li>
-                    <li><strong>ගැඩවිලි දණ්ඩ හා රෝදය (Worm & Worm Wheel):</strong> ඉතා විශාල ගියර අනුපාතයක් ලබාගැනීමට (දොඹකර, විදුලි පංකා).</li>
-                    <li><strong>දැති තලව්ව හා දව රෝදය (Rack & Pinion):</strong> වෘත්තාකාර චලිතය රේඛීය චලිතය බවට පත් කිරීමට (වාහන සුක්කානම, බංකු විදුම් යන්ත්‍ර).</li>
-                </ul>
-            </div>
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+            <div class="font-bold text-amber-400 text-base mb-1">1. රේඛීය චලිතය (Linear Motion)</div>
+            <p class="text-sm sm:text-base">එක් දිශාවකට සරල රේඛීයව සිදුවන චලිතය.</p>
+            <p class="text-sm mt-1.5"><span class="example-badge">උදාහරණය</span> පටි එළවුමක පටියේ එක් ලක්ෂ්‍යයක චලිතය, මෝටර් රථ ඔසවනය (Hoist).</p>
+          </div>
 
-            <div class="card">
-                <h2>5. ද්‍රව, වායු, ලීවර, දඬු සහ රික්ත පද්ධති</h2>
-                <ul>
-                    <li><strong>ලීවර හා රැහැන්:</strong> පාපැදි තිරිංග, ක්ලච් කේබල්. (ප්‍රවේග අනුපාතය = ආයාසය ගමන් කළ දුර / භාරය ගමන් කළ දුර).</li>
-                    <li><strong>දඬු (Rods):</strong> වාහනවල අවරපෙති කඳ (Propeller shaft), යාන්ත්‍රික කියත්.</li>
-                    <li><strong>ද්‍රව පීඩන (Hydraulic):</strong> පැස්කල් මූලධර්මය (P = F / A). වාහන තිරිංග, හයිඩ්‍රොලික් ජැක් (අඩු ආයාසයකින් විශාල භාරයක් එසවිය හැක).</li>
-                    <li><strong>සම්පීඩිත වායු (Pneumatic):</strong> බර වාහන තිරිංග (Air Brakes), බස් දොරවල්, පාරවල් කඩන විදුම් යන්ත්‍ර</li>
-                    <li><strong>රික්ත (Vacuum):</strong> වැකුම් ක්ලීනර් (Vacuum Cleaner), වාහන වීදුරු (Windscreen) ඔසවන උපකරණ.</li>
-                </ul>
-            </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+            <div class="font-bold text-amber-400 text-base mb-1">2. භ්‍රමණ චලිතය (Rotary Motion)</div>
+            <p class="text-sm sm:text-base">ලක්ෂ්‍යයක් වටා චක්‍රීයව නොකඩවා ඇතිවන චලිතය.</p>
+            <p class="text-sm mt-1.5"><span class="example-badge">උදාහරණය</span> භ්‍රමණ වර්ගයේ කියත, විදුම් යන්ත්‍රයේ කටුව.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+            <div class="font-bold text-amber-400 text-base mb-1">3. දෝලන චලිතය (Oscillating Motion)</div>
+            <p class="text-sm sm:text-base">ලක්ෂ්‍යයක් කේන්ද්‍ර කරමින් දෙපසට සිදුවන පැද්දීම.</p>
+            <p class="text-sm mt-1.5"><span class="example-badge">උදාහරණය</span> වාමුවා පිස්න (Wiper), පාගන මහන මැෂිමේ පාදිකය.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+            <div class="font-bold text-amber-400 text-base mb-1">4. අනුවැටුම් චලිතය (Reciprocating Motion)</div>
+            <p class="text-sm sm:text-base">නිශ්චිත ලක්ෂ්‍ය දෙකක් අතර නොකඩවා දෙදිශාවට සිදුවන චලිතය.</p>
+            <p class="text-sm mt-1.5"><span class="example-badge">උදාහරණය</span> අතින් ක්‍රියාකරන ජල පොම්පයේ පිස්ටනය, මහන මැෂිමක ඉදිකටුවේ චලිතය.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.2 චලිත පරිවර්තන යන්ත්‍රණ -->
+      <h2 class="section-heading">5.2 චලිත පරිවර්තන යන්ත්‍රණ</h2>
+
+      <div class="note-card highlight-blue">
+        <div class="font-bold text-sky-400 mb-2">චලිත පරිවර්තන සටහන</div>
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-bold py-2">
+          <span class="px-4 py-2 rounded-xl border border-amber-400/60 bg-slate-900/50">ප්‍රදානය (Input)</span>
+          <span class="text-amber-400 text-xl">→</span>
+          <span class="px-4 py-2 rounded-xl border border-sky-400/60 bg-slate-900/50">ක්‍රියාවලිය (යන්ත්‍රණය)</span>
+          <span class="text-amber-400 text-xl">→</span>
+          <span class="px-4 py-2 rounded-xl border border-emerald-400/60 bg-slate-900/50">ප්‍රතිදානය (Output)</span>
+        </div>
+      </div>
+
+      <!-- Crank Mechanism -->
+      <div class="note-card">
+        <h3 class="text-lg font-bold text-amber-400 mb-2">1. දඟර කඳ යන්ත්‍රණය (Crank Mechanism)</h3>
+        <p class="text-sm sm:text-base mb-2">
+          කම්බියක් <strong>"U"</strong> හැඩයට නවා ගැනීමෙන් සාදා ගනු ලබන යන්ත්‍රණය සරල දඟර කඳ ලෙස හඳුන්වයි.
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base">
+          <li><strong>දෝලනය ↔ භ්‍රමණය:</strong> <span class="example-badge">උදාහරණය</span> පාගන මහන මැෂිම (පාදිකය හා මහ ජවරෝදය).</li>
+          <li><strong>අනුවැටුම ↔ භ්‍රමණය:</strong> <span class="example-badge">උදාහරණය</span> රූටන දඟර යන්ත්‍රණය (මෝටර් රථ එන්ජිමේ පිස්ටනය හා දඟර කඳ), අනුවැටුම් වර්ගයේ ලෝහ කපන කියත.</li>
+        </ul>
+        <div class="mt-3 p-3 rounded-xl bg-slate-900/50 border border-amber-500/40 text-sm">
+          <strong class="text-amber-400">චලිත දුර:</strong> සරල දඟර කඳක ප්‍රධාන ජර්නලයේ හා මහකොන් ජර්නලයේ මධ්‍ය ලක්ෂ්‍ය අතර දුර <strong>a</strong> නම්, ඊට සම්බන්ධ කර ඇති උපාංගයේ චලිත දුර <strong>2a</strong> වේ.
+        </div>
+      </div>
+
+      <!-- CAM Mechanism -->
+      <div class="note-card highlight-blue">
+        <h3 class="text-lg font-bold text-sky-400 mb-2">2. කැමි යන්ත්‍රණය (CAM Mechanism)</h3>
+        <p class="text-sm sm:text-base mb-2">
+          වෘත්තාකාර කොටසක මධ්‍ය ලක්ෂ්‍යයට එපිටින් පිහිටි ලක්ෂ්‍යයක් කේන්ද්‍රවන පරිදි චලිත කිරීමෙන් ඇතිවන <strong>විකේන්ද්‍රිකතාව (Eccentricity)</strong> කැමි යාන්ත්‍රණයේ මූලධර්මය වේ.
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base">
+          <li><strong>භ්‍රමණය → අනුවැටුම:</strong> <span class="example-badge">උදාහරණය</span> එන්ජිමක වෑල්ව යන්ත්‍රණය (කැමිය, තල්ලු දණ්ඩ, සළගිල්ල, කපාට දුන්න).</li>
+          <li><strong>භ්‍රමණය → දෝලනය:</strong> <span class="example-badge">උදාහරණය</span> විදුලියෙන් ක්‍රියාකරන යාන්ත්‍රික මිටිය (බණ්ඩිය කැමිය).</li>
+          <li><strong>කැමි වර්ග:</strong> විකේන්ද්‍රික වෘත්ත කැමිය, ගොළුබෙලි කැමිය (Snail Cam), බණ්ඩිය කැමිය, බිත්තර/පෙයාස් හැඩැති කැමිය, ඉලිප්සාකාර කැමිය.</li>
+          <li><strong>ගොළුබෙලි කැමිය:</strong> දක්ෂිණාවර්තව පමණක් චලිත කරවිය හැකි අතර ඉහළට යන උපාංගය ක්ෂණිකව පහළට ගෙන එයි.</li>
+          <li><strong>බණ්ඩිය කැමිය:</strong> එක් වටයක් භ්‍රමණය වන විට එහි ඇති කැමි සංඛ්‍යාවට සමාන වාර ගණනක් උපාංගය චලිත වේ.</li>
+        </ul>
+        <div class="mt-3 p-3 rounded-xl bg-slate-900/50 border border-sky-400/40 text-sm">
+          <strong class="text-sky-400">චලිත දුර:</strong> කැමියේ විකේන්ද්‍රිකතාව (ප්‍රධාන ජර්නලය හා කැමියේ මුදුන අතර දුර) <strong>b</strong> නම් උපාංගයේ චලිත දුර <strong>b</strong> වේ. (දුන්නේ ආතතිය නිසා දණ්ඩ නැවත පහළට ඇද ගනී).
+        </div>
+      </div>
+
+      <!-- Rack and Pinion -->
+      <div class="note-card">
+        <h3 class="text-lg font-bold text-amber-400 mb-2">3. දැති තලව්ව හා දව රෝදය (Rack and Pinion)</h3>
+        <p class="text-sm sm:text-base mb-2">
+          මෙය දැති තලව්ව හා සබැඳි ගියර රෝදයකින් සමන්විත වේ. චලිත දිශාව <strong>90°</strong> කින් හරවා ගත හැකි අතර <strong>භ්‍රමණය ↔ රේඛීය</strong> චලිත පරිවර්තනය සිදු කරයි.
+        </p>
+        <p class="text-sm sm:text-base mb-1"><span class="example-badge">උදාහරණය</span> සැහැල්ලු වාහනවල සුක්කානම් පද්ධතිය (භ්‍රමණය → රේඛීය).</p>
+        <p class="text-sm sm:text-base mb-1"><span class="example-badge">උදාහරණය</span> විදුලි බංකු විදුම් යන්ත්‍රය (භ්‍රමණය → රේඛීය).</p>
+        <p class="text-sm sm:text-base"><span class="example-badge">උදාහරණය</span> මුළුතැන්ගෙයි තරාදිය (රේඛීය → භ්‍රමණය).</p>
+      </div>
+
+      <!-- Screw Thread -->
+      <div class="note-card highlight-blue">
+        <h3 class="text-lg font-bold text-sky-400 mb-2">4. ඉස්කුරුප්පු පොට යන්ත්‍රණය (Screw Thread)</h3>
+        <p class="text-sm sm:text-base">
+          මෙමගින් <strong>භ්‍රමණ චලිතය → රේඛීය චලිතයක්</strong> ලෙස වෙනස් කෙරේ.
+        </p>
+        <p class="text-sm sm:text-base mt-2">
+          <span class="example-badge">උදාහරණය</span> ඉංජිනේරු දඬු අඬුවේ අත් ලීවරය භ්‍රමණය කළ විට චලිත හකුව රේඛීයව චලිත වේ.
+        </p>
+      </div>
+
+      <!-- 5.3 චලිත දිශා වෙනස් කිරීම හා දුර වැඩි කිරීම -->
+      <h2 class="section-heading">5.3 චලිත දිශා වෙනස් කිරීම හා දුර වැඩි කිරීම</h2>
+
+      <div class="note-card">
+        <h3 class="text-lg font-bold text-amber-400 mb-2">ලීවර / සළැඟිල්ල (Rocker Arm)</h3>
+        <p class="text-sm sm:text-base">
+          ලීවර යොදා ගැනීමෙන් ජවය වෙනත් ස්ථානයකට සම්ප්‍රේෂණය කළ හැකි අතර උපාංගයේ චලිත දුර ද වැඩිකර ගත හැක.
+          විවර්තන ලක්ෂ්‍යයේ සිට කැමියට/තල්ලු දණ්ඩට දුර <strong>x</strong> ද, කපාටයට දුර <strong>3x</strong> ද නම් වෑල්වය චලිත වන දුර විකේන්ද්‍රිකතාව මෙන් තුන් ගුණයක් (<strong>3d</strong>) වේ. එමෙන්ම තල්ලු දණ්ඩ ඉහළ යන විට වෑල්වය පහළට චලිත වේ.
+        </p>
+      </div>
+
+      <div class="note-card highlight-blue">
+        <h3 class="text-lg font-bold text-sky-400 mb-2">ඈඳුම් දඬු (Linkages)</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base">
+          <li><strong>Reverse Motion Linkage:</strong> ප්‍රදාන දිශාවට ප්‍රතිවිරුද්ධ දිශාවට චලිතය ලබා ගැනීම.</li>
+          <li><strong>Bell Cranks:</strong> චලිත දිශාව 90° කින් වෙනස් කිරීම.</li>
+          <li><strong>Parallel Linkage:</strong> සමාන්තරව චලිතය සම්ප්‍රේෂණය කිරීම.</li>
+          <li><strong>Treadle Linkage:</strong> පාගන/දෝලන චලිතය භ්‍රමණයකට හෝ එහි විලෝමයට හැරවීම.</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h3 class="text-lg font-bold text-amber-400 mb-2">පට්ටම් ගියර / බෙවල් ගියර (Bevel Gear)</h3>
+        <p class="text-sm sm:text-base mb-2">
+          බෙවල් ගියර භාවිතයෙන් භ්‍රමණ දිශාව <strong>90°</strong> කින් වෙනස් කර ගත හැකි අතර දැති සංඛ්‍යාව අනුව වේගය හා ව්‍යාවර්ථය වෙනස් කළ හැක.
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base">
+          <li><strong>කුඩා ගියරය → විශාල ගියරය:</strong> වේගය අඩු වන අතර ව්‍යාවර්ථය (කැරකුම් බලය) වැඩි වේ.</li>
+          <li><strong>විශාල ගියරය → කුඩා ගියරය:</strong> වේගය වැඩි වන අතර ව්‍යාවර්ථය අඩු වේ.</li>
+        </ul>
+        <p class="text-sm sm:text-base mt-2"><span class="example-badge">උදාහරණය</span> අත්විඳුම් යන්ත්‍රය (Hand Drill).</p>
+      </div>
+
+      <!-- 5.4 නිර්මාණකරණ ක්‍රියාවලිය -->
+      <h2 class="section-heading">5.4 චලිත පරිවර්තන සහිත ආකෘති තැනීම (නිර්මාණකරණ ක්‍රියාවලිය)</h2>
+
+      <div class="note-card">
+        <ol class="space-y-2.5 text-sm sm:text-base">
+          <li><strong class="text-amber-400">1. ගැටලුව හඳුනා ගැනීම:</strong> මාතෘකාවට අදාළ පොදු ගැටලුවක් තෝරා ගැනීම.</li>
+          <li><strong class="text-amber-400">2. ගැටලුව විශ්ලේෂණය කිරීම:</strong> ගැටලුව ඇතිවීමට බලපාන කරුණු නිරීක්ෂණය හා සාකච්ඡා කිරීම.</li>
+          <li><strong class="text-amber-400">3. නිර්මාණ සාරාංශය ගොඩනැගීම:</strong> විසඳුම සෘජුවම ප්‍රකාශ නොකරන, විසඳුම් කිහිපයකට විවෘත කෙටි ප්‍රකාශය.</li>
+          <li><strong class="text-amber-400">4. පිරිවිතර සැකසීම:</strong> ප්‍රමාණ (දිග, පළල, උස, බර, හැඩය), ක්‍රියාකාරීත්වය, වියදම, ශක්තිය/කල්පැවැත්ම, සෞන්දර්යාත්මක බව.</li>
+          <li><strong class="text-amber-400">5. විසඳුම් යෝජනා කිරීම:</strong> විකල්ප විසඳුම් කිහිපයක් ඉදිරිපත් කිරීම.</li>
+          <li><strong class="text-amber-400">6. යෝජිත විසඳුම තෝරාගැනීම:</strong> පිරිවිතර හා ගැළපීමෙන් වඩාත් උචිත විසඳුම තෝරා ගැනීම.</li>
+          <li><strong class="text-amber-400">7. කාර්මික චිත්‍ර හා දළ සටහන්:</strong> අදහස් සන්නිවේදනය, දුබලතා හඳුනාගැනීම සහ පිරිවැය තක්සේරුව.</li>
+          <li><strong class="text-amber-400">8. දත්ත කරුණු විශ්ලේෂණය කිරීම:</strong> ද්‍රව්‍ය, ද්‍රව්‍යවල ගුණ, ස්ථායිතාව හා ආවුද භාවිතය පිළිබඳ දත්ත රැස් කිරීම.</li>
+          <li><strong class="text-amber-400">9. ආකෘති තැනීම:</strong> තෝරාගත් විසඳුම කිසියම් පරිමාණයකට කුඩාවට නිර්මාණය කිරීම.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: ⚙️ යන්ත්‍රණ හා ඇනිමේෂන්
+         ========================================== -->
+    <section id="tab-anims" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h2 class="section-heading !my-0">මූලික චලිත ආකාර 4 - සජීවී ඇනිමේෂන්</h2>
+        <button id="toggle-anim-btn" onclick="toggleAnimations()" class="px-4 py-2 rounded-xl border border-amber-400 text-amber-400 font-bold text-sm hover:bg-amber-400/10 transition">
+          ⏸ නවත්වන්න (Pause)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <!-- Linear -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-32 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3 overflow-hidden">
+            <svg viewBox="0 0 200 120" class="w-full h-full">
+              <line x1="25" y1="62" x2="175" y2="62" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+              <g class="anim-linear">
+                <rect x="25" y="42" width="30" height="20" rx="5" fill="#f59e0b" />
+              </g>
+            </svg>
+          </div>
+          <div class="font-bold text-amber-400">1. රේඛීය චලිතය (Linear)</div>
         </div>
 
-        <!-- TAB 2: EQUATIONS & CALCULATOR -->
-        <div id="equations" class="tab-content">
-            <div class="card">
-                <h2>1. පටි එළවුම් (Belt Drive) සමීකරණ</h2>
-                <p>පටි එළවුම් වලදී කප්පි වල විෂ්කම්භය (Diameter - D) අනුව ප්‍රවේග අනුපාතය තීරණය වේ.</p>
-                <div class="formula-box">
-                    ප්‍රවේග අනුපාතය (Velocity Ratio) = එළවෙන කප්පියේ විෂ්කම්භය (D₂) / එළවන කප්පියේ විෂ්කම්භය (D₁)
-                </div>
-                <div class="formula-box">
-                    එළවෙන කප්පියේ වේගය (N₂) = එළවන කප්පියේ වේගය (N₁) ÷ ප්‍රවේග අනුපාතය
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>2. දම්වැල් හා ගියර රෝද එළවුම් සමීකරණ</h2>
-                <p>දැති රෝද සහ ගියර වලදී ඒවායේ <strong>දැති සංඛ්‍යාව (Number of Teeth - T)</strong> භාවිතා කරයි.</p>
-                <div class="formula-box">
-                    ගියර අනුපාතය (Gear Ratio) = එළවෙන රෝදයේ දැති සංඛ්‍යාව (T₂) / එළවන රෝදයේ දැති සංඛ්‍යාව (T₁)
-                </div>
-                <div class="formula-box">
-                    එළවෙන රෝදයේ වේගය (N₂) = එළවන රෝදයේ වේගය (N₁) ÷ ගියර අනුපාතය
-                </div>
-            </div>
-
-            <!-- 1. BELT DRIVE CALCULATOR -->
-            <div class="calc-box">
-                <h3>🧮 1. පටි එළවුම් වේග හා විෂ්කම්භ ගණකය (Belt Drive)</h3>
-                
-                <label>ගණනය කළ යුත්තේ කුමක්ද?</label>
-                <select id="calc-mode-belt" onchange="toggleBeltMode()">
-                    <option value="find_n2">එළවෙන කප්පියේ වේගය (N₂) සෙවීම</option>
-                    <option value="find_n1">එළවන කප්පියේ වේගය (N₁) සෙවීම</option>
-                </select>
-
-                <div class="input-group">
-                    <div style="flex:2;">
-                        <label>එළවන කප්පියේ විෂ්කම්භය (D₁):</label>
-                        <input type="number" id="d1" placeholder="අගය ඇතුළත් කරන්න" step="any">
-                    </div>
-                    <div style="flex:1;">
-                        <label>ඒකකය:</label>
-                        <select id="unit1">
-                            <option value="mm">mm</option>
-                            <option value="cm">cm</option>
-                            <option value="m">m</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <div style="flex:2;">
-                        <label>එළවෙන කප්පියේ විෂ්කම්භය (D₂):</label>
-                        <input type="number" id="d2" placeholder="අගය ඇතුළත් කරන්න" step="any">
-                    </div>
-                    <div style="flex:1;">
-                        <label>ඒකකය:</label>
-                        <select id="unit2">
-                            <option value="mm">mm</option>
-                            <option value="cm">cm</option>
-                            <option value="m">m</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="n1-container">
-                    <label>එළවන කප්පියේ වේගය (N₁ - R.P.M.):</label>
-                    <input type="number" id="n1_belt" placeholder="උදා: 750" step="any">
-                </div>
-
-                <div id="n2-container" style="display:none;">
-                    <label>එළවෙන කප්පියේ වේගය (N₂ - R.P.M.):</label>
-                    <input type="number" id="n2_belt" placeholder="උදා: 3000" step="any">
-                </div>
-
-                <button class="calc-btn" onclick="calcBeltAdvanced()">පටි එළවුම ගණනය කරන්න</button>
-                <div id="belt-res" class="calc-result"></div>
-            </div>
-
-
-            <!-- 2. GEAR / CHAIN DRIVE CALCULATOR -->
-            <div class="calc-box">
-                <h3>⚙️ 2. ගියර හා දම්වැල් එළවුම් වේග ගණකය (Gears & Chains)</h3>
-                
-                <label>ගණනය කළ යුත්තේ කුමක්ද?</label>
-                <select id="calc-mode-gear" onchange="toggleGearMode()">
-                    <option value="find_n2_gear">එළවෙන රෝදයේ වේගය (N₂) සෙවීම</option>
-                    <option value="find_n1_gear">එළවන රෝදයේ වේගය (N₁) සෙවීම</option>
-                </select>
-
-                <label>එළවන රෝදයේ දැති සංඛ්‍යාව (T₁)</label>
-                <input type="number" id="t1" placeholder="උදා: 20" step="1">
-
-                <label>එළවෙන රෝදයේ දැති සංඛ්‍යාව (T₂)</label>
-                <input type="number" id="t2" placeholder="උදා: 60" step="1">
-
-                <div id="n1-gear-container">
-                    <label>එළවන රෝදයේ වේගය (N₁ - R.P.M.):</label>
-                    <input type="number" id="n1_gear" placeholder="උදා: 1000" step="any">
-                </div>
-
-                <div id="n2-gear-container" style="display:none;">
-                    <label>එළවෙන රෝදයේ වේගය (N₂ - R.P.M.):</label>
-                    <input type="number" id="n2_gear" placeholder="උදා: 333.33" step="any">
-                </div>
-
-                <button class="calc-btn" onclick="calcGearAdvanced()">ගියර් / දම්වැල් එළවුම ගණනය කරන්න</button>
-                <div id="gear-res" class="calc-result"></div>
-            </div>
-
+        <!-- Rotary -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-32 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 200 120" class="w-full h-full">
+              <g class="anim-spin">
+                <circle cx="100" cy="60" r="32" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="14 6" />
+                <line x1="100" y1="28" x2="100" y2="92" stroke="#38bdf8" stroke-width="3" />
+                <line x1="68" y1="60" x2="132" y2="60" stroke="#38bdf8" stroke-width="3" />
+                <circle cx="100" cy="30" r="5" fill="#f59e0b" />
+              </g>
+              <circle cx="100" cy="60" r="5" fill="#fff" />
+            </svg>
+          </div>
+          <div class="font-bold text-sky-400">2. භ්‍රමණ චලිතය (Rotary)</div>
         </div>
 
-        <!-- TAB 3: 50 MCQs -->
-        <div id="quiz" class="tab-content">
-            <div class="quiz-header">
-                <div><strong>බහුවරණ ප්‍රශ්න 50 (MCQ Simulator)</strong></div>
-                <div>ලකුණු: <span id="score">0</span> / 50</div>
-            </div>
-            <div id="quiz-container"></div>
+        <!-- Oscillating -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-32 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 200 120" class="w-full h-full">
+              <path d="M 55 60 A 55 55 0 0 1 145 60" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" />
+              <g class="anim-oscillate">
+                <line x1="100" y1="104" x2="100" y2="30" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="100" cy="30" r="6" fill="#38bdf8" />
+              </g>
+              <circle cx="100" cy="104" r="6" fill="#fff" />
+            </svg>
+          </div>
+          <div class="font-bold text-amber-400">3. දෝලන චලිතය (Oscillating)</div>
         </div>
 
-    </div>
+        <!-- Reciprocating -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-32 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 200 120" class="w-full h-full">
+              <rect x="44" y="42" width="112" height="36" rx="8" fill="none" stroke="#475569" stroke-width="3" />
+              <g class="anim-reciprocate">
+                <rect x="85" y="49" width="30" height="22" rx="4" fill="#10b981" />
+              </g>
+            </svg>
+          </div>
+          <div class="font-bold text-emerald-400">4. අනුවැටුම් චලිතය (Reciprocating)</div>
+        </div>
+      </div>
 
-    <script>
-        // Tab Switching
-        function openTab(tabName, btn) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabName).classList.add('active');
-            btn.classList.add('active');
+      <h2 class="section-heading">චලිත පරිවර්තන යන්ත්‍රණ - සජීවී රූපසටහන්</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Slider Crank -->
+        <div class="note-card highlight-blue !mb-0 text-center">
+          <div class="h-44 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 260 180" class="w-full h-full">
+              <rect x="104" y="16" width="52" height="70" rx="6" fill="none" stroke="#475569" stroke-width="4" />
+              <g class="anim-piston-y">
+                <rect x="109" y="22" width="42" height="24" rx="4" fill="#f59e0b" />
+                <line x1="130" y1="46" x2="130" y2="112" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" />
+              </g>
+              <g class="anim-spin">
+                <circle cx="130" cy="132" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="4" />
+                <line x1="130" y1="132" x2="130" y2="108" stroke="#38bdf8" stroke-width="5" />
+                <circle cx="130" cy="108" r="5" fill="#f59e0b" />
+              </g>
+              <circle cx="130" cy="132" r="4" fill="#fff" />
+            </svg>
+          </div>
+          <div class="font-bold text-sky-400">රූටන දඟර යන්ත්‍රණය (Slider-Crank)</div>
+          <div class="text-xs opacity-80 mt-1">අනුවැටුම ↔ භ්‍රමණය (චලිත දුර = 2a)</div>
+        </div>
+
+        <!-- Cam & Follower -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-44 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 260 180" class="w-full h-full">
+              <g class="anim-follower">
+                <rect x="122" y="18" width="16" height="56" rx="4" fill="#38bdf8" />
+                <rect x="110" y="72" width="40" height="8" rx="3" fill="#f59e0b" />
+              </g>
+              <g class="anim-spin">
+                <path d="M 102 128 C 102 102, 130 78, 130 78 C 130 78, 158 102, 158 128 A 28 28 0 1 1 102 128 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="4" />
+                <circle cx="130" cy="132" r="5" fill="#fff" />
+              </g>
+            </svg>
+          </div>
+          <div class="font-bold text-amber-400">කැමි යන්ත්‍රණය (Cam &amp; Follower)</div>
+          <div class="text-xs opacity-80 mt-1">භ්‍රමණය → අනුවැටුම (විකේන්ද්‍රිකතාව = b)</div>
+        </div>
+
+        <!-- Rack & Pinion -->
+        <div class="note-card !mb-0 text-center">
+          <div class="h-44 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 260 170" class="w-full h-full">
+              <g class="anim-pinion">
+                <circle cx="130" cy="68" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="6" stroke-dasharray="10 6" />
+                <circle cx="130" cy="40" r="4" fill="#f59e0b" />
+              </g>
+              <g class="anim-rack">
+                <rect x="50" y="102" width="160" height="22" rx="4" fill="#f59e0b" />
+                <line x1="60" y1="102" x2="200" y2="102" stroke="#120e2e" stroke-width="6" stroke-dasharray="8 8" />
+              </g>
+            </svg>
+          </div>
+          <div class="font-bold text-amber-400">දැති තලව්ව හා දව රෝදය (Rack &amp; Pinion)</div>
+          <div class="text-xs opacity-80 mt-1">භ්‍රමණය ↔ රේඛීය (90° දිශා වෙනස)</div>
+        </div>
+
+        <!-- Bevel Gear -->
+        <div class="note-card highlight-blue !mb-0 text-center">
+          <div class="h-44 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center mb-3">
+            <svg viewBox="0 0 260 170" class="w-full h-full">
+              <g class="anim-spin">
+                <circle cx="95" cy="95" r="34" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="10 6" />
+                <circle cx="95" cy="95" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+              </g>
+              <g class="anim-spin">
+                <circle cx="165" cy="62" r="22" fill="none" stroke="#38bdf8" stroke-width="7" stroke-dasharray="8 5" />
+                <circle cx="165" cy="62" r="8" fill="#f59e0b" />
+              </g>
+              <text x="130" y="152" text-anchor="middle" fill="#cbd5e1" font-size="11">90° භ්‍රමණ දිශා වෙනස</text>
+            </svg>
+          </div>
+          <div class="font-bold text-sky-400">බෙවල් ගියර (Bevel Gears)</div>
+          <div class="text-xs opacity-80 mt-1">කුඩා → විශාල: වේගය අඩු, ව්‍යාවර්ථය වැඩි</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: 📝 MCQ ප්‍රශ්න (50)
+         ========================================== -->
+    <section id="tab-quiz" class="hidden">
+      <div class="note-card flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm sm:text-base font-bold">
+          ලකුණු: <span id="score-val" class="text-emerald-400 text-lg">0</span> / 50
+          <span class="mx-2 opacity-40">|</span>
+          පිළිතුරු දුන්: <span id="answered-val" class="text-amber-400 text-lg">0</span> / 50
+        </div>
+        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl border border-rose-400 text-rose-400 text-xs sm:text-sm font-bold hover:bg-rose-500/15 transition">
+          නැවත ආරම්භ කරන්න (Reset)
+        </button>
+      </div>
+
+      <div id="quiz-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Light/Dark Theme Toggle Button -->
+  <button id="theme-toggle-btn" class="theme-fab" onclick="toggleTheme()" title="තේමාව වෙනස් කරන්න" aria-label="Toggle theme">
+    <span id="theme-icon" class="text-xl">☀️</span>
+  </button>
+
+  <script>
+    // Navigation Tab Switcher
+    function openTab(tabName) {
+      document.getElementById('tab-notes').classList.add('hidden');
+      document.getElementById('tab-anims').classList.add('hidden');
+      document.getElementById('tab-quiz').classList.add('hidden');
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      ['notes', 'anims', 'quiz'].forEach(t => {
+        document.getElementById('btn-tab-' + t).classList.remove('active');
+      });
+      document.getElementById('btn-tab-' + tabName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Theme Toggle (Dark/Light)
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+    }
+
+    // Play/Pause Animations
+    let isPaused = false;
+    function toggleAnimations() {
+      isPaused = !isPaused;
+      document.getElementById('tab-anims').classList.toggle('paused', isPaused);
+      document.getElementById('toggle-anim-btn').textContent = isPaused
+        ? '▶ ක්‍රියාත්මක කරන්න (Play)'
+        : '⏸ නවත්වන්න (Pause)';
+    }
+
+    // 50 Sinhala MCQs with 5 options & short explanations (Strictly from PDF)
+    const quizData = [
+      { q: "මූලික චලිත ආකාර ගණන කීයද?", o: ["2", "3", "4", "5", "6"], a: 2, e: "රේඛීය, භ්‍රමණ, දෝලන සහ අනුවැටුම් ලෙස මූලික චලිත ආකාර 4ක් ඇත." },
+      { q: "එක් දිශාවකට සරල රේඛීයව සිදුවන චලිතය හඳුන්වන්නේ කෙසේද?", o: ["භ්‍රමණ චලිතය", "රේඛීය චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "කෝණික චලිතය"], a: 1, e: "රේඛීය චලිතය යනු එක් දිශාවකට සරල රේඛීයව සිදුවන චලිතයයි." },
+      { q: "ලක්ෂ්‍යයක් වටා චක්‍රීයව නොකඩවා ඇතිවන චලිතය කුමක්ද?", o: ["රේඛීය චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "භ්‍රමණ චලිතය", "විකේන්ද්‍රික චලිතය"], a: 3, e: "භ්‍රමණ චලිතය ලක්ෂ්‍යයක් වටා චක්‍රීයව නොකඩවා සිදුවේ." },
+      { q: "ලක්ෂ්‍යයක් කේන්ද්‍ර කරමින් දෙපසට සිදුවන පැද්දීම හඳුන්වන්නේ?", o: ["දෝලන චලිතය", "රේඛීය චලිතය", "භ්‍රමණ චලිතය", "අනුවැටුම් චලිතය", "සමාන්තර චලිතය"], a: 0, e: "ලක්ෂ්‍යයක් කේන්ද්‍ර කර දෙපසට පැද්දීම දෝලන චලිතයයි." },
+      { q: "නිශ්චිත ලක්ෂ්‍ය දෙකක් අතර නොකඩවා දෙදිශාවට සිදුවන චලිතය කුමක්ද?", o: ["රේඛීය චලිතය", "භ්‍රමණ චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "වෘත්තාකාර චලිතය"], a: 3, e: "අනුවැටුම් චලිතය ලක්ෂ්‍ය දෙකක් අතර දෙදිශාවට සිදුවේ." },
+      { q: "පටි එළවුමක (Belt drive) පටියේ එක් ලක්ෂ්‍යයක දැකිය හැකි මූලික චලිතය කුමක්ද?", o: ["දෝලන චලිතය", "අනුවැටුම් චලිතය", "රේඛීය චලිතය", "භ්‍රමණ චලිතය", "ඉලිප්සාකාර චලිතය"], a: 2, e: "පටියේ එක් ස්ථානයක් රේඛීය චලිතයක් දක්වයි." },
+      { q: "භ්‍රමණ වර්ගයේ විදුලි කියතේ තලයේ චලිතය කුමක්ද?", o: ["රේඛීය චලිතය", "භ්‍රමණ චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "සරල රේඛීය චලිතය"], a: 1, e: "විදුලි කියතේ තලය භ්‍රමණ චලිතයක් ඇති කරයි." },
+      { q: "මෝටර් රථයක වාමුවා පිස්නයේ (Wiper) චලිතය කිනම් ආකාරයේද?", o: ["රේඛීය චලිතය", "භ්‍රමණ චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "විවර්තන චලිතය"], a: 2, e: "වයිපරය දෝලන චලිතයකින් ක්‍රියාත්මක වේ." },
+      { q: "අතින් ක්‍රියාකරන ජල පොම්පයේ පිස්ටනයේ චලිතය කුමක්ද?", o: ["අනුවැටුම් චලිතය", "දෝලන චලිතය", "භ්‍රමණ චලිතය", "රේඛීය චලිතය", "කැමි චලිතය"], a: 0, e: "ජල පොම්පයේ පිස්ටනය අනුවැටුම් චලිතයක් සිදුකරයි." },
+      { q: "මෝටර් රථ ඔසවනයක (Car Hoist) ප්‍රධාන චලිත ආකාරය කුමක්ද?", o: ["භ්‍රමණ චලිතය", "දෝලන චලිතය", "රේඛීය චලිතය", "අනුවැටුම් චලිතය", "චක්‍රීය චලිතය"], a: 2, e: "මෝටර් රථ ඔසවනය ඉහළට/පහළට රේඛීයව චලිත වේ." },
+      { q: "විදුම් යන්ත්‍රයක (Drill) විදුම් කටුවේ කැරකීම කුමන චලිතයක්ද?", o: ["රේඛීය චලිතය", "භ්‍රමණ චලිතය", "දෝලන චලිතය", "අනුවැටුම් චලිතය", "පැද්දෙන චලිතය"], a: 1, e: "විදුම් කටුව භ්‍රමණ චලිතයකින් ක්‍රියාකරයි." },
+      { q: "මහන මැෂිමක ඉදිකටුවේ චලිතය කුමන ආකාරයේ චලිතයක්ද?", o: ["දෝලන චලිතය", "රේඛීය චලිතය", "භ්‍රමණ චලිතය", "අනුවැටුම් චලිතය", "කෝණික චලිතය"], a: 3, e: "ඉදිකටුව නිශ්චිත ලක්ෂ්‍ය දෙකක් අතර අනුවැටුම් චලිතයක් දක්වයි." },
+      { q: "යන්ත්‍රයකට ලබාදෙන මූලික චලිතය හඳුන්වනු ලබන්නේ කෙසේද?", o: ["ප්‍රතිදානය", "ක්‍රියාවලිය", "ප්‍රදානය", "යන්ත්‍රණය", "පිරිවිතරය"], a: 2, e: "ලබාදෙන මූලික චලිතය ප්‍රදානය (Input) ලෙස හැඳින්වේ." },
+      { q: "යන්ත්‍රයක ප්‍රදානය හා ප්‍රතිදානය අතර චලිත ආකාරය වෙනස් කරන පියවර කුමක්ද?", o: ["ප්‍රදානය", "ක්‍රියාවලිය (යන්ත්‍රණය)", "ප්‍රතිදානය", "ආකෘතිය", "පරාමිතිය"], a: 1, e: "යන්ත්‍රණ මගින් ක්‍රියාවලිය ඉටුකර ප්‍රතිදාන චලිතය ලබාදෙයි." },
+      { q: "පාගන මහන මැෂිමේ පාදිකයේ (Treadle) චලිතය කුමක්ද?", o: ["රේඛීය", "භ්‍රමණ", "දෝලන", "අනුවැටුම්", "විකේන්ද්‍රික"], a: 2, e: "පාදිකය දෝලන චලිතයකින් ක්‍රියාකරයි." },
+      { q: "කම්බියක් 'U' හැඩයට නවා ගැනීමෙන් සාදා ගන්නා සරල යන්ත්‍රණය කුමක්ද?", o: ["කැමිය", "සරල දඟර කඳ", "දැති තලව්ව", "බෙවල් ගියරය", "ඉස්කුරුප්පු පොට"], a: 1, e: "කම්බියක් 'U' හැඩයට නැවීමෙන් සරල දඟර කඳ සෑදේ." },
+      { q: "දඟර කඳ යන්ත්‍රණය මඟින් පාගන මහන මැෂිමේදී සිදුකරන චලිත පරිවර්තනය කුමක්ද?", o: ["රේඛීය → භ්‍රමණ", "දෝලන → භ්‍රමණ", "අනුවැටුම් → රේඛීය", "භ්‍රමණ → රේඛීය", "දෝලන → රේඛීය"], a: 1, e: "පාදිකයේ දෝලනය මහ ජවරෝදයේ භ්‍රමණය බවට පත්වේ." },
+      { q: "මෝටර් රථ එන්ජිමක භාවිත වන දඟර කඳ යන්ත්‍රණය හඳුන්වන්නේ?", o: ["කැමි යන්ත්‍රණය", "රූටන දඟර යන්ත්‍රණය (Sliding crank)", "බෙවල් ගියරය", "දැති තලව්ව", "බෙල් ක්‍රෑන්ක්"], a: 1, e: "එන්ජිමක ඇත්තේ රූටන දඟර යන්ත්‍රණයයි." },
+      { q: "එන්ජිමක පිස්ටනයේ අනුවැටුම් චලිතය දඟර කඳ මඟින් කුමන චලිතයකට පරිවර්තනය කරයිද?", o: ["රේඛීය", "දෝලන", "භ්‍රමණ", "විකේන්ද්‍රික", "සමාන්තර"], a: 2, e: "දඟර කඳ මගින් පිස්ටනයේ අනුවැටුම භ්‍රමණයක් බවට හරවයි." },
+      { q: "අනුවැටුම් වර්ගයේ ලෝහ කපන කියතක මෝටරයේ භ්‍රමණය කුමන චලිතයක් බවට පත්වේද?", o: ["රේඛීය", "අනුවැටුම්", "දෝලන", "භ්‍රමණ", "වෘත්තාකාර"], a: 1, e: "කියත්තලය අනුවැටුම් චලිතයක් සිදු කරයි." },
+      { q: "සරල දඟර කඳක ප්‍රධාන ජර්නලය හා මහකොන් ජර්නලයේ මධ්‍ය ලක්ෂ්‍ය අතර දුර 'a' නම් චලිත දුර කීයද?", o: ["a", "a/2", "2a", "3a", "4a"], a: 2, e: "උපාංගය ඉහළම හා පහළම පිහිටීම් අතර 2a දුරක් චලිත වේ." },
+      { q: "කැමි යන්ත්‍රණයේ (Cam Mechanism) ප්‍රධාන මූලධර්මය කුමක්ද?", o: ["ඝර්ෂණය", "විකේන්ද්‍රිකතාව (Eccentricity)", "ගුරුත්වාකර්ෂණය", "සමමිතිය", "චුම්භකත්වය"], a: 1, e: "කැමි යාන්ත්‍රණයේ මූලධර්මය විකේන්ද්‍රිකතාවයි." },
+      { q: "කැමියේ විකේන්ද්‍රිකතාව 'b' නම් ඊට සම්බන්ධ උපාංගය කෙතරම් දුරක් චලිත වේද?", o: ["b/2", "b", "2b", "3b", "4b"], a: 1, e: "කැමි උපාංගයේ චලිත දුර විකේන්ද්‍රිකතාව (b) ට සමාන වේ." },
+      { q: "දක්ෂිණාවර්තව පමණක් චලිත කරවිය හැකි, ඉහළට යන උපාංගය ක්ෂණිකව පහළට ගෙන එන කැමිය?", o: ["ඉලිප්සාකාර කැමිය", "ගොළුබෙලි කැමිය (Snail cam)", "වෘත්තාකාර කැමිය", "සමකේන්ද්‍රික කැමිය", "පෙයාස් හැඩැති කැමිය"], a: 1, e: "ගොළුබෙලි කැමිය දක්ෂිණාවර්තව පමණක් භ්‍රමණය වී ක්ෂණිකව පහළට එයි." },
+      { q: "එක් වටයක් භ්‍රමණය වන විට එහි ඇති කැමි සංඛ්‍යාවට සමාන වාර ගණනක් උපාංගය චලිත කරවන කැමිය?", o: ["ගොළුබෙලි කැමිය", "බණ්ඩිය කැමිය", "විකේන්ද්‍රික වෘත්තය", "සමකේන්ද්‍රික කැමිය", "බෙවල් කැමිය"], a: 1, e: "බණ්ඩිය කැමිය එක් වටයකදී කැමි ගණනට සමාන වාර ගණනක් චලිත කරවයි." },
+      { q: "මෝටර් රථ එන්ජිමක වෑල්ව ක්‍රියාකරවීමට කැමිය සමඟ සම්බන්ධ වන ලීවරය හඳුන්වන්නේ?", o: ["තල්ලු දණ්ඩ", "සළැඟිල්ල (Rocker arm)", "දඟර කඳ", "දව රෝදය", "ජවරෝදය"], a: 1, e: "ලීවර මූලධර්මය යොදන සළැඟිල්ල (Rocker Arm) වෑල්වය ක්‍රියාකරවයි." },
+      { q: "කැමිය භ්‍රමණය වන විට තල්ලු දණ්ඩ නැවත ඉක්මනින් පහළට ඇදගනු ලබන්නේ කුමක් මඟින්ද?", o: ["බර", "දුන්නේ ආතතිය", "ගුරුත්වාකර්ෂණය", "වායු පීඩනය", "ඝර්ෂණය"], a: 1, e: "දුන්නේ ආතතිය (Tension) නිසා දණ්ඩ නැවත පහළට ඇද ගනී." },
+      { q: "කැමියේ විකේන්ද්‍රිකතාව d ද, විවර්තන ලක්ෂ්‍යයේ සිට කැමියට දුර x ද, Q ලක්ෂ්‍යයට දුර 3x ද නම් Q චලිත වන දුර?", o: ["d", "2d", "3d", "4d", "6d"], a: 2, e: "ලීවරයේ දුර අනුපාතය 1:3 බැවින් චලිත දුර 3d වේ." },
+      { q: "විදුලියෙන් ක්‍රියාකරන යාන්ත්‍රික මිටියක චලිත පරිවර්තනය සඳහා යොදාගන්නේ කුමක්ද?", o: ["බෙවල් ගියරය", "බණ්ඩිය කැමිය", "ඉස්කුරුප්පු පොට", "දැති තලව්ව", "පටි එළවුම"], a: 1, e: "යාන්ත්‍රික මිටියක බණ්ඩිය කැමියක් භාවිත වේ." },
+      { q: "දැති තලව්ව හා දව රෝදය (Rack and Pinion) මඟින් චලිත දිශාව කෙතරම් කෝණයකින් හරවා ගත හැකිද?", o: ["45°", "60°", "90°", "120°", "180°"], a: 2, e: "මෙමගින් චලිත දිශාව 90° කින් හරවා ගත හැක." },
+      { q: "සැහැල්ලු වාහනවල සුක්කානම් පද්ධතියේ (Steering) භාවිත වන යන්ත්‍රණය කුමක්ද?", o: ["දැති තලව්ව හා දව රෝදය", "කැමි යන්ත්‍රණය", "දඟර කඳ", "ඉස්කුරුප්පු පොට", "සරල දුන්න"], a: 0, e: "සුක්කානම් පද්ධතියේ Rack and Pinion භාවිත වේ." },
+      { q: "බංකු විදුම් යන්ත්‍රයක (Bench drill) ලීවරය කරකැවූ විට විදුම් කටුව පහළට චලිත වීම කුමන පරිවර්තනයක්ද?", o: ["රේඛීය → භ්‍රමණ", "භ්‍රමණ → රේඛීය", "දෝලන → භ්‍රමණ", "අනුවැටුම් → භ්‍රමණ", "රේඛීය → දෝලන"], a: 1, e: "ලීවරයේ භ්‍රමණය විදුම් කටුවේ රේඛීය චලිතයට පරිවර්තනය වේ." },
+      { q: "මුළුතැන්ගෙයි තරාදියක තැටිය පහළට යන විට කටුව කරකැවීම කුමන චලිත පරිවර්තනයක්ද?", o: ["භ්‍රමණ → රේඛීය", "රේඛීය → භ්‍රමණ", "දෝලන → අනුවැටුම්", "භ්‍රමණ → දෝලන", "අනුවැටුම් → රේඛීය"], a: 1, e: "දැති තලව්වේ රේඛීය චලිතය දර්ශකයේ භ්‍රමණයට පත්වේ." },
+      { q: "ඉංජිනේරු දඬු අඬුවේ (Engineering vice) හකු අතර පරතරය වෙනස් කිරීමට යොදාගන්නා යන්ත්‍රණය?", o: ["කැමිය", "ඉස්කුරුප්පු පොට යන්ත්‍රණය", "දඟර කඳ", "බෙවල් ගියරය", "දැති තලව්ව"], a: 1, e: "දඬු අඬුවේ ඉස්කුරුප්පු පොට යන්ත්‍රණය භාවිත වේ." },
+      { q: "ඉස්කුරුප්පු පොට යන්ත්‍රණය මඟින් සිදුකරනු ලබන චලිත පරිවර්තනය කුමක්ද?", o: ["දෝලන → භ්‍රමණ", "රේඛීය → භ්‍රමණ", "භ්‍රමණ → රේඛීය", "අනුවැටුම් → දෝලන", "රේඛීය → දෝලන"], a: 2, e: "භ්‍රමණ චලිතය රේඛීය චලිතයක් බවට වෙනස් කෙරේ." },
+      { q: "ප්‍රදාන දිශාවට ප්‍රතිවිරුද්ධ දිශාවකට චලිතය ලබා ගැනීමට යොදාගන්නා ඈඳුම් දණ්ඩ (Linkage)?", o: ["Bell crank", "Parallel linkage", "Reverse motion linkage", "Treadle linkage", "Cam follower"], a: 2, e: "Reverse Motion Linkage මගින් ප්‍රතිවිරුද්ධ දිශාවට චලිතය ලබාදෙයි." },
+      { q: "චලිත දිශාව 90° කින් වෙනස් කිරීමට භාවිත කරන ඈඳුම් දණ්ඩ කුමක්ද?", o: ["Parallel linkage", "Bell crank", "Treadle linkage", "Reverse linkage", "Rack"], a: 1, e: "Bell Crank මගින් 90° කින් දිශාව වෙනස් කරයි." },
+      { q: "සමාන්තරව චලිතය සම්ප්‍රේෂණය කරන ඈඳුම් දඬු වර්ගය කුමක්ද?", o: ["Parallel linkage", "Bell crank", "Reverse linkage", "Treadle linkage", "Bevel gear"], a: 0, e: "Parallel Linkage සමාන්තර චලිතය සඳහා භාවිත වේ." },
+      { q: "පට්ටම් ගියර හෙවත් බෙවල් ගියර (Bevel Gear) මඟින් භ්‍රමණ දිශාව වෙනස් කළ හැකි කෝණය?", o: ["30°", "45°", "60°", "90°", "180°"], a: 3, e: "බෙවල් ගියර භ්‍රමණ දිශාව 90° කින් වෙනස් කරයි." },
+      { q: "කුඩා බෙවල් ගියරයක් මඟින් විශාල බෙවල් ගියරයක් භ්‍රමණය කරන විට සිදුවන්නේ කුමක්ද?", o: ["වේගය වැඩිවී ව්‍යාවර්ථය අඩුවේ", "වේගය අඩුවී ව්‍යාවර්ථය වැඩිවේ", "දෙකම වැඩිවේ", "දෙකම අඩුවේ", "වෙනසක් නොවේ"], a: 1, e: "වේගය අඩුවන අතර කැරකුම් බලය (ව්‍යාවර්ථය) වැඩිවේ." },
+      { q: "විශාල බෙවල් ගියරයක් මඟින් කුඩා බෙවල් ගියරයක් භ්‍රමණය කරන විට සිදුවන්නේ කුමක්ද?", o: ["වේගය අඩුවී ව්‍යාවර්ථය වැඩිවේ", "වේගය වැඩිවී ව්‍යාවර්ථය අඩුවේ", "දෙකම සමාන වේ", "ව්‍යාවර්ථය දෙගුණ වේ", "චලිතය නවතී"], a: 1, e: "වේගය වැඩිවන අතර ව්‍යාවර්ථය අඩුවේ." },
+      { q: "බෙවල් ගියර භාවිතයට හොඳම ප්‍රායෝගික උදාහරණය කුමක්ද?", o: ["අත් විදුම් යන්ත්‍රය (Hand drill)", "මුළුතැන්ගෙයි තරාදිය", "ඉංජිනේරු දඬු අඬුව", "ජල පොම්පය", "පාගන මහන මැෂිම"], a: 0, e: "අත්විඳුම් යන්ත්‍රයේ බෙවල් ගියර භාවිත වේ." },
+      { q: "ගැටලු විසඳීමේ ක්‍රමවේදයේ පළමු පියවර කුමක්ද?", o: ["ආකෘති තැනීම", "පිරිවිතර සැකසීම", "ගැටලුව හඳුනා ගැනීම", "විසඳුම් යෝජනා කිරීම", "දළ සටහන් ඇඳීම"], a: 2, e: "නිර්මාණකරණයේ පළමු පියවර ගැටලුව හඳුනා ගැනීමයි." },
+      { q: "විසඳුමේ ස්වභාවය පැහැදිලි කෙරෙන කෙටි ප්‍රකාශය හඳුන්වන්නේ?", o: ["පිරිවිතරය", "නිර්මාණ සාරාංශය", "ආකෘතිය", "දත්ත විශ්ලේෂණය", "කාර්මික චිත්‍රය"], a: 1, e: "නිර්මාණ සාරාංශය විවෘත කෙටි ප්‍රකාශයකි." },
+      { q: "විසඳුමේ තිබිය යුතු ප්‍රමාණ, ක්‍රියාකාරීත්වය, වියදම, කල්පැවැත්ම සහ සෞන්දර්යය අයත් වන්නේ?", o: ["පිරිවිතර", "නිර්මාණ සාරාංශය", "ගැටලු හඳුනා ගැනීම", "ආකෘති තැනීම", "දළ සටහන්"], a: 0, e: "විසඳුමේ තිබිය යුතු ගුණාංග පිරිවිතර ලෙස හැඳින්වේ." },
+      { q: "නිර්මාණකරණයේදී වඩාත් උචිතම විසඳුම තෝරා ගැනීමට උපකාරී වන්නේ කුමක් හා ගැළපීමෙන්ද?", o: ["දළ සටහන්", "පිරිවිතර", "අයවැය", "ආකෘති", "වෙළඳපොළ"], a: 1, e: "පිරිවිතර හා ගළපමින් හොඳම විසඳුම තෝරාගනී." },
+      { q: "මනසේ ජනිත වූ අදහස් අන් අයට සන්නිවේදනය කිරීමට හා දුබලතා කල්තියා හඳුනා ගැනීමට වැදගත් වන අදියර?", o: ["ගැටලුව හඳුනා ගැනීම", "කාර්මික චිත්‍ර හා දළ සටහන්", "ආකෘති තැනීම", "පිරිවිතර සැකසීම", "විසඳුම් යෝජනා"], a: 1, e: "කාර්මික චිත්‍ර හා දළ සටහන් මගින් අදහස් සන්නිවේදනය කෙරේ." },
+      { q: "තෝරාගත් විසඳුම කිසියම් පරිමාණයකට කුඩාවට සකස් කිරීම හඳුන්වන්නේ?", o: ["දත්ත විශ්ලේෂණය", "ආකෘති තැනීම", "පිරිවිතර සැකසීම", "නිර්මාණ සාරාංශය", "ගැටලු විශ්ලේෂණය"], a: 1, e: "පරිමාණයකට කුඩාවට සකස් කිරීම ආකෘති තැනීමයි." },
+      { q: "දඟර කඳක ප්‍රධාන ජර්නලය හා මහකොන් ජර්නලය අතර දුර 15 mm නම් ඊට සම්බන්ධ උපාංගයේ චලිත දුර කීයද?", o: ["7.5 mm", "15 mm", "30 mm", "45 mm", "60 mm"], a: 2, e: "චලිත දුර = 2a = 2 × 15 mm = 30 mm." },
+      { q: "ලීවර මූලධර්මය මඟින් චලිත දිශාව හා චලිත දුර යන දෙකම වෙනස් කළ හැකි උපාංගය?", o: ["සරල දැති රෝදය", "සළැඟිල්ල (Rocker arm)", "වෘත්තාකාර කැමිය", "ඉස්කුරුප්පු පොට", "සමකේන්ද්‍රික තැටිය"], a: 1, e: "සළැඟිල්ල (Rocker Arm) මගින් දිශාව හා චලිත දුර යන දෙකම වෙනස් වේ." }
+    ];
+
+    let answers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      container.innerHTML = '';
+
+      let score = 0;
+      let answered = 0;
+
+      quizData.forEach((item, idx) => {
+        const chosen = answers[idx];
+        const isDone = chosen !== null;
+        if (isDone) {
+          answered++;
+          if (chosen === item.a) score++;
         }
 
-        // Toggle Belt Calculator Mode
-        function toggleBeltMode() {
-            const mode = document.getElementById('calc-mode-belt').value;
-            const n1Container = document.getElementById('n1-container');
-            const n2Container = document.getElementById('n2-container');
-            
-            if(mode === 'find_n2') {
-                n1Container.style.display = 'block';
-                n2Container.style.display = 'none';
-            } else {
-                n1Container.style.display = 'none';
-                n2Container.style.display = 'block';
-            }
-            document.getElementById('belt-res').style.display = 'none';
-        }
+        const card = document.createElement('div');
+        card.className = 'note-card';
 
-        // Toggle Gear Calculator Mode
-        function toggleGearMode() {
-            const mode = document.getElementById('calc-mode-gear').value;
-            const n1Container = document.getElementById('n1-gear-container');
-            const n2Container = document.getElementById('n2-gear-container');
-            
-            if(mode === 'find_n2_gear') {
-                n1Container.style.display = 'block';
-                n2Container.style.display = 'none';
-            } else {
-                n1Container.style.display = 'none';
-                n2Container.style.display = 'block';
-            }
-            document.getElementById('gear-res').style.display = 'none';
-        }
-
-        // Convert value to mm standard
-        function convertToMm(val, unit) {
-            if(unit === 'cm') return val * 10;
-            if(unit === 'm') return val * 1000;
-            return val;
-        }
-
-        // Advanced Belt Calculator
-        function calcBeltAdvanced() {
-            const mode = document.getElementById('calc-mode-belt').value;
-            const rawD1 = parseFloat(document.getElementById('d1').value);
-            const unit1 = document.getElementById('unit1').value;
-            const rawD2 = parseFloat(document.getElementById('d2').value);
-            const unit2 = document.getElementById('unit2').value;
-            const resBox = document.getElementById('belt-res');
-
-            if(isNaN(rawD1) || isNaN(rawD2) || rawD1 <= 0 || rawD2 <= 0) {
-                alert("කරුණාකර කප්පි වල විෂ්කම්භයන් සඳහා නිවැරදි ධන අගයන් ඇතුළත් කරන්න!");
-                return;
-            }
-
-            const d1_mm = convertToMm(rawD1, unit1);
-            const d2_mm = convertToMm(rawD2, unit2);
-            const vr = d2_mm / d1_mm;
-
-            let resultHtml = `ප්‍රවේග අනුපාතය (Velocity Ratio): D₂ / D₁ = ${d2_mm}mm / ${d1_mm}mm = ${vr.toFixed(4)} (හෝ 1 : ${(1/vr).toFixed(2)})<br>`;
-
-            if(mode === 'find_n2') {
-                const n1 = parseFloat(document.getElementById('n1_belt').value);
-                if(isNaN(n1) || n1 <= 0) {
-                    alert("කරුණාකර එළවන කප්පියේ වේගය (N₁) ඇතුළත් කරන්න!");
-                    return;
-                }
-                const n2 = n1 / vr;
-                const status = n2 > n1 ? "වේගය වැඩි වේ (Speed Increases)" : (n2 < n1 ? "වේගය අඩු වේ (Speed Decreases)" : "වේගය සමාන වේ");
-                
-                resultHtml += `එළවෙන කප්පියේ වේගය (N₂): <strong>${n2.toFixed(2)} R.P.M.</strong><br>තත්වය: ${status}`;
-            } else {
-                const n2 = parseFloat(document.getElementById('n2_belt').value);
-                if(isNaN(n2) || n2 <= 0) {
-                    alert("කරුණාකර එළවෙන කප්පියේ වේගය (N₂) ඇතුළත් කරන්න!");
-                    return;
-                }
-                const n1 = n2 * vr;
-                const status = n1 > n2 ? "එළවන වේගය වැඩි ය" : "එළවන වේගය අඩු ය";
-                
-                resultHtml += `එළවන කප්පියේ වේගය (N₁): <strong>${n1.toFixed(2)} R.P.M.</strong><br>තත්වය: ${status}`;
-            }
-
-            resBox.style.display = 'block';
-            resBox.innerHTML = resultHtml;
-        }
-
-        // Advanced Gear Calculator
-        function calcGearAdvanced() {
-            const mode = document.getElementById('calc-mode-gear').value;
-            const t1 = parseInt(document.getElementById('t1').value);
-            const t2 = parseInt(document.getElementById('t2').value);
-            const resBox = document.getElementById('gear-res');
-
-            if(isNaN(t1) || isNaN(t2) || t1 <= 0 || t2 <= 0) {
-                alert("කරුණාකර දැති සංඛ්‍යා සඳහා නිවැරදි පූර්ණ සංඛ්‍යා (Integers) ඇතුළත් කරන්න!");
-                return;
-            }
-
-            const gr = t2 / t1; // Gear Ratio = T2 / T1
-            let resultHtml = `ගියර අනුපාතය (Gear Ratio): T₂ / T₁ = ${t2} / ${t1} = ${gr.toFixed(4)} (හෝ 1 : ${(1/gr).toFixed(2)})<br>`;
-
-            if(mode === 'find_n2_gear') {
-                const n1 = parseFloat(document.getElementById('n1_gear').value);
-                if(isNaN(n1) || n1 <= 0) {
-                    alert("කරුණාකර එළවන රෝදයේ වේගය (N₁) ඇතුළත් කරන්න!");
-                    return;
-                }
-                const n2 = n1 / gr;
-                const status = n2 > n1 ? "වේගය වැඩි වේ (Speed Increases)" : (n2 < n1 ? "වේගය අඩු වේ (Speed Decreases)" : "වේගය සමාන වේ");
-                
-                resultHtml += `එළවෙන රෝදයේ වේගය (N₂): <strong>${n2.toFixed(2)} R.P.M.</strong><br>තත්වය: ${status}`;
-            } else {
-                const n2 = parseFloat(document.getElementById('n2_gear').value);
-                if(isNaN(n2) || n2 <= 0) {
-                    alert("කරුණාකර එළවෙන රෝදයේ වේගය (N₂) ඇතුළත් කරන්න!");
-                    return;
-                }
-                const n1 = n2 * gr;
-                const status = n1 > n2 ? "එළවන වේගය වැඩි ය" : "එළවන වේගය අඩු ය";
-                
-                resultHtml += `එළවන රෝදයේ වේගය (N₁): <strong>${n1.toFixed(2)} R.P.M.</strong><br>තත්වය: ${status}`;
-            }
-
-            resBox.style.display = 'block';
-            resBox.innerHTML = resultHtml;
-        }
-
-        // 50 MCQs Database based on PDF
-        const mcqs = [
-            { q: "1. ජවය උත්පාදනය කරන ස්ථානයේ සිට වෙනත් ස්ථානයකට ගෙනයාම හඳුන්වන්නේ කුමන නමකින්ද?", opts: ["ශක්ති පරිවර්තනය", "ජව සම්ප්‍රේෂණය", "ඝර්ෂණය", "ව්‍යාවර්ථය"], ans: 1 },
-            { q: "2. ඒකක කාලයක් තුළ උපදවනු ලබන ශක්ති ප්‍රමාණය හඳුන්වන්නේ කුමක් ලෙසද?", opts: ["කාර්යය", "බලය", "ජවය (Power)", "පීඩනය"], ans: 2 },
-            { q: "3. පහත සඳහන් ඒවායින් විද්‍යුත් ශක්තිය සපයා දෙන උපකරණය කුමක්ද?", opts: ["විදුලි ඉස්ත්‍රික්කය", "විදුලි සීනුව", "විදුලි ජනක යන්ත්‍රය", "මෝටර් රථ එන්ජිම"], ans: 2 },
-            { q: "4. අභ්‍යන්තර දහන එන්ජිමක දඟර කඳ මගින් ප්‍රත්‍යාවර්තකය (Alternator) සහ සිසිලන පංකාව කරකැවීමට බහුලව යොදාගන්නා පටි වර්ගය කුමක්ද?", opts: ["පැතලි පටි", "රවුම් පටි", "'V' පටි", "දත් සහිත පටි"], ans: 2 },
-            { q: "5. වී කෙටීමට සහ මිරිස් කෙටීමට යොදාගන්නා යන්ත්‍රවල බහුලව දැකිය හැකි පටි එළවුම් ක්‍රමය කුමක්ද?", opts: ["පැතලි පටි එළවුම", "දත් සහිත පටි එළවුම", "'V' පටි එළවුම", "රවුම් පටි එළවුම"], ans: 0 },
-            { q: "6. පැතලි පටි එළවුම් ක්‍රමයේ ප්‍රධාන දුර්වලතාවයක් වන්නේ කුමක්ද?", opts: ["නඩත්තුව ඉතා අපහසු වීම", "පටිය ලිස්සා යාම නිසා ජවය අපතේ යාම", "දුරස්ථ තැනකට බලය දිය නොහැකි වීම", "ශබ්දය ඉතා අධික වීම"], ans: 1 },
-            { q: "7. පැතලි පටිවල ලිස්සා යාම වැළැක්වීම සඳහා පටියේ මුහුණත මත ආලේප කරනු ලබන ද්‍රව්‍යයක් වන්නේ කුමක්ද?", opts: ["ග්‍රීස්", "තාර / දුම්මල", "එන්ජින් ඔයිල්", "ජලය"], ans: 1 },
-            { q: "8. මෝටර් රථ එන්ජින්වල දඟර කඳ (Crankshaft) මගින් කැමි දණ්ඩ (Camshaft) කරකැවීමට යොදාගන්නා පටි වර්ගය කුමක්ද?", opts: ["පැතලි පටි", "රවුම් පටි", "දත් සහිත පටි (Toothed Belt)", "'V' පටි"], ans: 2 },
-            { q: "9. රෙදි මහන යන්ත්‍රයක ජව රෝදයේ සිට ඉහළ රෝදයට චලිතය සම්ප්‍රේෂණය කිරීමට යොදාගන්නා පටි වර්ගය කුමක්ද?", opts: ["රවුම් පටි", "'V' පටි", "දත් සහිත පටි", "පැතලි පටි"], ans: 0 },
-            { q: "10. පටි එළවුමකදී එළවන කප්පිය කැරකෙන දිශාවට ප්‍රතිවිරුද්ධ දිශාවට එළවෙන කප්පිය කරකැවීමට පටිය යෙදිය යුත්තේ කෙසේද?", opts: ["සමාන්තරව", "කතිර හැඩයට (Crossed)", "ලම්බකව", "දැති සහිතව"], ans: 1 },
-            { q: "11. පටි එළවුම් පද්ධතියක ප්‍රවේග අනුපාතය (Velocity Ratio) සෙවීමේ නිවැරදි සමීකරණය කුමක්ද?", opts: ["එළවන කප්පියේ විෂ්කම්භය / එළවෙන කප්පියේ විෂ්කම්භය", "එළවෙන කප්පියේ විෂ්කම්භය / එළවන කප්පියේ විෂ්කම්භය", "එළවෙන කප්පියේ වේගය × එළවන කප්පියේ වේගය", "එළවන කප්පියේ දැති ගණන / එළවෙන කප්පියේ දැති ගණන"], ans: 1 },
-            { q: "12. එළවන කප්පියේ විෂ්කම්භය 100mm ද, එළවෙන කප්පියේ විෂ්කම්භය 50mm ද නම් ප්‍රවේග අනුපාතය කීයද?", opts: ["2 : 1", "1 : 2", "1 : 4", "4 : 1"], ans: 1 },
-            { q: "13. එළවන කප්පියේ විෂ්කම්භයට වඩා එළවෙන කප්පියේ විෂ්කම්භය වැඩි නම් එළවෙන කප්පියේ වේගය හා ව්‍යාවර්ථය කෙසේ වේද?", opts: ["වේගය වැඩි වේ, ව්‍යාවර්ථය අඩු වේ", "වේගය අඩු වේ, ව්‍යාවර්ථය වැඩි වේ", "දෙකම වැඩි වේ", "දෙකම වෙනස් නොවේ"], ans: 1 },
-            { q: "14. R.P.M. යන කෙටි යෙදුමෙන් අදහස් කරන්නේ කුමක්ද?", opts: ["Rate Per Minute", "Revolution Per Minute", "Rotation Power Machine", "Ratio Per Meter"], ans: 1 },
-            { q: "15. එළවන කප්පිය 600 RPM වේගයෙන් කැරකෙන විට ප්‍රවේග අනුපාතය 1/3 ක් නම් එළවෙන කප්පියේ වේගය කීයද?", opts: ["200 RPM", "600 RPM", "1800 RPM", "300 RPM"], ans: 2 },
-            { q: "16. පටි එළවුම් වලට සාපේක්ෂව දම්වැල් හා දැති රෝද එළවුම් වල ඇති ප්‍රධාන වාසිය කුමක්ද?", opts: ["ශබ්දය අඩු වීම", "ස්නේහක අවශ්‍ය නොවීම", "ලිස්සා යාමක් නොවන නිසා ජවය අපතේ නොයෑම", "මිල අඩු වීම"], ans: 2 },
-            { q: "17. දම්වැල් එළවුමක එළවන රෝදයේ දැති 20ක් සහ එළවෙන රෝදයේ දැති 60ක් ඇත්නම් ගියර අනුපාතය කීයද?", opts: ["1/3", "3", "40", "80"], ans: 1 },
-            { q: "18. දැති රෝද දෙකක් එකිනෙකට සෘජුවම සම්බන්ධ කර කරකවන විට ඒවා භ්‍රමණය වන්නේ කුමන දිශාවන්ටද?", opts: ["එකම දිශාවට", "ප්‍රතිවිරුද්ධ දිශාවන්ට", "ලම්බක දිශාවන්ට", "ආනත දිශාවන්ට"], ans: 1 },
-            { q: "19. ගියර රෝද දෙකක් එකම දිශාවට භ්‍රමණය කර ගැනීම සඳහා ඒ දෙක අතරට යොදන අතරමැදි ගියරය හඳුන්වන්නේ කුමක් ලෙසද?", opts: ["පට්ටම් ගියරය", "අකම් ගියරය (Idler Gear)", "ගැඩවිලි රෝදය", "දව රෝදය"], ans: 1 },
-            { q: "20. කෙළින් දැති සහිත ගියර රෝද (Spur Gears) වල දක්නට ලැබෙන ප්‍රධාන දුර්වලතාවයක් වන්නේ කුමක්ද?", opts: ["ක්‍රියාකිරීමේදී අධික ශබ්දයක් ඇතිවීම", "නිපදවීමට අපහසු වීම", "ලිස්සා යාම", "අඩු වේගය"], ans: 0 },
-            { q: "21. වර්තමාන මෝටර් රථ ගියර පෙට්ටිවල (Gear Boxes) බහුලව භාවිතා වන, ශබ්දය අඩු ගියර වර්ගය කුමක්ද?", opts: ["කෙළින් දැති ගියර", "ඇල හැඩ දැති ගියර (Helical Gears)", "ගැඩවිලි ගියර", "දැති තලව්ව"], ans: 1 },
-            { q: "22. නාවික යාත්‍රා වැනි ඉතා විශාල ජවයක් සම්ප්‍රේෂණය කරන පද්ධතිවල යොදාගන්නා ගියර වර්ගය කුමක්ද?", opts: ["ද්විත්ව හෙලික්සීය ගියර (Double Helical)", "කෙළින් දැති ගියර", "දැති තලව්ව", "රවුම් පටි"], ans: 0 },
-            { q: "23. භ්‍රමණ අක්ෂය 90° කින් වෙනස් කර ජවය සම්ප්‍රේෂණය කිරීමට යොදාගන්නා ගියර වර්ගය කුමක්ද?", opts: ["කෙළින් දැති ගියර", "පට්ටම් ගියර රෝද (Bevel Gears)", "ඇල හැඩ දැති ගියර", "අකම් ගියර"], ans: 1 },
-            { q: "24. අත් විදුම් යන්ත්‍රයක (Hand Drill) සහ වාහන ආන්තර කට්ටලයේ (Differential) ඇති ගියර වර්ගය කුමක්ද?", opts: ["පට්ටම් ගියර (Bevel Gears)", "දැති තලව්ව", "ද්විත්ව හෙලික්සීය ගියර", "අකම් ගියර"], ans: 0 },
-            { q: "25. ඉතා වැඩි ගියර අනුපාතයක් ලබාගැනීමට සහ වේගය විශාල ලෙස අඩු කර වැඩි බලයක් ගැනීමට යොදාගන්නේ කුමක්ද?", opts: ["ගැඩවිලි දණ්ඩ හා ගැඩවිලි රෝදය (Worm & Worm Wheel)", "කෙළින් දැති ගියර", "පටි එළවුම", "දම්වැල් එළවුම"], ans: 0 },
-            { q: "26. ගැඩවිලි දණ්ඩ හා ගැඩවිලි රෝදය (Worm & Worm Wheel) සහිත පද්ධතියක සෑමවිටම එළවන කොටස (Driver) වන්නේ කුමක්ද?", opts: ["ගැඩවිලි රෝදය", "ගැඩවිලි දණ්ඩ (Worm)", "දෙකම", "අකම් ගියරය"], ans: 1 },
-            { q: "27. දොඹකර (Cranes) සහ මේස විදුලි පංකා දෙපසට හැරවීමේ යාන්ත්‍රණයේ භාවිතා වන ගියර ක්‍රමය කුමක්ද?", opts: ["පට්ටම් ගියර", "ගැඩවිලි දණ්ඩ හා රෝදය", "දැති තලව්ව", "කෙළින් දැති ගියර"], ans: 1 },
-            { q: "28. වෘත්තාකාර චලිතයක් රේඛීය චලිතයක් බවට පත් කිරීමට යොදාගන්නා යාන්ත්‍රණය කුමක්ද?", opts: ["පට්ටම් ගියර", "දැති තලව්ව සහ දව රෝදය (Rack & Pinion)", "ගැඩවිලි රෝදය", "පටි එළවුම"], ans: 1 },
-            { q: "29. සැහැල්ලු රථවාහනවල සුක්කානම් පද්ධතියේ (Steering System) සහ බංකු විදුම් යන්ත්‍රවල සක්කය පහත් කිරීමට යොදාගන්නේ කුමක්ද?", opts: ["දැති තලව්ව හා දව රෝදය", "ගැඩවිලි දණ්ඩ", "දම්වැල් එළවුම", "පැතලි පටි"], ans: 0 },
-            { q: "30. ලීවරයක ධරය (Fulcrum) පිහිටා ඇත්තේ ආයාසය සහ භාරය අතර මැද නම් එය කුමන පන්තියේ ලීවරයක්ද?", opts: ["පළමුවන පන්තියේ ලීවර", "දෙවන පන්තියේ ලීවර", "තෙවන පන්තියේ ලීවර", "සිව්වන පන්තියේ ලීවර"], ans: 0 },
-            { q: "31. තනි රෝදයේ අත් කරත්තය (Wheelbarrow) අයත් වන්නේ කුමන පන්තියේ ලීවරයකටද?", opts: ["පළමුවන පන්තිය", "දෙවන පන්තිය", "තෙවන පන්තිය", "ලීවරයක් නොවේ"], ans: 1 },
-            { q: "32. මාළු බාන පිත්ත (Fishing Rod) අයත් වන්නේ කුමන පන්තියේ ලීවරයකටද?", opts: ["පළමුවන පන්තිය", "දෙවන පන්තිය", "තෙවන පන්තිය", "ලීවරයක් නොවේ"], ans: 2 },
-            { q: "33. ලීවරයක ප්‍රවේග අනුපාතය සෙවීමේ නිවැරදි සූත්‍රය කුමක්ද?", opts: ["භාර බාහුවේ දිග / ආයාස බාහුවේ දිග", "ආයාස බාහුවේ දිග / භාර බාහුවේ දිග", "ආයාසය × භාරය", "භාරය ගමන් කළ දුර / ආයාසය ගමන් කළ දුර"], ans: 1 },
-            { q: "34. මෝටර් රථවල ගියර පෙට්ටියේ සිට පිටුපස ආන්තරයට (Differential) ජවය ගෙනයන දණ්ඩ හඳුන්වන්නේ කුමන නමකින්ද?", opts: ["කැමි දණ්ඩ", "අවරපෙති කඳ (Propeller Shaft)", "දඟර කඳ", "ගැඩවිලි දණ්ඩ"], ans: 1 },
-            { q: "35. ද්‍රව පීඩනය (Hydraulic) මගින් ජවය සම්ප්‍රේෂණය කිරීමේදී පදනම් වන මූලධර්මය කුමක්ද?", opts: ["සංවෘත ද්‍රවයක් මත යොදන පීඩනය පීඩන හානියකින් තොරව සෑම දිශාවකටම සම්ප්‍රේෂණය වීම", "ද්‍රව සම්පීඩනය කළ හැකි වීම", "ද්‍රවවල ඝර්ෂණය වැඩි වීම", "වාතය මිශ්‍ර වීම"], ans: 0 },
-            { q: "36. පීඩනය ($P$), බලය ($F$) සහ ක්ෂේත්‍රඵලය ($A$) අතර නිවැරදි සම්බන්ධතාවය කුමක්ද?", opts: ["P = F × A", "P = F / A", "F = P / A", "A = P × F"], ans: 1 },
-            { q: "37. අසමාන හරස්කඩ ඇති U නළයක කුඩා පිස්ටනය මත අඩු ආයාසයක් යෙදූ විට විශාල පිස්ටනය මත ඇතිවන බලය කෙසේ වේද?", opts: ["අඩු වේ", "විශාල භාරයක් එසවිය හැකි පරිදි වැඩි වේ", "වෙනස් නොවේ", "ශුන්‍ය වේ"], ans: 1 },
-            { q: "38. ද්‍රව පීඩන තිරිංග පද්ධතියක (Hydraulic Brake System) පීඩනය සපයන ප්‍රධාන උපාංගය කුමක්ද?", opts: ["වායු සම්පීඩකය", "ප්‍රධාන සිලින්ඩරය (Master Cylinder)", "චූෂක යන්ත්‍රය", "ගියර පෙට්ටිය"], ans: 1 },
-            { q: "39. ද්‍රව පීඩන පද්ධතියක් හොඳින් ක්‍රියාත්මක වීමට නම් එම පද්ධතිය තුළින් සම්පූර්ණයෙන්ම ඉවත් කර තිබිය යුත්තේ කුමක්ද?", opts: ["තිරිංග තෙල්", "වාතය", "වොෂර්", "දුන්න"], ans: 1 },
-            { q: "40. සම්පීඩිත වාතය (Pneumatic) තුළ ගබඩා වී ඇති ශක්ති ආකාරය කුමක්ද?", opts: ["තාප ශක්තිය", "චාලක ශක්තිය", "රසායනික ශක්තිය", "ආලෝක ශක්තිය"], ans: 1 },
-            { q: "41. වායු පීඩන පද්ධතියක ටැංකිය තුළ පීඩනය අනවශ්‍ය ලෙස ඉහළ ගිය විට පද්ධතිය අනතුරින් වළක්වන උපාංගය කුමක්ද?", opts: ["වායු පෙරහන", "නිරාපද වෑල්වය (Safety Valve)", "පීඩන මානය", "පාලන කපාටය"], ans: 1 },
-            { q: "42. පරිසරයෙන් වාතය ඇදගෙන සම්පීඩන ටැංකියට පිරවීම සිදුකරන උපාංගය කුමක්ද?", opts: ["වායු සම්පීඩකය (Air Compressor)", "වායු පෙරහන", "චූෂක යන්ත්‍රය", "ප්‍රධාන සිලින්ඩරය"], ans: 0 },
-            { q: "43. බර වාහන (කන්ටේනර්, බස් රථ) වල තිරිංග පද්ධති සහ දොරවල් විවෘත කිරීමට බහුලව යොදාගන්නා ජව සම්ප්‍රේෂණ ක්‍රමය කුමක්ද?", opts: ["ද්‍රව පීඩන ක්‍රමය", "සම්පීඩිත වායු ක්‍රමය (Pneumatic)", "රික්ත ක්‍රමය", "රැහැන් ක්‍රමය"], ans: 1 },
-            { q: "44. රික්තය (Vacuum) උපයෝගී කරගෙන බලය සම්ප්‍රේෂණය කිරීමේ මූලධර්මය කුමක්ද?", opts: ["වායුගෝලීය පීඩනය සහ රික්තය අතර පීඩන වෙනස", "ද්‍රව පීඩනය", "ඝර්ෂණ බලය", "චුම්බක බලය"], ans: 0 },
-            { q: "45. රික්ත බල සම්ප්‍රේෂණය භාවිතා වන ප්‍රායෝගික අවස්ථාවක් වන්නේ කුමක්ද?", opts: ["වැකුම් ක්ලීනර් යන්ත්‍රය සහ වාහන වීදුරු ගැලවීම", "කොන්ක්‍රීට් විදීම", "වාහන එසවීම", "වී කෙටීම"], ans: 0 },
-            { q: "46. වැඩි ජවයක් සම්ප්‍රේෂණය කිරීමට වඩාත්ම යෝග්‍ය වන්නේ පහත සඳහන් කුමන ක්‍රමයද?", opts: ["රවුම් පටි එළවුම", "රික්ත බල සම්ප්‍රේෂණය", "ගියර රෝද එළවුම", "රැහැන් ක්‍රමය"], ans: 2 },
-            { q: "47. එළවන කප්පියේ විෂ්කම්භය 150mm ද, එළවෙන කප්පියේ විෂ්කම්භය 50mm ද වේ. එළවන කප්පිය 500 RPM වේගයෙන් කැරකේ නම් එළවෙන කප්පියේ වේගය කීයද?", opts: ["1500 RPM", "250 RPM", "500 RPM", "1000 RPM"], ans: 0 },
-            { q: "48. ගියර රෝද එළවුමක එළවන රෝදයේ දැති 40ක් සහ එළවෙන රෝදයේ දැති 20ක් ඇත. එළවන රෝදය 300 RPM වේගයෙන් කැරකේ නම් එළවෙන රෝදයේ වේගය කීයද?", opts: ["150 RPM", "600 RPM", "300 RPM", "1200 RPM"], ans: 1 },
-            { q: "49. ප්‍රධාන සිලින්ඩරයේ (Master Cylinder) හරස්කඩක පිස්ටනය ආපසු පැමිණීමේදී තිරිංග තෙල් නැවත ටැංකියට යාමට උපකාරී වන සිදුර කුමක්ද?", opts: ["පිරවුම් සිදුර", "හානිපූරණ සිදුර (Compensating Port)", "වායු සිදුර", "පිටාර සිදුර"], ans: 1 },
-            { q: "50. එළවන රෝදය සහ එළවෙන රෝදය ඉතා දුරස්ථව පිහිටා ඇති විට ජවය සම්ප්‍රේෂණය කිරීමට වඩාත් සුදුසු ක්‍රමය කුමක්ද?", opts: ["ගියර රෝද එළවුම", "පටි එළවුම් ක්‍රමය", "පට්ටම් ගියර", "ගැඩවිලි දණ්ඩ"], ans: 1 }
-        ];
-
-        let score = 0;
-        const quizContainer = document.getElementById('quiz-container');
-
-        mcqs.forEach((item, index) => {
-            const qCard = document.createElement('div');
-            qCard.className = 'question-card';
-            
-            const qTitle = document.createElement('div');
-            qTitle.className = 'q-text';
-            qTitle.innerText = item.q;
-            qCard.appendChild(qTitle);
-
-            const optsDiv = document.createElement('div');
-            optsDiv.className = 'options';
-
-            item.opts.forEach((optText, optIndex) => {
-                const btn = document.createElement('button');
-                btn.className = 'opt-btn';
-                btn.innerText = optText;
-                btn.onclick = () => checkAnswer(btn, optIndex, item.ans, optsDiv);
-                optsDiv.appendChild(btn);
-            });
-
-            qCard.appendChild(optsDiv);
-            quizContainer.appendChild(qCard);
+        let optsHtml = '';
+        item.o.forEach((opt, oIdx) => {
+          let cls = 'mcq-opt';
+          if (isDone) {
+            if (oIdx === item.a) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          optsHtml += `
+            <button class="${cls}" onclick="pickAnswer(${idx}, ${oIdx})" ${isDone ? 'disabled' : ''}>
+              <span class="mcq-num">${oIdx + 1}</span>
+              <span>${opt}</span>
+            </button>
+          `;
         });
 
-        function checkAnswer(selectedBtn, selectedIdx, correctIdx, optsDiv) {
-            const buttons = optsDiv.querySelectorAll('.opt-btn');
-            buttons.forEach(b => b.disabled = true);
+        const expHtml = isDone
+          ? `<div class="mt-3 text-sm font-semibold ${chosen === item.a ? 'text-emerald-400' : 'text-rose-400'}">
+              ${chosen === item.a ? '✔ නිවැරදියි!' : '✘ වැරදියි.'} <span class="opacity-90 font-normal text-xs sm:text-sm">— ${item.e}</span>
+            </div>`
+          : '';
 
-            if (selectedIdx === correctIdx) {
-                selectedBtn.classList.add('correct');
-                score++;
-                document.getElementById('score').innerText = score;
-            } else {
-                selectedBtn.classList.add('wrong');
-                buttons[correctIdx].classList.add('correct');
-            }
-        }
-    </script>
-    <footer>
-        <p><b>&copy; Created by Vinura Ransila.</b></p>
-    </footer>
+        card.innerHTML = `
+          <div class="font-bold text-sm sm:text-base mb-3">
+            <span class="text-amber-400 mr-1">${String(idx + 1).padStart(2, '0')}.</span> ${item.q}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+          ${expHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('score-val').textContent = score;
+      document.getElementById('answered-val').textContent = answered;
+    }
+
+    function pickAnswer(qIdx, oIdx) {
+      if (answers[qIdx] !== null) return;
+      answers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      answers = new Array(quizData.length).fill(null);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize Quiz
+    renderQuiz();
+  </script>
 </body>
 </html>
